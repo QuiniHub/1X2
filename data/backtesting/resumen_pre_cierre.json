@@ -1,12 +1,12 @@
 {
   "version": "1.1",
-  "generado_en": "2026-11-28T11:33:25.542196+00:00",
+  "generado_en": "2026-11-28T15:28:57.792096+00:00",
   "descripcion": "Backtesting solo con snapshots guardados antes de que hubiera resultados oficiales.",
   "resumen": {
     "jornadas_snapshot": 36,
-    "partidos_cerrados": 490,
-    "aciertos": 327,
-    "precision": 66.73
+    "partidos_cerrados": 492,
+    "aciertos": 328,
+    "precision": 66.67
   },
   "resumen_por_temporada": {
     "2025_2026": {
@@ -17,9 +17,9 @@
     },
     "2026_2027": {
       "jornadas_snapshot": 25,
-      "partidos_cerrados": 336,
-      "aciertos": 242,
-      "precision": 72.02
+      "partidos_cerrados": 338,
+      "aciertos": 243,
+      "precision": 71.89
     }
   },
   "jornadas": [
@@ -8966,10 +8966,10 @@
       "snapshot": "data/backtesting/pre_cierre/jornada_25.json",
       "creado_en": "2026-11-27T02:09:22.968258+00:00",
       "prediccion_generada_en": "2026-11-28T11:32:57.104299+00:00",
-      "estado": "pendiente_resultados",
-      "partidos_cerrados": 0,
-      "aciertos": 0,
-      "precision": null,
+      "estado": "cerrada_o_parcial",
+      "partidos_cerrados": 2,
+      "aciertos": 1,
+      "precision": 50.0,
       "configuracion": {
         "dobles": 4,
         "triples": 1,
@@ -8992,19 +8992,50 @@
       },
       "por_tipo": {
         "FIJO": {
-          "total": 0,
+          "total": 1,
           "aciertos": 0
         },
         "DOBLE": {
-          "total": 0,
-          "aciertos": 0
+          "total": 1,
+          "aciertos": 1
         },
         "TRIPLE": {
           "total": 0,
           "aciertos": 0
         }
       },
-      "partidos": []
+      "partidos": [
+        {
+          "num": 1,
+          "partido": "Real Betis Balompie - Rayo Vallecano de Madrid",
+          "jugado": "1",
+          "tipo": "FIJO",
+          "oficial": "2",
+          "acierto": false,
+          "probabilidades": {
+            "1": 70.0,
+            "X": 18.9,
+            "2": 11.1
+          },
+          "incertidumbre": 86.15,
+          "probabilidad_sorpresa": 30.0
+        },
+        {
+          "num": 9,
+          "partido": "UD Las Palmas - FC Andorra",
+          "jugado": "12",
+          "tipo": "DOBLE",
+          "oficial": "1",
+          "acierto": true,
+          "probabilidades": {
+            "1": 53.9,
+            "X": 22.4,
+            "2": 23.6
+          },
+          "incertidumbre": 120.25,
+          "probabilidad_sorpresa": 53.7
+        }
+      ]
     }
   ]
 }
