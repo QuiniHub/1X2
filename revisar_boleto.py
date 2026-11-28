@@ -104,6 +104,23 @@ def contexto_jornada(prediccion):
     return fechas, europea
 
 
+def detalle_jornada(prediccion):
+    """Hora y competicion por partido (data/jornadas), para R11 y R12."""
+    jornada = prediccion.get("jornada")
+    try:
+        import cronologia_jornadas as cj
+        datos = cj.cargar_jornada(jornada) if isinstance(jornada, int) else None
+    except Exception:
+        datos = None
+    datos = datos or cargar_json(DATA / "jornadas" / f"jornada_{jornada}.json", {}) or {}
+    horas, comps = {}, {}
+    for p in datos.get("partidos") or []:
+        if isinstance(p.get("num"), int):
+            horas[p["num"]] = str(p.get("hora") or "")
+            comps[p["num"]] = p.get("competicion_resuelta") or ""
+    return horas, comps
+
+
 def forma_casa_fuera(equipo, lado, hasta, n=5, partidos=None):
     """Puntos por partido de los ultimos n partidos EN CASA (lado='casa') o
     FUERA (lado='fuera') antes de la fecha 'hasta', esta temporada."""
@@ -132,7 +149,8 @@ def aviso(regla, severidad, mensaje, sugerencia="", partido=None):
 
 
 def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bote=None,
-            elige8=False, sorpresas_extra=None, fechas=None, europea=None, calendario=None):
+            elige8=False, sorpresas_extra=None, fechas=None, europea=None, calendario=None,
+            horas=None, competiciones=None):
     reglas = reglas if reglas is not None else cargar_reglas()
     signos = normalizar_signos(signos)
     partidos = {p["num"]: p for p in prediccion.get("partidos", []) if isinstance(p.get("num"), int) and p["num"] <= 14}
@@ -199,6 +217,40 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
                     avisos.append(aviso(r, r["severidad"],
                                         f"{nombre(k)}: juegas el 2 de un visitante que no es favorito ({q['2']*100:.0f}%) y viene de {ppp:.1f} puntos fuera; esa racha no es señal.",
                                         "justificarlo con otra señal o quitar el 2", k))
+
+    # R11 primer partido de Primera del sabado / R12 Segunda del sabado (28/11/2026)
+    if horas is None or competiciones is None:
+        h2, c2 = detalle_jornada(prediccion)
+        horas = h2 if horas is None else horas
+        competiciones = c2 if competiciones is None else competiciones
+    sabado = lambda k: bool(fechas.get(k)) and fechas[k].weekday() == 5
+    domingo = lambda k: bool(fechas.get(k)) and fechas[k].weekday() == 6
+    r = reglas.get("R11_primer_partido_primera_sabado")
+    if r:
+        sab_1a = [k for k in partidos if sabado(k) and competiciones.get(k) == "primera_division"]
+        if sab_1a:
+            primero = min(sab_1a, key=lambda k: (horas.get(k) or "99", k))
+            sig = signos[primero - 1]
+            if len(sig) < 3:
+                q = probs_mercado(partidos[primero])[0]
+                donantes = [f"P{k} ({signos[k-1]})" for k in sorted(partidos)
+                            if domingo(k) and competiciones.get(k) == "primera_division" and len(signos[k - 1]) > 1]
+                avisos.append(aviso(r, r["severidad"],
+                                    f"{nombre(primero)} abre el sabado en Primera ({horas.get(primero) or '?'}) y llevas {sig} "
+                                    f"(mercado 1 {q['1']*100:.0f} / X {q['X']*100:.0f} / 2 {q['2']*100:.0f}).",
+                                    "triple en este partido" + (f"; la cobertura puede salir de Primera del domingo: {', '.join(donantes)}" if donantes
+                                                                 else "; sacar la cobertura de un partido de Primera del domingo"), primero))
+    r = reglas.get("R12_segunda_sabado")
+    if r:
+        umbral = r["parametros"].get("prob_maxima_fijo", 55) / 100
+        for k in sorted(partidos):
+            if sabado(k) and competiciones.get(k) == "segunda_division" and len(signos[k - 1]) == 1:
+                q = probs_mercado(partidos[k])[0]
+                fav = max(SIGNOS, key=q.get)
+                if q[fav] < umbral:
+                    avisos.append(aviso(r, r["severidad"],
+                                        f"{nombre(k)}: fijo {signos[k-1]} en Segunda en sabado con el favorito al {q[fav]*100:.0f}%.",
+                                        "doble o triple si hay cobertura disponible", k))
 
     # R01 general: todos los dobles 1X
     r = reglas.get("R01_doble_1x_por_costumbre")

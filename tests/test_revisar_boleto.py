@@ -87,6 +87,24 @@ class ReglasTests(unittest.TestCase):
     def test_elige8_en_europa(self):
         self.assertIn("R08_elige8_europa", _ids(_rev("1 1 1 1 1 1 1 1 1 1 1 1 1 1", _pred({}), elige8=True, europea=True)))
 
+    def test_primer_partido_primera_sabado_sin_triple(self):
+        pred = _pred({1: {"1": 69, "X": 19, "2": 12}, 5: {"1": 45, "X": 30, "2": 25}})
+        fechas = {1: date(2026, 11, 28), 2: date(2026, 11, 28), 5: date(2026, 11, 29)}
+        horas = {1: "14:00", 2: "16:15", 5: "14:00"}
+        comps = {1: "primera_division", 2: "primera_division", 5: "primera_division"}
+        res = _rev("1 1 1 1 1X 1 1 1 1 1 1 1 1 1", pred, fechas=fechas, horas=horas, competiciones=comps)
+        avs = [a for a in res["avisos"] if a["regla"] == "R11_primer_partido_primera_sabado"]
+        self.assertEqual([a["partido"] for a in avs], [1])
+        self.assertIn("P5", avs[0]["sugerencia"])
+        res2 = _rev("1X2 1 1 1 1 1 1 1 1 1 1 1 1 1", pred, fechas=fechas, horas=horas, competiciones=comps)
+        self.assertNotIn("R11_primer_partido_primera_sabado", _ids(res2))
+
+    def test_fijo_abierto_en_segunda_del_sabado(self):
+        pred = _pred({3: {"1": 45, "X": 30, "2": 25}})
+        kw = dict(fechas={3: date(2026, 11, 28)}, horas={3: "16:15"}, competiciones={3: "segunda_division"})
+        self.assertIn("R12_segunda_sabado", _ids(_rev("1 1 1 1 1 1 1 1 1 1 1 1 1 1", pred, **kw)))
+        self.assertNotIn("R12_segunda_sabado", _ids(_rev("1 1 1X 1 1 1 1 1 1 1 1 1 1 1", pred, **kw)))
+
     def test_signos_mal_formados(self):
         with self.assertRaises(ValueError):
             rb.normalizar_signos("1 1 1")
