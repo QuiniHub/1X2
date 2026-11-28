@@ -596,3 +596,11 @@ Rehecho con los 15 boletos sellados de fin de semana de la 26/27 (resultado ofic
 - Dobles: sábado 8 de 18 (44%) frente a domingo 4 de 24 (17%), p=0,08. Fijos: sábado 45% frente a domingo 34%.
 - El primer fallo de la jornada cae en sábado en 13 de 15 boletos.
 Cautela: muestra pequeña y varios cortes mirados (p=0,047 en un corte de muchos), así que es señal, no ley. Hay que seguirlo jornada a jornada.
+
+### 28/11/2026 — Estudio a fondo: el primer partido de Primera del sábado (teoría de Marc)
+Datos: todas las jornadas de fin de semana de la 26/27 (sin Liga F), resultado oficial, mercado de Losilla del cierre (snapshot pre_cierre) y boletos sellados. Script: scratchpad sabado_primero.py.
+- El mercado acierta su calibración en Primera del sábado (el favorito falla 44%, esperado 43%). En el primer partido de Primera del sábado falla 8 de 13 (esperado 6,7): son partidos IGUALADOS (favorito 38-58%, salvo el Betis 69%), no un mercado equivocado.
+- El domingo en Primera el favorito falla MENOS de lo esperado (34% frente a 43%): los fijos de domingo son más fiables.
+- Segunda del sábado: el favorito falla 66% frente a 50% esperado (n=35, z≈1,9); a las 16:15 (1a+2a) 71% frente a 52%.
+- NUESTRO patrón: en el primer partido de Primera del sábado, cuando lo cubrimos con TRIPLE acertamos 6 de 6; cuando lo dejamos en fijo o doble fallamos 5 de 7 (fijos 3 de 4 fallados: J3, J4, J25; dobles 2 de 4: J2, J16).
+Lectura: el patrón es real y es NUESTRO: ponemos fijo o doble en un partido que el propio mercado da por igualado. Pendiente: medir el coste en premio de llevar ese triple desde otro partido antes de convertirlo en regla del revisor.
