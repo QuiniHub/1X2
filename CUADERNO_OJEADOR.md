@@ -586,3 +586,13 @@ Boleto (18 €, 3T+3D al 13): sin cambios. Revisor: Sorpresa Nombrada del motor 
 
 ### 28/11/2026 — J25 sellada
 Boleto de Marc (op. 62425311, 18 €, 3T+3D Super 13): triples Celta-Villarreal, Albacete-Tenerife, Mallorca-Castellón; dobles Valencia-Osasuna 1X, Real Sociedad-Sevilla 12, Eibar-Burgos 1X; pleno 2-1. Historial corregido: J18 cobró 39,54 €, J23 2,96 €, J21 costó 7,50 €.
+
+### 28/11/2026 — Rehecho: fallos del sábado frente al domingo (Marc: "creo que lo calculaste mal")
+Marc tenía razón. El estudio del 26/11 (sábado 28% frente a domingo 30%, "sin diferencia") metía la Liga F en el domingo:
+los partidos femeninos se juegan casi todos en domingo y los jugamos a ciegas (40% de fallos), y eso inflaba el domingo.
+Rehecho con los 15 boletos sellados de fin de semana de la 26/27 (resultado oficial y fecha real de cada partido, Liga F aparte):
+- Primera: sábado 12 de 39 (31%, con el Betis-Rayo de la J25) frente a domingo 4 de 38 (11%). Fisher p=0,047.
+- Primera + Segunda: sábado 32% frente a domingo 26% (p=0,38).
+- Dobles: sábado 8 de 18 (44%) frente a domingo 4 de 24 (17%), p=0,08. Fijos: sábado 45% frente a domingo 34%.
+- El primer fallo de la jornada cae en sábado en 13 de 15 boletos.
+Cautela: muestra pequeña y varios cortes mirados (p=0,047 en un corte de muchos), así que es señal, no ley. Hay que seguirlo jornada a jornada.
