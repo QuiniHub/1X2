@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "generado_en": "2026-11-28T19:50:40.318878+00:00",
+  "generado_en": "2026-11-29T01:09:19.143365+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 496,
-    "precision_top": 50.0,
-    "brier_medio": 0.5975,
-    "logloss_medio": 1.0015,
+    "partidos": 497,
+    "precision_top": 49.9,
+    "brier_medio": 0.5996,
+    "logloss_medio": 1.0057,
     "muestra": "media"
   },
   "por_bucket_top": {
@@ -45,34 +45,26 @@
       "precision_real": 75.0,
       "desviacion_calibracion": 3.33,
       "muestra_suficiente": false
+    },
+    "80-90": {
+      "total": 1,
+      "prob_top_media": 84.32,
+      "precision_real": 0.0,
+      "desviacion_calibracion": -84.32,
+      "muestra_suficiente": false
     }
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 496,
-      "precision_top": 50.0,
-      "brier_medio": 0.5975,
-      "logloss_medio": 1.0015,
+      "partidos": 497,
+      "precision_top": 49.9,
+      "brier_medio": 0.5996,
+      "logloss_medio": 1.0057,
       "muestra": "media",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 7,
-      "num": 9,
-      "partido": "Omonia Nicosia - RC Celta de Vigo",
-      "fuente": "data/backtesting/pre_cierre/jornada_7.json",
-      "real": "1",
-      "top": "2",
-      "acierto_top": false,
-      "prob_top": 45.25,
-      "prob_real": 24.02,
-      "bucket_top": "40-50",
-      "brier": 0.8763858954049144,
-      "logloss": 1.4261158553065623,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 7,
       "num": 10,
@@ -3761,6 +3753,21 @@
       "bucket_top": "70-80",
       "brier": 0.12500599999999995,
       "logloss": 0.33687231664255257,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 25,
+      "num": 4,
+      "partido": "Real Madrid CF - Deportivo Alaves",
+      "fuente": "data/backtesting/pre_cierre/jornada_25.json",
+      "real": "2",
+      "top": "1",
+      "acierto_top": false,
+      "prob_top": 84.32,
+      "prob_real": 4.6,
+      "bucket_top": "80-90",
+      "brier": 1.6334135395074458,
+      "logloss": 3.080113382826126,
       "competicion": "desconocida"
     },
     {
