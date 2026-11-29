@@ -1,28 +1,28 @@
 {
   "version": "1.0",
-  "generado_en": "2026-11-29T09:18:03.280386+00:00",
+  "generado_en": "2026-11-29T18:10:35.583402+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 497,
+    "partidos": 501,
     "precision_top": 49.9,
-    "brier_medio": 0.5996,
-    "logloss_medio": 1.0057,
-    "muestra": "media"
+    "brier_medio": 0.5982,
+    "logloss_medio": 1.0036,
+    "muestra": "suficiente"
   },
   "por_bucket_top": {
     "30-40": {
-      "total": 191,
+      "total": 192,
       "prob_top_media": 36.04,
-      "precision_real": 34.55,
-      "desviacion_calibracion": -1.48,
+      "precision_real": 34.38,
+      "desviacion_calibracion": -1.66,
       "muestra_suficiente": true
     },
     "40-50": {
-      "total": 163,
-      "prob_top_media": 45.45,
-      "precision_real": 51.53,
-      "desviacion_calibracion": 6.08,
+      "total": 164,
+      "prob_top_media": 45.48,
+      "precision_real": 51.22,
+      "desviacion_calibracion": 5.74,
       "muestra_suficiente": true
     },
     "50-60": {
@@ -40,10 +40,10 @@
       "muestra_suficiente": true
     },
     "70-80": {
-      "total": 4,
-      "prob_top_media": 71.67,
-      "precision_real": 75.0,
-      "desviacion_calibracion": 3.33,
+      "total": 6,
+      "prob_top_media": 72.76,
+      "precision_real": 83.33,
+      "desviacion_calibracion": 10.57,
       "muestra_suficiente": false
     },
     "80-90": {
@@ -56,75 +56,15 @@
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 497,
+      "partidos": 501,
       "precision_top": 49.9,
-      "brier_medio": 0.5996,
-      "logloss_medio": 1.0057,
-      "muestra": "media",
+      "brier_medio": 0.5982,
+      "logloss_medio": 1.0036,
+      "muestra": "suficiente",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 7,
-      "num": 10,
-      "partido": "Milan - Benfica",
-      "fuente": "data/backtesting/pre_cierre/jornada_7.json",
-      "real": "2",
-      "top": "1",
-      "acierto_top": false,
-      "prob_top": 46.35,
-      "prob_real": 24.48,
-      "bucket_top": "40-50",
-      "brier": 0.8703544208039712,
-      "logloss": 1.4074965687704935,
-      "competicion": "desconocida"
-    },
-    {
-      "jornada": 7,
-      "num": 11,
-      "partido": "Anderlecht - Olympique de Lyon",
-      "fuente": "data/backtesting/pre_cierre/jornada_7.json",
-      "real": "2",
-      "top": "2",
-      "acierto_top": true,
-      "prob_top": 41.8,
-      "prob_real": 41.8,
-      "bucket_top": "40-50",
-      "brier": 0.5081040000000001,
-      "logloss": 0.8722738464573808,
-      "competicion": "desconocida"
-    },
-    {
-      "jornada": 7,
-      "num": 12,
-      "partido": "Celtic - Ferencváros",
-      "fuente": "data/backtesting/pre_cierre/jornada_7.json",
-      "real": "2",
-      "top": "1",
-      "acierto_top": false,
-      "prob_top": 51.95,
-      "prob_real": 21.38,
-      "bucket_top": "50-60",
-      "brier": 0.9591387633345677,
-      "logloss": 1.542778764293369,
-      "competicion": "desconocida"
-    },
-    {
-      "jornada": 7,
-      "num": 13,
-      "partido": "Viktoria Plzeň - Union Saint-Gilloise",
-      "fuente": "data/backtesting/pre_cierre/jornada_7.json",
-      "real": "2",
-      "top": "1",
-      "acierto_top": false,
-      "prob_top": 37.56,
-      "prob_real": 31.67,
-      "bucket_top": "30-40",
-      "brier": 0.7026899174751322,
-      "logloss": 1.1498530054379401,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 7,
       "num": 14,
@@ -3772,6 +3712,36 @@
     },
     {
       "jornada": 25,
+      "num": 5,
+      "partido": "Valencia CF - CA Osasuna",
+      "fuente": "data/backtesting/pre_cierre/jornada_25.json",
+      "real": "X",
+      "top": "1",
+      "acierto_top": false,
+      "prob_top": 49.8,
+      "prob_real": 29.3,
+      "bucket_top": "40-50",
+      "brier": 0.7915340000000001,
+      "logloss": 1.2275826699650698,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 25,
+      "num": 6,
+      "partido": "RC Deportivo de La Coruna - FC Barcelona",
+      "fuente": "data/backtesting/pre_cierre/jornada_25.json",
+      "real": "2",
+      "top": "2",
+      "acierto_top": true,
+      "prob_top": 77.0,
+      "prob_real": 77.0,
+      "bucket_top": "70-80",
+      "brier": 0.079592,
+      "logloss": 0.2613647641344075,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 25,
       "num": 9,
       "partido": "UD Las Palmas - FC Andorra",
       "fuente": "data/backtesting/pre_cierre/jornada_25.json",
@@ -3813,6 +3783,36 @@
       "bucket_top": "40-50",
       "brier": 0.38329901866365407,
       "logloss": 0.7001647532185918,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 25,
+      "num": 12,
+      "partido": "Granada CF - AD Ceuta FC",
+      "fuente": "data/backtesting/pre_cierre/jornada_25.json",
+      "real": "1",
+      "top": "1",
+      "acierto_top": true,
+      "prob_top": 72.9,
+      "prob_real": 72.9,
+      "bucket_top": "70-80",
+      "brier": 0.11136199999999995,
+      "logloss": 0.3160815469734788,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 25,
+      "num": 13,
+      "partido": "RCD Mallorca - CD Castellon",
+      "fuente": "data/backtesting/pre_cierre/jornada_25.json",
+      "real": "X",
+      "top": "2",
+      "acierto_top": false,
+      "prob_top": 36.6,
+      "prob_real": 30.6,
+      "bucket_top": "30-40",
+      "brier": 0.7231759999999999,
+      "logloss": 1.1841701770297564,
       "competicion": "desconocida"
     }
   ],
