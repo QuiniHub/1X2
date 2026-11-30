@@ -1,21 +1,21 @@
 {
   "version": "1.0",
-  "generado_en": "2026-11-29T18:10:35.583402+00:00",
+  "generado_en": "2026-11-30T00:40:48.693770+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 501,
-    "precision_top": 49.9,
-    "brier_medio": 0.5982,
-    "logloss_medio": 1.0036,
+    "partidos": 504,
+    "precision_top": 50.0,
+    "brier_medio": 0.598,
+    "logloss_medio": 1.0033,
     "muestra": "suficiente"
   },
   "por_bucket_top": {
     "30-40": {
-      "total": 192,
+      "total": 193,
       "prob_top_media": 36.04,
-      "precision_real": 34.38,
-      "desviacion_calibracion": -1.66,
+      "precision_real": 34.72,
+      "desviacion_calibracion": -1.32,
       "muestra_suficiente": true
     },
     "40-50": {
@@ -26,10 +26,10 @@
       "muestra_suficiente": true
     },
     "50-60": {
-      "total": 89,
-      "prob_top_media": 54.4,
-      "precision_real": 64.04,
-      "desviacion_calibracion": 9.64,
+      "total": 90,
+      "prob_top_media": 54.36,
+      "precision_real": 63.33,
+      "desviacion_calibracion": 8.97,
       "muestra_suficiente": true
     },
     "60-70": {
@@ -40,10 +40,10 @@
       "muestra_suficiente": true
     },
     "70-80": {
-      "total": 6,
-      "prob_top_media": 72.76,
-      "precision_real": 83.33,
-      "desviacion_calibracion": 10.57,
+      "total": 7,
+      "prob_top_media": 72.7,
+      "precision_real": 85.71,
+      "desviacion_calibracion": 13.02,
       "muestra_suficiente": false
     },
     "80-90": {
@@ -56,60 +56,15 @@
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 501,
-      "precision_top": 49.9,
-      "brier_medio": 0.5982,
-      "logloss_medio": 1.0036,
+      "partidos": 504,
+      "precision_top": 50.0,
+      "brier_medio": 0.598,
+      "logloss_medio": 1.0033,
       "muestra": "suficiente",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 7,
-      "num": 14,
-      "partido": "Real Sociedad de Futbol - Bournemouth",
-      "fuente": "data/backtesting/pre_cierre/jornada_7.json",
-      "real": "2",
-      "top": "1",
-      "acierto_top": false,
-      "prob_top": 44.2,
-      "prob_real": 25.7,
-      "bucket_top": "40-50",
-      "brier": 0.838014,
-      "logloss": 1.3586791940869174,
-      "competicion": "desconocida"
-    },
-    {
-      "jornada": 8,
-      "num": 1,
-      "partido": "CA Osasuna - Rayo Vallecano de Madrid",
-      "fuente": "data/backtesting/pre_cierre/jornada_8.json",
-      "real": "X",
-      "top": "2",
-      "acierto_top": false,
-      "prob_top": 34.8,
-      "prob_real": 34.7,
-      "bucket_top": "30-40",
-      "brier": 0.640538,
-      "logloss": 1.0584304990352777,
-      "competicion": "desconocida"
-    },
-    {
-      "jornada": 8,
-      "num": 2,
-      "partido": "Athletic Club - Deportivo Alaves",
-      "fuente": "data/backtesting/pre_cierre/jornada_8.json",
-      "real": "X",
-      "top": "1",
-      "acierto_top": false,
-      "prob_top": 49.5,
-      "prob_real": 32.3,
-      "bucket_top": "40-50",
-      "brier": 0.7364780000000001,
-      "logloss": 1.1301029557594806,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 8,
       "num": 3,
@@ -3742,6 +3697,36 @@
     },
     {
       "jornada": 25,
+      "num": 7,
+      "partido": "RC Celta de Vigo - Villarreal CF",
+      "fuente": "data/backtesting/pre_cierre/jornada_25.json",
+      "real": "2",
+      "top": "2",
+      "acierto_top": true,
+      "prob_top": 35.3,
+      "prob_real": 35.3,
+      "bucket_top": "30-40",
+      "brier": 0.628838,
+      "logloss": 1.0412872220488403,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 25,
+      "num": 8,
+      "partido": "Real Sociedad de Futbol - Sevilla FC",
+      "fuente": "data/backtesting/pre_cierre/jornada_25.json",
+      "real": "2",
+      "top": "1",
+      "acierto_top": false,
+      "prob_top": 50.9,
+      "prob_real": 22.4,
+      "bucket_top": "50-60",
+      "brier": 0.9325460000000001,
+      "logloss": 1.4961092271270973,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 25,
       "num": 9,
       "partido": "UD Las Palmas - FC Andorra",
       "fuente": "data/backtesting/pre_cierre/jornada_25.json",
@@ -3813,6 +3798,21 @@
       "bucket_top": "30-40",
       "brier": 0.7231759999999999,
       "logloss": 1.1841701770297564,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 25,
+      "num": 14,
+      "partido": "UD Almeria - Real Sporting de Gijon",
+      "fuente": "data/backtesting/pre_cierre/jornada_25.json",
+      "real": "1",
+      "top": "1",
+      "acierto_top": true,
+      "prob_top": 72.3,
+      "prob_real": 72.3,
+      "bucket_top": "70-80",
+      "brier": 0.12081800000000002,
+      "logloss": 0.3243460568233724,
       "competicion": "desconocida"
     }
   ],

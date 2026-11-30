@@ -2,7 +2,7 @@
   "version": 1,
   "descripcion": "Cuaderno de meta-aprendizaje por modulo (15/10/2026): que prometio cada modulo y que entrego, jornada a jornada, con datos pre-cierre (snapshots inmutables + % LAE versionados). Los semaforos y auto-correcciones llevan sus frenos prerregistrados.",
   "temporada": "2026_2027",
-  "actualizado_en": "2026-11-29T18:09:29.080540+00:00",
+  "actualizado_en": "2026-11-30T00:40:18.862991+00:00",
   "jornadas_cerradas": [
     1,
     2,
@@ -27,7 +27,8 @@
     21,
     22,
     23,
-    24
+    24,
+    25
   ],
   "jornadas": {
     "1": {
@@ -3250,17 +3251,155 @@
         ],
         "fijos_sin_probabilidad": 0
       }
+    },
+    "25": {
+      "dixon_coles": {
+        "estado": "ok",
+        "partidos": 14,
+        "sin_cobertura": 0,
+        "rps_dc": 0.22401,
+        "rps_motor": 0.23144,
+        "rps_mercado": 0.22296,
+        "partidos_con_mercado": 14,
+        "aciertos_dc": 9,
+        "aciertos_motor": 9,
+        "aciertos_mercado": 9,
+        "sesgo_dc_por_signo": {
+          "1": {
+            "prob_media": 45.6,
+            "frecuencia_real_pct": 35.7,
+            "sesgo_puntos": 9.9
+          },
+          "X": {
+            "prob_media": 24.0,
+            "frecuencia_real_pct": 14.3,
+            "sesgo_puntos": 9.8
+          },
+          "2": {
+            "prob_media": 30.3,
+            "frecuencia_real_pct": 50.0,
+            "sesgo_puntos": -19.7
+          }
+        },
+        "version_calculo": 1
+      },
+      "boleto_ev": {
+        "estado": "ok",
+        "fuente_boleto_ev": "snapshot_pre_cierre",
+        "signos_ev": [
+          "1",
+          "2",
+          "X",
+          "1",
+          "2",
+          "2",
+          "12",
+          "1",
+          "X2",
+          "1X2",
+          "12",
+          "X",
+          "12",
+          "1"
+        ],
+        "apuestas_ev": 48,
+        "aciertos_ev": 6,
+        "aciertos_conservador": 10,
+        "aciertos_jugado": 12,
+        "nota": "Premios hipoteticos de quiniela (categorias 10-14) con la tabla REAL del escrutinio; sin Elige 8 ni Pleno al 15, igual para los tres boletos.",
+        "premios_tabla_real_eur": null,
+        "motivo_sin_premios": "Sin escrutinio real capturado todavia para esta jornada."
+      },
+      "valiente": {
+        "estado": "sin_dato",
+        "fuente": null
+      },
+      "revulsivo": {
+        "estado": "ok",
+        "casos": [],
+        "fuente": "snapshot_pre_cierre"
+      },
+      "fijos_banda": {
+        "estado": "ok",
+        "fijos": [
+          {
+            "num": 1,
+            "partido": "Real Betis Balompie - Rayo Vallecano de Madrid",
+            "signo": "1",
+            "probabilidad": 70.0,
+            "banda": "70-80",
+            "acierto": false
+          },
+          {
+            "num": 2,
+            "partido": "Malaga CF - Athletic Club",
+            "signo": "2",
+            "probabilidad": 56.0,
+            "banda": "50-60",
+            "acierto": true
+          },
+          {
+            "num": 3,
+            "partido": "Elche CF - Club Atletico de Madrid",
+            "signo": "2",
+            "probabilidad": 71.4,
+            "banda": "70-80",
+            "acierto": true
+          },
+          {
+            "num": 4,
+            "partido": "Real Madrid CF - Deportivo Alaves",
+            "signo": "1",
+            "probabilidad": 84.4,
+            "banda": "80-90",
+            "acierto": false
+          },
+          {
+            "num": 6,
+            "partido": "RC Deportivo de La Coruna - FC Barcelona",
+            "signo": "2",
+            "probabilidad": 77.0,
+            "banda": "70-80",
+            "acierto": true
+          },
+          {
+            "num": 9,
+            "partido": "UD Las Palmas - FC Andorra",
+            "signo": "1",
+            "probabilidad": 53.9,
+            "banda": "50-60",
+            "acierto": true
+          },
+          {
+            "num": 12,
+            "partido": "Granada CF - AD Ceuta FC",
+            "signo": "1",
+            "probabilidad": 72.9,
+            "banda": "70-80",
+            "acierto": true
+          },
+          {
+            "num": 14,
+            "partido": "UD Almeria - Real Sporting de Gijon",
+            "signo": "1",
+            "probabilidad": 72.3,
+            "banda": "70-80",
+            "acierto": true
+          }
+        ],
+        "fijos_sin_probabilidad": 0
+      }
     }
   },
   "resumen": {
     "dixon_coles": {
       "semaforo": "verde",
       "texto_semaforo": "cumple su promesa: iguala o bate al mercado",
-      "titular": "RPS 0,194 vs mercado 0,197",
-      "valor": 0.19429,
-      "comparacion": 0.19741,
-      "rps_motor": 0.20409,
-      "partidos": 167,
+      "titular": "RPS 0,197 vs mercado 0,199",
+      "valor": 0.19659,
+      "comparacion": 0.19938,
+      "rps_motor": 0.20621,
+      "partidos": 181,
       "promesa": "Igualar o batir al mercado en RPS (menor = mejor; referencia mundial 0,19-0,21).",
       "ultimo_ajuste": null
     },
@@ -3280,7 +3419,7 @@
         "escrutinios": 24,
         "celdas": 107,
         "freno": "Solo con >=10 escrutinios reales; mediana real/modelo sobre celdas con >=10 acertantes; acotado a [0.5x - 2.0x].",
-        "actualizado_en": "2026-11-29T18:09:29.080540+00:00",
+        "actualizado_en": "2026-11-30T00:40:18.862991+00:00",
         "historial": [
           {
             "fecha": "2026-10-15T06:46:27.417986+00:00",
@@ -3391,7 +3530,7 @@
         "estado": "sin_ajuste",
         "senales_suspendidas": [],
         "freno": "Una señal con >=8 valientes propias y aciertos < 50% de esperados se suspende sola (senal_valiente.py) y se anuncia. Ningun umbral estructural se auto-cambia.",
-        "actualizado_en": "2026-11-29T18:09:29.080540+00:00",
+        "actualizado_en": "2026-11-30T00:40:18.862991+00:00",
         "motivo": "Ninguna señal cumple el freno de suspension (>=8 propias y <50% de esperados)."
       }
     },
@@ -3412,16 +3551,16 @@
         },
         "estado": "sin_ajuste",
         "motivo": "Freno: hacen falta >=10 casos nuevos 26/27 por lado (hay fuera=2, casa=2).",
-        "actualizado_en": "2026-11-29T18:09:29.080540+00:00"
+        "actualizado_en": "2026-11-30T00:40:18.862991+00:00"
       }
     },
     "fijos_banda": {
       "semaforo": "verde",
       "texto_semaforo": "cumple su promesa: tus fijos rinden lo que promete su banda real",
-      "titular": "120 de 200 fijos vs 112,3 esperados",
-      "valor": 120,
-      "comparacion": 112.32,
-      "fijos_evaluados": 200,
+      "titular": "126 de 208 fijos vs 118,2 esperados",
+      "valor": 126,
+      "comparacion": 118.16,
+      "fijos_evaluados": 208,
       "por_banda": {
         "10-20": {
           "jugados": 3,
@@ -3448,10 +3587,10 @@
           "acierto_pct": 53.3
         },
         "50-60": {
-          "jugados": 51,
-          "aciertos": 34,
+          "jugados": 53,
+          "aciertos": 36,
           "promesa_pct": 67.8,
-          "acierto_pct": 66.7
+          "acierto_pct": 67.9
         },
         "60-70": {
           "jugados": 41,
@@ -3460,10 +3599,16 @@
           "acierto_pct": 80.5
         },
         "70-80": {
-          "jugados": 1,
-          "aciertos": 1,
+          "jugados": 6,
+          "aciertos": 5,
           "promesa_pct": null,
-          "acierto_pct": 100.0
+          "acierto_pct": 83.3
+        },
+        "80-90": {
+          "jugados": 1,
+          "aciertos": 0,
+          "promesa_pct": null,
+          "acierto_pct": 0.0
         }
       },
       "promesa": "Los fijos realmente jugados deben acertar al menos lo que promete su banda real (calibracion del favorito, solo bandas con n>=30).",
