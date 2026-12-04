@@ -11,7 +11,10 @@ description: >
   "mira los partidos de esta semana", "vamos a decidir el boleto" -incluso si no da
   rutas de archivo ni explica contexto, porque este skill ya sabe dónde está todo.
   También se dispara si una tarea programada (cron/schedule) pide "ejecuta el
-  análisis pre-cierre de la quiniela".
+  análisis pre-cierre de la quiniela". CONTRASEÑA DE MARC (04/12/2026): si escribe
+  "ANALISIS J27", "analisis j 28" o parecido (ANALISIS + J + número), es la orden de
+  hacer el OJEO EXHAUSTIVO equipo por equipo de esa jornada (sección "ANALISIS J<N>")
+  sin que tenga que volver a explicar qué quiere.
 ---
 
 # Analizar la jornada de La Quiniela IA
@@ -22,6 +25,36 @@ ya está guardado -el trabajo aquí es leerlo, no adivinarlo ni reconstruirlo de
 
 Método vigente desde el 26/11/2026 (revisado el 27/11/2026). Si la memoria trae una
 decisión posterior a esa fecha que contradiga algo de aquí, manda la memoria.
+
+## "ANALISIS J<N>": el ojeo exhaustivo que Marc ya no tiene que explicar
+
+Marc, 04/12/2026: "para no repetir siempre este escrito cada viernes, jueves o sábado:
+si te escribo ANALISIS J y la jornada, tú ya sabes que se trata de analizar todo eso
+equipo por equipo y sus enfrentamientos". Cuando llegue esa orden se hacen TODOS los
+pasos de este skill y, además, para CADA equipo de los 14 partidos y del pleno:
+
+1. **Liga:** posición, puntos, goles a favor y en contra (`data/clasificaciones_oficiales.json`).
+2. **Rachas:** últimos 5 en general, últimos 5 EN CASA del local y últimos 5 FUERA del
+   visitante (calendarios del repo; Paso 3.1).
+3. **Lo último que jugó entre semana:** Copa del Rey o Europa, con resultado, si hubo
+   prórroga, si jugaron titulares y cuántos días de descanso tiene.
+4. **Lo que viene después:** si juega Europa o Copa la semana siguiente y si se juega
+   algo allí (puede rotar o reservar el fin de semana).
+5. **Banquillo:** entrenador nuevo, entrenador en la cuerda floja o ultimátum
+   (`data/memoria_ia/ceses_actuales.json` + prensa).
+6. **Bajas y altas:** lesionados, sancionados y quién vuelve (fuentes de lesiones del
+   repo + prensa de las últimas 48 horas, convocatorias si ya han salido).
+7. **Motivación:** qué se juega (título, Europa, descenso, derbi, ascenso).
+8. **El sábado:** aplicar R11 y R12 (primer partido de Primera del sábado con triple;
+   no fijar Segunda del sábado con favorito por debajo del 55%) y decir en voz alta qué
+   fijos del sábado quedan expuestos.
+
+Reglas del ojeo: cada dato con su fuente (obligación de contrastar del CLAUDE.md
+global); lo que no se pueda comprobar se marca "sin verificar"; nada de memoria. Se
+entrega partido a partido, con los dos equipos, y al final el boleto pasado por
+`revisar_boleto.py`. Si la predicción del motor sale "bloqueada" o sin mercado, se dice
+y se lanza el pipeline (`gh workflow run main.yml`) antes de dar el boleto. Ojo con la
+hora: el reloj del PC de Marc va en hora canaria; Losilla y los partidos, en peninsular.
 
 ## Repositorio
 
