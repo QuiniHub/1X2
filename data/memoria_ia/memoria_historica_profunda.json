@@ -1,22 +1,22 @@
 {
   "version": "1.0",
   "descripcion": "Memoria historica profunda de la IA — conocimiento acumulado sobre futbol y quinielas",
-  "generado_en": "2026-12-03T13:46:01.173355+00:00",
+  "generado_en": "2026-12-04T08:12:03.695393+00:00",
   "temporadas_analizadas": [
     "2025_2026",
     "2026_2027"
   ],
   "estadisticas_globales": {
-    "total_partidos_analizados": 1017,
+    "total_partidos_analizados": 1022,
     "total_jornadas": 73,
-    "frecuencia_1": 44.6,
-    "frecuencia_X": 22.9,
-    "frecuencia_2": 32.4,
-    "pct_sorpresa_global": 32.4,
+    "frecuencia_1": 44.5,
+    "frecuencia_X": 22.8,
+    "frecuencia_2": 32.7,
+    "pct_sorpresa_global": 32.7,
     "por_competicion": {
-      "liga": 1017
+      "liga": 1022
     },
-    "conclusion": "En 1017 partidos analizados, gana el local el 44.6% de las veces, hay empate el 22.9% y gana el visitante el 32.4%.",
+    "conclusion": "En 1022 partidos analizados, gana el local el 44.5% de las veces, hay empate el 22.8% y gana el visitante el 32.7%.",
     "nota_pct_sorpresa_global": "pct_sorpresa_global es el % de victorias visitantes (no mide sorpresas contra un favorito real); en patrones_jornada, pct_sorpresa es el % de partidos en los que NO gana el local."
   },
   "patrones_jornada": {
@@ -145,7 +145,7 @@
         "pct_sorpresa": 28.6
       }
     ],
-    "media_sorpresa_por_jornada": 55.4
+    "media_sorpresa_por_jornada": 55.5
   },
   "equipos_destacados": {
     "mas_sorprendentes": [
@@ -252,6 +252,12 @@
         "pct_victoria_local": 140.0
       },
       {
+        "equipo": "Sevilla Fc",
+        "partidos_local": 5,
+        "victorias": 7,
+        "pct_victoria_local": 140.0
+      },
+      {
         "equipo": "Cd Castellon",
         "partidos_local": 5,
         "victorias": 7,
@@ -274,19 +280,13 @@
         "partidos_local": 8,
         "victorias": 10,
         "pct_victoria_local": 125.0
-      },
-      {
-        "equipo": "Málaga",
-        "partidos_local": 9,
-        "victorias": 11,
-        "pct_victoria_local": 122.2
       }
     ],
     "total_equipos_analizados": 135
   },
   "aprendizaje_quiniela": {
     "jornadas_jugadas": 43,
-    "jornadas_con_resultado": 42,
+    "jornadas_con_resultado": 43,
     "mejor_jornada": {
       "jornada": 18,
       "temporada": "2026_2027",
@@ -297,15 +297,15 @@
       "temporada": "2026_2027",
       "aciertos": 5
     },
-    "total_cobrado_eur": 457.52,
+    "total_cobrado_eur": 473.42,
     "cobrado_por_temporada_eur": {
       "2025_2026": 97.34,
-      "2026_2027": 360.18
+      "2026_2027": 376.08
     },
-    "precision_media": 69.2,
+    "precision_media": 69.6,
     "temporada_actual": "2026_2027",
-    "precision_media_temporada_actual": 70.5,
-    "jornadas_temporada_actual": 24,
+    "precision_media_temporada_actual": 71.1,
+    "jornadas_temporada_actual": 25,
     "fallos_mas_comunes": [
       "Fijo fallado cuando había alerta de motivación activa",
       "No cubrir empate en partidos con alta incertidumbre",
@@ -435,5 +435,5 @@
       "conclusion": "El visitante con objetivo vivo puntua o gana ante local con objetivo cerrado."
     }
   },
-  "resumen_para_chat": "SOY LA IA DE QUINIHUB. ESTO ES LO QUE SÉ Y HE APRENDIDO:\n\nSOBRE EL FÚTBOL (basado en 1017 partidos analizados):\n- Gana el local el 44.6% de las veces. Hay empate el 22.9%. Gana el visitante el 32.4%.\n- De media, en una jornada de La Quiniela el local NO gana en el 55.4% de los partidos.\n\nSOBRE LO QUE HE APRENDIDO DE LOS PESOS:\n- el EMPATE pesa más de lo esperado — ha subido un 75% sobre mi referencia base.\n- la SORPRESA pesa más de lo esperado — ha subido un 73% sobre mi referencia base.\n- la FORMA RECIENTE la he reducido un 50% — engañaba más de lo que ayudaba.\n- la CLASIFICACIÓN la he reducido un 50% — engañaba más de lo que ayudaba.\n- la FATIGA y las BAJAS son los factores que menos he tenido que tocar — los más fiables desde el inicio.\n\nPATRONES COMPETITIVOS MEDIDOS (cifras de patrones_competitivos.json):\n- Equipo necesitado vs equipo sin objetivo: 69.0% de sorpresa (87 casos; muestra media).\n- Local necesitado vs visitante con objetivo cerrado: 77.3% de sorpresa (44 casos; muestra pequeña, orientativo).\n- Visitante necesitado vs local con objetivo cerrado: 60.5% de sorpresa (43 casos; muestra pequeña, orientativo).\n\nMIS FALLOS MÁS HABITUALES:\n- Fijo fallado (152 veces): confío demasiado en el favorito sin cobertura.\n- No cubro empate (61 veces): el X me cuesta más de lo que debería.\n- Precisión en FIJOS: 54.5%. En DOBLES: 75.9%. En TRIPLES: 100.0%.\n\nSOBRE NUESTRAS QUINIELAS:\n- Llevamos 43 jornadas jugadas con IA.\n- Mejor resultado: J18 de la 26/27 con 13 aciertos.\n- Total cobrado: 457.52€ (25/26: 97.34€, 26/27: 360.18€)\n- Precisión media: 69.2% (temporada 26/27: 70.5% en 24 jornadas)\n\nEQUIPOS QUE MÁS GANAN FUERA DE CASA (victorias como visitante):\n- Aston Villa: gana el 100.0% de sus 3 partidos fuera\n- Inglaterra: gana el 100.0% de sus 3 partidos fuera\n- Real Madrid Cf: gana el 100.0% de sus 6 partidos fuera\n- Fc Barcelona: gana el 88.9% de sus 9 partidos fuera\n- Eibar: gana el 75.0% de sus 4 partidos fuera\n\nESTADO ACTUAL: J26 en estado: bloqueada, esperando el cierre de la jornada anterior. Motivo: Aprendizaje pendiente de la jornada anterior: faltan revisiones_prediccion_resultado, diario_aprendizaje, metricas_probabilisticas.."
+  "resumen_para_chat": "SOY LA IA DE QUINIHUB. ESTO ES LO QUE SÉ Y HE APRENDIDO:\n\nSOBRE EL FÚTBOL (basado en 1022 partidos analizados):\n- Gana el local el 44.5% de las veces. Hay empate el 22.8%. Gana el visitante el 32.7%.\n- De media, en una jornada de La Quiniela el local NO gana en el 55.5% de los partidos.\n\nSOBRE LO QUE HE APRENDIDO DE LOS PESOS:\n- el EMPATE pesa más de lo esperado — ha subido un 75% sobre mi referencia base.\n- la SORPRESA pesa más de lo esperado — ha subido un 73% sobre mi referencia base.\n- la FORMA RECIENTE la he reducido un 50% — engañaba más de lo que ayudaba.\n- la CLASIFICACIÓN la he reducido un 50% — engañaba más de lo que ayudaba.\n- la FATIGA y las BAJAS son los factores que menos he tenido que tocar — los más fiables desde el inicio.\n\nPATRONES COMPETITIVOS MEDIDOS (cifras de patrones_competitivos.json):\n- Equipo necesitado vs equipo sin objetivo: 69.0% de sorpresa (87 casos; muestra media).\n- Local necesitado vs visitante con objetivo cerrado: 77.3% de sorpresa (44 casos; muestra pequeña, orientativo).\n- Visitante necesitado vs local con objetivo cerrado: 60.5% de sorpresa (43 casos; muestra pequeña, orientativo).\n\nMIS FALLOS MÁS HABITUALES:\n- Fijo fallado (152 veces): confío demasiado en el favorito sin cobertura.\n- No cubro empate (61 veces): el X me cuesta más de lo que debería.\n- Precisión en FIJOS: 54.5%. En DOBLES: 75.9%. En TRIPLES: 100.0%.\n\nSOBRE NUESTRAS QUINIELAS:\n- Llevamos 43 jornadas jugadas con IA.\n- Mejor resultado: J18 de la 26/27 con 13 aciertos.\n- Total cobrado: 473.42€ (25/26: 97.34€, 26/27: 376.08€)\n- Precisión media: 69.6% (temporada 26/27: 71.1% en 25 jornadas)\n\nEQUIPOS QUE MÁS GANAN FUERA DE CASA (victorias como visitante):\n- Aston Villa: gana el 100.0% de sus 3 partidos fuera\n- Inglaterra: gana el 100.0% de sus 3 partidos fuera\n- Real Madrid Cf: gana el 100.0% de sus 6 partidos fuera\n- Fc Barcelona: gana el 88.9% de sus 9 partidos fuera\n- Eibar: gana el 75.0% de sus 4 partidos fuera\n\nESTADO ACTUAL: J27 en estado: bloqueada, esperando el cierre de la jornada anterior. Motivo: Aprendizaje pendiente de la jornada anterior: faltan revisiones_prediccion_resultado, diario_aprendizaje, metricas_probabilisticas.."
 }
