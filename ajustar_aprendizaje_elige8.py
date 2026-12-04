@@ -290,7 +290,7 @@ def evaluar_jugada(jugada):
     fecha = fecha_jugada(jugada)
     oficiales, partidos = signos_oficiales_jornada(jornada, datos_jornada_de_la_jugada(jugada))
     signos = list(jugada.get("signos") or [])
-    seleccionados_elige8 = [int(n) for n in jugada.get("elige8", []) if str(n).isdigit()]
+    seleccionados_elige8 = [int(n) for n in (jugada.get("elige8") or []) if str(n).isdigit()]
 
     fallos = []
     pendientes = []

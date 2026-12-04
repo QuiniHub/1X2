@@ -333,3 +333,16 @@ class OrdenCronologicoJornadaTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Elige8NuloNoRompeTest(unittest.TestCase):
+    """04/12/2026: la jugada de la J25 se registro con "elige8": null y
+    normalizar_jugada reventaba (TypeError), el aprendizaje dejo de
+    actualizarse y la compuerta bloqueo la prediccion de J26 y J27."""
+
+    def test_elige8_null_se_trata_como_vacio(self):
+        import actualizar_aprendizaje_ia as mod
+        jornada, jugada = mod.normalizar_jugada(
+            {"jornada": 25, "signos": ["1"] * 14, "pleno15": "2-1", "elige8": None}, "test")
+        self.assertEqual(jornada, 25)
+        self.assertEqual(jugada["elige8"], [])

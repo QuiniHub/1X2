@@ -501,7 +501,7 @@ def normalizar_jugada(jugada, origen):
     if jornada_num and len(signos) >= 14:
         return jornada_num, {
             "signos": signos[:14],
-            "elige8": [int(x) for x in jugada.get("elige8", []) if str(x).isdigit()],
+            "elige8": [int(x) for x in (jugada.get("elige8") or []) if str(x).isdigit()],
             "pleno15": str(jugada.get("pleno15") or jugada.get("pleno15_nuestro") or "").strip(),
             "fecha": jugada.get("fecha") or jugada.get("validado_en") or jugada.get("fecha_validacion") or "",
             "validado_en": jugada.get("validado_en") or "",
