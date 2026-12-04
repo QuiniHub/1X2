@@ -604,3 +604,7 @@ Datos: todas las jornadas de fin de semana de la 26/27 (sin Liga F), resultado o
 - Segunda del sábado: el favorito falla 66% frente a 50% esperado (n=35, z≈1,9); a las 16:15 (1a+2a) 71% frente a 52%.
 - NUESTRO patrón: en el primer partido de Primera del sábado, cuando lo cubrimos con TRIPLE acertamos 6 de 6; cuando lo dejamos en fijo o doble fallamos 5 de 7 (fijos 3 de 4 fallados: J3, J4, J25; dobles 2 de 4: J2, J16).
 Lectura: el patrón es real y es NUESTRO: ponemos fijo o doble en un partido que el propio mercado da por igualado. Pendiente: medir el coste en premio de llevar ese triple desde otro partido antes de convertirlo en regla del revisor.
+
+### 04/12/2026 — J26 (Copa 2ª ronda) cerrada: 12/14, 15,90 € sobre 24
+Boleto 1T+3D al directo (18 €) + Elige 8 (6 €). Una columna de 12 (8,75 €) y Elige 8 8/8 (7,15 €). Fallos: Almería 0-2 Granada (fijo 1; lo tenía como doble 12 y se quitó por dinero) y Rayo Majadahonda 1-1 Mallorca (fijo 2; el Mallorca venía de E-V-E-E-E en Liga y jugó con suplentes). Las dos estaban NOMBRADAS antes de sellar y quedaron fuera: vistas y no pagadas. Acertado: Cartagena eliminó al Elche (sorpresa nombrada y cubierta), triple del Mirandés, Zaragoza 5-0.
+Lecturas de Copa: (1) la única X cayó en un pequeño contra un SEGUNDA empatador, como dice la regla (la sorpresa está contra Segunda); (2) los 7 visitantes de Primera ganaron todos menos el Elche con la unidad B; (3) el Elige 8 de favoritos pagó 7,15 € por 6 jugados: no compensa. La web no tuvo mercado ni resultados al día en esta jornada (pendiente de revisar).
