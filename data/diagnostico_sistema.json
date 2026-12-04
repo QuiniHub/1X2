@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-04T08:30:33.662728+00:00",
+  "generado_en": "2026-12-04T09:58:57.603670+00:00",
   "estado": "operativo_con_avisos",
   "score_salud": 79,
   "lectura": "Sistema util para prediccion probabilistica y aprendizaje, pero no perfecto: debe controlar azar, fuentes incompletas y memoria propia persistente.",
@@ -103,9 +103,9 @@
   "memoria_quinielas": {
     "jugadas_persistidas_json": 43,
     "jornadas_validadas_historial": 43,
-    "jornadas_memoria_real_total": 125,
-    "jornadas_con_signo_nuestro": 39,
-    "signos_nuestros_en_jornadas": 546,
+    "jornadas_memoria_real_total": 126,
+    "jornadas_con_signo_nuestro": 40,
+    "signos_nuestros_en_jornadas": 560,
     "estado": "memoria_propia_disponible",
     "fuentes_validas": [
       "data/quinielas_jugadas.json",
@@ -116,24 +116,24 @@
   },
   "prediccion": {
     "jornada": 27,
-    "generado_en": "2026-12-04T08:30:28.355215+00:00",
+    "generado_en": "2026-12-04T09:58:29.820375+00:00",
     "partidos": 14,
     "resumen": {
-      "fijos": 0,
-      "dobles": 0,
-      "triples": 0,
+      "fijos": 8,
+      "dobles": 4,
+      "triples": 2,
       "elige8_seleccionados": 0,
-      "favoritos_atacables": 0,
-      "indice_sorpresa_max": 0.0,
+      "favoritos_atacables": 4,
+      "indice_sorpresa_max": 100.0,
       "calidad_datos": {
-        "alta": 0,
+        "alta": 14,
         "media": 0,
         "media_baja": 0,
         "baja": 0
       }
     },
-    "retenida_por_compuerta": true,
-    "motivo_bloqueo": "Aprendizaje pendiente de la jornada anterior: faltan revisiones_prediccion_resultado, diario_aprendizaje, metricas_probabilisticas."
+    "retenida_por_compuerta": false,
+    "motivo_bloqueo": null
   },
   "clasificaciones": {
     "primera": {
@@ -184,9 +184,9 @@
     }
   },
   "fuentes": {
-    "memoria_horas": 144.22,
-    "estado_vivo_horas": 0.0,
-    "contexto_equipos_horas": 0.32,
+    "memoria_horas": 0.01,
+    "estado_vivo_horas": 0.01,
+    "contexto_equipos_horas": 1.8,
     "modulos": {
       "resultados_directo": {
         "estado": "conectado_fragil",
@@ -198,7 +198,7 @@
       },
       "cuotas": {
         "estado": "conectado_mercado_losilla",
-        "detalle": "Mercado Losilla activo (actualizado hace 0.01 h); es la fuente de mercado que usa el motor."
+        "detalle": "Mercado Losilla activo (actualizado hace 0.02 h); es la fuente de mercado que usa el motor."
       },
       "xg": {
         "estado": "pendiente_fuente",
@@ -260,7 +260,7 @@
     "partidos_cerrados": 504,
     "aciertos": 337,
     "precision": 66.87,
-    "generado_en": "2026-12-04T08:25:10.133534+00:00",
+    "generado_en": "2026-12-04T08:30:34.743015+00:00",
     "nota": "Solo cuenta predicciones congeladas antes de existir resultados oficiales."
   },
   "alertas": [
@@ -273,7 +273,7 @@
     {
       "nivel": "media",
       "titulo": "Jornada con azar alto",
-      "detalle": "Hay 14 partidos con riesgo de sorpresa, empate o margen corto.",
+      "detalle": "Hay 7 partidos con riesgo de sorpresa, empate o margen corto.",
       "accion": "Marcar trampas y no usar esos partidos como Elige 8 salvo que cambie el contexto."
     },
     {
@@ -292,7 +292,7 @@
   ],
   "control_calidad": {
     "version": "1.0",
-    "generado_en": "2026-12-04T08:30:33.662728+00:00",
+    "generado_en": "2026-12-04T09:58:57.603670+00:00",
     "estado": "operativo",
     "score": 100,
     "alertas": [],
@@ -402,28 +402,28 @@
       }
     },
     "contexto_competitivo": {
-      "generado_en": "2026-12-04T08:30:10.972609+00:00"
+      "generado_en": "2026-12-04T09:58:11.372871+00:00"
     },
     "prediccion": {
       "jornada": 27,
-      "generado_en": "2026-12-04T08:30:28.355215+00:00",
+      "generado_en": "2026-12-04T09:58:29.820375+00:00",
       "partidos": 14,
       "resumen": {
-        "fijos": 0,
-        "dobles": 0,
-        "triples": 0,
+        "fijos": 8,
+        "dobles": 4,
+        "triples": 2,
         "elige8_seleccionados": 0,
-        "favoritos_atacables": 0,
-        "indice_sorpresa_max": 0.0,
+        "favoritos_atacables": 4,
+        "indice_sorpresa_max": 100.0,
         "calidad_datos": {
-          "alta": 0,
+          "alta": 14,
           "media": 0,
           "media_baja": 0,
           "baja": 0
         }
       },
-      "retenida_por_compuerta": true,
-      "motivo_bloqueo": "Aprendizaje pendiente de la jornada anterior: faltan revisiones_prediccion_resultado, diario_aprendizaje, metricas_probabilisticas."
+      "retenida_por_compuerta": false,
+      "motivo_bloqueo": null
     },
     "regla": "Si esto marca critico, no se debe confiar en el análisis hasta que se corrija la fuente o la tabla."
   },
@@ -533,6 +533,6 @@
     }
   },
   "contexto_competitivo_control": {
-    "generado_en": "2026-12-04T08:30:10.972609+00:00"
+    "generado_en": "2026-12-04T09:58:11.372871+00:00"
   }
 }
