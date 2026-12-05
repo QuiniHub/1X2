@@ -1,10 +1,10 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-04T08:11:43Z",
+  "generado_en": "2026-12-05T08:18:41Z",
   "estado_incremental": {
     "ultima_jornada_cerrada": 26,
     "ultima_jornada_cerrada_clave": "2026_2027:26",
-    "total_jornadas_cerradas": 73,
+    "total_jornadas_cerradas": 72,
     "jornadas_cerradas": [
       1,
       2,
@@ -33,7 +33,6 @@
       25,
       26,
       30,
-      31,
       32,
       33,
       34,
@@ -82,7 +81,6 @@
     ],
     "jornadas_cerradas_cronologico": [
       "2025_2026:30",
-      "2025_2026:31",
       "2025_2026:32",
       "2025_2026:33",
       "2025_2026:34",
@@ -159,47 +157,47 @@
     "criterio_recalculo": "Solo recalcula cuando aparece una jornada cerrada nueva o cambia el conjunto de jornadas cerradas."
   },
   "resumen": {
-    "partidos_analizados": 1022,
-    "jornadas_analizadas": 73,
-    "sorpresas_detectadas": 526,
-    "sorpresas_pct": 51.47,
+    "partidos_analizados": 1008,
+    "jornadas_analizadas": 72,
+    "sorpresas_detectadas": 539,
+    "sorpresas_pct": 53.47,
     "fuente": "data/jornadas/jornada_*.json con signo_oficial 1/X/2"
   },
   "patrones_frecuencia": {
     "por_contexto": {
       "global": {
-        "partidos": 1022,
-        "peso_total": 348.3164,
+        "partidos": 1008,
+        "peso_total": 347.4414,
         "frecuencia_real": {
-          "1": 44.52,
-          "X": 22.8,
-          "2": 32.68
+          "1": 44.74,
+          "X": 22.72,
+          "2": 32.54
         },
         "frecuencia_ponderada_reciente": {
-          "1": 42.15,
-          "X": 21.1,
-          "2": 36.76
+          "1": 42.18,
+          "X": 21.08,
+          "2": 36.74
         },
-        "sorpresas": 526,
-        "sorpresas_pct": 51.47,
-        "sorpresas_ponderadas_pct": 53.12
+        "sorpresas": 539,
+        "sorpresas_pct": 53.47,
+        "sorpresas_ponderadas_pct": 54.06
       },
       "liga": {
-        "partidos": 984,
-        "peso_total": 337.5713,
+        "partidos": 970,
+        "peso_total": 336.6963,
         "frecuencia_real": {
-          "1": 44.31,
-          "X": 22.97,
-          "2": 32.72
+          "1": 44.54,
+          "X": 22.89,
+          "2": 32.58
         },
         "frecuencia_ponderada_reciente": {
-          "1": 41.9,
-          "X": 21.22,
-          "2": 36.88
+          "1": 41.94,
+          "X": 21.2,
+          "2": 36.86
         },
-        "sorpresas": 506,
-        "sorpresas_pct": 51.42,
-        "sorpresas_ponderadas_pct": 53.22
+        "sorpresas": 519,
+        "sorpresas_pct": 53.51,
+        "sorpresas_ponderadas_pct": 54.19
       },
       "selecciones": {
         "partidos": 38,
@@ -221,21 +219,21 @@
     },
     "por_fase": {
       "liga_regular": {
-        "partidos": 984,
-        "peso_total": 337.5713,
+        "partidos": 970,
+        "peso_total": 336.6963,
         "frecuencia_real": {
-          "1": 44.31,
-          "X": 22.97,
-          "2": 32.72
+          "1": 44.54,
+          "X": 22.89,
+          "2": 32.58
         },
         "frecuencia_ponderada_reciente": {
-          "1": 41.9,
-          "X": 21.22,
-          "2": 36.88
+          "1": 41.94,
+          "X": 21.2,
+          "2": 36.86
         },
-        "sorpresas": 506,
-        "sorpresas_pct": 51.42,
-        "sorpresas_ponderadas_pct": 53.22
+        "sorpresas": 519,
+        "sorpresas_pct": 53.51,
+        "sorpresas_ponderadas_pct": 54.19
       },
       "selecciones_sin_fase": {
         "partidos": 38,
@@ -259,47 +257,11 @@
   },
   "patrones_sorpresa": {
     "resumen": {
-      "total": 526,
-      "porcentaje": 51.47,
+      "total": 539,
+      "porcentaje": 53.47,
       "criterio": "Signo menos frecuente del contexto o resultado contrario al signo esperado por modelo rolling con margen suficiente."
     },
     "ultimas_120": [
-      {
-        "jornada": 11,
-        "temporada": "2026_2027",
-        "num": 3,
-        "partido": "Cadiz CF - CD Leganes",
-        "competicion": "liga",
-        "fase": "liga_regular",
-        "signo_real": "1",
-        "signo_esperado": "2",
-        "margen_previo": 58.05,
-        "motivo": "rompe_signo_esperado_por_modelo_rolling",
-        "metodo_esperado": "fuerza_rolling_visitante",
-        "prior_contextual": {
-          "1": 45.8,
-          "X": 23.62,
-          "2": 30.58
-        }
-      },
-      {
-        "jornada": 11,
-        "temporada": "2026_2027",
-        "num": 4,
-        "partido": "Sabadell - FC Andorra",
-        "competicion": "liga",
-        "fase": "liga_regular",
-        "signo_real": "X",
-        "signo_esperado": "2",
-        "margen_previo": 9.6,
-        "motivo": "signo_menos_frecuente_del_contexto",
-        "metodo_esperado": "fuerza_rolling_visitante",
-        "prior_contextual": {
-          "1": 45.87,
-          "X": 23.59,
-          "2": 30.54
-        }
-      },
       {
         "jornada": 11,
         "temporada": "2026_2027",
@@ -309,13 +271,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.31,
+        "margen_previo": 15.86,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.81,
-          "X": 23.69,
-          "2": 30.5
+          "1": 46.13,
+          "X": 23.6,
+          "2": 30.27
         }
       },
       {
@@ -331,9 +293,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.82,
-          "X": 23.63,
-          "2": 30.55
+          "1": 46.14,
+          "X": 23.54,
+          "2": 30.32
         }
       },
       {
@@ -349,9 +311,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.76,
-          "X": 23.73,
-          "2": 30.51
+          "1": 46.08,
+          "X": 23.64,
+          "2": 30.28
         }
       },
       {
@@ -367,9 +329,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.7,
-          "X": 23.83,
-          "2": 30.47
+          "1": 46.02,
+          "X": 23.74,
+          "2": 30.24
         }
       },
       {
@@ -385,9 +347,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.64,
-          "X": 23.93,
-          "2": 30.43
+          "1": 45.96,
+          "X": 23.84,
+          "2": 30.2
         }
       },
       {
@@ -399,13 +361,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.43,
+        "margen_previo": 15.98,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.78,
-          "X": 23.87,
-          "2": 30.35
+          "1": 46.1,
+          "X": 23.78,
+          "2": 30.12
         }
       },
       {
@@ -417,13 +379,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 15.29,
+        "margen_previo": 15.83,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.73,
-          "X": 23.83,
-          "2": 30.44
+          "1": 46.04,
+          "X": 23.75,
+          "2": 30.21
         }
       },
       {
@@ -439,9 +401,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.74,
-          "X": 23.9,
-          "2": 30.36
+          "1": 46.05,
+          "X": 23.82,
+          "2": 30.13
         }
       },
       {
@@ -457,9 +419,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.69,
-          "X": 23.94,
-          "2": 30.37
+          "1": 46.0,
+          "X": 23.85,
+          "2": 30.14
         }
       },
       {
@@ -475,9 +437,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.77,
-          "X": 23.97,
-          "2": 30.26
+          "1": 46.08,
+          "X": 23.89,
+          "2": 30.03
         }
       },
       {
@@ -493,9 +455,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.71,
-          "X": 24.07,
-          "2": 30.22
+          "1": 46.02,
+          "X": 23.99,
+          "2": 29.99
         }
       },
       {
@@ -511,9 +473,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.72,
-          "X": 24.14,
-          "2": 30.14
+          "1": 46.03,
+          "X": 24.06,
+          "2": 29.91
         }
       },
       {
@@ -529,9 +491,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.93,
-          "X": 24.05,
-          "2": 30.03
+          "1": 46.24,
+          "X": 23.96,
+          "2": 29.79
         }
       },
       {
@@ -547,9 +509,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.87,
-          "X": 24.02,
-          "2": 30.11
+          "1": 46.18,
+          "X": 23.93,
+          "2": 29.88
         }
       },
       {
@@ -561,13 +523,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 16.04,
+        "margen_previo": 16.58,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 46.09,
-          "X": 23.86,
-          "2": 30.05
+          "1": 46.4,
+          "X": 23.78,
+          "2": 29.82
         }
       },
       {
@@ -579,13 +541,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 15.89,
+        "margen_previo": 16.43,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 46.03,
-          "X": 23.83,
-          "2": 30.14
+          "1": 46.34,
+          "X": 23.75,
+          "2": 29.91
         }
       },
       {
@@ -597,13 +559,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.98,
+        "margen_previo": 16.52,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 46.04,
-          "X": 23.9,
-          "2": 30.06
+          "1": 46.35,
+          "X": 23.82,
+          "2": 29.83
         }
       },
       {
@@ -615,13 +577,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 16.04,
+        "margen_previo": 16.58,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 46.12,
-          "X": 23.81,
-          "2": 30.08
+          "1": 46.43,
+          "X": 23.72,
+          "2": 29.85
         }
       },
       {
@@ -633,13 +595,31 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 15.9,
+        "margen_previo": 16.43,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 46.06,
-          "X": 23.78,
-          "2": 30.16
+          "1": 46.37,
+          "X": 23.69,
+          "2": 29.94
+        }
+      },
+      {
+        "jornada": 13,
+        "temporada": "2026_2027",
+        "num": 13,
+        "partido": "RC Celta de Vigo - Juventus",
+        "competicion": "liga",
+        "fase": "liga_regular",
+        "signo_real": "2",
+        "signo_esperado": "1",
+        "margen_previo": 16.41,
+        "motivo": "rompe_signo_esperado_por_modelo_rolling",
+        "metodo_esperado": "frecuencia_contextual",
+        "prior_contextual": {
+          "1": 46.31,
+          "X": 23.79,
+          "2": 29.9
         }
       },
       {
@@ -651,13 +631,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 15.73,
+        "margen_previo": 16.26,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.94,
-          "X": 23.85,
-          "2": 30.21
+          "1": 46.25,
+          "X": 23.76,
+          "2": 29.99
         }
       },
       {
@@ -673,9 +653,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.83,
-          "X": 23.91,
-          "2": 30.26
+          "1": 46.13,
+          "X": 23.83,
+          "2": 30.04
         }
       },
       {
@@ -691,9 +671,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.71,
-          "X": 23.98,
-          "2": 30.31
+          "1": 46.02,
+          "X": 23.89,
+          "2": 30.09
         }
       },
       {
@@ -709,9 +689,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.66,
-          "X": 24.07,
-          "2": 30.27
+          "1": 45.96,
+          "X": 23.99,
+          "2": 30.05
         }
       },
       {
@@ -727,9 +707,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.74,
-          "X": 23.98,
-          "2": 30.28
+          "1": 46.04,
+          "X": 23.9,
+          "2": 30.06
         }
       },
       {
@@ -741,13 +721,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.6,
+        "margen_previo": 16.12,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.82,
-          "X": 23.96,
-          "2": 30.22
+          "1": 46.12,
+          "X": 23.88,
+          "2": 30.0
         }
       },
       {
@@ -763,9 +743,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.83,
-          "X": 23.9,
-          "2": 30.27
+          "1": 46.13,
+          "X": 23.82,
+          "2": 30.05
         }
       },
       {
@@ -777,13 +757,13 @@
         "fase": "liga_regular",
         "signo_real": "1",
         "signo_esperado": "2",
-        "margen_previo": 102.85,
+        "margen_previo": 135.25,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.91,
-          "X": 23.81,
-          "2": 30.28
+          "1": 46.21,
+          "X": 23.73,
+          "2": 30.06
         }
       },
       {
@@ -799,9 +779,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.98,
-          "X": 23.78,
-          "2": 30.24
+          "1": 46.28,
+          "X": 23.7,
+          "2": 30.02
         }
       },
       {
@@ -813,13 +793,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 26.25,
+        "margen_previo": 29.36,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.99,
-          "X": 23.84,
-          "2": 30.17
+          "1": 46.29,
+          "X": 23.76,
+          "2": 29.95
         }
       },
       {
@@ -831,13 +811,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.92,
+        "margen_previo": 16.44,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 46.08,
-          "X": 23.76,
-          "2": 30.16
+          "1": 46.38,
+          "X": 23.68,
+          "2": 29.94
         }
       },
       {
@@ -853,9 +833,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 46.02,
-          "X": 23.73,
-          "2": 30.24
+          "1": 46.32,
+          "X": 23.65,
+          "2": 30.02
         }
       },
       {
@@ -871,9 +851,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 46.04,
-          "X": 23.62,
-          "2": 30.34
+          "1": 46.34,
+          "X": 23.54,
+          "2": 30.12
         }
       },
       {
@@ -889,9 +869,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 46.12,
-          "X": 23.66,
-          "2": 30.23
+          "1": 46.42,
+          "X": 23.57,
+          "2": 30.01
         }
       },
       {
@@ -907,9 +887,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 46.06,
-          "X": 23.75,
-          "2": 30.19
+          "1": 46.36,
+          "X": 23.67,
+          "2": 29.98
         }
       },
       {
@@ -925,9 +905,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 46.01,
-          "X": 23.84,
-          "2": 30.15
+          "1": 46.3,
+          "X": 23.76,
+          "2": 29.94
         }
       },
       {
@@ -943,9 +923,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 46.02,
-          "X": 23.9,
-          "2": 30.08
+          "1": 46.31,
+          "X": 23.82,
+          "2": 29.87
         }
       },
       {
@@ -961,9 +941,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 46.08,
-          "X": 23.87,
-          "2": 30.05
+          "1": 46.38,
+          "X": 23.79,
+          "2": 29.83
         }
       },
       {
@@ -975,13 +955,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 16.11,
+        "margen_previo": 16.63,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 46.09,
-          "X": 23.93,
-          "2": 29.98
+          "1": 46.39,
+          "X": 23.86,
+          "2": 29.76
         }
       },
       {
@@ -993,13 +973,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.98,
+        "margen_previo": 16.49,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 46.04,
-          "X": 23.91,
-          "2": 30.06
+          "1": 46.33,
+          "X": 23.83,
+          "2": 29.84
         }
       },
       {
@@ -1011,13 +991,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.93,
+        "margen_previo": 16.45,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 46.04,
-          "X": 23.85,
-          "2": 30.11
+          "1": 46.34,
+          "X": 23.77,
+          "2": 29.89
         }
       },
       {
@@ -1029,13 +1009,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.8,
+        "margen_previo": 16.3,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.99,
-          "X": 23.82,
-          "2": 30.19
+          "1": 46.28,
+          "X": 23.74,
+          "2": 29.98
         }
       },
       {
@@ -1047,13 +1027,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.67,
+        "margen_previo": 16.17,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.94,
-          "X": 23.79,
-          "2": 30.27
+          "1": 46.23,
+          "X": 23.71,
+          "2": 30.06
         }
       },
       {
@@ -1065,13 +1045,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.53,
+        "margen_previo": 16.03,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.88,
-          "X": 23.76,
-          "2": 30.35
+          "1": 46.17,
+          "X": 23.68,
+          "2": 30.14
         }
       },
       {
@@ -1083,13 +1063,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.4,
+        "margen_previo": 15.89,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.83,
-          "X": 23.74,
-          "2": 30.43
+          "1": 46.12,
+          "X": 23.66,
+          "2": 30.23
         }
       },
       {
@@ -1101,13 +1081,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.25,
+        "margen_previo": 15.75,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.77,
-          "X": 23.71,
-          "2": 30.52
+          "1": 46.06,
+          "X": 23.63,
+          "2": 30.31
         }
       },
       {
@@ -1119,13 +1099,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 15.12,
+        "margen_previo": 15.62,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.72,
-          "X": 23.68,
-          "2": 30.6
+          "1": 46.01,
+          "X": 23.6,
+          "2": 30.39
         }
       },
       {
@@ -1137,13 +1117,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 14.99,
+        "margen_previo": 15.47,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.67,
-          "X": 23.65,
-          "2": 30.68
+          "1": 45.95,
+          "X": 23.57,
+          "2": 30.48
         }
       },
       {
@@ -1155,13 +1135,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 14.85,
+        "margen_previo": 15.34,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.61,
-          "X": 23.63,
-          "2": 30.76
+          "1": 45.9,
+          "X": 23.54,
+          "2": 30.56
         }
       },
       {
@@ -1173,13 +1153,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 14.84,
+        "margen_previo": 15.32,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.56,
-          "X": 23.71,
-          "2": 30.72
+          "1": 45.84,
+          "X": 23.63,
+          "2": 30.52
         }
       },
       {
@@ -1191,13 +1171,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 14.7,
+        "margen_previo": 15.19,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.51,
-          "X": 23.69,
-          "2": 30.81
+          "1": 45.79,
+          "X": 23.61,
+          "2": 30.6
         }
       },
       {
@@ -1213,9 +1193,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.4,
-          "X": 23.63,
-          "2": 30.97
+          "1": 45.68,
+          "X": 23.55,
+          "2": 30.77
         }
       },
       {
@@ -1231,9 +1211,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.59,
-          "X": 23.55,
-          "2": 30.86
+          "1": 45.87,
+          "X": 23.47,
+          "2": 30.66
         }
       },
       {
@@ -1249,9 +1229,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.6,
-          "X": 23.5,
-          "2": 30.9
+          "1": 45.88,
+          "X": 23.41,
+          "2": 30.71
         }
       },
       {
@@ -1267,9 +1247,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_equilibrada",
         "prior_contextual": {
-          "1": 45.55,
-          "X": 23.47,
-          "2": 30.98
+          "1": 45.83,
+          "X": 23.38,
+          "2": 30.79
         }
       },
       {
@@ -1285,9 +1265,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.44,
-          "X": 23.53,
-          "2": 31.03
+          "1": 45.72,
+          "X": 23.45,
+          "2": 30.83
         }
       },
       {
@@ -1299,13 +1279,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 14.4,
+        "margen_previo": 14.87,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.39,
-          "X": 23.62,
-          "2": 30.99
+          "1": 45.67,
+          "X": 23.54,
+          "2": 30.8
         }
       },
       {
@@ -1321,9 +1301,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.34,
-          "X": 23.71,
-          "2": 30.96
+          "1": 45.61,
+          "X": 23.63,
+          "2": 30.76
         }
       },
       {
@@ -1339,9 +1319,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.35,
-          "X": 23.65,
-          "2": 31.0
+          "1": 45.62,
+          "X": 23.57,
+          "2": 30.81
         }
       },
       {
@@ -1357,9 +1337,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.48,
-          "X": 23.6,
-          "2": 30.93
+          "1": 45.75,
+          "X": 23.52,
+          "2": 30.73
         }
       },
       {
@@ -1371,13 +1351,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 14.63,
+        "margen_previo": 15.1,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.49,
-          "X": 23.66,
-          "2": 30.86
+          "1": 45.76,
+          "X": 23.58,
+          "2": 30.66
         }
       },
       {
@@ -1389,13 +1369,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 14.66,
+        "margen_previo": 15.12,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.57,
-          "X": 23.52,
-          "2": 30.91
+          "1": 45.84,
+          "X": 23.44,
+          "2": 30.72
         }
       },
       {
@@ -1407,13 +1387,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 14.53,
+        "margen_previo": 14.99,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.52,
-          "X": 23.5,
-          "2": 30.99
+          "1": 45.79,
+          "X": 23.41,
+          "2": 30.8
         }
       },
       {
@@ -1425,13 +1405,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 14.39,
+        "margen_previo": 14.86,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.46,
-          "X": 23.47,
-          "2": 31.07
+          "1": 45.74,
+          "X": 23.39,
+          "2": 30.88
         }
       },
       {
@@ -1447,9 +1427,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.41,
-          "X": 23.44,
-          "2": 31.14
+          "1": 45.68,
+          "X": 23.36,
+          "2": 30.96
         }
       },
       {
@@ -1461,13 +1441,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 14.25,
+        "margen_previo": 14.71,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.36,
-          "X": 23.53,
-          "2": 31.11
+          "1": 45.63,
+          "X": 23.45,
+          "2": 30.92
         }
       },
       {
@@ -1479,13 +1459,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 32.78,
+        "margen_previo": 14.58,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
-        "metodo_esperado": "fuerza_rolling_local",
+        "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.31,
-          "X": 23.5,
-          "2": 31.19
+          "1": 45.58,
+          "X": 23.42,
+          "2": 31.0
         }
       },
       {
@@ -1501,9 +1481,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.26,
-          "X": 23.48,
-          "2": 31.26
+          "1": 45.53,
+          "X": 23.39,
+          "2": 31.08
         }
       },
       {
@@ -1519,9 +1499,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.21,
-          "X": 23.45,
-          "2": 31.34
+          "1": 45.48,
+          "X": 23.37,
+          "2": 31.16
         }
       },
       {
@@ -1537,9 +1517,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.12,
-          "X": 23.46,
-          "2": 31.43
+          "1": 45.38,
+          "X": 23.38,
+          "2": 31.24
         }
       },
       {
@@ -1555,9 +1535,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.03,
-          "X": 23.46,
-          "2": 31.51
+          "1": 45.29,
+          "X": 23.38,
+          "2": 31.33
         }
       },
       {
@@ -1573,9 +1553,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 44.98,
-          "X": 23.44,
-          "2": 31.58
+          "1": 45.24,
+          "X": 23.36,
+          "2": 31.41
         }
       },
       {
@@ -1591,9 +1571,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.93,
-          "X": 23.52,
-          "2": 31.55
+          "1": 45.19,
+          "X": 23.44,
+          "2": 31.37
         }
       },
       {
@@ -1605,13 +1585,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.37,
+        "margen_previo": 13.81,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.88,
-          "X": 23.61,
-          "2": 31.51
+          "1": 45.14,
+          "X": 23.53,
+          "2": 31.33
         }
       },
       {
@@ -1627,9 +1607,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 44.84,
-          "X": 23.53,
-          "2": 31.63
+          "1": 45.1,
+          "X": 23.45,
+          "2": 31.45
         }
       },
       {
@@ -1645,9 +1625,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.85,
-          "X": 23.59,
-          "2": 31.56
+          "1": 45.11,
+          "X": 23.51,
+          "2": 31.38
         }
       },
       {
@@ -1663,9 +1643,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.8,
-          "X": 23.67,
-          "2": 31.53
+          "1": 45.06,
+          "X": 23.6,
+          "2": 31.35
         }
       },
       {
@@ -1681,9 +1661,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.87,
-          "X": 23.59,
-          "2": 31.53
+          "1": 45.13,
+          "X": 23.52,
+          "2": 31.35
         }
       },
       {
@@ -1695,13 +1675,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.62,
+        "margen_previo": 14.04,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.01,
-          "X": 23.6,
-          "2": 31.39
+          "1": 45.26,
+          "X": 23.52,
+          "2": 31.22
         }
       },
       {
@@ -1713,13 +1693,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 13.37,
+        "margen_previo": 13.79,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.91,
-          "X": 23.55,
-          "2": 31.54
+          "1": 45.16,
+          "X": 23.47,
+          "2": 31.37
         }
       },
       {
@@ -1731,13 +1711,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.54,
+        "margen_previo": 13.97,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.98,
-          "X": 23.58,
-          "2": 31.44
+          "1": 45.23,
+          "X": 23.5,
+          "2": 31.26
         }
       },
       {
@@ -1749,13 +1729,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 13.41,
+        "margen_previo": 13.84,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.93,
-          "X": 23.56,
-          "2": 31.52
+          "1": 45.18,
+          "X": 23.48,
+          "2": 31.34
         }
       },
       {
@@ -1767,13 +1747,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 13.4,
+        "margen_previo": 13.82,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.88,
-          "X": 23.64,
-          "2": 31.48
+          "1": 45.13,
+          "X": 23.56,
+          "2": 31.31
         }
       },
       {
@@ -1785,13 +1765,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.57,
+        "margen_previo": 14.0,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.95,
-          "X": 23.67,
-          "2": 31.38
+          "1": 45.2,
+          "X": 23.59,
+          "2": 31.2
         }
       },
       {
@@ -1803,13 +1783,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.63,
+        "margen_previo": 14.06,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.02,
-          "X": 23.59,
-          "2": 31.39
+          "1": 45.27,
+          "X": 23.52,
+          "2": 31.21
         }
       },
       {
@@ -1821,13 +1801,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.51,
+        "margen_previo": 13.95,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.97,
-          "X": 23.57,
-          "2": 31.46
+          "1": 45.23,
+          "X": 23.49,
+          "2": 31.28
         }
       },
       {
@@ -1839,13 +1819,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.48,
+        "margen_previo": 13.91,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.98,
-          "X": 23.52,
-          "2": 31.5
+          "1": 45.24,
+          "X": 23.44,
+          "2": 31.33
         }
       },
       {
@@ -1861,9 +1841,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 44.94,
-          "X": 23.49,
-          "2": 31.57
+          "1": 45.19,
+          "X": 23.41,
+          "2": 31.4
         }
       },
       {
@@ -1879,9 +1859,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.99,
-          "X": 23.47,
-          "2": 31.54
+          "1": 45.25,
+          "X": 23.39,
+          "2": 31.37
         }
       },
       {
@@ -1897,9 +1877,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 45.06,
-          "X": 23.39,
-          "2": 31.55
+          "1": 45.32,
+          "X": 23.31,
+          "2": 31.37
         }
       },
       {
@@ -1915,9 +1895,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_equilibrada",
         "prior_contextual": {
-          "1": 45.13,
-          "X": 23.32,
-          "2": 31.55
+          "1": 45.39,
+          "X": 23.24,
+          "2": 31.38
         }
       },
       {
@@ -1929,13 +1909,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.42,
+        "margen_previo": 13.84,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 45.05,
-          "X": 23.32,
-          "2": 31.63
+          "1": 45.3,
+          "X": 23.24,
+          "2": 31.46
         }
       },
       {
@@ -1951,9 +1931,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 45.06,
-          "X": 23.27,
-          "2": 31.67
+          "1": 45.31,
+          "X": 23.19,
+          "2": 31.5
         }
       },
       {
@@ -1964,14 +1944,14 @@
         "competicion": "liga",
         "fase": "liga_regular",
         "signo_real": "X",
-        "signo_esperado": "1",
-        "margen_previo": 9.75,
+        "signo_esperado": "X",
+        "margen_previo": 7.1,
         "motivo": "signo_menos_frecuente_del_contexto",
-        "metodo_esperado": "fuerza_rolling_local",
+        "metodo_esperado": "fuerza_rolling_equilibrada",
         "prior_contextual": {
-          "1": 45.01,
-          "X": 23.25,
-          "2": 31.74
+          "1": 45.26,
+          "X": 23.17,
+          "2": 31.57
         }
       },
       {
@@ -1983,13 +1963,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 78.21,
+        "margen_previo": 98.5,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.92,
-          "X": 23.31,
-          "2": 31.78
+          "1": 45.16,
+          "X": 23.23,
+          "2": 31.61
         }
       },
       {
@@ -2001,13 +1981,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.22,
+        "margen_previo": 13.62,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.93,
-          "X": 23.36,
-          "2": 31.71
+          "1": 45.17,
+          "X": 23.28,
+          "2": 31.55
         }
       },
       {
@@ -2019,13 +1999,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 13.1,
+        "margen_previo": 13.5,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.88,
-          "X": 23.34,
-          "2": 31.78
+          "1": 45.12,
+          "X": 23.26,
+          "2": 31.62
         }
       },
       {
@@ -2037,13 +2017,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 14.58,
+        "margen_previo": 17.14,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.78,
-          "X": 23.29,
-          "2": 31.93
+          "1": 45.03,
+          "X": 23.21,
+          "2": 31.76
         }
       },
       {
@@ -2059,9 +2039,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.79,
-          "X": 23.24,
-          "2": 31.97
+          "1": 45.04,
+          "X": 23.16,
+          "2": 31.8
         }
       },
       {
@@ -2073,13 +2053,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 12.82,
+        "margen_previo": 13.22,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.75,
-          "X": 23.32,
-          "2": 31.93
+          "1": 44.99,
+          "X": 23.24,
+          "2": 31.77
         }
       },
       {
@@ -2091,13 +2071,31 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 12.7,
+        "margen_previo": 13.1,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.7,
-          "X": 23.29,
-          "2": 32.0
+          "1": 44.94,
+          "X": 23.22,
+          "2": 31.84
+        }
+      },
+      {
+        "jornada": 24,
+        "temporada": "2026_2027",
+        "num": 13,
+        "partido": "RC Celta de Vigo - Bournemouth",
+        "competicion": "liga",
+        "fase": "liga_regular",
+        "signo_real": "2",
+        "signo_esperado": "1",
+        "margen_previo": 13.08,
+        "motivo": "rompe_signo_esperado_por_modelo_rolling",
+        "metodo_esperado": "frecuencia_contextual",
+        "prior_contextual": {
+          "1": 44.89,
+          "X": 23.3,
+          "2": 31.81
         }
       },
       {
@@ -2109,13 +2107,13 @@
         "fase": "liga_regular",
         "signo_real": "1",
         "signo_esperado": "2",
-        "margen_previo": 72.25,
+        "margen_previo": 56.92,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 44.61,
-          "X": 23.35,
-          "2": 32.04
+          "1": 44.85,
+          "X": 23.27,
+          "2": 31.88
         }
       },
       {
@@ -2131,9 +2129,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.67,
-          "X": 23.33,
-          "2": 32.01
+          "1": 44.9,
+          "X": 23.25,
+          "2": 31.85
         }
       },
       {
@@ -2149,9 +2147,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.53,
-          "X": 23.25,
-          "2": 32.22
+          "1": 44.76,
+          "X": 23.17,
+          "2": 32.06
         }
       },
       {
@@ -2167,9 +2165,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.48,
-          "X": 23.23,
-          "2": 32.29
+          "1": 44.71,
+          "X": 23.15,
+          "2": 32.14
         }
       },
       {
@@ -2185,9 +2183,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_local",
         "prior_contextual": {
-          "1": 44.34,
-          "X": 23.26,
-          "2": 32.4
+          "1": 44.57,
+          "X": 23.18,
+          "2": 32.24
         }
       },
       {
@@ -2203,9 +2201,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 44.35,
-          "X": 23.21,
-          "2": 32.44
+          "1": 44.58,
+          "X": 23.13,
+          "2": 32.28
         }
       },
       {
@@ -2221,9 +2219,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 44.41,
-          "X": 23.19,
-          "2": 32.4
+          "1": 44.64,
+          "X": 23.11,
+          "2": 32.25
         }
       },
       {
@@ -2239,9 +2237,9 @@
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 44.52,
-          "X": 23.14,
-          "2": 32.33
+          "1": 44.76,
+          "X": 23.06,
+          "2": 32.18
         }
       },
       {
@@ -2257,9 +2255,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 44.49,
-          "X": 23.17,
-          "2": 32.34
+          "1": 44.72,
+          "X": 23.09,
+          "2": 32.18
         }
       },
       {
@@ -2271,13 +2269,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 12.33,
+        "margen_previo": 12.72,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.6,
-          "X": 23.12,
-          "2": 32.27
+          "1": 44.84,
+          "X": 23.04,
+          "2": 32.12
         }
       },
       {
@@ -2289,13 +2287,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 12.22,
+        "margen_previo": 12.6,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.56,
-          "X": 23.1,
-          "2": 32.34
+          "1": 44.79,
+          "X": 23.02,
+          "2": 32.19
         }
       },
       {
@@ -2307,13 +2305,13 @@
         "fase": "liga_regular",
         "signo_real": "X",
         "signo_esperado": "1",
-        "margen_previo": 12.07,
+        "margen_previo": 12.47,
         "motivo": "signo_menos_frecuente_del_contexto",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.52,
-          "X": 23.03,
-          "2": 32.45
+          "1": 44.76,
+          "X": 22.95,
+          "2": 32.29
         }
       },
       {
@@ -2325,13 +2323,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 12.07,
+        "margen_previo": 12.45,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.48,
-          "X": 23.11,
-          "2": 32.41
+          "1": 44.71,
+          "X": 23.03,
+          "2": 32.26
         }
       },
       {
@@ -2343,13 +2341,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 11.95,
+        "margen_previo": 12.33,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.43,
-          "X": 23.08,
-          "2": 32.48
+          "1": 44.66,
+          "X": 23.01,
+          "2": 32.33
         }
       },
       {
@@ -2361,13 +2359,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 11.84,
+        "margen_previo": 12.22,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.39,
-          "X": 23.06,
-          "2": 32.55
+          "1": 44.62,
+          "X": 22.98,
+          "2": 32.4
         }
       },
       {
@@ -2383,9 +2381,9 @@
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "fuerza_rolling_visitante",
         "prior_contextual": {
-          "1": 44.34,
-          "X": 23.04,
-          "2": 32.62
+          "1": 44.57,
+          "X": 22.96,
+          "2": 32.47
         }
       },
       {
@@ -2397,13 +2395,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 11.81,
+        "margen_previo": 12.19,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.4,
-          "X": 23.01,
-          "2": 32.59
+          "1": 44.63,
+          "X": 22.93,
+          "2": 32.44
         }
       },
       {
@@ -2415,13 +2413,13 @@
         "fase": "liga_regular",
         "signo_real": "2",
         "signo_esperado": "1",
-        "margen_previo": 11.69,
+        "margen_previo": 12.07,
         "motivo": "rompe_signo_esperado_por_modelo_rolling",
         "metodo_esperado": "frecuencia_contextual",
         "prior_contextual": {
-          "1": 44.35,
-          "X": 22.99,
-          "2": 32.66
+          "1": 44.58,
+          "X": 22.91,
+          "2": 32.51
         }
       }
     ]
@@ -2429,72 +2427,72 @@
   "patrones_incertidumbre": {
     "tipos_enfrentamiento": {
       "favorito_discutido": {
-        "partidos": 472,
-        "peso_total": 168.4693,
+        "partidos": 499,
+        "peso_total": 176.5741,
         "frecuencia_real": {
-          "1": 16.74,
-          "X": 40.89,
-          "2": 42.37
+          "1": 16.03,
+          "X": 40.48,
+          "2": 43.49
         },
         "frecuencia_ponderada_reciente": {
-          "1": 15.74,
-          "X": 37.48,
-          "2": 46.77
+          "1": 15.1,
+          "X": 36.28,
+          "2": 48.63
         },
-        "sorpresas": 472,
+        "sorpresas": 499,
         "sorpresas_pct": 100.0,
         "sorpresas_ponderadas_pct": 100.0
       },
       "favorito_claro": {
-        "partidos": 363,
-        "peso_total": 134.8672,
+        "partidos": 381,
+        "peso_total": 135.611,
         "frecuencia_real": {
-          "1": 78.79,
-          "X": 0.83,
-          "2": 20.39
+          "1": 80.58,
+          "X": 0.79,
+          "2": 18.64
         },
         "frecuencia_ponderada_reciente": {
-          "1": 74.48,
+          "1": 76.07,
           "X": 0.43,
-          "2": 25.09
+          "2": 23.5
         },
         "sorpresas": 0,
         "sorpresas_pct": 0.0,
         "sorpresas_ponderadas_pct": 0.0
       },
       "margen_corto": {
-        "partidos": 101,
-        "peso_total": 24.9619,
+        "partidos": 68,
+        "peso_total": 17.1538,
         "frecuencia_real": {
-          "1": 44.55,
-          "X": 18.81,
-          "2": 36.63
+          "1": 45.59,
+          "X": 22.06,
+          "2": 32.35
         },
         "frecuencia_ponderada_reciente": {
-          "1": 37.65,
-          "X": 26.7,
-          "2": 35.65
+          "1": 41.97,
+          "X": 36.05,
+          "2": 21.97
         },
-        "sorpresas": 44,
-        "sorpresas_pct": 43.56,
-        "sorpresas_ponderadas_pct": 56.17
+        "sorpresas": 31,
+        "sorpresas_pct": 45.59,
+        "sorpresas_ponderadas_pct": 51.52
       },
       "muy_equilibrado": {
-        "partidos": 86,
-        "peso_total": 20.018,
+        "partidos": 60,
+        "peso_total": 18.1025,
         "frecuencia_real": {
-          "1": 52.33,
-          "X": 20.93,
-          "2": 26.74
+          "1": 55.0,
+          "X": 15.0,
+          "2": 30.0
         },
         "frecuencia_ponderada_reciente": {
-          "1": 52.17,
-          "X": 15.42,
-          "2": 32.41
+          "1": 52.72,
+          "X": 13.32,
+          "2": 33.96
         },
-        "sorpresas": 10,
-        "sorpresas_pct": 11.63,
-        "sorpresas_ponderadas_pct": 12.67
+        "sorpresas": 9,
+        "sorpresas_pct": 15.0,
+        "sorpresas_ponderadas_pct": 13.37
       }
     },
     "lectura": "Agrupa partidos por margen previo: muy equilibrado, margen corto, favorito discutido y favorito claro."
@@ -2593,7 +2591,7 @@
           "X": 3,
           "2": 5
         },
-        "sorpresas": 6
+        "sorpresas": 7
       },
       {
         "jornada": 14,
@@ -2736,7 +2734,7 @@
           "X": 4,
           "2": 7
         },
-        "sorpresas": 9
+        "sorpresas": 10
       },
       {
         "jornada": 25,
@@ -2771,6 +2769,7 @@
     "Contexto liga muestra alta sorpresa reciente: exigir margen mayor antes de fijo.",
     "Contexto selecciones muestra alta sorpresa reciente: exigir margen mayor antes de fijo.",
     "Patron favorito_discutido: muchos empates; activar doble con X si el margen del favorito es corto.",
+    "Patron margen_corto: muchos empates; activar doble con X si el margen del favorito es corto.",
     "Fases mas impredecibles detectadas: liga_regular, selecciones_sin_fase."
   ]
 }
