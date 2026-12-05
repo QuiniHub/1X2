@@ -1,28 +1,28 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-05T11:02:11.128675+00:00",
+  "generado_en": "2026-12-05T17:28:39.209575+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 504,
-    "precision_top": 50.0,
-    "brier_medio": 0.598,
-    "logloss_medio": 1.0033,
+    "partidos": 507,
+    "precision_top": 49.9,
+    "brier_medio": 0.5978,
+    "logloss_medio": 1.0031,
     "muestra": "suficiente"
   },
   "por_bucket_top": {
     "30-40": {
-      "total": 193,
-      "prob_top_media": 36.04,
-      "precision_real": 34.72,
-      "desviacion_calibracion": -1.32,
+      "total": 194,
+      "prob_top_media": 36.03,
+      "precision_real": 34.54,
+      "desviacion_calibracion": -1.49,
       "muestra_suficiente": true
     },
     "40-50": {
-      "total": 164,
+      "total": 165,
       "prob_top_media": 45.48,
-      "precision_real": 51.22,
-      "desviacion_calibracion": 5.74,
+      "precision_real": 50.91,
+      "desviacion_calibracion": 5.43,
       "muestra_suficiente": true
     },
     "50-60": {
@@ -33,10 +33,10 @@
       "muestra_suficiente": true
     },
     "60-70": {
-      "total": 49,
-      "prob_top_media": 64.1,
-      "precision_real": 77.55,
-      "desviacion_calibracion": 13.45,
+      "total": 50,
+      "prob_top_media": 64.06,
+      "precision_real": 78.0,
+      "desviacion_calibracion": 13.94,
       "muestra_suficiente": true
     },
     "70-80": {
@@ -56,60 +56,15 @@
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 504,
-      "precision_top": 50.0,
-      "brier_medio": 0.598,
-      "logloss_medio": 1.0033,
+      "partidos": 507,
+      "precision_top": 49.9,
+      "brier_medio": 0.5978,
+      "logloss_medio": 1.0031,
       "muestra": "suficiente",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 8,
-      "num": 3,
-      "partido": "Sevilla FC - FC Barcelona",
-      "fuente": "data/backtesting/pre_cierre/jornada_8.json",
-      "real": "2",
-      "top": "2",
-      "acierto_top": true,
-      "prob_top": 52.6,
-      "prob_real": 52.6,
-      "bucket_top": "50-60",
-      "brier": 0.34681399999999996,
-      "logloss": 0.6424540662444271,
-      "competicion": "desconocida"
-    },
-    {
-      "jornada": 8,
-      "num": 4,
-      "partido": "Getafe CF - Malaga CF",
-      "fuente": "data/backtesting/pre_cierre/jornada_8.json",
-      "real": "1",
-      "top": "1",
-      "acierto_top": true,
-      "prob_top": 49.7,
-      "prob_real": 49.7,
-      "bucket_top": "40-50",
-      "brier": 0.40393399999999985,
-      "logloss": 0.6991652528855082,
-      "competicion": "desconocida"
-    },
-    {
-      "jornada": 8,
-      "num": 5,
-      "partido": "RC Deportivo de La Coruna - Real Betis Balompie",
-      "fuente": "data/backtesting/pre_cierre/jornada_8.json",
-      "real": "X",
-      "top": "2",
-      "acierto_top": false,
-      "prob_top": 44.7,
-      "prob_real": 34.3,
-      "bucket_top": "40-50",
-      "brier": 0.6755580000000001,
-      "logloss": 1.0700248318161971,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 8,
       "num": 6,
@@ -3813,6 +3768,51 @@
       "bucket_top": "70-80",
       "brier": 0.12081800000000002,
       "logloss": 0.3243460568233724,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 27,
+      "num": 1,
+      "partido": "Real Racing Club de Santander - RC Deportivo de La Coruna",
+      "fuente": "data/backtesting/pre_cierre/jornada_27.json",
+      "real": "2",
+      "top": "1",
+      "acierto_top": false,
+      "prob_top": 46.25,
+      "prob_real": 28.33,
+      "bucket_top": "40-50",
+      "brier": 0.7921996070144217,
+      "logloss": 1.2613078810053158,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 27,
+      "num": 2,
+      "partido": "Rayo Vallecano de Madrid - Levante UD",
+      "fuente": "data/backtesting/pre_cierre/jornada_27.json",
+      "real": "1",
+      "top": "1",
+      "acierto_top": true,
+      "prob_top": 61.9,
+      "prob_real": 61.9,
+      "bucket_top": "60-70",
+      "brier": 0.22135400000000002,
+      "logloss": 0.47965000629754095,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 27,
+      "num": 13,
+      "partido": "Sabadell - SD Eibar",
+      "fuente": "data/backtesting/pre_cierre/jornada_27.json",
+      "real": "X",
+      "top": "2",
+      "acierto_top": false,
+      "prob_top": 34.5,
+      "prob_real": 31.7,
+      "bucket_top": "30-40",
+      "brier": 0.699758,
+      "logloss": 1.1488535051048565,
       "competicion": "desconocida"
     }
   ],
