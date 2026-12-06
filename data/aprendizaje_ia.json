@@ -1,776 +1,66 @@
 {
   "version": "1.2",
-  "precision": 66.51,
+  "precision": 66.35,
   "jornadas_revisadas": 45,
-  "partidos_revisados": 621,
-  "aciertos": 413,
-  "fallos": 208,
+  "partidos_revisados": 627,
+  "aciertos": 416,
+  "fallos": 211,
   "fallos_por_tipo": {
     "Doble insuficiente": 41,
-    "Fijo fallado": 109,
-    "No cubrio empate": 58
+    "Fijo fallado": 110,
+    "No cubrio empate": 60
   },
   "fallos_por_signo_real": {
     "1": 63,
-    "2": 87,
-    "X": 58
+    "2": 88,
+    "X": 60
   },
   "signos_omitidos_en_fallo": {
     "1": 63,
-    "2": 87,
-    "X": 58
+    "2": 88,
+    "X": 60
   },
   "precision_por_tipo": {
     "DOBLE": {
-      "total": 165,
-      "aciertos": 123,
-      "fallos": 42,
-      "precision": 74.55
+      "total": 167,
+      "aciertos": 124,
+      "fallos": 43,
+      "precision": 74.25
     },
     "FIJO": {
-      "total": 370,
-      "aciertos": 204,
-      "fallos": 166,
-      "precision": 55.14
+      "total": 373,
+      "aciertos": 205,
+      "fallos": 168,
+      "precision": 54.96
     },
     "TRIPLE": {
-      "total": 86,
-      "aciertos": 86,
+      "total": 87,
+      "aciertos": 87,
       "fallos": 0,
       "precision": 100.0
     }
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 268,
-      "aciertos": 205,
+      "total": 270,
+      "aciertos": 207,
       "fallos": 63,
-      "precision": 76.49
+      "precision": 76.67
     },
     "2": {
-      "total": 219,
+      "total": 220,
       "aciertos": 132,
-      "fallos": 87,
-      "precision": 60.27
+      "fallos": 88,
+      "precision": 60.0
     },
     "X": {
-      "total": 134,
-      "aciertos": 76,
-      "fallos": 58,
-      "precision": 56.72
+      "total": 137,
+      "aciertos": 77,
+      "fallos": 60,
+      "precision": 56.2
     }
   },
   "detalle": [
-    {
-      "jornada": 9,
-      "partido": "SD Eibar - UD Las Palmas",
-      "pronostico": "1X",
-      "tipo_pronostico": "DOBLE",
-      "resultado": "3-2",
-      "resultado_final": "3-2",
-      "signo_real": "1",
-      "signos_cubiertos": "1X",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_9.json",
-      "probabilidades_usadas": {
-        "1": 46.4,
-        "X": 32.8,
-        "2": 20.8
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "SD Eibar",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "UD Las Palmas",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (46.4%).",
-        "hipotesis_alternativa": "X como alternativa (32.8%).",
-        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_atacable",
-          "probabilidad": 62.1,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision DOBLE 1X: margen 13.6 puntos, indice sorpresa 66.4."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 14.28,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.76,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local SD Eibar: ppp=2.22; perfil visitante UD Las Palmas: ppp=2.02.",
-          "Memoria autonoma: historial de sorpresa medio elevado (49.2)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "SD Eibar",
-        "partidos_total": 19,
-        "puntos_por_partido": 2.098,
-        "empates_pct": 15.01,
-        "surprise_score_medio": 47.62,
-        "forma_5_ppp": 2.4,
-        "forma_10_ppp": 2.2,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 3
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "UD Las Palmas",
-        "partidos_total": 26,
-        "puntos_por_partido": 1.741,
-        "empates_pct": 18.36,
-        "surprise_score_medio": 50.86,
-        "forma_5_ppp": 3.0,
-        "forma_10_ppp": 2.1,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 5
-        }
-      }
-    },
-    {
-      "jornada": 9,
-      "partido": "Real Oviedo - Sporting Gijón",
-      "pronostico": "1X2",
-      "tipo_pronostico": "TRIPLE",
-      "resultado": "2-0",
-      "resultado_final": "2-0",
-      "signo_real": "1",
-      "signos_cubiertos": "1X2",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_9.json",
-      "probabilidades_usadas": {
-        "1": 30.0,
-        "X": 32.0,
-        "2": 38.0
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Real Oviedo",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "Sporting Gijón",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (38.0%).",
-        "hipotesis_alternativa": "X como alternativa (32.0%).",
-        "motivo_fijo_doble_triple": "Triple porque los tres signos siguen vivos o la sorpresa exige cobertura total.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 70.0,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision TRIPLE 1X2: margen 6.0 puntos, indice sorpresa 100.0."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 14.28,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Real Oviedo: ppp=1.03; perfil visitante Sporting Gijón: ppp=1.98."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Real Oviedo",
-        "partidos_total": 7,
-        "puntos_por_partido": 1.193,
-        "empates_pct": 27.34,
-        "surprise_score_medio": 46.13,
-        "forma_5_ppp": 1.4,
-        "forma_10_ppp": 1.143,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 2
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Sporting Gijón",
-        "partidos_total": 7,
-        "puntos_por_partido": 1.869,
-        "empates_pct": 14.26,
-        "surprise_score_medio": 41.8,
-        "forma_5_ppp": 2.0,
-        "forma_10_ppp": 1.857,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      }
-    },
-    {
-      "jornada": 9,
-      "partido": "CD Leganes - CD Castellon",
-      "pronostico": "1X2",
-      "tipo_pronostico": "TRIPLE",
-      "resultado": "0-2",
-      "resultado_final": "0-2",
-      "signo_real": "2",
-      "signos_cubiertos": "1X2",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_9.json",
-      "probabilidades_usadas": {
-        "1": 27.0,
-        "X": 33.7,
-        "2": 39.3
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "CD Leganes",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "CD Castellon",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (39.3%).",
-        "hipotesis_alternativa": "X como alternativa (33.7%).",
-        "motivo_fijo_doble_triple": "Triple porque los tres signos siguen vivos o la sorpresa exige cobertura total.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 70.0,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision TRIPLE 1X2: margen 5.6 puntos, indice sorpresa 100.0."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 14.28,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.13,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local CD Leganes: ppp=1.09; perfil visitante CD Castellon: ppp=2.04.",
-          "Memoria autonoma: tendencia de empate conjunta alta (30.2%).",
-          "Memoria autonoma: historial de sorpresa medio elevado (45.7)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "CD Leganes",
-        "partidos_total": 23,
-        "puntos_por_partido": 1.155,
-        "empates_pct": 29.04,
-        "surprise_score_medio": 44.95,
-        "forma_5_ppp": 0.8,
-        "forma_10_ppp": 0.8,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 2
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "CD Castellon",
-        "partidos_total": 28,
-        "puntos_por_partido": 1.708,
-        "empates_pct": 31.42,
-        "surprise_score_medio": 46.5,
-        "forma_5_ppp": 3.0,
-        "forma_10_ppp": 2.0,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 5
-        }
-      }
-    },
-    {
-      "jornada": 9,
-      "partido": "Athletic Club (F) - At. Madrid (F)",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "3-2",
-      "resultado_final": "3-2",
-      "signo_real": "1",
-      "signos_cubiertos": "1",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_9.json",
-      "probabilidades_usadas": {
-        "1": 58.0,
-        "X": 23.6,
-        "2": 18.3
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Athletic Club (F)",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "At. Madrid (F)",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (58.0%).",
-        "hipotesis_alternativa": "X como alternativa (23.6%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "riesgo_controlado",
-          "probabilidad": 46.0,
-          "favorito_atacable": false
-        },
-        "justificacion_final": "Decision FIJO 1: margen 34.4 puntos, indice sorpresa 23.5."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 13.14,
-        "lecturas": [
-          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Athletic Club (F): ppp=2.32; perfil visitante At. Madrid (F): ppp=1.34."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Athletic Club (F)",
-        "partidos_total": 3,
-        "puntos_por_partido": 1.971,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 45.18,
-        "forma_5_ppp": 2.0,
-        "forma_10_ppp": 2.0,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "At. Madrid (F)",
-        "partidos_total": 3,
-        "puntos_por_partido": 2.029,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 26.37,
-        "forma_5_ppp": 2.0,
-        "forma_10_ppp": 2.0,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 2
-        }
-      }
-    },
-    {
-      "jornada": 9,
-      "partido": "Valencia (F) - Tenerife (F)",
-      "pronostico": "2",
-      "tipo_pronostico": "FIJO",
-      "resultado": "1-2",
-      "resultado_final": "1-2",
-      "signo_real": "2",
-      "signos_cubiertos": "2",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_9.json",
-      "probabilidades_usadas": {
-        "1": 25.7,
-        "X": 30.2,
-        "2": 44.0
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Valencia (F)",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "Tenerife (F)",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (44.0%).",
-        "hipotesis_alternativa": "X como alternativa (30.2%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 67.2,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision FIJO 2: margen 13.8 puntos, indice sorpresa 81.2."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 13.14,
-        "lecturas": [
-          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.09,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Valencia (F): ppp=0.00; perfil visitante Tenerife (F): ppp=0.00.",
-          "Memoria autonoma: historial de sorpresa medio elevado (45.5)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Valencia (F)",
-        "partidos_total": 3,
-        "puntos_por_partido": 0.0,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 28.03,
-        "forma_5_ppp": 0.0,
-        "forma_10_ppp": 0.0,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 3
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Tenerife (F)",
-        "partidos_total": 1,
-        "puntos_por_partido": 0.0,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 62.96,
-        "forma_5_ppp": 0.0,
-        "forma_10_ppp": 0.0,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 1
-        }
-      }
-    },
-    {
-      "jornada": 9,
-      "partido": "Sevilla (F) - Eibar (F)",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "0-1",
-      "resultado_final": "0-1",
-      "signo_real": "2",
-      "signos_cubiertos": "1",
-      "signo_omitido": "2",
-      "acierto": false,
-      "motivo_error": "Fijo fallado",
-      "origen": "data/backtesting/pre_cierre/jornada_9.json",
-      "probabilidades_usadas": {
-        "1": 68.0,
-        "X": 17.5,
-        "2": 14.4
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Sevilla (F)",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "Eibar (F)",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (68.0%).",
-        "hipotesis_alternativa": "X como alternativa (17.5%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "riesgo_controlado",
-          "probabilidad": 33.3,
-          "favorito_atacable": false
-        },
-        "justificacion_final": "Decision FIJO 1: margen 50.5 puntos, indice sorpresa 4.5."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 13.14,
-        "lecturas": [
-          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 1.4,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Sevilla (F): ppp=0.68; perfil visitante Eibar (F): ppp=1.50.",
-          "Memoria autonoma: historial de sorpresa medio elevado (52.8)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Sevilla (F)",
-        "partidos_total": 3,
-        "puntos_por_partido": 1.029,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 38.66,
-        "forma_5_ppp": 1.0,
-        "forma_10_ppp": 1.0,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Eibar (F)",
-        "partidos_total": 4,
-        "puntos_por_partido": 1.747,
-        "empates_pct": 24.63,
-        "surprise_score_medio": 66.91,
-        "forma_5_ppp": 1.75,
-        "forma_10_ppp": 1.75,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      }
-    },
     {
       "jornada": 9,
       "partido": "Deportivo (F) - Espanyol (F)",
@@ -27947,6 +27237,606 @@
     },
     {
       "jornada": 27,
+      "partido": "CA Osasuna - Elche CF",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "2-0",
+      "resultado_final": "2-0",
+      "signo_real": "1",
+      "signos_cubiertos": "1",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_27.json",
+      "probabilidades_usadas": {
+        "1": 58.2,
+        "X": 25.7,
+        "2": 16.1
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "CA Osasuna",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Elche CF",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (58.2%).",
+        "hipotesis_alternativa": "X como alternativa (25.7%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 48.1,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 1: margen 32.5 puntos, indice sorpresa 26.8."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.33,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.53,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local CA Osasuna: ppp=1.64; perfil visitante Elche: ppp=0.80.",
+          "Memoria autonoma: tendencia de empate conjunta alta (31.2%).",
+          "Memoria autonoma: historial de sorpresa medio elevado (47.9)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "CA Osasuna",
+        "partidos_total": 15,
+        "puntos_por_partido": 1.197,
+        "empates_pct": 33.19,
+        "surprise_score_medio": 44.44,
+        "forma_5_ppp": 2.2,
+        "forma_10_ppp": 1.2,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Elche",
+        "partidos_total": 30,
+        "puntos_por_partido": 0.961,
+        "empates_pct": 29.25,
+        "surprise_score_medio": 51.4,
+        "forma_5_ppp": 0.6,
+        "forma_10_ppp": 0.6,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 4
+        }
+      }
+    },
+    {
+      "jornada": 27,
+      "partido": "Athletic Club - Real Madrid CF",
+      "pronostico": "2",
+      "tipo_pronostico": "FIJO",
+      "resultado": "1-1",
+      "resultado_final": "1-1",
+      "signo_real": "X",
+      "signos_cubiertos": "2",
+      "signo_omitido": "X",
+      "acierto": false,
+      "motivo_error": "No cubrio empate",
+      "origen": "data/backtesting/pre_cierre/jornada_27.json",
+      "probabilidades_usadas": {
+        "1": 12.6,
+        "X": 18.1,
+        "2": 69.3
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Athletic Club",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Real Madrid CF",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "2 como signo dominante (69.3%).",
+        "hipotesis_alternativa": "X como alternativa (18.1%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 30.7,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 2: margen 51.2 puntos, indice sorpresa 9.4."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.33,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.0,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Athletic Club: ppp=1.71; perfil visitante Real Madrid: ppp=2.41."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Athletic Club",
+        "partidos_total": 26,
+        "puntos_por_partido": 1.474,
+        "empates_pct": 29.38,
+        "surprise_score_medio": 49.66,
+        "forma_5_ppp": 2.2,
+        "forma_10_ppp": 1.7,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 2
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Real Madrid",
+        "partidos_total": 28,
+        "puntos_por_partido": 2.432,
+        "empates_pct": 3.43,
+        "surprise_score_medio": 34.13,
+        "forma_5_ppp": 2.4,
+        "forma_10_ppp": 2.7,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 1
+        }
+      }
+    },
+    {
+      "jornada": 27,
+      "partido": "Getafe CF - Valencia CF",
+      "pronostico": "X",
+      "tipo_pronostico": "FIJO",
+      "resultado": "0-3",
+      "resultado_final": "0-3",
+      "signo_real": "2",
+      "signos_cubiertos": "X",
+      "signo_omitido": "2",
+      "acierto": false,
+      "motivo_error": "Fijo fallado",
+      "origen": "data/backtesting/pre_cierre/jornada_27.json",
+      "probabilidades_usadas": {
+        "1": 35.0,
+        "X": 35.5,
+        "2": 29.5
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Getafe CF",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Valencia CF",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "X como signo dominante (35.5%).",
+        "hipotesis_alternativa": "1 como alternativa (35.0%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "partido_muy_abierto",
+          "probabilidad": 70.0,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO X: margen 0.5 puntos, indice sorpresa 100.0."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.33,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.82,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Getafe: ppp=1.07; perfil visitante Valencia: ppp=1.76.",
+          "Memoria autonoma: historial de sorpresa medio elevado (49.6)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Getafe",
+        "partidos_total": 32,
+        "puntos_por_partido": 1.139,
+        "empates_pct": 9.04,
+        "surprise_score_medio": 45.73,
+        "forma_5_ppp": 0.6,
+        "forma_10_ppp": 0.7,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 3
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Valencia",
+        "partidos_total": 35,
+        "puntos_por_partido": 1.462,
+        "empates_pct": 21.9,
+        "surprise_score_medio": 53.38,
+        "forma_5_ppp": 2.0,
+        "forma_10_ppp": 1.5,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 1
+        }
+      }
+    },
+    {
+      "jornada": 27,
+      "partido": "CD Castellon - UD Almeria",
+      "pronostico": "1X",
+      "tipo_pronostico": "DOBLE",
+      "resultado": "2-0",
+      "resultado_final": "2-0",
+      "signo_real": "1",
+      "signos_cubiertos": "1X",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_27.json",
+      "probabilidades_usadas": {
+        "1": 53.7,
+        "X": 25.5,
+        "2": 20.8
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "CD Castellon",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "UD Almeria",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (53.7%).",
+        "hipotesis_alternativa": "X como alternativa (25.5%).",
+        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
+        "riesgo_de_sorpresa": {
+          "categoria": "sorpresa_vigilada",
+          "probabilidad": 53.5,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision DOBLE 1X: margen 28.2 puntos, indice sorpresa 56.5."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.33,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.92,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.0,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Castellón: ppp=1.91; perfil visitante Almería: ppp=1.60.",
+          "Memoria autonoma: tendencia de empate conjunta alta (30.4%)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Castellón",
+        "partidos_total": 30,
+        "puntos_por_partido": 1.743,
+        "empates_pct": 40.58,
+        "surprise_score_medio": 46.27,
+        "forma_5_ppp": 2.2,
+        "forma_10_ppp": 1.9,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Almería",
+        "partidos_total": 31,
+        "puntos_por_partido": 1.631,
+        "empates_pct": 20.19,
+        "surprise_score_medio": 43.73,
+        "forma_5_ppp": 2.0,
+        "forma_10_ppp": 2.3,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 1
+        }
+      }
+    },
+    {
+      "jornada": 27,
+      "partido": "AD Ceuta FC - Albacete Balompie",
+      "pronostico": "12",
+      "tipo_pronostico": "DOBLE",
+      "resultado": "0-0",
+      "resultado_final": "0-0",
+      "signo_real": "X",
+      "signos_cubiertos": "12",
+      "signo_omitido": "X",
+      "acierto": false,
+      "motivo_error": "No cubrio empate",
+      "origen": "data/backtesting/pre_cierre/jornada_27.json",
+      "probabilidades_usadas": {
+        "1": 29.1,
+        "X": 25.4,
+        "2": 45.5
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "AD Ceuta FC",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Albacete Balompie",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "2 como signo dominante (45.5%).",
+        "hipotesis_alternativa": "1 como alternativa (29.1%).",
+        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
+        "riesgo_de_sorpresa": {
+          "categoria": "favorito_atacable",
+          "probabilidad": 66.0,
+          "favorito_atacable": true
+        },
+        "justificacion_final": "Decision DOBLE 12: margen 16.4 puntos, indice sorpresa 70.9."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.33,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.16,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local AD Ceuta FC: ppp=1.33; perfil visitante Albacete: ppp=1.08.",
+          "Memoria autonoma: historial de sorpresa medio elevado (45.9)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "AD Ceuta FC",
+        "partidos_total": 8,
+        "puntos_por_partido": 1.196,
+        "empates_pct": 13.02,
+        "surprise_score_medio": 42.18,
+        "forma_5_ppp": 0.8,
+        "forma_10_ppp": 1.25,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 2
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Albacete",
+        "partidos_total": 19,
+        "puntos_por_partido": 1.343,
+        "empates_pct": 24.09,
+        "surprise_score_medio": 49.6,
+        "forma_5_ppp": 1.2,
+        "forma_10_ppp": 1.1,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 2
+        }
+      }
+    },
+    {
+      "jornada": 27,
       "partido": "Sabadell - SD Eibar",
       "pronostico": "1X2",
       "tipo_pronostico": "TRIPLE",
@@ -28062,6 +27952,125 @@
           "partidos": 1
         }
       }
+    },
+    {
+      "jornada": 27,
+      "partido": "Real Sporting de Gijon - Granada CF",
+      "pronostico": "1X2",
+      "tipo_pronostico": "TRIPLE",
+      "resultado": "0-0",
+      "resultado_final": "0-0",
+      "signo_real": "X",
+      "signos_cubiertos": "1X2",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_27.json",
+      "probabilidades_usadas": {
+        "1": 32.3,
+        "X": 29.1,
+        "2": 38.5
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Real Sporting de Gijon",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Granada CF",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "2 como signo dominante (38.5%).",
+        "hipotesis_alternativa": "1 como alternativa (32.3%).",
+        "motivo_fijo_doble_triple": "Triple porque los tres signos siguen vivos o la sorpresa exige cobertura total.",
+        "riesgo_de_sorpresa": {
+          "categoria": "favorito_muy_atacable",
+          "probabilidad": 70.0,
+          "favorito_atacable": true
+        },
+        "justificacion_final": "Decision TRIPLE 1X2: margen 6.2 puntos, indice sorpresa 96.9."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.33,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.92,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.0,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Sporting de Gijón: ppp=1.14; perfil visitante Granada: ppp=2.23."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Sporting de Gijón",
+        "partidos_total": 13,
+        "puntos_por_partido": 1.248,
+        "empates_pct": 15.6,
+        "surprise_score_medio": 44.43,
+        "forma_5_ppp": 0.8,
+        "forma_10_ppp": 1.1,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 2
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Granada",
+        "partidos_total": 23,
+        "puntos_por_partido": 1.727,
+        "empates_pct": 13.99,
+        "surprise_score_medio": 39.93,
+        "forma_5_ppp": 3.0,
+        "forma_10_ppp": 2.4,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 7
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28080,19 +28089,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 621,
+    "partidos_base": 627,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.49,
-      "no_cubrio_empate_sobre_fallos_pct": 27.88,
-      "no_cubrio_empate_sobre_total_pct": 9.34,
-      "fijo_fallado_sobre_fallos_pct": 52.4,
-      "fijo_fallado_sobre_total_pct": 17.55,
-      "doble_insuficiente_sobre_total_pct": 6.6
+      "fallos_total_pct": 33.65,
+      "no_cubrio_empate_sobre_fallos_pct": 28.44,
+      "no_cubrio_empate_sobre_total_pct": 9.57,
+      "fijo_fallado_sobre_fallos_pct": 52.13,
+      "fijo_fallado_sobre_total_pct": 17.54,
+      "doble_insuficiente_sobre_total_pct": 6.54
     },
-    "boost_empate_zona_riesgo": 4.05,
-    "riesgo_extra_fijo_fragil": 7.92,
-    "riesgo_extra_triple_insuficiente": 2.34,
+    "boost_empate_zona_riesgo": 4.25,
+    "riesgo_extra_fijo_fragil": 7.86,
+    "riesgo_extra_triple_insuficiente": 2.29,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,
