@@ -1,0 +1,955 @@
+{
+  "generado": "2026-12-07",
+  "prerregistro": "Estudio: sobrerreaccion a las rachas (07/12/2026).\n\nPregunta de Marc: ¿las rachas/dinamicas de los equipos predicen algo que las\ncuotas y la masa de La Quiniela no tengan ya en cuenta, o al reves, las\nsobrevaloran? (Wheatcroft 2020; Parsons & Rohde 2015.)\n\nNO forma parte del pipeline. Solo lee datos y escribe\nreports/estudio_sobrerreaccion_rachas.json.\n\nPRERREGISTRO (fijado antes de mirar ningun resultado):\n  Datos A: data/memoria_ia/historico_ligas_espana.json (football-data.co.uk,\n           1a y 2a, 2023/24-2025/26, cuotas Bet365 previas al partido).\n  Datos B: data/memoria_ia/historico_quinielas_lae.json (% de la masa,\n           webprincipal.com), cruzado partido a partido con A.\n  Probabilidad de mercado: cuotas sin margen por normalizacion proporcional.\n  Sorpresa reciente S_k(equipo): suma, en sus ultimos k partidos de liga de\n           esa temporada (antes de la fecha), de (puntos - puntos esperados\n           por las cuotas). k=5 principal; k=3 y k=8 robustez.\n  D = S_local - S_visitante (exige k partidos previos a ambos).\n  Familia principal (7 contrastes, Holm al 5%):\n    T1 pendiente de r=(ptsL-EptsL)-(ptsV-EptsV) sobre D (k=5). <0 = el\n       mercado sobrerreacciona; >0 = infravalora la dinamica.\n    T3a racha de >=3 victorias seguidas: gana mas/menos de lo que dicen las cuotas.\n    T3b racha de >=3 derrotas seguidas: idem.\n    T3c >=5 partidos sin perder: idem.\n    T3d >=5 partidos sin ganar: idem.\n    M1 la masa carga al equipo en dinamica mas que las cuotas:\n       (m1-m2)-(p1-p2) sobre D, controlando (p1-p2).\n    M2 el resultado frente a la masa: (I1-I2)-(m1-m2) sobre D, controlando (p1-p2).\n  Secundario: T2 terciles de D; T4 validacion fuera de muestra por temporada\n    (entrenar en temporadas anteriores, probar en la siguiente).\n  Errores estandar: agrupados por fecha de partido; ademas p por permutacion\n    (D barajada dentro de liga-temporada) en T1.\n  Control de calidad: replica del hallazgo del 26/11 (favorito local >=55%\n    con >=2,2 puntos en sus ultimos 5 en casa: 75,7% vs 66,3%, n=214).\n",
+  "datos_A": {
+    "partidos": 2526,
+    "sin_cuota": 1
+  },
+  "calibracion_mercado": {
+    "1": {
+      "real_pct": 45.82,
+      "mercado_pct": 44.36
+    },
+    "X": {
+      "real_pct": 26.97,
+      "mercado_pct": 27.38
+    },
+    "2": {
+      "real_pct": 27.21,
+      "mercado_pct": 28.27
+    }
+  },
+  "replica_26_11": {
+    "n": 216,
+    "real_pct": 75.46,
+    "mercado_pct": 66.29,
+    "dif_pts": 9.17,
+    "z": 2.896,
+    "p": 0.0038,
+    "ic95_dif_pts": [
+      3.17,
+      14.82
+    ]
+  },
+  "T1": {
+    "k5": {
+      "n": 2198,
+      "fechas": 472,
+      "pendiente": -0.00397,
+      "ee": 0.01297,
+      "z": -0.306,
+      "p": 0.7595,
+      "D_media": -0.0358,
+      "D_desv": 3.735,
+      "p_permutacion": 0.7724,
+      "por_liga": {
+        "primera": {
+          "n": 988,
+          "pendiente": 0.00704,
+          "z": 0.37,
+          "p": 0.7117
+        },
+        "segunda": {
+          "n": 1210,
+          "pendiente": -0.01185,
+          "z": -0.679,
+          "p": 0.4968
+        }
+      },
+      "por_temporada": {
+        "2023/2024": {
+          "n": 725,
+          "pendiente": 0.00237,
+          "z": 0.107,
+          "p": 0.9146
+        },
+        "2024/2025": {
+          "n": 737,
+          "pendiente": 0.02514,
+          "z": 1.127,
+          "p": 0.2596
+        },
+        "2025/2026": {
+          "n": 736,
+          "pendiente": -0.03891,
+          "z": -1.717,
+          "p": 0.0859
+        }
+      }
+    },
+    "k3": {
+      "n": 2328,
+      "fechas": 498,
+      "pendiente": 0.00235,
+      "ee": 0.01671,
+      "z": 0.14,
+      "p": 0.8883,
+      "D_media": -0.034,
+      "D_desv": 2.8902
+    },
+    "k8": {
+      "n": 2007,
+      "fechas": 428,
+      "pendiente": 0.0038,
+      "ee": 0.01044,
+      "z": 0.364,
+      "p": 0.7157,
+      "D_media": -0.0755,
+      "D_desv": 4.6983
+    }
+  },
+  "T2_terciles": {
+    "visitante_en_mejor_dinamica": {
+      "D_medio": -4.115,
+      "gana_local": {
+        "n": 732,
+        "real_pct": 43.44,
+        "mercado_pct": 41.56,
+        "dif_pts": 1.89,
+        "z": 1.076,
+        "p": 0.282,
+        "ic95_dif_pts": [
+          -1.72,
+          5.51
+        ]
+      },
+      "empate": {
+        "n": 732,
+        "real_pct": 27.46,
+        "mercado_pct": 27.63,
+        "dif_pts": -0.17,
+        "z": -0.106,
+        "p": 0.9154,
+        "ic95_dif_pts": [
+          -3.38,
+          3.22
+        ]
+      },
+      "gana_visitante": {
+        "n": 732,
+        "real_pct": 29.1,
+        "mercado_pct": 30.81,
+        "dif_pts": -1.71,
+        "z": -1.043,
+        "p": 0.297,
+        "ic95_dif_pts": [
+          -4.72,
+          1.36
+        ]
+      }
+    },
+    "parejos": {
+      "D_medio": -0.098,
+      "gana_local": {
+        "n": 732,
+        "real_pct": 46.58,
+        "mercado_pct": 44.56,
+        "dif_pts": 2.03,
+        "z": 1.146,
+        "p": 0.2516,
+        "ic95_dif_pts": [
+          -1.43,
+          5.34
+        ]
+      },
+      "empate": {
+        "n": 732,
+        "real_pct": 25.68,
+        "mercado_pct": 27.33,
+        "dif_pts": -1.65,
+        "z": -1.006,
+        "p": 0.3143,
+        "ic95_dif_pts": [
+          -4.66,
+          1.52
+        ]
+      },
+      "gana_visitante": {
+        "n": 732,
+        "real_pct": 27.73,
+        "mercado_pct": 28.11,
+        "dif_pts": -0.38,
+        "z": -0.234,
+        "p": 0.8146,
+        "ic95_dif_pts": [
+          -3.41,
+          2.8
+        ]
+      }
+    },
+    "local_en_mejor_dinamica": {
+      "D_medio": 4.094,
+      "gana_local": {
+        "n": 734,
+        "real_pct": 47.82,
+        "mercado_pct": 47.21,
+        "dif_pts": 0.61,
+        "z": 0.343,
+        "p": 0.7316,
+        "ic95_dif_pts": [
+          -2.86,
+          4.06
+        ]
+      },
+      "empate": {
+        "n": 734,
+        "real_pct": 27.93,
+        "mercado_pct": 27.01,
+        "dif_pts": 0.92,
+        "z": 0.562,
+        "p": 0.5741,
+        "ic95_dif_pts": [
+          -2.1,
+          3.98
+        ]
+      },
+      "gana_visitante": {
+        "n": 734,
+        "real_pct": 24.25,
+        "mercado_pct": 25.78,
+        "dif_pts": -1.53,
+        "z": -0.975,
+        "p": 0.3295,
+        "ic95_dif_pts": [
+          -4.44,
+          1.38
+        ]
+      }
+    }
+  },
+  "T3_rachas": {
+    "T3a_3_victorias": {
+      "gana_todos": {
+        "n": 279,
+        "real_pct": 49.1,
+        "mercado_pct": 46.61,
+        "dif_pts": 2.49,
+        "z": 0.897,
+        "p": 0.3699,
+        "ic95_dif_pts": [
+          -2.9,
+          7.86
+        ]
+      },
+      "gana_en_casa": {
+        "n": 132,
+        "real_pct": 57.58,
+        "mercado_pct": 56.08,
+        "dif_pts": 1.5,
+        "z": 0.365,
+        "p": 0.7149,
+        "ic95_dif_pts": [
+          -6.18,
+          9.35
+        ]
+      },
+      "gana_fuera": {
+        "n": 147,
+        "real_pct": 41.5,
+        "mercado_pct": 38.11,
+        "dif_pts": 3.39,
+        "z": 0.896,
+        "p": 0.3701,
+        "ic95_dif_pts": [
+          -4.11,
+          10.88
+        ]
+      },
+      "no_pierde_todos": {
+        "n": 279,
+        "real_pct": 72.76,
+        "mercado_pct": 71.23,
+        "dif_pts": 1.53,
+        "z": 0.601,
+        "p": 0.5476,
+        "ic95_dif_pts": [
+          -3.06,
+          6.08
+        ]
+      }
+    },
+    "T3b_3_derrotas": {
+      "gana_todos": {
+        "n": 238,
+        "real_pct": 26.47,
+        "mercado_pct": 29.6,
+        "dif_pts": -3.13,
+        "z": -1.103,
+        "p": 0.27,
+        "ic95_dif_pts": [
+          -8.5,
+          2.43
+        ]
+      },
+      "gana_en_casa": {
+        "n": 135,
+        "real_pct": 34.07,
+        "mercado_pct": 35.92,
+        "dif_pts": -1.85,
+        "z": -0.462,
+        "p": 0.6438,
+        "ic95_dif_pts": [
+          -10.05,
+          6.73
+        ]
+      },
+      "gana_fuera": {
+        "n": 103,
+        "real_pct": 16.5,
+        "mercado_pct": 21.32,
+        "dif_pts": -4.82,
+        "z": -1.218,
+        "p": 0.2231,
+        "ic95_dif_pts": [
+          -11.76,
+          2.64
+        ]
+      },
+      "no_pierde_todos": {
+        "n": 238,
+        "real_pct": 57.98,
+        "mercado_pct": 56.9,
+        "dif_pts": 1.08,
+        "z": 0.353,
+        "p": 0.7241,
+        "ic95_dif_pts": [
+          -4.76,
+          6.75
+        ]
+      }
+    },
+    "T3c_5_sin_perder": {
+      "gana_todos": {
+        "n": 573,
+        "real_pct": 43.63,
+        "mercado_pct": 42.86,
+        "dif_pts": 0.77,
+        "z": 0.397,
+        "p": 0.6912,
+        "ic95_dif_pts": [
+          -2.71,
+          4.24
+        ]
+      },
+      "gana_en_casa": {
+        "n": 268,
+        "real_pct": 57.84,
+        "mercado_pct": 52.14,
+        "dif_pts": 5.7,
+        "z": 1.944,
+        "p": 0.0519,
+        "ic95_dif_pts": [
+          0.4,
+          11.09
+        ]
+      },
+      "gana_fuera": {
+        "n": 305,
+        "real_pct": 31.15,
+        "mercado_pct": 34.7,
+        "dif_pts": -3.56,
+        "z": -1.373,
+        "p": 0.1698,
+        "ic95_dif_pts": [
+          -8.39,
+          1.6
+        ]
+      },
+      "no_pierde_todos": {
+        "n": 573,
+        "real_pct": 69.11,
+        "mercado_pct": 69.27,
+        "dif_pts": -0.16,
+        "z": -0.089,
+        "p": 0.9287,
+        "ic95_dif_pts": [
+          -3.73,
+          3.28
+        ]
+      }
+    },
+    "T3d_5_sin_ganar": {
+      "gana_todos": {
+        "n": 588,
+        "real_pct": 30.1,
+        "mercado_pct": 29.91,
+        "dif_pts": 0.2,
+        "z": 0.108,
+        "p": 0.9142,
+        "ic95_dif_pts": [
+          -3.11,
+          3.62
+        ]
+      },
+      "gana_en_casa": {
+        "n": 302,
+        "real_pct": 37.09,
+        "mercado_pct": 36.99,
+        "dif_pts": 0.1,
+        "z": 0.037,
+        "p": 0.9708,
+        "ic95_dif_pts": [
+          -5.21,
+          5.69
+        ]
+      },
+      "gana_fuera": {
+        "n": 286,
+        "real_pct": 22.73,
+        "mercado_pct": 22.43,
+        "dif_pts": 0.3,
+        "z": 0.124,
+        "p": 0.9014,
+        "ic95_dif_pts": [
+          -4.11,
+          5.04
+        ]
+      },
+      "no_pierde_todos": {
+        "n": 588,
+        "real_pct": 58.33,
+        "mercado_pct": 57.46,
+        "dif_pts": 0.87,
+        "z": 0.447,
+        "p": 0.6547,
+        "ic95_dif_pts": [
+          -2.67,
+          4.26
+        ]
+      }
+    }
+  },
+  "T3_robustez": {
+    "4_victorias": {
+      "n": 134,
+      "real_pct": 52.24,
+      "mercado_pct": 49.38,
+      "dif_pts": 2.86,
+      "z": 0.707,
+      "p": 0.4794,
+      "ic95_dif_pts": [
+        -4.76,
+        10.49
+      ]
+    },
+    "5_victorias": {
+      "n": 69,
+      "real_pct": 53.62,
+      "mercado_pct": 53.33,
+      "dif_pts": 0.3,
+      "z": 0.053,
+      "p": 0.958,
+      "ic95_dif_pts": [
+        -10.68,
+        11.05
+      ]
+    },
+    "4_derrotas": {
+      "n": 92,
+      "real_pct": 22.83,
+      "mercado_pct": 27.2,
+      "dif_pts": -4.37,
+      "z": -0.987,
+      "p": 0.3235,
+      "ic95_dif_pts": [
+        -12.47,
+        4.31
+      ]
+    },
+    "8_sin_perder": {
+      "n": 180,
+      "real_pct": 46.11,
+      "mercado_pct": 47.54,
+      "dif_pts": -1.43,
+      "z": -0.409,
+      "p": 0.6829,
+      "ic95_dif_pts": [
+        -7.35,
+        4.59
+      ]
+    },
+    "8_sin_ganar": {
+      "n": 191,
+      "real_pct": 25.13,
+      "mercado_pct": 25.47,
+      "dif_pts": -0.34,
+      "z": -0.112,
+      "p": 0.9111,
+      "ic95_dif_pts": [
+        -6.24,
+        5.84
+      ]
+    }
+  },
+  "T4_fuera_de_muestra": {
+    "2024/2025": {
+      "n_entreno": 725,
+      "n_prueba": 737,
+      "beta_entrenada": 0.001,
+      "logloss_cuotas": 0.98268,
+      "logloss_cuotas_mas_D": 0.98257,
+      "mejora": 0.00011,
+      "ic95_mejora": [
+        -9e-05,
+        0.00031
+      ]
+    },
+    "2025/2026": {
+      "n_entreno": 1462,
+      "n_prueba": 736,
+      "beta_entrenada": 0.0075,
+      "logloss_cuotas": 0.99603,
+      "logloss_cuotas_mas_D": 0.99767,
+      "mejora": -0.00164,
+      "ic95_mejora": [
+        -0.0033,
+        -4e-05
+      ]
+    }
+  },
+  "datos_B": {
+    "cruzados": 1707,
+    "sin_cruce": 63,
+    "descartes": {
+      "pleno15": 224,
+      "no_es_liga_espanola": 1350,
+      "femenino": 16
+    },
+    "ejemplos_sin_cruce": [
+      [
+        "2023/2024",
+        "4",
+        "ATLETICO MADRID",
+        "SEVILLA",
+        "Dom03-09 18:30h",
+        "0-0",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "20",
+        "MALLORCA",
+        "CADIZ",
+        "Dom12-11 21:00h",
+        "0-0",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "AMOREBIETA",
+        "CELTA",
+        "Dom07-01 12:00h",
+        "2-4",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "BURGOS",
+        "MALLORCA",
+        "Dom07-01 12:00h",
+        "0-3",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "CASTELLON",
+        "OSASUNA",
+        "Dom07-01 16:00h",
+        "0-1",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "EIBAR",
+        "ATHLETIC CLUB",
+        "Dom07-01 19:00h",
+        "0-3",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "ELCHE",
+        "GIRONA",
+        "Sab06-01 18:00h",
+        "0-2",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "ESPANYOL",
+        "GETAFE",
+        "Sab06-01 17:00h",
+        "0-1",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "CARTAGENA",
+        "VALENCIA",
+        "Dom07-01 19:00h",
+        "1-2",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "HUESCA",
+        "RAYO VALLEC.",
+        "Sab06-01 19:00h",
+        "0-2",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "MALAGA",
+        "REAL SOCIEDAD",
+        "Dom07-01 21:00h",
+        "0-1",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "32",
+        "RACING FERROL",
+        "SEVILLA",
+        "Dom07-01 16:00h",
+        "1-2",
+        "0"
+      ],
+      [
+        "2023/2024",
+        "41",
+        "GRANADA",
+        "VALENCIA",
+        "Lun26-02 22:00h",
+        "0-0",
+        "0"
+      ],
+      [
+        "2024/2025",
+        "18",
+        "RAYO VALLEC.",
+        "ALAVES",
+        "Sab26-10 16:15h",
+        "1-0",
+        "2"
+      ],
+      [
+        "2024/2025",
+        "19",
+        "VILLARREAL",
+        "RAYO VALLEC.",
+        "Lun04-11 22:00h",
+        "1-0",
+        "0"
+      ]
+    ]
+  },
+  "control_B_es_la_masa": {
+    "correlacion_porc1_con_cuotas": 0.9939,
+    "diferencia_media_abs_pts": 1.11,
+    "veredicto": "Los % historicos de webprincipal siguen a las cuotas (sin sesgo al favorito): NO son el % apostado por la masa. M1 y M2 NO contrastan la hipotesis de la masa; se dejan por transparencia y se excluyen de la conclusion."
+  },
+  "M1_masa_vs_cuotas": {
+    "n": 1483,
+    "fechas": 305,
+    "coef_D": 0.00021,
+    "ee_D": 0.00021,
+    "z_D": 0.984,
+    "p_D": 0.32528,
+    "coef_favoritismo": -0.0101,
+    "z_favoritismo": -3.2
+  },
+  "M2_resultado_vs_masa": {
+    "n": 1483,
+    "coef_D": -0.00828,
+    "ee_D": 0.00545,
+    "z_D": -1.518,
+    "p_D": 0.12909,
+    "coef_favoritismo": 0.197,
+    "z_favoritismo": 2.61
+  },
+  "tabla_masa_rachas": {
+    "3_victorias": {
+      "n": 181,
+      "gana_real_pct": 51.38,
+      "cuotas_pct": 49.04,
+      "masa_pct": 49.19,
+      "frente_a_cuotas": {
+        "n": 181,
+        "real_pct": 51.38,
+        "mercado_pct": 49.04,
+        "dif_pts": 2.34,
+        "z": 0.685,
+        "p": 0.4935,
+        "ic95_dif_pts": [
+          -3.73,
+          8.89
+        ]
+      },
+      "frente_a_masa": {
+        "n": 181,
+        "real_pct": 51.38,
+        "mercado_pct": 49.19,
+        "dif_pts": 2.19,
+        "z": 0.639,
+        "p": 0.5225,
+        "ic95_dif_pts": [
+          -3.87,
+          8.75
+        ]
+      }
+    },
+    "3_derrotas": {
+      "n": 157,
+      "gana_real_pct": 24.2,
+      "cuotas_pct": 29.71,
+      "masa_pct": 29.72,
+      "frente_a_cuotas": {
+        "n": 157,
+        "real_pct": 24.2,
+        "mercado_pct": 29.71,
+        "dif_pts": -5.5,
+        "z": -1.572,
+        "p": 0.116,
+        "ic95_dif_pts": [
+          -12.07,
+          1.15
+        ]
+      },
+      "frente_a_masa": {
+        "n": 157,
+        "real_pct": 24.2,
+        "mercado_pct": 29.72,
+        "dif_pts": -5.52,
+        "z": -1.575,
+        "p": 0.1151,
+        "ic95_dif_pts": [
+          -12.08,
+          1.15
+        ]
+      }
+    },
+    "5_sin_perder": {
+      "n": 396,
+      "gana_real_pct": 42.68,
+      "cuotas_pct": 43.94,
+      "masa_pct": 43.87,
+      "frente_a_cuotas": {
+        "n": 396,
+        "real_pct": 42.68,
+        "mercado_pct": 43.94,
+        "dif_pts": -1.27,
+        "z": -0.542,
+        "p": 0.5881,
+        "ic95_dif_pts": [
+          -5.23,
+          2.78
+        ]
+      },
+      "frente_a_masa": {
+        "n": 396,
+        "real_pct": 42.68,
+        "mercado_pct": 43.87,
+        "dif_pts": -1.19,
+        "z": -0.509,
+        "p": 0.6108,
+        "ic95_dif_pts": [
+          -5.16,
+          2.86
+        ]
+      }
+    },
+    "5_sin_ganar": {
+      "n": 391,
+      "gana_real_pct": 29.92,
+      "cuotas_pct": 29.57,
+      "masa_pct": 29.5,
+      "frente_a_cuotas": {
+        "n": 391,
+        "real_pct": 29.92,
+        "mercado_pct": 29.57,
+        "dif_pts": 0.35,
+        "z": 0.158,
+        "p": 0.8746,
+        "ic95_dif_pts": [
+          -3.83,
+          4.45
+        ]
+      },
+      "frente_a_masa": {
+        "n": 391,
+        "real_pct": 29.92,
+        "mercado_pct": 29.5,
+        "dif_pts": 0.42,
+        "z": 0.19,
+        "p": 0.8489,
+        "ic95_dif_pts": [
+          -3.73,
+          4.47
+        ]
+      }
+    }
+  },
+  "control_masa_favorito_local_50": {
+    "n": 528,
+    "gana_real_pct": 64.77,
+    "cuotas_pct": 60.83,
+    "masa_pct": 60.54
+  },
+  "holm_familia_prerregistrada_7": {
+    "M2_resultado_vs_masa": {
+      "p": 0.12909,
+      "umbral_holm": 0.00714,
+      "significativo": false
+    },
+    "T3b_3_derrotas": {
+      "p": 0.27,
+      "umbral_holm": 0.00833,
+      "significativo": false
+    },
+    "M1_masa_carga_dinamica": {
+      "p": 0.32528,
+      "umbral_holm": 0.01,
+      "significativo": false
+    },
+    "T3a_3_victorias": {
+      "p": 0.3699,
+      "umbral_holm": 0.0125,
+      "significativo": false
+    },
+    "T3c_5_sin_perder": {
+      "p": 0.6912,
+      "umbral_holm": 0.01667,
+      "significativo": false
+    },
+    "T1_pendiente_k5": {
+      "p": 0.75953,
+      "umbral_holm": 0.025,
+      "significativo": false
+    },
+    "T3d_5_sin_ganar": {
+      "p": 0.9142,
+      "umbral_holm": 0.05,
+      "significativo": false
+    }
+  },
+  "holm_solo_cuotas_5": {
+    "T3b_3_derrotas": {
+      "p": 0.27,
+      "umbral_holm": 0.01,
+      "significativo": false
+    },
+    "T3a_3_victorias": {
+      "p": 0.3699,
+      "umbral_holm": 0.0125,
+      "significativo": false
+    },
+    "T3c_5_sin_perder": {
+      "p": 0.6912,
+      "umbral_holm": 0.01667,
+      "significativo": false
+    },
+    "T1_pendiente_k5": {
+      "p": 0.75953,
+      "umbral_holm": 0.025,
+      "significativo": false
+    },
+    "T3d_5_sin_ganar": {
+      "p": 0.9142,
+      "umbral_holm": 0.05,
+      "significativo": false
+    }
+  },
+  "E_masa_2627_exploratorio": {
+    "partidos": 180,
+    "observaciones_equipo": 360,
+    "descartes": {
+      "no_1X2": 39,
+      "no_es_liga_espanola": 178,
+      "fecha_fuera_de_la_jornada": 1,
+      "sin_partido_en_calendario": 5
+    },
+    "nota": "exploratorio; muestra de una sola temporada",
+    "sesgo_general": {
+      "no_favorito_<30": {
+        "n": 123,
+        "real_losilla_pct": 19.7,
+        "masa_lae_pct": 14.1,
+        "gana_pct": 16.3
+      },
+      "medio_30_50": {
+        "n": 159,
+        "real_losilla_pct": 38.3,
+        "masa_lae_pct": 38.9,
+        "gana_pct": 38.4
+      },
+      "favorito_50_65": {
+        "n": 50,
+        "real_losilla_pct": 56.5,
+        "masa_lae_pct": 69.4,
+        "gana_pct": 64.0
+      },
+      "favorito_>65": {
+        "n": 28,
+        "real_losilla_pct": 76.4,
+        "masa_lae_pct": 85.4,
+        "gana_pct": 85.7
+      }
+    },
+    "rachas": {
+      "3_victorias": {
+        "n": 35,
+        "real_losilla_pct": 58.1,
+        "masa_lae_pct": 66.8,
+        "gana_pct": 74.3,
+        "carga_extra_de_la_masa_pts": 1.89,
+        "ee_pts": 1.96,
+        "z": 0.97,
+        "p": 0.3334,
+        "jornadas": 18
+      },
+      "3_derrotas": {
+        "n": 14,
+        "real_losilla_pct": 26.7,
+        "masa_lae_pct": 19.6,
+        "gana_pct": 21.4,
+        "carga_extra_de_la_masa_pts": -4.71,
+        "ee_pts": 1.78,
+        "z": -2.65,
+        "p": 0.0081,
+        "jornadas": 18
+      },
+      "5_sin_perder": {
+        "n": 39,
+        "real_losilla_pct": 49.7,
+        "masa_lae_pct": 56.7,
+        "gana_pct": 51.3,
+        "carga_extra_de_la_masa_pts": 2.66,
+        "ee_pts": 1.47,
+        "z": 1.81,
+        "p": 0.0703,
+        "jornadas": 18
+      },
+      "5_sin_ganar": {
+        "n": 27,
+        "real_losilla_pct": 25.6,
+        "masa_lae_pct": 19.8,
+        "gana_pct": 25.9,
+        "carga_extra_de_la_masa_pts": -2.98,
+        "ee_pts": 2.09,
+        "z": -1.42,
+        "p": 0.1549,
+        "jornadas": 18
+      }
+    }
+  }
+}
