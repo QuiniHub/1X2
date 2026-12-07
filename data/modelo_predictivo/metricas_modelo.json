@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-07T14:05:01.912636+00:00",
-  "version_id": "20261207T140452Z",
-  "dataset_hash": "051b577a4aad0ed785d266aa18a881d0a1e751a6c766f47c1bd49c38e3de1869",
+  "generado_en": "2026-12-07T20:11:21.091974+00:00",
+  "version_id": "20261207T201104Z",
+  "dataset_hash": "d522c61cd65fce8b7e33d5549a1f9824e6c4b9f81ea1b74d14c4ff21c863ced9",
   "estado": "modelo_calibrado_entrenado",
   "sklearn_disponible": true,
   "numpy_disponible": true,
@@ -14,35 +14,35 @@
     "rutas": [
       "data/modelo_predictivo/modelo_entrenado.joblib",
       "data/modelo_predictivo/modelo_calibrado.joblib",
-      "data/modelo_predictivo/versiones/20261207T140452Z/modelo_entrenado.joblib",
-      "data/modelo_predictivo/versiones/20261207T140452Z/modelo_calibrado.joblib"
+      "data/modelo_predictivo/versiones/20261207T201104Z/modelo_entrenado.joblib",
+      "data/modelo_predictivo/versiones/20261207T201104Z/modelo_calibrado.joblib"
     ]
   },
-  "muestras": 1017,
+  "muestras": 1019,
   "muestras_por_competicion": {
     "liga_extranjera": 603,
     "primera_division": 185,
-    "segunda_division": 142,
+    "segunda_division": 144,
     "selecciones": 38,
     "desconocida": 49
   },
   "baseline_elo_poisson": {
-    "muestras": 1017,
-    "accuracy_top1": 47.296,
-    "brier_score": 0.631593,
-    "log_loss": 1.046946,
+    "muestras": 1019,
+    "accuracy_top1": 47.301,
+    "brier_score": 0.63149,
+    "log_loss": 1.04677,
     "calibration_curve": [
       {
         "bin": "0.3-0.4",
-        "muestras": 229,
-        "confianza_media": 37.536,
-        "acierto_top1": 44.105
+        "muestras": 230,
+        "confianza_media": 37.539,
+        "acierto_top1": 44.348
       },
       {
         "bin": "0.4-0.5",
-        "muestras": 592,
-        "confianza_media": 43.648,
-        "acierto_top1": 46.959
+        "muestras": 593,
+        "confianza_media": 43.643,
+        "acierto_top1": 46.88
       },
       {
         "bin": "0.5-0.6",
@@ -58,9 +58,9 @@
       },
       {
         "bin": "0.9-1.0",
-        "muestras": 1017,
-        "confianza_media": 44.611,
-        "acierto_top1": 47.296
+        "muestras": 1019,
+        "confianza_media": 44.601,
+        "acierto_top1": 47.301
       }
     ],
     "por_competicion": {
@@ -83,10 +83,10 @@
         "log_loss": 1.012179
       },
       "segunda_division": {
-        "muestras": 142,
-        "accuracy_top1": 45.07,
-        "brier_score": 0.651011,
-        "log_loss": 1.074689
+        "muestras": 144,
+        "accuracy_top1": 45.139,
+        "brier_score": 0.650017,
+        "log_loss": 1.073059
       },
       "selecciones": {
         "muestras": 38,
@@ -97,10 +97,10 @@
     },
     "por_signo_real": {
       "1": {
-        "muestras": 455,
-        "accuracy_top1": 79.78,
-        "brier_score": 0.499055,
-        "log_loss": 0.855838
+        "muestras": 457,
+        "accuracy_top1": 79.65,
+        "brier_score": 0.499407,
+        "log_loss": 0.856283
       },
       "2": {
         "muestras": 330,
@@ -117,91 +117,91 @@
     }
   },
   "modelo_entrenable_in_sample": {
-    "muestras": 1017,
-    "accuracy_top1": 44.739,
-    "brier_score": 0.638693,
-    "log_loss": 1.056267,
+    "muestras": 1019,
+    "accuracy_top1": 44.848,
+    "brier_score": 0.638541,
+    "log_loss": 1.05602,
     "calibration_curve": [
       {
         "bin": "0.4-0.5",
-        "muestras": 1015,
-        "confianza_media": 44.218,
-        "acierto_top1": 44.631
+        "muestras": 1017,
+        "confianza_media": 44.343,
+        "acierto_top1": 44.739
       },
       {
         "bin": "0.5-0.6",
         "muestras": 2,
-        "confianza_media": 50.427,
+        "confianza_media": 50.287,
         "acierto_top1": 100.0
       },
       {
         "bin": "0.9-1.0",
-        "muestras": 1017,
-        "confianza_media": 44.23,
-        "acierto_top1": 44.739
+        "muestras": 1019,
+        "confianza_media": 44.355,
+        "acierto_top1": 44.848
       }
     ],
     "por_competicion": {
       "desconocida": {
         "muestras": 49,
         "accuracy_top1": 53.061,
-        "brier_score": 0.59522,
-        "log_loss": 0.99218
+        "brier_score": 0.595482,
+        "log_loss": 0.992494
       },
       "liga_extranjera": {
         "muestras": 603,
         "accuracy_top1": 42.952,
-        "brier_score": 0.645301,
-        "log_loss": 1.06574
+        "brier_score": 0.6455,
+        "log_loss": 1.065997
       },
       "primera_division": {
         "muestras": 185,
         "accuracy_top1": 46.486,
-        "brier_score": 0.627064,
-        "log_loss": 1.038134
+        "brier_score": 0.627332,
+        "log_loss": 1.038444
       },
       "segunda_division": {
-        "muestras": 142,
-        "accuracy_top1": 45.775,
-        "brier_score": 0.646494,
-        "log_loss": 1.070196
+        "muestras": 144,
+        "accuracy_top1": 46.528,
+        "brier_score": 0.643985,
+        "log_loss": 1.0666
       },
       "selecciones": {
         "muestras": 38,
         "accuracy_top1": 50.0,
-        "brier_score": 0.617364,
-        "log_loss": 1.024809
+        "brier_score": 0.617577,
+        "log_loss": 1.025103
       }
     },
     "por_signo_real": {
       "1": {
-        "muestras": 455,
+        "muestras": 457,
         "accuracy_top1": 100.0,
-        "brier_score": 0.469062,
-        "log_loss": 0.813048
+        "brier_score": 0.467188,
+        "log_loss": 0.810531
       },
       "2": {
         "muestras": 330,
         "accuracy_top1": 0.0,
-        "brier_score": 0.695669,
-        "log_loss": 1.108303
+        "brier_score": 0.697772,
+        "log_loss": 1.110824
       },
       "X": {
         "muestras": 232,
         "accuracy_top1": 0.0,
-        "brier_score": 0.890333,
-        "log_loss": 1.459254
+        "brier_score": 0.891824,
+        "log_loss": 1.461639
       }
     }
   },
   "backtesting_rolling": {
     "estado": "ok",
-    "muestras_backtesting": 975,
+    "muestras_backtesting": 977,
     "metricas": {
-      "muestras": 975,
-      "accuracy_top1": 44.615,
-      "brier_score": 0.643967,
-      "log_loss": 1.066034,
+      "muestras": 977,
+      "accuracy_top1": 44.729,
+      "brier_score": 0.643626,
+      "log_loss": 1.065542,
       "calibration_curve": [
         {
           "bin": "0.3-0.4",
@@ -211,9 +211,9 @@
         },
         {
           "bin": "0.4-0.5",
-          "muestras": 828,
-          "confianza_media": 45.772,
-          "acierto_top1": 43.961
+          "muestras": 830,
+          "confianza_media": 45.767,
+          "acierto_top1": 44.096
         },
         {
           "bin": "0.5-0.6",
@@ -229,9 +229,9 @@
         },
         {
           "bin": "0.9-1.0",
-          "muestras": 975,
-          "confianza_media": 46.293,
-          "acierto_top1": 44.615
+          "muestras": 977,
+          "confianza_media": 46.288,
+          "acierto_top1": 44.729
         }
       ],
       "por_competicion": {
@@ -254,10 +254,10 @@
           "log_loss": 1.039699
         },
         "segunda_division": {
-          "muestras": 136,
-          "accuracy_top1": 45.588,
-          "brier_score": 0.646142,
-          "log_loss": 1.069732
+          "muestras": 138,
+          "accuracy_top1": 46.377,
+          "brier_score": 0.643698,
+          "log_loss": 1.066191
         },
         "selecciones": {
           "muestras": 38,
@@ -268,10 +268,10 @@
       },
       "por_signo_real": {
         "1": {
-          "muestras": 439,
-          "accuracy_top1": 98.861,
-          "brier_score": 0.435215,
-          "log_loss": 0.770566
+          "muestras": 441,
+          "accuracy_top1": 98.866,
+          "brier_score": 0.435407,
+          "log_loss": 0.770815
         },
         "2": {
           "muestras": 319,
@@ -288,32 +288,6 @@
       }
     },
     "ultimas_predicciones": [
-      {
-        "jornada": 19,
-        "num": 5,
-        "competicion": "liga_extranjera",
-        "y": "2",
-        "probs": {
-          "1": 0.42552809,
-          "X": 0.23222604,
-          "2": 0.34224587
-        },
-        "top": "1",
-        "acierto_top1": false
-      },
-      {
-        "jornada": 19,
-        "num": 6,
-        "competicion": "liga_extranjera",
-        "y": "1",
-        "probs": {
-          "1": 0.40262929,
-          "X": 0.23974755,
-          "2": 0.35762316
-        },
-        "top": "1",
-        "acierto_top1": true
-      },
       {
         "jornada": 19,
         "num": 7,
@@ -1847,6 +1821,32 @@
         },
         "top": "1",
         "acierto_top1": false
+      },
+      {
+        "jornada": 27,
+        "num": 9,
+        "competicion": "segunda_division",
+        "y": "1",
+        "probs": {
+          "1": 0.43462685,
+          "X": 0.24080708,
+          "2": 0.32456608
+        },
+        "top": "1",
+        "acierto_top1": true
+      },
+      {
+        "jornada": 27,
+        "num": 12,
+        "competicion": "segunda_division",
+        "y": "1",
+        "probs": {
+          "1": 0.44150162,
+          "X": 0.23353893,
+          "2": 0.32495945
+        },
+        "top": "1",
+        "acierto_top1": true
       }
     ]
   },

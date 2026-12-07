@@ -2,7 +2,7 @@
   "version": 1,
   "descripcion": "Cuaderno de meta-aprendizaje por modulo (15/10/2026): que prometio cada modulo y que entrego, jornada a jornada, con datos pre-cierre (snapshots inmutables + % LAE versionados). Los semaforos y auto-correcciones llevan sus frenos prerregistrados.",
   "temporada": "2026_2027",
-  "actualizado_en": "2026-12-07T14:04:44.045234+00:00",
+  "actualizado_en": "2026-12-07T20:10:52.051132+00:00",
   "jornadas_cerradas": [
     1,
     2,
@@ -29,7 +29,8 @@
     23,
     24,
     25,
-    26
+    26,
+    27
   ],
   "jornadas": {
     "1": {
@@ -3417,6 +3418,120 @@
         "estado": "sin_snapshot",
         "motivo": "Sin snapshot pre-cierre inmutable."
       }
+    },
+    "27": {
+      "dixon_coles": {
+        "estado": "ok",
+        "partidos": 14,
+        "sin_cobertura": 0,
+        "rps_dc": 0.19979,
+        "rps_motor": 0.1856,
+        "rps_mercado": 0.18739,
+        "partidos_con_mercado": 14,
+        "aciertos_dc": 8,
+        "aciertos_motor": 7,
+        "aciertos_mercado": 7,
+        "sesgo_dc_por_signo": {
+          "1": {
+            "prob_media": 46.0,
+            "frecuencia_real_pct": 50.0,
+            "sesgo_puntos": -4.0
+          },
+          "X": {
+            "prob_media": 25.6,
+            "frecuencia_real_pct": 28.6,
+            "sesgo_puntos": -3.0
+          },
+          "2": {
+            "prob_media": 28.4,
+            "frecuencia_real_pct": 21.4,
+            "sesgo_puntos": 7.0
+          }
+        },
+        "version_calculo": 1
+      },
+      "boleto_ev": {
+        "estado": "ok",
+        "fuente_boleto_ev": "snapshot_pre_cierre",
+        "signos_ev": [
+          "12",
+          "1",
+          "2",
+          "1",
+          "2",
+          "2",
+          "1",
+          "1",
+          "X",
+          "1X",
+          "1X",
+          "12",
+          "1X2",
+          "1X2"
+        ],
+        "apuestas_ev": 144,
+        "aciertos_ev": 8,
+        "aciertos_conservador": 10,
+        "aciertos_jugado": 10,
+        "nota": "Premios hipoteticos de quiniela (categorias 10-14) con la tabla REAL del escrutinio; sin Elige 8 ni Pleno al 15, igual para los tres boletos.",
+        "premios_tabla_real_eur": null,
+        "motivo_sin_premios": "Sin escrutinio real capturado todavia para esta jornada."
+      },
+      "valiente": {
+        "estado": "sin_dato",
+        "fuente": null
+      },
+      "revulsivo": {
+        "estado": "ok",
+        "casos": [],
+        "fuente": "snapshot_pre_cierre"
+      },
+      "fijos_banda": {
+        "estado": "ok",
+        "fijos": [
+          {
+            "num": 4,
+            "partido": "FC Barcelona - RC Celta de Vigo",
+            "signo": "1",
+            "probabilidad": 77.0,
+            "banda": "70-80",
+            "acierto": true
+          },
+          {
+            "num": 5,
+            "partido": "CA Osasuna - Elche CF",
+            "signo": "1",
+            "probabilidad": 58.2,
+            "banda": "50-60",
+            "acierto": true
+          },
+          {
+            "num": 6,
+            "partido": "Athletic Club - Real Madrid CF",
+            "signo": "2",
+            "probabilidad": 69.3,
+            "banda": "60-70",
+            "acierto": false
+          },
+          {
+            "num": 8,
+            "partido": "Club Atletico de Madrid - Real Betis Balompie",
+            "signo": "1",
+            "probabilidad": 65.8,
+            "banda": "60-70",
+            "acierto": false
+          },
+          {
+            "num": 11,
+            "partido": "AD Ceuta FC - Albacete Balompie",
+            "signo": "2",
+            "probabilidad": 45.5,
+            "banda": "40-50",
+            "acierto": false
+          }
+        ],
+        "fijos_sin_probabilidad": 0
+      }
     }
   },
   "resumen": {
@@ -3424,10 +3539,10 @@
       "semaforo": "verde",
       "texto_semaforo": "cumple su promesa: iguala o bate al mercado",
       "titular": "RPS 0,197 vs mercado 0,199",
-      "valor": 0.19659,
-      "comparacion": 0.19938,
-      "rps_motor": 0.20621,
-      "partidos": 181,
+      "valor": 0.19682,
+      "comparacion": 0.19852,
+      "rps_motor": 0.20473,
+      "partidos": 195,
       "promesa": "Igualar o batir al mercado en RPS (menor = mejor; referencia mundial 0,19-0,21).",
       "ultimo_ajuste": null
     },
@@ -3447,7 +3562,7 @@
         "escrutinios": 26,
         "celdas": 116,
         "freno": "Solo con >=10 escrutinios reales; mediana real/modelo sobre celdas con >=10 acertantes; acotado a [0.5x - 2.0x].",
-        "actualizado_en": "2026-12-07T14:04:44.045234+00:00",
+        "actualizado_en": "2026-12-07T20:10:52.051132+00:00",
         "historial": [
           {
             "fecha": "2026-10-15T06:46:27.417986+00:00",
@@ -3570,7 +3685,7 @@
         "estado": "sin_ajuste",
         "senales_suspendidas": [],
         "freno": "Una señal con >=8 valientes propias y aciertos < 50% de esperados se suspende sola (senal_valiente.py) y se anuncia. Ningun umbral estructural se auto-cambia.",
-        "actualizado_en": "2026-12-07T14:04:44.045234+00:00",
+        "actualizado_en": "2026-12-07T20:10:52.051132+00:00",
         "motivo": "Ninguna señal cumple el freno de suspension (>=8 propias y <50% de esperados)."
       }
     },
@@ -3591,16 +3706,16 @@
         },
         "estado": "sin_ajuste",
         "motivo": "Freno: hacen falta >=10 casos nuevos 26/27 por lado (hay fuera=2, casa=2).",
-        "actualizado_en": "2026-12-07T14:04:44.045234+00:00"
+        "actualizado_en": "2026-12-07T20:10:52.051132+00:00"
       }
     },
     "fijos_banda": {
       "semaforo": "verde",
       "texto_semaforo": "cumple su promesa: tus fijos rinden lo que promete su banda real",
-      "titular": "126 de 208 fijos vs 118,5 esperados",
-      "valor": 126,
-      "comparacion": 118.54,
-      "fijos_evaluados": 208,
+      "titular": "128 de 213 fijos vs 122,0 esperados",
+      "valor": 128,
+      "comparacion": 122.0,
+      "fijos_evaluados": 213,
       "por_banda": {
         "10-20": {
           "jugados": 3,
@@ -3617,32 +3732,32 @@
         "30-40": {
           "jugados": 25,
           "aciertos": 13,
-          "promesa_pct": 33.3,
+          "promesa_pct": 32.2,
           "acierto_pct": 52.0
         },
         "40-50": {
-          "jugados": 60,
+          "jugados": 61,
           "aciertos": 32,
           "promesa_pct": 53.5,
-          "acierto_pct": 53.3
+          "acierto_pct": 52.5
         },
         "50-60": {
-          "jugados": 53,
-          "aciertos": 36,
-          "promesa_pct": 71.4,
-          "acierto_pct": 67.9
+          "jugados": 54,
+          "aciertos": 37,
+          "promesa_pct": 71.9,
+          "acierto_pct": 68.5
         },
         "60-70": {
-          "jugados": 41,
+          "jugados": 43,
           "aciertos": 33,
           "promesa_pct": 72.5,
-          "acierto_pct": 80.5
+          "acierto_pct": 76.7
         },
         "70-80": {
-          "jugados": 6,
-          "aciertos": 5,
+          "jugados": 7,
+          "aciertos": 6,
           "promesa_pct": null,
-          "acierto_pct": 83.3
+          "acierto_pct": 85.7
         },
         "80-90": {
           "jugados": 1,
