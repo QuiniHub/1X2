@@ -608,3 +608,16 @@ Lectura: el patrón es real y es NUESTRO: ponemos fijo o doble en un partido que
 ### 04/12/2026 — J26 (Copa 2ª ronda) cerrada: 12/14, 15,90 € sobre 24
 Boleto 1T+3D al directo (18 €) + Elige 8 (6 €). Una columna de 12 (8,75 €) y Elige 8 8/8 (7,15 €). Fallos: Almería 0-2 Granada (fijo 1; lo tenía como doble 12 y se quitó por dinero) y Rayo Majadahonda 1-1 Mallorca (fijo 2; el Mallorca venía de E-V-E-E-E en Liga y jugó con suplentes). Las dos estaban NOMBRADAS antes de sellar y quedaron fuera: vistas y no pagadas. Acertado: Cartagena eliminó al Elche (sorpresa nombrada y cubierta), triple del Mirandés, Zaragoza 5-0.
 Lecturas de Copa: (1) la única X cayó en un pequeño contra un SEGUNDA empatador, como dice la regla (la sorpresa está contra Segunda); (2) los 7 visitantes de Primera ganaron todos menos el Elche con la unidad B; (3) el Elige 8 de favoritos pagó 7,15 € por 6 jugados: no compensa. La web no tuvo mercado ni resultados al día en esta jornada (pendiente de revisar).
+
+## J27 (5-7/12/2026) — cierre, martes 8/12
+
+Combinación ganadora: 2 1 1 1 1 X 2 2 1 1 X 1 X X, pleno M-1 (Sevilla 6-1 Málaga). Fuente: escrutinio de Losilla, jornada_27.
+
+- Sellado: Super 13 de 4T+5D, 238 columnas, 178,50 €. Señales 10/14; mejor columna 9; premio 0 €.
+- Fallos: Athletic-Madrid 1-1 (fijo 2), Getafe-Valencia 0-3 (1X), Atlético-Betis 5-6 (fijo 1), Ceuta-Albacete 0-0 (fijo 2).
+- Vista y no pagada: el 2 del Valencia estaba nombrado. Se quedó fuera porque Claude dijo de memoria que Racing-Deportivo era de Segunda y que R11 pedía triple en el Rayo-Levante; era falso. El boleto de 96 € acordado antes (Rayo fijo, Getafe triple) habría tenido 11 señales.
+- La web (foto pre-cierre) también 10 señales y falla los mismos cuatro partidos: los tres fijos caídos no los vio nadie.
+- Reducida: con 10 señales la mejor columna se quedó en 9. La reducida al 13 solo protege cuando fallan una o dos señales; con cuatro fallos no deja ni el 10.
+- Los cuatro triples entraron, pero el del Rayo-Levante (ganó el favorito) fue dinero que hacía falta en el Getafe.
+- Tres pilares: (1) error tonto: sí, el de Claude, un acierto regalado; (2) dobles/triples: 9 de 9 coberturas dentro, pero una mal colocada; (3) bote: no aplicaba.
+
