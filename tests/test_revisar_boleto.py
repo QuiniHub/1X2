@@ -105,6 +105,19 @@ class ReglasTests(unittest.TestCase):
         self.assertIn("R12_segunda_sabado", _ids(_rev("1 1 1 1 1 1 1 1 1 1 1 1 1 1", pred, **kw)))
         self.assertNotIn("R12_segunda_sabado", _ids(_rev("1 1 1X 1 1 1 1 1 1 1 1 1 1 1", pred, **kw)))
 
+    def test_x_fija(self):
+        pred = _pred({})
+        self.assertIn("R13_x_fija", _ids(_rev("1 1 X 1 1 1 1 1 1 1 1 1 1 1", pred)))
+        self.assertNotIn("R13_x_fija", _ids(_rev("1 1 1X 1 1 1 1 1 1 1 1 1 1 1", pred)))
+
+    def test_reducida_con_bote(self):
+        pred = _pred({})
+        boleto = "1X2 1X2 1X2 1X 1X 1X 1 1 1 1 1 1 1 1"
+        self.assertIn("R14_reducida_con_bote", _ids(_rev(boleto, pred, apuestas=24, bote=1500000)))
+        self.assertNotIn("R14_reducida_con_bote", _ids(_rev(boleto, pred, bote=1500000)))
+        self.assertNotIn("R14_reducida_con_bote", _ids(_rev(boleto, pred, apuestas=24, bote=300000)))
+        self.assertNotIn("R14_reducida_con_bote", _ids(_rev(boleto, pred, apuestas=24)))
+
     def test_signos_mal_formados(self):
         with self.assertRaises(ValueError):
             rb.normalizar_signos("1 1 1")

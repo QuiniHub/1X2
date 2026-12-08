@@ -303,6 +303,20 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
             avisos.append(aviso(r, r["severidad"], f"Se esperan {esperadas:.1f} X y el boleto cubre {cubiertas}.",
                                 "recolocar algun doble para cubrir la X"))
 
+    # R13 X fija (08/12/2026)
+    r = reglas.get("R13_x_fija")
+    if r:
+        for k in range(1, 15):
+            if signos[k - 1] == "X":
+                avisos.append(aviso(r, r["severidad"], f"{nombre(k)}: X fija.",
+                                    "acompañarla con otro signo o asumir en voz alta que es la apuesta de la jornada", k))
+
+    # R14 reducida con bote (08/12/2026)
+    r = reglas.get("R14_reducida_con_bote")
+    if r and bote is not None and bote >= r["parametros"].get("bote_minimo", 1000000) and apuestas < columnas:
+        avisos.append(aviso(r, r["severidad"], f"Hay bote ({bote:,.0f} EUR) y el boleto es una reducida ({apuestas} de {columnas} columnas).",
+                            "comparar con una directa del mismo dinero: tiene mas del doble de opciones al 14"))
+
     orden = {"alta": 0, "media": 1, "baja": 2}
     avisos.sort(key=lambda a: (orden.get(a["severidad"], 9), a.get("partido") or 0))
     return {
