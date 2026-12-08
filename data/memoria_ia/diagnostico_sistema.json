@@ -1,25 +1,12 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-07T20:12:09.539383+00:00",
+  "generado_en": "2026-12-08T03:46:07.699387+00:00",
   "estado": "operativo_con_avisos",
-  "score_salud": 82,
+  "score_salud": 79,
   "lectura": "Sistema util para prediccion probabilistica y aprendizaje, pero no perfecto: debe controlar azar, fuentes incompletas y memoria propia persistente.",
   "jornadas": {
     "total_jornadas": 76,
     "jornada_actual": {
-      "jornada": 27,
-      "fecha": "Domingo, 6 de diciembre de 2026",
-      "fecha_orden": "2026-12-07",
-      "estado": "cerrada",
-      "partidos": 14,
-      "cerrados": 14,
-      "pendientes": 0,
-      "pendientes_totales_con_pleno15": 1,
-      "pleno15_cerrado": false,
-      "ultima_actualizacion_partido": "2026-12-07T20:09:40Z",
-      "path": "data/jornadas/jornada_27.json"
-    },
-    "proxima_jornada": {
       "jornada": 28,
       "fecha": "Jueves, 10 de diciembre de 2026",
       "fecha_orden": "2026-12-10",
@@ -31,6 +18,19 @@
       "pleno15_cerrado": false,
       "ultima_actualizacion_partido": "",
       "path": "data/jornadas/jornada_28.json"
+    },
+    "proxima_jornada": {
+      "jornada": 29,
+      "fecha": "Domingo, 13 de diciembre de 2026",
+      "fecha_orden": "2026-12-13",
+      "estado": "abierta",
+      "partidos": 14,
+      "cerrados": 0,
+      "pendientes": 14,
+      "pendientes_totales_con_pleno15": 15,
+      "pleno15_cerrado": false,
+      "ultima_actualizacion_partido": "",
+      "path": "data/jornadas/jornada_29.json"
     },
     "ultimas": [
       {
@@ -54,8 +54,8 @@
         "partidos": 14,
         "cerrados": 14,
         "pendientes": 0,
-        "pendientes_totales_con_pleno15": 1,
-        "pleno15_cerrado": false,
+        "pendientes_totales_con_pleno15": 0,
+        "pleno15_cerrado": true,
         "ultima_actualizacion_partido": "2026-12-07T20:09:40Z",
         "path": "data/jornadas/jornada_27.json"
       },
@@ -115,25 +115,22 @@
     "nota": "Las validaciones guardadas solo en localStorage del navegador no son visibles para GitHub Actions hasta pasarlas a Quinielas o Historial persistente."
   },
   "prediccion": {
-    "jornada": 27,
-    "generado_en": "2026-12-07T20:11:24.648790+00:00",
+    "jornada": 28,
+    "generado_en": "2026-12-08T03:45:38.443541+00:00",
     "partidos": 14,
     "resumen": {
-      "fijos": 8,
-      "dobles": 4,
-      "triples": 2,
-      "elige8_seleccionados": 8,
+      "fijos": 10,
+      "dobles": 3,
+      "triples": 1,
+      "elige8_seleccionados": 0,
       "favoritos_atacables": 4,
       "indice_sorpresa_max": 100.0,
       "calidad_datos": {
-        "alta": 14,
+        "alta": 0,
         "media": 0,
-        "media_baja": 0,
-        "baja": 0
-      },
-      "elige8_seguro_recomendado": true,
-      "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-      "elige8_aviso": "Modo economico: 3.4% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P3 Villarreal CF - Real Sociedad de Futbol al 54.6%). Modo maxima seguridad: 17.8% pagando +71.00€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+4.69€ por +71.00€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+        "media_baja": 12,
+        "baja": 2
+      }
     },
     "retenida_por_compuerta": false,
     "motivo_bloqueo": null
@@ -260,17 +257,23 @@
   "backtesting_pre_cierre": {
     "estado": "operativo",
     "jornadas_snapshot": 37,
-    "partidos_cerrados": 516,
-    "aciertos": 345,
-    "precision": 66.86,
-    "generado_en": "2026-12-07T14:05:37.268771+00:00",
+    "partidos_cerrados": 518,
+    "aciertos": 347,
+    "precision": 66.99,
+    "generado_en": "2026-12-07T20:12:11.416844+00:00",
     "nota": "Solo cuenta predicciones congeladas antes de existir resultados oficiales."
   },
   "alertas": [
     {
       "nivel": "media",
+      "titulo": "Jornada actual incompleta",
+      "detalle": "La jornada 28 tiene 0 partidos cerrados, 14 partidos normales pendientes y el Pleno al 15 pendiente.",
+      "accion": "Mantener lectura provisional y no cerrar aprendizaje fuerte hasta completar todos los resultados."
+    },
+    {
+      "nivel": "media",
       "titulo": "Jornada con azar alto",
-      "detalle": "Hay 9 partidos con riesgo de sorpresa, empate o margen corto.",
+      "detalle": "Hay 8 partidos con riesgo de sorpresa, empate o margen corto.",
       "accion": "Marcar trampas y no usar esos partidos como Elige 8 salvo que cambie el contexto."
     },
     {
@@ -289,7 +292,7 @@
   ],
   "control_calidad": {
     "version": "1.0",
-    "generado_en": "2026-12-07T20:12:09.539383+00:00",
+    "generado_en": "2026-12-08T03:46:07.699387+00:00",
     "estado": "operativo",
     "score": 100,
     "alertas": [],
@@ -381,10 +384,10 @@
           "pts": 19,
           "racha_actual": {
             "victorias": 0,
-            "empates": 1,
-            "derrotas": 0,
-            "sin_ganar": 1,
-            "sin_perder": 3
+            "empates": 0,
+            "derrotas": 1,
+            "sin_ganar": 2,
+            "sin_perder": 0
           },
           "tendencias": {
             "puntos_por_partido": 1.118,
@@ -399,28 +402,25 @@
       }
     },
     "contexto_competitivo": {
-      "generado_en": "2026-12-07T20:10:59.573128+00:00"
+      "generado_en": "2026-12-08T03:45:09.408051+00:00"
     },
     "prediccion": {
-      "jornada": 27,
-      "generado_en": "2026-12-07T20:11:24.648790+00:00",
+      "jornada": 28,
+      "generado_en": "2026-12-08T03:45:38.443541+00:00",
       "partidos": 14,
       "resumen": {
-        "fijos": 8,
-        "dobles": 4,
-        "triples": 2,
-        "elige8_seleccionados": 8,
+        "fijos": 10,
+        "dobles": 3,
+        "triples": 1,
+        "elige8_seleccionados": 0,
         "favoritos_atacables": 4,
         "indice_sorpresa_max": 100.0,
         "calidad_datos": {
-          "alta": 14,
+          "alta": 0,
           "media": 0,
-          "media_baja": 0,
-          "baja": 0
-        },
-        "elige8_seguro_recomendado": true,
-        "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-        "elige8_aviso": "Modo economico: 3.4% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P3 Villarreal CF - Real Sociedad de Futbol al 54.6%). Modo maxima seguridad: 17.8% pagando +71.00€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+4.69€ por +71.00€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+          "media_baja": 12,
+          "baja": 2
+        }
       },
       "retenida_por_compuerta": false,
       "motivo_bloqueo": null
@@ -515,10 +515,10 @@
         "pts": 19,
         "racha_actual": {
           "victorias": 0,
-          "empates": 1,
-          "derrotas": 0,
-          "sin_ganar": 1,
-          "sin_perder": 3
+          "empates": 0,
+          "derrotas": 1,
+          "sin_ganar": 2,
+          "sin_perder": 0
         },
         "tendencias": {
           "puntos_por_partido": 1.118,
@@ -533,6 +533,6 @@
     }
   },
   "contexto_competitivo_control": {
-    "generado_en": "2026-12-07T20:10:59.573128+00:00"
+    "generado_en": "2026-12-08T03:45:09.408051+00:00"
   }
 }
