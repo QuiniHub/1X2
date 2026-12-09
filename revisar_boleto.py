@@ -296,7 +296,7 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
                 q = probs_mercado(partidos[primero])[0]
                 donantes = [f"P{k} ({signos[k-1]})" for k in sorted(partidos)
                             if domingo(k) and competiciones.get(k) == "primera_division" and len(signos[k - 1]) > 1]
-                # Decision de Marc (10/12/2026): ya no obliga al triple. Se revisa el partido y,
+                # Decision de Marc (09/12/2026): ya no obliga al triple. Se revisa el partido y,
                 # si se piensa en cubrirlo, se mira que signo saldria del otro y que vale mas.
                 falta = max((s for s in SIGNOS if s not in sig), key=lambda s: q[s])
                 n_col = 1

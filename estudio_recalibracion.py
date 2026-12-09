@@ -34,7 +34,7 @@ def norm(d):
 def mercado_de_otra_jornada(n, partidos, historico):
     """True si el 'mercado_losilla' de la foto NO es el de su jornada. Las fotos J9, J15 y
     J21 se tomaron cuando Losilla aun mostraba la jornada anterior y el mercado se cruzo
-    por numero de casilla (hallado el 10/12/2026): coinciden al 0,0 con la jornada previa."""
+    por numero de casilla (hallado el 09/12/2026): coinciden al 0,0 con la jornada previa."""
     propio = {int(p["numero"]): p.get("probabilidades_signo") or {}
               for p in ((historico.get(f"jornada_{n:02d}") or {}).get("partidos") or []) if int(p.get("numero") or 99) <= 14}
     difs = [max(abs(float(p["mercado_losilla"][s]) - float(propio[p["num"]][s])) for s in S)

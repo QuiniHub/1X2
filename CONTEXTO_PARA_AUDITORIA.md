@@ -115,7 +115,7 @@ Aquí va el porqué, que el fichero no cuenta.
   cinco partidos de la J28 abierta; corregido, mismo veredicto. Desde el peso del 85 %
   la media de X publicada coincide con la del consenso, pero son solo dos jornadas
   cerradas (J25 y J27): no demuestra que esté calibrada.
-- **Hallazgo del 10/12: las fotos pre-cierre de J9, J15 y J21 llevan el mercado de la
+- **Hallazgo del 09/12: las fotos pre-cierre de J9, J15 y J21 llevan el mercado de la
   jornada ANTERIOR** (se tomaron cuando Losilla aún no había cambiado de jornada y se
   cruzó por número de casilla; coinciden al 0,0 con la jornada previa). Contaminaban
   todo estudio hecho con fotos, incluidos los de las dos revisiones externas. Sin ellas

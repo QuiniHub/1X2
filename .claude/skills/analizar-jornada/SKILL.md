@@ -46,7 +46,7 @@ pasos de este skill y, además, para CADA equipo de los 14 partidos y del pleno:
    repo + prensa de las últimas 48 horas, convocatorias si ya han salido).
 7. **Motivación:** qué se juega (título, Europa, descenso, derbi, ascenso).
 8. **El sábado:** aplicar R11 y R12 (revisar el primer partido de Primera del sábado: desde el
-   10/12/2026 NO obliga a triple; si se piensa en cubrirlo se mira qué signo saldría del
+   09/12/2026 NO obliga a triple; si se piensa en cubrirlo se mira qué signo saldría del
    otro partido y qué cobertura vale más;
    no fijar Segunda del sábado con favorito por debajo del 55%) y decir en voz alta qué
    fijos del sábado quedan expuestos.
