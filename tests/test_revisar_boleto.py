@@ -133,6 +133,20 @@ class ReglasTests(unittest.TestCase):
         self.assertEqual(r09[0]["severidad"], "baja")
         self.assertIn("0 de 14", r09[0]["mensaje"])
 
+    def test_intercambio_al_mismo_precio(self):
+        probs = {k: {"1": 70, "X": 20, "2": 10} for k in range(1, 15)}
+        probs[7] = {"1": 50, "X": 35, "2": 15}
+        partidos = {k: {"num": k, "mercado_losilla": v} for k, v in probs.items()}
+        signos = rb.normalizar_signos("1X 1 1 1 1 1 1 1 1 1 1 1 1 1")
+        c = rb.cambio_mismo_precio(signos, partidos, 7, "X")
+        self.assertEqual((c["donante"], c["signo_que_sale"]), (1, "X"))
+        self.assertGreater(c["p13_mas_despues"], c["p13_mas_antes"])  # X al 35 % vale mas que X al 20 %
+        vuelta = rb.cambio_mismo_precio(c["signos"], partidos, 1, "X")
+        self.assertLess(vuelta["p13_mas_despues"], vuelta["p13_mas_antes"])
+        self.assertIsNone(rb.cambio_mismo_precio(rb.normalizar_signos("1 1 1 1 1 1 1 1 1 1 1 1 1 1"), partidos, 7, "X"))
+        q = rb.prob_13_o_mas(rb.normalizar_signos("1X2 " * 14), partidos)
+        self.assertAlmostEqual(q["p14"], 1.0)
+
     def test_coste_real_del_elige8(self):
         # J26 real: 24 apuestas (18 EUR) + Elige 8 con dobles/triple dentro = 6 EUR -> 24 EUR
         pred = _pred({})

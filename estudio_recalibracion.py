@@ -31,8 +31,20 @@ def norm(d):
     return {s: max(float(d[s]), 1e-6) / t for s in S}
 
 
+def mercado_de_otra_jornada(n, partidos, historico):
+    """True si el 'mercado_losilla' de la foto NO es el de su jornada. Las fotos J9, J15 y
+    J21 se tomaron cuando Losilla aun mostraba la jornada anterior y el mercado se cruzo
+    por numero de casilla (hallado el 10/12/2026): coinciden al 0,0 con la jornada previa."""
+    propio = {int(p["numero"]): p.get("probabilidades_signo") or {}
+              for p in ((historico.get(f"jornada_{n:02d}") or {}).get("partidos") or []) if int(p.get("numero") or 99) <= 14}
+    difs = [max(abs(float(p["mercado_losilla"][s]) - float(propio[p["num"]][s])) for s in S)
+            for p in partidos if p["num"] in propio and propio[p["num"]] and p.get("mercado_losilla")]
+    return bool(difs) and sum(difs) / len(difs) > 10
+
+
 def cargar():
     filas = []
+    historico = json.loads((ROOT / "data/memoria_ia/fuente_losilla.json").read_text(encoding="utf-8")).get("historico_probabilidades") or {}
     for f in (ROOT / "data/backtesting/pre_cierre").glob("jornada_*.json"):
         snap = json.loads(f.read_text(encoding="utf-8"))
         creado = str(snap.get("creado_en") or "")
@@ -44,6 +56,8 @@ def cargar():
         # una jornada abierta no esta completa). Auditoria externa 09/12/2026.
         fechas = [str(p.get("fecha") or "") for p in jor["partidos"] if p.get("fecha")]
         if jor.get("estado") != "cerrada" or not fechas or min(fechas) < INICIO_TEMPORADA:
+            continue
+        if mercado_de_otra_jornada(n, snap["prediccion"]["partidos"], historico):
             continue
         of = {p["num"]: p.get("signo_oficial") for p in jor["partidos"]}
         for p in snap["prediccion"]["partidos"]:

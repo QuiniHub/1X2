@@ -75,6 +75,67 @@ def probs_mercado(partido):
     return {s: 1 / 3 for s in SIGNOS}, "uniforme"
 
 
+def prob_13_o_mas(signos, partidos):
+    """P(13 o mas) y P(14) de un boleto DIRECTO con las probabilidades del mercado
+    (partidos independientes). None si alguna casilla no tiene probabilidad."""
+    c = []
+    for k in range(1, 15):
+        p, origen = probs_mercado(partidos.get(k) or {})
+        if origen == "uniforme":
+            return None
+        c.append(sum(p[s] for s in signos[k - 1]))
+    p14 = 1.0
+    for v in c:
+        p14 *= v
+    p13 = 0.0
+    for i, v in enumerate(c):
+        resto = 1.0
+        for j, w in enumerate(c):
+            if j != i:
+                resto *= w
+        p13 += (1 - v) * resto
+    return {"p13_mas": p13 + p14, "p14": p14}
+
+
+def cambio_mismo_precio(signos, partidos, k, signo):
+    """Que cuesta cubrir `signo` en el partido k SIN gastar mas: se quita el signo menos
+    probable de otra casilla del mismo tamano de cobertura (doble por doble, triple por
+    triple). Devuelve el mejor intercambio por P(13+), o None si no hay ninguno posible.
+    Idea de la revision externa del 09/12/2026: ver una sorpresa solo mejora el boleto
+    si cubrirla compensa lo que se deja fuera."""
+    signos = list(signos)
+    antes = prob_13_o_mas(signos, partidos)
+    if antes is None or signo in signos[k - 1] or len(signos[k - 1]) >= 3:
+        return None
+    tam_donante = len(signos[k - 1]) + 1
+    mejor = None
+    for d in range(1, 15):
+        if d == k or len(signos[d - 1]) != tam_donante:
+            continue
+        p = probs_mercado(partidos[d])[0]
+        fuera = min(signos[d - 1], key=lambda s: p[s])
+        nuevo = list(signos)
+        nuevo[k - 1] = "".join(s for s in SIGNOS if s in signos[k - 1] + signo)
+        nuevo[d - 1] = signos[d - 1].replace(fuera, "")
+        despues = prob_13_o_mas(nuevo, partidos)
+        if mejor is None or despues["p13_mas"] > mejor["p13_mas_despues"]:
+            mejor = {"partido": k, "signo": signo, "donante": d, "signo_que_sale": fuera,
+                     "p_signo_que_entra": round(probs_mercado(partidos[k])[0][signo] * 100, 1),
+                     "p_signo_que_sale": round(p[fuera] * 100, 1),
+                     "p13_mas_antes": antes["p13_mas"], "p13_mas_despues": despues["p13_mas"],
+                     "signos": nuevo}
+    return mejor
+
+
+def _texto_cambio(c):
+    if not c:
+        return "no hay otra cobertura del mismo tamano que mover"
+    pct = lambda v: f"{v * 100:.2f}".replace(".", ",") + " %"
+    veredicto = "mejora" if c["p13_mas_despues"] > c["p13_mas_antes"] else "EMPEORA"
+    return (f"cubrir {c['signo']} en P{c['partido']} ({c['p_signo_que_entra']} %) quitando el {c['signo_que_sale']} de P{c['donante']} "
+            f"({c['p_signo_que_sale']} %) {veredicto} el 13 o mas: {pct(c['p13_mas_antes'])} -> {pct(c['p13_mas_despues'])}")
+
+
 def _fecha(valor):
     try:
         return date.fromisoformat(str(valor)[:10])
@@ -328,7 +389,8 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
             avisos.append(aviso(r, r["severidad"],
                                 f"De {esperadas:.1f} empates esperados, {fuera:.1f} quedan fuera del boleto (lo habitual en nuestros boletos: 1,9).",
                                 "la X con mas opciones sin cubrir esta en " + ", ".join(f"P{k}" for k in sin_x[:3])
-                                + "; cubrirla quitando otra cobertura no siempre compensa: mirar que se pierde a cambio"))
+                                + ". Al mismo precio: " + (_texto_cambio(cambio_mismo_precio(signos, partidos, sin_x[0], "X"))
+                                                           if apuestas == columnas else "boleto reducido, no se calcula el intercambio")))
 
     # R13 X fija (08/12/2026)
     r = reglas.get("R13_x_fija")
@@ -350,6 +412,7 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
         "estado": "ok", "signos": signos, "apuestas": apuestas, "coste_eur": round(coste, 2),
         "elige8_apuestas": apuestas_e8, "elige8_coste_exacto": bool(elige8_partidos) or not elige8,
         "avisos": avisos,
+        "prob_13_o_mas": (lambda q: round(q["p13_mas"] * 100, 2) if q else None)(prob_13_o_mas(signos, partidos) if apuestas == columnas and len(partidos) == 14 else None),
         "resumen": {s: sum(1 for a in avisos if a["severidad"] == s) for s in ("alta", "media", "baja")},
         "reglas_aplicadas": sorted(reglas.keys()),
         "recordatorios": [reglas[k]["titulo"] + ": " + reglas[k]["dato"] for k in ("R10_reducidas_losilla_a_medida",) if k in reglas],
@@ -371,6 +434,7 @@ def main(argv=None):
     ap.add_argument("--elige8", action="store_true")
     ap.add_argument("--elige8-partidos", help="los 8 partidos del Elige 8, formato 1,2,3,4,5,9,13,14 (coste exacto)")
     ap.add_argument("--sorpresa", action="append", default=[], help="sorpresa nombrada a mano, formato 8:2")
+    ap.add_argument("--cubrir", action="append", default=[], help="que cuesta cubrir un signo al mismo precio, formato 7:X")
     args = ap.parse_args(argv)
     prediccion = cargar_json(PREDICCION, {}) or {}
     if not prediccion.get("partidos"):
@@ -401,6 +465,12 @@ def main(argv=None):
         print("  Sin avisos: el boleto cumple las reglas aprendidas.")
     for a in res["avisos"]:
         print(f"  [{a['severidad'].upper()}] {a['regla']}: {a['mensaje']}" + (f" -> {a['sugerencia']}" if a["sugerencia"] else ""))
+    if res.get("prob_13_o_mas") is not None:
+        print(f"  13 o mas segun el mercado: {res['prob_13_o_mas']:.2f} %")
+    partidos_cli = {p["num"]: p for p in prediccion.get("partidos", []) if isinstance(p.get("num"), int) and p["num"] <= 14}
+    for c in args.cubrir:
+        num, sig = c.split(":")
+        print("  Intercambio: " + _texto_cambio(cambio_mismo_precio(res["signos"], partidos_cli, int(num), sig.strip().upper())))
     for r in res["recordatorios"]:
         print(f"  Recordatorio: {r}")
     if publicar:
