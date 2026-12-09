@@ -118,6 +118,21 @@ class ReglasTests(unittest.TestCase):
         self.assertNotIn("R14_reducida_con_bote", _ids(_rev(boleto, pred, apuestas=24, bote=300000)))
         self.assertNotIn("R14_reducida_con_bote", _ids(_rev(boleto, pred, apuestas=24)))
 
+    def test_coste_real_del_elige8(self):
+        # J26 real: 24 apuestas (18 EUR) + Elige 8 con dobles/triple dentro = 6 EUR -> 24 EUR
+        pred = _pred({})
+        boleto = "2 1 12 2 2 1X2 1 2 2 2 2 12 2 12"
+        res = _rev(boleto, pred, presupuesto=20, elige8_partidos=[1, 3, 4, 5, 6, 9, 10, 14])
+        self.assertEqual(res["elige8_apuestas"], 12)
+        self.assertEqual(res["coste_eur"], 24.0)
+        self.assertIn("R07_presupuesto_y_bote", _ids(res))
+        self.assertEqual(_rev(boleto, pred, elige8=True)["coste_eur"], 18.5)
+        self.assertFalse(_rev(boleto, pred, elige8=True)["elige8_coste_exacto"])
+        with self.assertRaises(ValueError):
+            _rev(boleto, pred, elige8_partidos=[1, 2, 3])
+        with self.assertRaises(ValueError):
+            _rev(boleto, pred, apuestas=-3)
+
     def test_signos_mal_formados(self):
         with self.assertRaises(ValueError):
             rb.normalizar_signos("1 1 1")

@@ -150,7 +150,7 @@ def aviso(regla, severidad, mensaje, sugerencia="", partido=None):
 
 def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bote=None,
             elige8=False, sorpresas_extra=None, fechas=None, europea=None, calendario=None,
-            horas=None, competiciones=None):
+            horas=None, competiciones=None, elige8_partidos=None):
     reglas = reglas if reglas is not None else cargar_reglas()
     signos = normalizar_signos(signos)
     partidos = {p["num"]: p for p in prediccion.get("partidos", []) if isinstance(p.get("num"), int) and p["num"] <= 14}
@@ -278,8 +278,22 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
     columnas = 1
     for s in signos:
         columnas *= len(s)
+    if apuestas is not None and apuestas < 0:
+        raise ValueError(f"numero de apuestas no valido: {apuestas}")
     apuestas = apuestas or columnas
-    coste = apuestas * PRECIO_APUESTA + (0.5 if elige8 else 0)
+    # Elige 8: cada doble o triple DENTRO de los ocho elegidos multiplica su coste (auditoria 09/12/2026)
+    apuestas_e8 = 0
+    if elige8_partidos:
+        elige8 = True
+        nums = sorted(set(int(k) for k in elige8_partidos))
+        if len(nums) != 8 or not all(1 <= k <= 14 for k in nums):
+            raise ValueError(f"el Elige 8 necesita 8 partidos distintos entre 1 y 14: {nums}")
+        apuestas_e8 = 1
+        for k in nums:
+            apuestas_e8 *= len(signos[k - 1])
+    elif elige8:
+        apuestas_e8 = 1
+    coste = apuestas * PRECIO_APUESTA + 0.5 * apuestas_e8
     if r:
         pr = r["parametros"]
         if presupuesto is not None and coste > presupuesto + 1e-9:
@@ -315,12 +329,13 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
     r = reglas.get("R14_reducida_con_bote")
     if r and bote is not None and bote >= r["parametros"].get("bote_minimo", 1000000) and apuestas < columnas:
         avisos.append(aviso(r, r["severidad"], f"Hay bote ({bote:,.0f} EUR) y el boleto es una reducida ({apuestas} de {columnas} columnas).",
-                            "comparar con una directa del mismo dinero: tiene mas del doble de opciones al 14"))
+                            "comparar con una directa del mismo dinero: en el unico par medido la directa tenia mas opciones al 14"))
 
     orden = {"alta": 0, "media": 1, "baja": 2}
     avisos.sort(key=lambda a: (orden.get(a["severidad"], 9), a.get("partido") or 0))
     return {
         "estado": "ok", "signos": signos, "apuestas": apuestas, "coste_eur": round(coste, 2),
+        "elige8_apuestas": apuestas_e8, "elige8_coste_exacto": bool(elige8_partidos) or not elige8,
         "avisos": avisos,
         "resumen": {s: sum(1 for a in avisos if a["severidad"] == s) for s in ("alta", "media", "baja")},
         "reglas_aplicadas": sorted(reglas.keys()),
@@ -341,6 +356,7 @@ def main(argv=None):
     ap.add_argument("--presupuesto", type=float)
     ap.add_argument("--bote", type=float, help="un unico acertante puede ganar (EUR)")
     ap.add_argument("--elige8", action="store_true")
+    ap.add_argument("--elige8-partidos", help="los 8 partidos del Elige 8, formato 1,2,3,4,5,9,13,14 (coste exacto)")
     ap.add_argument("--sorpresa", action="append", default=[], help="sorpresa nombrada a mano, formato 8:2")
     args = ap.parse_args(argv)
     prediccion = cargar_json(PREDICCION, {}) or {}
@@ -361,7 +377,9 @@ def main(argv=None):
     apuestas = args.apuestas or ((prediccion.get("coste") or {}).get("apuestas") if publicar else None)
     res = revisar(signos, prediccion, apuestas=apuestas, presupuesto=args.presupuesto, bote=args.bote,
                   elige8=args.elige8 or (publicar and bool((prediccion.get("configuracion") or {}).get("elige8"))),
-                  sorpresas_extra=extra)
+                  sorpresas_extra=extra,
+                  elige8_partidos=([int(x) for x in args.elige8_partidos.replace(",", " ").split()]
+                                   if args.elige8_partidos else None))
     res["jornada"] = prediccion.get("jornada")
     res["origen"] = "boleto del motor" if publicar else "boleto revisado a mano"
     res["generado_en"] = datetime.now(timezone.utc).isoformat()
