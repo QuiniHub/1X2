@@ -31,6 +31,7 @@ PRESUPUESTOS_ALTERNATIVOS = (9, 16, 24, 32, 48)
 # C2). La variante PRERREGISTRADA era premio_esperado sin contra_masa y NO
 # supero el backtest: el bloque lo dice con claridad (auditoria 26/11/2026).
 OBJETIVO_PUBLICADO = "P13plus"
+COLUMNAS_META_14 = 24               # 18 EUR al directo: la meta de Marc (09/12/2026)
 VARIANTE_PRERREGISTRADA = "premio_esperado"
 
 AVISO = ("Estructura sugerida por el optimizador (modo sombra: se mide contra lo jugado). "
@@ -149,6 +150,14 @@ def construir_bloque():
     for presupuesto in PRESUPUESTOS_ALTERNATIVOS:
         res = ob.optimizar(datos["probs"], masa, presupuesto, objetivo=OBJETIVO_PUBLICADO, **kw)
         bloque["alternativas_por_presupuesto"][str(presupuesto)] = _res_compacto(res)
+    # Meta de Marc (09/12/2026): los 14 con un boleto directo de 18 EUR (24 columnas).
+    # Se optimiza P(14), no P(13+): las coberturas pueden caer en partidos distintos.
+    try:
+        meta = ob.optimizar(datos["probs"], masa, COLUMNAS_META_14, objetivo="P14", **kw)
+        bloque["meta_14"] = {**_res_compacto(meta), "objetivo": "P14",
+                             "nota": "Boleto directo de 18 EUR que maximiza la probabilidad de 14 con estas probabilidades."}
+    except Exception as exc:  # pragma: no cover
+        bloque["meta_14"] = {"error": str(exc)[:120]}
     if masa:
         try:
             cola = ob.optimizar(datos["probs"], masa, PRESUPUESTO_PRINCIPAL, objetivo="premio_esperado",

@@ -118,11 +118,12 @@ def cambio_mismo_precio(signos, partidos, k, signo):
         nuevo[k - 1] = "".join(s for s in SIGNOS if s in signos[k - 1] + signo)
         nuevo[d - 1] = signos[d - 1].replace(fuera, "")
         despues = prob_13_o_mas(nuevo, partidos)
-        if mejor is None or despues["p13_mas"] > mejor["p13_mas_despues"]:
+        if mejor is None or despues["p14"] > mejor["p14_despues"]:  # la meta es el 14 (Marc, 09/12/2026)
             mejor = {"partido": k, "signo": signo, "donante": d, "signo_que_sale": fuera,
                      "p_signo_que_entra": round(probs_mercado(partidos[k])[0][signo] * 100, 1),
                      "p_signo_que_sale": round(p[fuera] * 100, 1),
                      "p13_mas_antes": antes["p13_mas"], "p13_mas_despues": despues["p13_mas"],
+                     "p14_antes": antes["p14"], "p14_despues": despues["p14"],
                      "signos": nuevo}
     return mejor
 
@@ -131,9 +132,10 @@ def _texto_cambio(c):
     if not c:
         return "no hay otra cobertura del mismo tamano que mover"
     pct = lambda v: f"{v * 100:.2f}".replace(".", ",") + " %"
-    veredicto = "mejora" if c["p13_mas_despues"] > c["p13_mas_antes"] else "EMPEORA"
+    veredicto = "mejora" if c["p14_despues"] > c["p14_antes"] else "EMPEORA"
     return (f"cubrir {c['signo']} en P{c['partido']} ({c['p_signo_que_entra']} %) quitando el {c['signo_que_sale']} de P{c['donante']} "
-            f"({c['p_signo_que_sale']} %) {veredicto} el 13 o mas: {pct(c['p13_mas_antes'])} -> {pct(c['p13_mas_despues'])}")
+            f"({c['p_signo_que_sale']} %) {veredicto} el 14: {pct(c['p14_antes'])} -> {pct(c['p14_despues'])} "
+            f"(13 o mas: {pct(c['p13_mas_antes'])} -> {pct(c['p13_mas_despues'])})")
 
 
 def _fecha(valor):
@@ -421,6 +423,7 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
         "elige8_apuestas": apuestas_e8, "elige8_coste_exacto": bool(elige8_partidos) or not elige8,
         "avisos": avisos,
         "prob_13_o_mas": (lambda q: round(q["p13_mas"] * 100, 2) if q else None)(prob_13_o_mas(signos, partidos) if apuestas == columnas and len(partidos) == 14 else None),
+        "prob_14": (lambda q: round(q["p14"] * 100, 3) if q else None)(prob_13_o_mas(signos, partidos) if apuestas == columnas and len(partidos) == 14 else None),
         "resumen": {s: sum(1 for a in avisos if a["severidad"] == s) for s in ("alta", "media", "baja")},
         "reglas_aplicadas": sorted(reglas.keys()),
         "recordatorios": [reglas[k]["titulo"] + ": " + reglas[k]["dato"] for k in ("R10_reducidas_losilla_a_medida",) if k in reglas],
@@ -474,7 +477,7 @@ def main(argv=None):
     for a in res["avisos"]:
         print(f"  [{a['severidad'].upper()}] {a['regla']}: {a['mensaje']}" + (f" -> {a['sugerencia']}" if a["sugerencia"] else ""))
     if res.get("prob_13_o_mas") is not None:
-        print(f"  13 o mas segun el mercado: {res['prob_13_o_mas']:.2f} %")
+        print(f"  14 segun el mercado: {res['prob_14']:.3f} %  |  13 o mas: {res['prob_13_o_mas']:.2f} %")
     partidos_cli = {p["num"]: p for p in prediccion.get("partidos", []) if isinstance(p.get("num"), int) and p["num"] <= 14}
     for c in args.cubrir:
         num, sig = c.split(":")

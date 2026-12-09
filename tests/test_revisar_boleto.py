@@ -142,9 +142,9 @@ class ReglasTests(unittest.TestCase):
         signos = rb.normalizar_signos("1X 1 1 1 1 1 1 1 1 1 1 1 1 1")
         c = rb.cambio_mismo_precio(signos, partidos, 7, "X")
         self.assertEqual((c["donante"], c["signo_que_sale"]), (1, "X"))
-        self.assertGreater(c["p13_mas_despues"], c["p13_mas_antes"])  # X al 35 % vale mas que X al 20 %
+        self.assertGreater(c["p14_despues"], c["p14_antes"])  # X al 35 % vale mas que X al 20 %
         vuelta = rb.cambio_mismo_precio(c["signos"], partidos, 1, "X")
-        self.assertLess(vuelta["p13_mas_despues"], vuelta["p13_mas_antes"])
+        self.assertLess(vuelta["p14_despues"], vuelta["p14_antes"])
         self.assertIsNone(rb.cambio_mismo_precio(rb.normalizar_signos("1 1 1 1 1 1 1 1 1 1 1 1 1 1"), partidos, 7, "X"))
         q = rb.prob_13_o_mas(rb.normalizar_signos("1X2 " * 14), partidos)
         self.assertAlmostEqual(q["p14"], 1.0)
