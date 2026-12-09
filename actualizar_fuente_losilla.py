@@ -1306,6 +1306,15 @@ def main():
 
     salida = fusionar_con_anterior(anterior, nuevo, avisos)
     guardar_json(SALIDA, salida)
+    # Captura fechada y SIN mezclar (cuotas, masa LAE, quinielista y tecnicos por separado).
+    # Solo lecturas recien extraidas: un dato conservado de un ciclo anterior no es una captura nueva.
+    if nuevo.get("probabilidades"):
+        try:
+            import capturas_mercado
+            estado_captura = capturas_mercado.registrar_captura(nuevo["probabilidades"])
+            print(f"Captura de mercado: {estado_captura}")
+        except Exception as exc:  # un fallo del registro no debe parar el pipeline
+            print(f"AVISO captura de mercado: {type(exc).__name__}: {exc}")
     print(f"Fuente Losilla actualizada/conservada en {SALIDA.relative_to(ROOT)}")
     return 0
 

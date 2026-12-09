@@ -311,11 +311,17 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
     # R09 X esperadas frente a cubiertas
     r = reglas.get("R09_x_cubiertas")
     if r:
+        # Empates esperados que el boleto deja FUERA: suma de P(X) de las casillas sin X.
+        # (Antes se restaba el numero de casillas con X al total esperado: unidades distintas;
+        # no aviso en ninguno de los 25 boletos sellados de 26/27. Auditoria externa 09/12/2026.)
         esperadas = sum(probs_mercado(partidos[k])[0]["X"] for k in partidos)
-        cubiertas = sum(1 for k in partidos if "X" in signos[k - 1])
-        if esperadas - cubiertas > r["parametros"].get("brecha_maxima", 2):
-            avisos.append(aviso(r, r["severidad"], f"Se esperan {esperadas:.1f} X y el boleto cubre {cubiertas}.",
-                                "recolocar algun doble para cubrir la X"))
+        fuera = sum(probs_mercado(partidos[k])[0]["X"] for k in partidos if "X" not in signos[k - 1])
+        if fuera > r["parametros"].get("x_sin_cubrir_maxima", 2.25):
+            sin_x = sorted((k for k in partidos if "X" not in signos[k - 1]),
+                           key=lambda k: probs_mercado(partidos[k])[0]["X"], reverse=True)
+            avisos.append(aviso(r, r["severidad"],
+                                f"De {esperadas:.1f} empates esperados, {fuera:.1f} quedan fuera del boleto (lo habitual en nuestros boletos: 1,9).",
+                                "la X con mas opciones sin cubrir esta en " + ", ".join(f"P{k}" for k in sin_x[:3])))
 
     # R13 X fija (08/12/2026)
     r = reglas.get("R13_x_fija")

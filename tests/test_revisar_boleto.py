@@ -118,6 +118,13 @@ class ReglasTests(unittest.TestCase):
         self.assertNotIn("R14_reducida_con_bote", _ids(_rev(boleto, pred, apuestas=24, bote=300000)))
         self.assertNotIn("R14_reducida_con_bote", _ids(_rev(boleto, pred, apuestas=24)))
 
+    def test_empates_esperados_fuera_del_boleto(self):
+        # 14 partidos con la X al 30 %: con tres X cubiertas quedan 3,3 empates esperados fuera
+        pred = _pred({k: {"1": 45, "X": 30, "2": 25} for k in range(1, 15)})
+        self.assertIn("R09_x_cubiertas", _ids(_rev("1X 1X 1X 1 1 1 1 1 1 1 1 1 1 1", pred)))
+        # con ocho casillas cubriendo la X quedan 1,8 fuera: no avisa
+        self.assertNotIn("R09_x_cubiertas", _ids(_rev("1X 1X 1X 1X 1X 1X 1X 1X 1 1 1 1 1 1", pred)))
+
     def test_coste_real_del_elige8(self):
         # J26 real: 24 apuestas (18 EUR) + Elige 8 con dobles/triple dentro = 6 EUR -> 24 EUR
         pred = _pred({})
