@@ -1,0 +1,121 @@
+# Contexto para una auditoría externa
+
+Escrito el 09/12/2026. Recoge lo que **no** se deduce leyendo el código: para qué
+existe el proyecto, las reglas de quien decide el boleto, lo que ya se probó y se
+descartó, y los límites que hemos medido. Quien audite debería leer esto antes de
+proponer cambios, para no repetir lo ya hecho ni romper una decisión tomada a propósito.
+
+Cada punto indica de dónde sale. Lo marcado **(sin respaldo)** es criterio de la casa,
+no un resultado medido: es justo lo que más interesa que se cuestione.
+
+## 1. Qué es y qué no es el proyecto
+
+- Predice La Quiniela (14 partidos 1X2 + pleno al 15) y propone un boleto. El dinero
+  lo juega siempre una persona; ningún código sella apuestas.
+- **Objetivo acordado (28/11/2026), tres pilares:** (1) no regalar aciertos por errores
+  tontos, (2) colocar bien dobles y triples, (3) estar preparados para el bote.
+  No se promete adivinar la sorpresa concreta.
+- **Listón de diseño: 13 o más aciertos.** Los premios de 10 y 11 pagan céntimos;
+  la probabilidad de "entrar en premio" no se usa como argumento.
+- Sin servicios de pago: todas las fuentes son gratuitas.
+- Un solo boleto por jornada. No se juegan carteras de varios boletos.
+
+## 2. Lo que la investigación propia ya estableció
+
+Documentos completos en el repo: `INVESTIGACION_METODOS_MUNDIALES.md`,
+`INVESTIGACION_SORPRESAS.md`, `reports/Algoritmos contra nuestros fallos 1X2.md`,
+`reports/estudio_sobrerreaccion_rachas.json`, `reports/estudio_fijos_y_reducida.json`.
+
+- Techo de acierto 1X2 publicado: 50-55 %. Las cuotas de cierre son el mejor
+  predictor conocido; ningún rating puro las bate de forma sostenida.
+- La sorpresa concreta no se predice. Tras una jornada loca no se toca nada
+  (comprobado en casa: sin agrupación de sorpresas, permutación p=0,29).
+- El único valor esperado positivo documentado en quinielas de reparto viene de los
+  botes y de jugar signos que la masa desprecia.
+- La masa de apostantes es peor predictor que las casas; entra como precio de un
+  acierto, nunca como probabilidad.
+- En Champions el empate sale mucho menos que en liga (12-17 % en fase liga).
+- Detectar una mejora de 0,002 de RPS exige miles de partidos; una temporada solo
+  detecta diferencias de 0,005 o más.
+
+## 3. Lo ya probado y su veredicto
+
+| Idea | Veredicto | Dónde |
+|---|---|---|
+| Dixon-Coles | Implantado; mejoró al motor antiguo. Frente a cuotas, sin demostrar | `backtest_dixon_coles.json`, DECISION_LOG 02/10 |
+| Corrección de Shin | Implantada como utilidad; recorta la X | DECISION_LOG |
+| Pi-ratings | Descartado (mejora por debajo del umbral fijado antes) | DECISION_LOG 03/10 |
+| Prior europeo | Sin mejora frente a Losilla | DECISION_LOG |
+| Mezcla Benter | NO_DESPLEGAR | `mezcla_benter.py` |
+| Peso del mercado al 85 % | Implantado. Elegido en la misma muestra en que se midió | DECISION_LOG ~L1982 |
+| Rachas y sobrerreacción | Sin señal (4 contrastes prerregistrados, ninguno pasa) | `estudio_sobrerreaccion_rachas.py` |
+| Racha en casa del favorito local | Asociación medida: 75,5 % real frente a 66,3 % de cuotas (216 partidos) | regla R04 |
+| "El equipo necesitado reacciona" | Falso en 2.526 partidos: la mala racha predice peor rendimiento | `aprender_patrones_competitivos.py` |
+| Fatiga, viajes, congestión | Descartado por bibliografía | informe de fallos |
+| Bono por hora del partido en el motor | Probado y rechazado | DECISION_LOG |
+| Sorpresa Nombrada, Radar, ranker de favoritos, Tercero de Valor, Columna Valiente | En sombra: se miden, no cambian boletos | `data/memoria_ia/marcador_*.json` |
+| EV del premio (estilo peña Q84) | Implantado como lectura; no pasó su prueba de sanidad | DECISION_LOG 13/10 |
+| Elige 8 | Solo calculadora; la recomendación no se despliega | `elige8_ev.py` |
+| Reducida 238 col frente a directa 216 col | Un solo par medido: más 10-12, igual 13, menos 14 | `estudio_fijos_y_reducida.py` |
+
+## 4. Las reglas de quien decide el boleto
+
+Están aplicadas en `data/memoria_ia/reglas_boleto.json` + `revisar_boleto.py`.
+Aquí va el porqué, que el fichero no cuenta.
+
+- **"Se anota y no se aplica" (27/11).** Una lección que solo es texto no obliga.
+  Regla nueva = entrada en el fichero de reglas con su comprobación en código.
+- **Lo que se nombra con señal, se cubre (25/11).** Si antes del cierre se nombra una
+  sorpresa y no cabe por dinero, se dice al sellar. Queda prohibido explicar un fallo
+  a posteriori con "ningún dato lo daba".
+- **La sorpresa se nombra en la franja del 20-30 %**, no en la de postal al 8 %.
+- **Las corazonadas de quien decide cuentan como evidencia** y no se rebaten con un
+  porcentaje **(sin respaldo estadístico; es una decisión de método)**.
+- **Fútbol primero.** La lectura se cuenta en fútbol; los porcentajes son cuaderno interno.
+- **Racha en casa del local y fuera del visitante.** La primera añade sobre las cuotas;
+  la segunda no (R04 y R05).
+- **Sábado (R06, R11, R12).** En 15 boletos de la 26/27, los fijos de Primera fallaron
+  más el sábado (12/39) que el domingo (4/38). Muestra pequeña y varios cortes mirados:
+  es señal, no ley.
+- **Fallar pronto un fijo baja el techo de toda la jornada.** Es aritmética, pero su
+  uso para mover cobertura no está medido **(sin respaldo)**.
+- **Protocolo de bote.** Base semanal 27-40 €; con bote de 2 M o 4 M se cita una
+  referencia de 108 € o 180 €. El dinero extra compra señales, no favoritos. Es
+  referencia para decidir, no regla automática.
+- **Reducidas.** Losilla las hace a medida al 13; no limitarse a las seis oficiales.
+
+## 5. Errores propios ya reconocidos
+
+- Usar un dato de memoria sin comprobarlo. En la J27 se dio por de Segunda un partido
+  que era de Primera, se movió un triple y eso costó un acierto. Desde el 28/11 ningún
+  hecho de un equipo se usa sin mirarlo en el repo o buscarlo en el momento.
+- Ordenar jornadas por número. La numeración se reinicia cada temporada y
+  `data/jornadas/` mezcla la 26/27 (1-28) con la 25/26 (29-76). Siempre por fecha
+  (`cronologia_jornadas.py`).
+- Mezclar la Liga F en estudios por día u hora: se juega a ciegas y distorsiona.
+- Presentar como "mercado" lo que no son cuotas puras: `mercado_losilla` es la media
+  de cuatro columnas de Losilla (técnicos, quinielista, LAE y real). Los porcentajes
+  `porc1/X/2` de `historico_quinielas_lae.json` tampoco son la masa de apostantes.
+
+## 6. Hallazgos de la auditoría del 09/12/2026 y su estado
+
+- Confirmados con datos: el motor da a la X un 29,5 % de media y sale el 21,7 %;
+  cuando da 55-65 % al favorito, este gana cerca del 79 % (67 partidos, casi todos de
+  versiones anteriores al peso del 85 %); J26 sin foto pre-cierre; la J17 de Copa
+  etiquetada como liga extranjera.
+- Arreglado: coste real del Elige 8 en el revisor, apuestas negativas, y el texto de
+  R13 y R14 (exageraban).
+- Pendiente de verificar o de hacer: fuga de la propia jornada en
+  `modelo_metricas_1x2.py`, emparejamiento por número de casilla, R09, capturas con
+  hora de cuotas y masa, etiqueta de competición por calendario.
+
+## 7. Lo que más interesa que se cuestione
+
+1. ¿Alguna regla del apartado 4 hace perder aciertos frente a repartir la cobertura
+   solo con cuotas, a igual presupuesto?
+2. ¿Las capas del motor posteriores a la mezcla con el mercado (calibración heredada,
+   ajuste por posición, revulsivo, lesiones, motivación) suman o restan?
+3. ¿Qué mediciones de este documento se apoyan en muestras demasiado pequeñas o en
+   cortes elegidos después de mirar los datos?
+4. ¿Hay alguna forma de comprar cobertura (columnas concretas, signos poco jugados)
+   que mejore el 13 o más a igual precio?
