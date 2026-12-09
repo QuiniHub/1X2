@@ -1,12 +1,12 @@
 {
   "version": "1.1",
-  "generado_en": "2026-12-08T15:29:55.399973+00:00",
+  "generado_en": "2026-12-09T01:28:31.027749+00:00",
   "descripcion": "Backtesting solo con snapshots guardados antes de que hubiera resultados oficiales.",
   "resumen": {
     "jornadas_snapshot": 38,
-    "partidos_cerrados": 518,
-    "aciertos": 347,
-    "precision": 66.99
+    "partidos_cerrados": 523,
+    "aciertos": 349,
+    "precision": 66.73
   },
   "resumen_por_temporada": {
     "2025_2026": {
@@ -17,9 +17,9 @@
     },
     "2026_2027": {
       "jornadas_snapshot": 27,
-      "partidos_cerrados": 364,
-      "aciertos": 262,
-      "precision": 71.98
+      "partidos_cerrados": 369,
+      "aciertos": 264,
+      "precision": 71.54
     }
   },
   "jornadas": [
@@ -9482,10 +9482,10 @@
       "snapshot": "data/backtesting/pre_cierre/jornada_28.json",
       "creado_en": "2026-12-08T03:46:09.480399+00:00",
       "prediccion_generada_en": "2026-12-08T15:29:26.120474+00:00",
-      "estado": "pendiente_resultados",
-      "partidos_cerrados": 0,
-      "aciertos": 0,
-      "precision": null,
+      "estado": "cerrada_o_parcial",
+      "partidos_cerrados": 5,
+      "aciertos": 2,
+      "precision": 40.0,
       "configuracion": {
         "dobles": 4,
         "triples": 1,
@@ -9508,11 +9508,11 @@
       },
       "por_tipo": {
         "FIJO": {
-          "total": 0,
-          "aciertos": 0
+          "total": 4,
+          "aciertos": 2
         },
         "DOBLE": {
-          "total": 0,
+          "total": 1,
           "aciertos": 0
         },
         "TRIPLE": {
@@ -9520,7 +9520,83 @@
           "aciertos": 0
         }
       },
-      "partidos": []
+      "partidos": [
+        {
+          "num": 1,
+          "partido": "Villarreal CF - Sabah",
+          "jugado": "1",
+          "tipo": "FIJO",
+          "oficial": "1",
+          "acierto": true,
+          "probabilidades": {
+            "1": 76.0,
+            "X": 14.2,
+            "2": 9.8
+          },
+          "incertidumbre": 80.17,
+          "probabilidad_sorpresa": 24.0
+        },
+        {
+          "num": 2,
+          "partido": "Manchester United - Leipzig",
+          "jugado": "12",
+          "tipo": "DOBLE",
+          "oficial": "X",
+          "acierto": false,
+          "probabilidades": {
+            "1": 53.5,
+            "X": 22.8,
+            "2": 23.7
+          },
+          "incertidumbre": 117.53,
+          "probabilidad_sorpresa": 53.4
+        },
+        {
+          "num": 3,
+          "partido": "Roma - Sporting De Portugal",
+          "jugado": "1",
+          "tipo": "FIJO",
+          "oficial": "X",
+          "acierto": false,
+          "probabilidades": {
+            "1": 59.1,
+            "X": 23.2,
+            "2": 17.7
+          },
+          "incertidumbre": 111.57,
+          "probabilidad_sorpresa": 46.3
+        },
+        {
+          "num": 4,
+          "partido": "Aston Villa - Paris Saint-Germain",
+          "jugado": "2",
+          "tipo": "FIJO",
+          "oficial": "X",
+          "acierto": false,
+          "probabilidades": {
+            "1": 21.5,
+            "X": 21.4,
+            "2": 57.1
+          },
+          "incertidumbre": 116.28,
+          "probabilidad_sorpresa": 49.5
+        },
+        {
+          "num": 5,
+          "partido": "Nápoles - Brujas",
+          "jugado": "1",
+          "tipo": "FIJO",
+          "oficial": "1",
+          "acierto": true,
+          "probabilidades": {
+            "1": 57.2,
+            "X": 21.4,
+            "2": 21.4
+          },
+          "incertidumbre": 111.72,
+          "probabilidad_sorpresa": 48.2
+        }
+      ]
     }
   ]
 }
