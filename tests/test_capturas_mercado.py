@@ -46,6 +46,27 @@ class CapturasTests(unittest.TestCase):
             self.assertIsNone(cm.captura_al_corte("2026_2027", 28, "2026-12-08T09:00:00+00:00", d))
             self.assertIsNone(cm.captura_al_corte("2026_2027", 29, t3, d))
 
+    def test_lectura_parcial_no_tapa_la_ultima_cuota(self):
+        with tempfile.TemporaryDirectory() as d:
+            t1 = datetime(2026, 12, 8, 10, 0, tzinfo=timezone.utc)
+            t2 = datetime(2026, 12, 8, 12, 0, tzinfo=timezone.utc)
+            cm.registrar_captura(_bloque(), t1, d)
+            solo_lae = {"jornada": 28, "partidos": [{"numero": 1, "local": "A", "visitante": "B",
+                        "fuentes_detalle": {"lae": {"1": 80, "X": 12, "2": 8}}}]}
+            self.assertEqual(cm.registrar_captura(solo_lae, t2, d), "nueva")
+            real = cm.ternas_al_corte("2026_2027", 28, datetime(2026, 12, 8, 13, 0), "real", d)
+            self.assertEqual(real[1]["terna"]["1"], 76.0)
+            self.assertEqual(real[1]["capturado_en"], t1.isoformat())
+            self.assertEqual(cm.ternas_al_corte("2026_2027", 28, t2, "lae", d)[1]["terna"]["1"], 80.0)
+
+    def test_ternas_absurdas_y_fraccion_de_segundo(self):
+        self.assertIsNone(cm._terna({"1": 101, "X": -5, "2": 4}))
+        self.assertIsNone(cm._terna({"1": float("inf"), "X": 0, "2": 0}))
+        with tempfile.TemporaryDirectory() as d:
+            t = datetime(2026, 12, 8, 10, 0, 0, 900000, tzinfo=timezone.utc)
+            cm.registrar_captura(_bloque(), t, d)
+            self.assertIsNone(cm.captura_al_corte("2026_2027", 28, t.replace(microsecond=500000), d))
+
     def test_sin_datos(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(cm.registrar_captura({}, None, d), "sin_datos")

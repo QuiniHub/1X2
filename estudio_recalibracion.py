@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 S = ("1", "X", "2")
 MIN_TRAIN = 8
+INICIO_TEMPORADA = "2026-08-10"  # primera jornada de la 26/27; la ultima de la 25/26 acabo el 09/08
 
 
 def norm(d):
@@ -39,6 +40,11 @@ def cargar():
             continue
         n = int(f.stem.split("_")[1])
         jor = json.loads((ROOT / f"data/jornadas/jornada_{n}.json").read_text(encoding="utf-8"))
+        # Solo jornadas CERRADAS de la 26/27 (la J76 de la 25/26 se jugo en agosto de 2026 y
+        # una jornada abierta no esta completa). Auditoria externa 09/12/2026.
+        fechas = [str(p.get("fecha") or "") for p in jor["partidos"] if p.get("fecha")]
+        if jor.get("estado") != "cerrada" or not fechas or min(fechas) < INICIO_TEMPORADA:
+            continue
         of = {p["num"]: p.get("signo_oficial") for p in jor["partidos"]}
         for p in snap["prediccion"]["partidos"]:
             m = p.get("mercado_losilla") or {}

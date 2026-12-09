@@ -43,12 +43,12 @@ Documentos completos en el repo: `INVESTIGACION_METODOS_MUNDIALES.md`,
 | Idea | Veredicto | Dónde |
 |---|---|---|
 | Dixon-Coles | Implantado; mejoró al motor antiguo. Frente a cuotas, sin demostrar | `backtest_dixon_coles.json`, DECISION_LOG 02/10 |
-| Corrección de Shin | Implantada como utilidad; recorta la X | DECISION_LOG |
+| Corrección de Shin | Implantada como utilidad. La bibliografía dice que recorta la X; en nuestras 2.525 cuotas no la recortó | DECISION_LOG 26/11 |
 | Pi-ratings | Descartado (mejora por debajo del umbral fijado antes) | DECISION_LOG 03/10 |
 | Prior europeo | Sin mejora frente a Losilla | DECISION_LOG |
 | Mezcla Benter | NO_DESPLEGAR | `mezcla_benter.py` |
 | Peso del mercado al 85 % | Implantado. Elegido en la misma muestra en que se midió | DECISION_LOG ~L1982 |
-| Rachas y sobrerreacción | Sin señal (4 contrastes prerregistrados, ninguno pasa) | `estudio_sobrerreaccion_rachas.py` |
+| Rachas y sobrerreacción | Familia prerregistrada de 7 contrastes con Holm (5 sobre cuotas, 2 sobre masa); ver el JSON para el detalle | `estudio_sobrerreaccion_rachas.py` |
 | Racha en casa del favorito local | Asociación medida: 75,5 % real frente a 66,3 % de cuotas (216 partidos) | regla R04 |
 | "El equipo necesitado reacciona" | Falso en 2.526 partidos: la mala racha predice peor rendimiento | `aprender_patrones_competitivos.py` |
 | Fatiga, viajes, congestión | Descartado por bibliografía | informe de fallos |
@@ -108,11 +108,20 @@ Aquí va el porqué, que el fichero no cuenta.
 - Hecho después (09/12): capturas fechadas y sin mezclar de cuotas, masa LAE y
   quinielista (`capturas_mercado.py`); R09 corregida (empates esperados que quedan
   fuera del boleto).
-- Recalibración (`estudio_recalibracion.py`, prerregistrado, walk-forward, 271 partidos
-  fuera de muestra): NO_DESPLEGAR. El consenso de Losilla sin tocar (log-loss 0,9361)
-  queda por delante de la probabilidad publicada (0,9494) y de las tres recalibraciones.
-  El exceso de X era del régimen anterior: desde el peso del 85 % la X publicada y la
-  del consenso coinciden (23,2 %, 33 partidos).
+- Recalibración (`estudio_recalibracion.py`, walk-forward, solo jornadas cerradas de
+  la 26/27: 252 partidos fuera de muestra): NO_DESPLEGAR. El consenso de Losilla sin
+  tocar (log-loss 0,9380) queda por delante de la probabilidad publicada (0,9516) y de
+  las tres recalibraciones. La primera ejecución incluía por error la J76 de la 25/26 y
+  cinco partidos de la J28 abierta; corregido, mismo veredicto. Desde el peso del 85 %
+  la media de X publicada coincide con la del consenso, pero son solo dos jornadas
+  cerradas (J25 y J27): no demuestra que esté calibrada.
+- Segunda revisión externa (09/12, sobre f4ec62e), confirmada y corregida: las capturas
+  se registran antes de fusionar con el ciclo anterior (podían fechar datos viejos como
+  nuevos); `ternas_al_corte()` por fuente; ternas validadas; R09 no estima sin datos.
+- De esa revisión, SIN reproducir aquí: su prueba de intercambios a 24 columnas
+  (R11 −1 en 14 cambios, R09 −3 en 23, R06 −1 en 8, R12 −1 en 9) y las 24 columnas
+  sueltas frente al boleto producto (P(13+) 2,86 % → 3,26 %, 257 frente a 253 aciertos,
+  mismas dos jornadas de 13+).
 - Verificado: el backtest de `modelo_metricas_1x2.py` entrena con partidos de la propia
   jornada (631 de 968), pero rehecho sin fuga da lo mismo (1,0676 frente a 1,0692) y
   nadie lee ese informe. El cruce por casilla no comprueba equipos: 6 casillas de 532

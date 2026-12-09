@@ -314,14 +314,21 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
         # Empates esperados que el boleto deja FUERA: suma de P(X) de las casillas sin X.
         # (Antes se restaba el numero de casillas con X al total esperado: unidades distintas;
         # no aviso en ninguno de los 25 boletos sellados de 26/27. Auditoria externa 09/12/2026.)
-        esperadas = sum(probs_mercado(partidos[k])[0]["X"] for k in partidos)
-        fuera = sum(probs_mercado(partidos[k])[0]["X"] for k in partidos if "X" not in signos[k - 1])
-        if fuera > r["parametros"].get("x_sin_cubrir_maxima", 2.25):
-            sin_x = sorted((k for k in partidos if "X" not in signos[k - 1]),
+        # Solo casillas con probabilidad de verdad: sin dato no se inventa un 33 % (auditoria 09/12).
+        px = {k: probs_mercado(partidos[k])[0]["X"] for k in partidos if probs_mercado(partidos[k])[1] != "uniforme"}
+        esperadas = sum(px.values())
+        fuera = sum(v for k, v in px.items() if "X" not in signos[k - 1])
+        if len(px) < 14:
+            if px or partidos:
+                avisos.append(aviso(r, "baja", f"Solo {len(px)} de 14 partidos tienen probabilidad: no se puede medir la exposicion al empate.",
+                                    "repetir la revision cuando haya mercado para los 14"))
+        elif fuera > r["parametros"].get("x_sin_cubrir_maxima", 2.25):
+            sin_x = sorted((k for k in px if "X" not in signos[k - 1]),
                            key=lambda k: probs_mercado(partidos[k])[0]["X"], reverse=True)
             avisos.append(aviso(r, r["severidad"],
                                 f"De {esperadas:.1f} empates esperados, {fuera:.1f} quedan fuera del boleto (lo habitual en nuestros boletos: 1,9).",
-                                "la X con mas opciones sin cubrir esta en " + ", ".join(f"P{k}" for k in sin_x[:3])))
+                                "la X con mas opciones sin cubrir esta en " + ", ".join(f"P{k}" for k in sin_x[:3])
+                                + "; cubrirla quitando otra cobertura no siempre compensa: mirar que se pierde a cambio"))
 
     # R13 X fija (08/12/2026)
     r = reglas.get("R13_x_fija")

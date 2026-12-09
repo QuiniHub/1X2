@@ -1304,14 +1304,17 @@ def main():
         avisos.append(f"Fallo en escrutinio: {type(exc).__name__}: {exc}. Se conserva el dato previo.")
         print(f"AVISO escrutinio: {exc}")
 
+    # Copia del bloque recien leido ANTES de fusionar: fusionar_probabilidades() rellena
+    # `nuevo` con partidos del ciclo anterior y se fecharian como nuevos (auditoria 09/12).
+    probabilidades_crudas = json.loads(json.dumps(nuevo.get("probabilidades") or {}))
     salida = fusionar_con_anterior(anterior, nuevo, avisos)
     guardar_json(SALIDA, salida)
     # Captura fechada y SIN mezclar (cuotas, masa LAE, quinielista y tecnicos por separado).
     # Solo lecturas recien extraidas: un dato conservado de un ciclo anterior no es una captura nueva.
-    if nuevo.get("probabilidades"):
+    if probabilidades_crudas.get("partidos_1x2"):
         try:
             import capturas_mercado
-            estado_captura = capturas_mercado.registrar_captura(nuevo["probabilidades"])
+            estado_captura = capturas_mercado.registrar_captura(probabilidades_crudas)
             print(f"Captura de mercado: {estado_captura}")
         except Exception as exc:  # un fallo del registro no debe parar el pipeline
             print(f"AVISO captura de mercado: {type(exc).__name__}: {exc}")

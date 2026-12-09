@@ -125,6 +125,14 @@ class ReglasTests(unittest.TestCase):
         # con ocho casillas cubriendo la X quedan 1,8 fuera: no avisa
         self.assertNotIn("R09_x_cubiertas", _ids(_rev("1X 1X 1X 1X 1X 1X 1X 1X 1 1 1 1 1 1", pred)))
 
+    def test_empates_sin_probabilidades_no_inventa(self):
+        # sin mercado ni prediccion no se presenta un 33 % uniforme como estimacion
+        res = _rev("1 1 1 1 1 1 1 1 1 1 1 1 1 1", {"partidos": [{"num": k} for k in range(1, 15)]})
+        r09 = [a for a in res["avisos"] if a["regla"] == "R09_x_cubiertas"]
+        self.assertEqual(len(r09), 1)
+        self.assertEqual(r09[0]["severidad"], "baja")
+        self.assertIn("0 de 14", r09[0]["mensaje"])
+
     def test_coste_real_del_elige8(self):
         # J26 real: 24 apuestas (18 EUR) + Elige 8 con dobles/triple dentro = 6 EUR -> 24 EUR
         pred = _pred({})

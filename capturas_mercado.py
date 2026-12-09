@@ -19,6 +19,7 @@ Es un registro: no lo lee el motor. Sirve para medir contra cuotas puras al
 mismo corte (captura_al_corte) y para ver el movimiento antes del cierre.
 """
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -49,13 +50,17 @@ def _terna(valor):
         t = {s: float(valor[s]) for s in SIGNOS}
     except (KeyError, TypeError, ValueError):
         return None
-    return t if sum(t.values()) > 0 else None
+    # porcentajes finitos, no negativos y que sumen ~100 (Losilla redondea a enteros)
+    if not all(math.isfinite(v) and v >= 0 for v in t.values()) or not 90 <= sum(t.values()) <= 110:
+        return None
+    return t
 
 
 def partidos_de_captura(probabilidades):
     """Extrae de un bloque 'probabilidades' de fuente_losilla las ternas sin mezclar."""
     salida = []
-    for p in (probabilidades or {}).get("partidos") or []:
+    bloque = probabilidades or {}
+    for p in bloque.get("partidos_1x2") or bloque.get("partidos") or []:
         detalle = p.get("fuentes_detalle") or {}
         fila = {f: _terna(detalle.get(f)) for f in FUENTES}
         if not any(fila.values()):
@@ -85,6 +90,8 @@ def registrar_captura(probabilidades, ahora=None, directorio=None):
     if not partidos:
         return "sin_datos"
     ahora = ahora or _parsear((probabilidades or {}).get("extraido_en")) or datetime.now(timezone.utc)
+    if ahora.tzinfo is None:
+        ahora = ahora.replace(tzinfo=timezone.utc)
     destino = ruta(temporada_de(ahora), jornada, directorio)
     datos = {"jornada": jornada, "temporada": temporada_de(ahora), "capturas": []}
     if destino.exists():
@@ -96,7 +103,7 @@ def registrar_captura(probabilidades, ahora=None, directorio=None):
             pass  # fichero ilegible: se empieza de nuevo antes que perder la captura
     if datos["capturas"] and datos["capturas"][-1].get("partidos") == partidos:
         return "sin_cambios"
-    datos["capturas"].append({"capturado_en": ahora.astimezone(timezone.utc).replace(microsecond=0).isoformat(),
+    datos["capturas"].append({"capturado_en": ahora.astimezone(timezone.utc).isoformat(),
                               "partidos": partidos})
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -106,6 +113,8 @@ def registrar_captura(probabilidades, ahora=None, directorio=None):
 def captura_al_corte(temporada, jornada, corte, directorio=None):
     """Ultima captura con hora ANTERIOR O IGUAL al corte (datetime o ISO). None si no hay."""
     corte = corte if isinstance(corte, datetime) else _parsear(corte)
+    if corte is not None and corte.tzinfo is None:
+        corte = corte.replace(tzinfo=timezone.utc)
     destino = ruta(temporada, jornada, directorio)
     if corte is None or not destino.exists():
         return None
@@ -115,3 +124,31 @@ def captura_al_corte(temporada, jornada, corte, directorio=None):
         return None
     elegibles = [c for c in capturas if (_parsear(c.get("capturado_en")) or corte.max.replace(tzinfo=timezone.utc)) <= corte]
     return max(elegibles, key=lambda c: _parsear(c["capturado_en"])) if elegibles else None
+
+
+def ternas_al_corte(temporada, jornada, corte, fuente="real", directorio=None):
+    """Por partido, la ultima terna de UNA fuente anterior o igual al corte, con su hora.
+
+    A diferencia de captura_al_corte, una lectura posterior que no traiga esa fuente
+    no tapa la ultima valida. Devuelve {num: {"terna": {...}, "capturado_en": ISO}}.
+    """
+    corte = corte if isinstance(corte, datetime) else _parsear(corte)
+    destino = ruta(temporada, jornada, directorio)
+    if corte is None or not destino.exists():
+        return {}
+    if corte.tzinfo is None:
+        corte = corte.replace(tzinfo=timezone.utc)
+    try:
+        capturas = json.loads(destino.read_text(encoding="utf-8")).get("capturas") or []
+    except (OSError, ValueError):
+        return {}
+    salida = {}
+    for c in sorted(capturas, key=lambda c: str(c.get("capturado_en"))):
+        hora = _parsear(c.get("capturado_en"))
+        if hora is None or hora > corte:
+            continue
+        for p in c.get("partidos") or []:
+            if p.get(fuente):
+                salida[p["num"]] = {"terna": p[fuente], "capturado_en": c["capturado_en"],
+                                    "local": p.get("local"), "visitante": p.get("visitante")}
+    return salida
