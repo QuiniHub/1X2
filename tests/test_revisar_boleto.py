@@ -96,6 +96,8 @@ class ReglasTests(unittest.TestCase):
         avs = [a for a in res["avisos"] if a["regla"] == "R11_primer_partido_primera_sabado"]
         self.assertEqual([a["partido"] for a in avs], [1])
         self.assertIn("P5", avs[0]["sugerencia"])
+        self.assertEqual(avs[0]["severidad"], "media")  # decision de Marc 10/12/2026: revisar, no obligar
+        self.assertIn("Al mismo precio", avs[0]["sugerencia"])
         res2 = _rev("1X2 1 1 1 1 1 1 1 1 1 1 1 1 1", pred, fechas=fechas, horas=horas, competiciones=comps)
         self.assertNotIn("R11_primer_partido_primera_sabado", _ids(res2))
 

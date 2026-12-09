@@ -296,11 +296,19 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
                 q = probs_mercado(partidos[primero])[0]
                 donantes = [f"P{k} ({signos[k-1]})" for k in sorted(partidos)
                             if domingo(k) and competiciones.get(k) == "primera_division" and len(signos[k - 1]) > 1]
+                # Decision de Marc (10/12/2026): ya no obliga al triple. Se revisa el partido y,
+                # si se piensa en cubrirlo, se mira que signo saldria del otro y que vale mas.
+                falta = max((s for s in SIGNOS if s not in sig), key=lambda s: q[s])
+                n_col = 1
+                for s_ in signos:
+                    n_col *= len(s_)
+                cambio = cambio_mismo_precio(signos, partidos, primero, falta) if apuestas in (None, n_col) else None
                 avisos.append(aviso(r, r["severidad"],
                                     f"{nombre(primero)} abre el sabado en Primera ({horas.get(primero) or '?'}) y llevas {sig} "
                                     f"(mercado 1 {q['1']*100:.0f} / X {q['X']*100:.0f} / 2 {q['2']*100:.0f}).",
-                                    "triple en este partido" + (f"; la cobertura puede salir de Primera del domingo: {', '.join(donantes)}" if donantes
-                                                                 else "; sacar la cobertura de un partido de Primera del domingo"), primero))
+                                    "revisarlo; si piensas en ampliarle la cobertura, mira que signo dejarias fuera en el otro partido y decide cual vale mas"
+                                    + (f". Coberturas en Primera del domingo: {', '.join(donantes)}" if donantes else "")
+                                    + (f". Al mismo precio: {_texto_cambio(cambio)}" if cambio else ""), primero))
     r = reglas.get("R12_segunda_sabado")
     if r:
         umbral = r["parametros"].get("prob_maxima_fijo", 55) / 100
