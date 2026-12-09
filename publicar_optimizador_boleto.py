@@ -155,6 +155,12 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
     nombrada = prediccion.get("sorpresa_nombrada") or {}
     ranker = (prediccion.get("favoritos_en_riesgo") or {}).get("nombrado") or {}
     radar = {z.get("num"): z for z in (prediccion.get("radar_tormenta") or {}).get("zona") or [] if isinstance(z, dict)}
+    try:
+        fechas, _ = rb.contexto_jornada(prediccion)
+        from sorpresa_nombrada import cargar_calendarios
+        calendario = cargar_calendarios()
+    except Exception:
+        fechas, calendario = {}, None
     salida = []
     for i, p in enumerate(partidos):
         k, fijo = p["num"], signos[i]
@@ -162,6 +168,21 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
             continue
         q = probs_ref[i]
         senales, cubrir = [], None
+        # Racha en casa del local y fuera del visitante (solo Primera y Segunda: hay calendario).
+        # Es informacion, no cuenta como senal: medido el 26/11, la mala racha no anade sobre las cuotas;
+        # la buena racha en casa de un favorito local si (R04).
+        forma = None
+        if calendario and fechas.get(k):
+            try:
+                pc, nc = rb.forma_casa_fuera(p.get("local", ""), "casa", fechas[k], 5, calendario)
+                pf, nf = rb.forma_casa_fuera(p.get("visitante", ""), "fuera", fechas[k], 5, calendario)
+                if nc >= 3 and nf >= 3:
+                    forma = (f"Local en casa: {pc:.1f} puntos por partido (ultimos {nc}). "
+                             f"Visitante fuera: {pf:.1f} (ultimos {nf}).").replace(".", ",", 0)
+                    if fijo == "1" and q["1"] >= 0.55 and pc >= 2.2:
+                        forma += " Fijo de casa fuerte: es el tipo de fijo que mas cumple."
+            except Exception:
+                forma = None
         if nombrada.get("estado") == "ok" and nombrada.get("num") == k and nombrada.get("signo") not in (None, fijo):
             cubrir = nombrada["signo"]
             senales.append("Sorpresa nombrada (" + nombrada["signo"] + "): "
@@ -189,7 +210,7 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
             cubrir = max((s for s in S if s != fijo), key=lambda s: q[s])
         cambio = rb.cambio_mismo_precio(list(signos), falsos, k, cubrir)
         fila = {"num": k, "local": p.get("local"), "visitante": p.get("visitante"), "fijo": fijo,
-                "prob_fijo": round(q[fijo] * 100, 1), "senales": senales, "signo_a_cubrir": cubrir,
+                "prob_fijo": round(q[fijo] * 100, 1), "senales": senales, "forma": forma, "signo_a_cubrir": cubrir,
                 "prob_signo_a_cubrir": round(q[cubrir] * 100, 1)}
         if cambio:
             fila["cambio"] = {"donante": cambio["donante"], "signo_que_sale": cambio["signo_que_sale"],
@@ -247,6 +268,11 @@ def construir_bloque():
         bloque["meta_14"] = {**_res_compacto(meta), "objetivo": "P14", "fuente_probabilidad": fuente_ref,
                              "nota": "Boleto directo de 18 EUR (1 triple, 3 dobles, 10 fijos) con mas probabilidad de 14. "
                                      "Es la REFERENCIA: el ojeo tiene que mejorarla."}
+        try:
+            marcador = json.loads((Path(__file__).resolve().parent / "data" / "memoria_ia" / "marcador_meta_14.json").read_text(encoding="utf-8"))
+            bloque["meta_14"]["marcador"] = marcador.get("resumen")
+        except Exception:
+            pass
         try:
             prediccion = json.loads(Path(ob.PREDICCION).read_text(encoding="utf-8"))
             bloque["meta_14"]["fijos"] = revision_de_fijos(prediccion, datos["partidos"], meta["signos"], probs_ref)

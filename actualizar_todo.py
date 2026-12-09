@@ -177,6 +177,10 @@ SCRIPTS_ACTIVOS = [
     # "columna_valiente", marcador_columna_valiente.json). Usa el bloque
     # sorpresa_nombrada: corre despues.
     "columna_valiente.py",
+    # Marcador de la meta de Marc (09/12/2026): 14 con 18 EUR al directo. Compara en cada
+    # jornada cerrada el boleto de referencia (solo probabilidades) con el sellado y cuenta
+    # que cambios ganaron o perdieron un acierto. Corre antes del optimizador, que lo publica.
+    "marcador_meta_14.py",
     "publicar_optimizador_boleto.py",
     # Revisor de boleto (27/11/2026, Marc: "se anota y no se aplica"): pasa
     # las reglas de data/memoria_ia/reglas_boleto.json por el boleto del motor
