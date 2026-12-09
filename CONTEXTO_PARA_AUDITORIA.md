@@ -105,9 +105,22 @@ Aquí va el porqué, que el fichero no cuenta.
   etiquetada como liga extranjera.
 - Arreglado: coste real del Elige 8 en el revisor, apuestas negativas, y el texto de
   R13 y R14 (exageraban).
-- Pendiente de verificar o de hacer: fuga de la propia jornada en
-  `modelo_metricas_1x2.py`, emparejamiento por número de casilla, R09, capturas con
-  hora de cuotas y masa, etiqueta de competición por calendario.
+- Hecho después (09/12): capturas fechadas y sin mezclar de cuotas, masa LAE y
+  quinielista (`capturas_mercado.py`); R09 corregida (empates esperados que quedan
+  fuera del boleto).
+- Recalibración (`estudio_recalibracion.py`, prerregistrado, walk-forward, 271 partidos
+  fuera de muestra): NO_DESPLEGAR. El consenso de Losilla sin tocar (log-loss 0,9361)
+  queda por delante de la probabilidad publicada (0,9494) y de las tres recalibraciones.
+  El exceso de X era del régimen anterior: desde el peso del 85 % la X publicada y la
+  del consenso coinciden (23,2 %, 33 partidos).
+- Verificado: el backtest de `modelo_metricas_1x2.py` entrena con partidos de la propia
+  jornada (631 de 968), pero rehecho sin fuga da lo mismo (1,0676 frente a 1,0692) y
+  nadie lee ese informe. El cruce por casilla no comprueba equipos: 6 casillas de 532
+  eran marcadores de posición ("Ganador Octavos..."), ninguna un equipo distinto.
+  El 0,85 frente a mercado solo es indistinguible (diferencia fuera de muestra −0,0004).
+- Sin hacer: etiqueta de competición (Copa y Europa salen como `liga_extranjera`). No
+  hay en el repo una fuente que diga la competición de cada casilla; la etiqueta solo
+  alimenta una variable de un modelo que pesa como mucho un 3,6 % de la probabilidad.
 
 ## 7. Lo que más interesa que se cuestione
 
