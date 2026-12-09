@@ -2062,7 +2062,7 @@
       const cola = b.lectura_contra_masa;
       const m14 = b.meta_14;
       qs('#optimizadorBoletoBody').innerHTML = `
-        ${m14 && arr(m14.signos).length ? `<div style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#065f4612;border:1px solid #065f4644">${fila(m14.signos, `🎯 Meta: 14 con ${fmt((m14.coste_eur || 0).toFixed(2), '-')} €`)}<p class="subtitle" style="margin:0">${fmt(m14.triples, 0)} triple(s) y ${fmt(m14.dobles, 0)} doble(s) · probabilidad de 14: <b>${pct(m14.P14)}</b> · de 13 o más: ${pct(m14.P13plus)}</p></div>` : ''}
+        ${m14 && arr(m14.signos).length ? `<div style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#065f4612;border:1px solid #065f4644">${fila(m14.signos, `🎯 A por 14 · Directo · ${fmt((m14.coste_eur || 0).toFixed(2), '-')} €`)}<p class="subtitle" style="margin:0">${fmt(m14.triples, 0)} triple(s) y ${fmt(m14.dobles, 0)} doble(s) · probabilidad de 14: <b>${pct(m14.P14)}</b> · de 13 o más: ${pct(m14.P13plus)}</p><p class="subtitle" style="margin:4px 0 0;color:var(--muted,#888)">Boleto de referencia, calculado con: ${escapeHtml(m14.fuente_probabilidad || 'motor + mercado')}. El ojeo tiene que mejorarlo.</p></div>` : ''}
         ${fila(b.signos, `${fmt(b.columnas, '?')} columnas · ${fmt((b.coste_eur || 0).toFixed(2), '-')} €`)}
         <p class="subtitle" style="margin:0 0 6px">${fmt(b.triples, 0)} triple(s) y ${fmt(b.dobles, 0)} doble(s) · P(14) <b>${pct(b.P14)}</b> · P(≥13) <b>${pct(b.P13plus)}</b> · P(≥12) ${pct(b.P12plus)} · premio esperado ${b.premio_esperado == null ? '-' : fmt(Number(b.premio_esperado).toFixed(2), '-') + ' €'}</p>
         ${motivos ? `<ul style="margin:0 0 8px;padding-left:20px;color:var(--fg,#333);font-size:13px">${motivos}</ul>` : ''}

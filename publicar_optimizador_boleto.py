@@ -112,6 +112,38 @@ def _res_compacto(res):
                                      "P14", "P13plus", "P12plus", "premio_esperado", "segundos")}
 
 
+def probabilidades_de_referencia(datos, ahora=None):
+    """Probabilidades para el boleto de la meta (14 con 18 EUR), por orden de preferencia:
+    1) cuotas puras (columna 'real' de Losilla) de la ultima captura fechada anterior al
+       primer partido, si estan los 14 y el equipo coincide; 2) consenso Losilla de la
+       prediccion; 3) las del optimizador (motor + mercado). Devuelve (lista de 14, fuente)."""
+    partidos = datos["partidos"]
+    try:
+        import capturas_mercado as cm
+        import cronologia_jornadas as cj
+        ahora = ahora or datetime.now(timezone.utc)
+        ternas = cm.ternas_al_corte(cm.temporada_de(ahora), datos["jornada"], ahora, "real")
+        if all(p["num"] in ternas and (cj.mismo_equipo(ternas[p["num"]].get("local"), p.get("local"))
+                                       or cj.mismo_equipo(ternas[p["num"]].get("visitante"), p.get("visitante")))
+               for p in partidos):
+            total = lambda t: sum(float(t[s]) for s in ("1", "X", "2"))
+            return ([{s: float(ternas[p["num"]]["terna"][s]) / total(ternas[p["num"]]["terna"]) for s in ("1", "X", "2")}
+                     for p in partidos], "cuotas (columna real de Losilla, captura fechada)")
+    except Exception:
+        pass
+    consenso = []
+    for p in partidos:
+        m = p.get("mercado_losilla") or {}
+        try:
+            t = sum(float(m.get(s) or 0) for s in ("1", "X", "2"))
+        except (TypeError, ValueError):
+            t = 0
+        if t <= 0:
+            return datos["probs"], "motor + mercado (sin cuotas ni consenso completo)"
+        consenso.append({s: float(m[s]) / t for s in ("1", "X", "2")})
+    return consenso, "consenso Losilla (respaldo: no hay captura de cuotas para los 14)"
+
+
 def construir_bloque():
     datos = ob.datos_jornada_actual()
     ahora = datetime.now(timezone.utc).isoformat()
@@ -153,9 +185,11 @@ def construir_bloque():
     # Meta de Marc (09/12/2026): los 14 con un boleto directo de 18 EUR (24 columnas).
     # Se optimiza P(14), no P(13+): las coberturas pueden caer en partidos distintos.
     try:
-        meta = ob.optimizar(datos["probs"], masa, COLUMNAS_META_14, objetivo="P14", **kw)
-        bloque["meta_14"] = {**_res_compacto(meta), "objetivo": "P14",
-                             "nota": "Boleto directo de 18 EUR que maximiza la probabilidad de 14 con estas probabilidades."}
+        probs_ref, fuente_ref = probabilidades_de_referencia(datos)
+        meta = ob.optimizar(probs_ref, masa, COLUMNAS_META_14, objetivo="P14", **kw)
+        bloque["meta_14"] = {**_res_compacto(meta), "objetivo": "P14", "fuente_probabilidad": fuente_ref,
+                             "nota": "Boleto directo de 18 EUR (1 triple, 3 dobles, 10 fijos) con mas probabilidad de 14. "
+                                     "Es la REFERENCIA: el ojeo tiene que mejorarla."}
     except Exception as exc:  # pragma: no cover
         bloque["meta_14"] = {"error": str(exc)[:120]}
     if masa:
