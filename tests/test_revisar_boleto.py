@@ -149,6 +149,22 @@ class ReglasTests(unittest.TestCase):
         q = rb.prob_13_o_mas(rb.normalizar_signos("1X2 " * 14), partidos)
         self.assertAlmostEqual(q["p14"], 1.0)
 
+    def test_revision_de_fijos_del_boleto_a_por_14(self):
+        import publicar_optimizador_boleto as pob
+        partidos = [{"num": k, "local": f"L{k}", "visitante": f"V{k}", "motivos_sorpresa": ["sin senales fuertes de ruptura del favorito"]}
+                    for k in range(1, 15)]
+        probs = [{"1": 0.7, "X": 0.2, "2": 0.1} for _ in range(14)]
+        probs[6] = {"1": 0.45, "X": 0.35, "2": 0.20}
+        signos = ["1X"] + ["1"] * 13
+        pred = {"sorpresa_nombrada": {"estado": "ok", "num": 7, "signo": "X", "senales": [{"tipo": "empatador", "texto": "empata mucho"}]}}
+        filas = pob.revision_de_fijos(pred, partidos, signos, probs)
+        self.assertEqual(len(filas), 13)                      # solo los fijos
+        self.assertEqual(filas[0]["num"], 7)                  # el que tiene senales, primero
+        self.assertEqual(filas[0]["signo_a_cubrir"], "X")
+        self.assertEqual(filas[0]["cambio"]["donante"], 1)
+        self.assertTrue(filas[0]["cambio"]["mejora_el_14"])   # X al 35 % vale mas que la X al 20 % del doble
+        self.assertEqual(filas[-1]["senales"], [])
+
     def test_coste_real_del_elige8(self):
         # J26 real: 24 apuestas (18 EUR) + Elige 8 con dobles/triple dentro = 6 EUR -> 24 EUR
         pred = _pred({})

@@ -144,6 +144,63 @@ def probabilidades_de_referencia(datos, ahora=None):
     return consenso, "consenso Losilla (respaldo: no hay captura de cuotas para los 14)"
 
 
+def revision_de_fijos(prediccion, partidos, signos, probs_ref):
+    """Para cada FIJO del boleto de la meta: que senales ya calculadas dicen que puede
+    fallar, que signo habria que cubrir y que costaria cubrirlo sin gastar mas (que signo
+    sale de que doble y como cambia la probabilidad de 14). No decide nada: lo ensena.
+    Marc, 09/12/2026: "la idea es que la web sepa ver todo eso"."""
+    import revisar_boleto as rb
+    S = ("1", "X", "2")
+    falsos = {p["num"]: {"num": p["num"], "mercado_losilla": probs_ref[i]} for i, p in enumerate(partidos)}
+    nombrada = prediccion.get("sorpresa_nombrada") or {}
+    ranker = (prediccion.get("favoritos_en_riesgo") or {}).get("nombrado") or {}
+    radar = {z.get("num"): z for z in (prediccion.get("radar_tormenta") or {}).get("zona") or [] if isinstance(z, dict)}
+    salida = []
+    for i, p in enumerate(partidos):
+        k, fijo = p["num"], signos[i]
+        if len(fijo) != 1:
+            continue
+        q = probs_ref[i]
+        senales, cubrir = [], None
+        if nombrada.get("estado") == "ok" and nombrada.get("num") == k and nombrada.get("signo") not in (None, fijo):
+            cubrir = nombrada["signo"]
+            senales.append("Sorpresa nombrada (" + nombrada["signo"] + "): "
+                           + "; ".join(str(s.get("texto") or s.get("tipo") or "") for s in nombrada.get("senales") or [])[:220])
+        if ranker.get("num") == k and ranker.get("favorito") == fijo:
+            cubrir = cubrir or ranker.get("signo_si_cae")
+            senales.append(f"Favorito con mas riesgo de la jornada segun el ranker (si cae: {ranker.get('signo_si_cae')})")
+        if k in radar:
+            cubrir = cubrir or (radar[k].get("signo_rayo") if radar[k].get("signo_rayo") != fijo else None)
+            senales.append("Zona de tormenta: " + "; ".join(str(m) for m in radar[k].get("motivos") or [])[:200])
+        for lectura in (p.get("ajuste_lesiones_laliga") or {}).get("lecturas") or []:
+            txt = str(lectura).lower()
+            if (fijo == "1" and "favorece ligeramente al visitante" in txt) or (fijo == "2" and "favorece ligeramente al local" in txt):
+                senales.append("Bajas: " + str(lectura).split(". Se")[0][:200])
+        if (p.get("ajuste_revulsivo") or {}).get("activo"):
+            senales.append("Entrenador nuevo: " + "; ".join((p["ajuste_revulsivo"].get("lecturas") or [])[:1])[:200])
+        for a in (p.get("alertas_motivacion") or [])[:2]:
+            senales.append("Motivacion: " + str(a if not isinstance(a, dict) else a.get("lectura") or a.get("texto") or a)[:200])
+        for m in p.get("motivos_sorpresa") or []:
+            if "sin senales fuertes" not in str(m).lower():
+                senales.append(str(m)[:200])
+        if q[fijo] < 0.5:
+            senales.append(f"El fijo no llega al 50 % ({q[fijo] * 100:.0f} %)")
+        if cubrir not in S or cubrir == fijo:
+            cubrir = max((s for s in S if s != fijo), key=lambda s: q[s])
+        cambio = rb.cambio_mismo_precio(list(signos), falsos, k, cubrir)
+        fila = {"num": k, "local": p.get("local"), "visitante": p.get("visitante"), "fijo": fijo,
+                "prob_fijo": round(q[fijo] * 100, 1), "senales": senales, "signo_a_cubrir": cubrir,
+                "prob_signo_a_cubrir": round(q[cubrir] * 100, 1)}
+        if cambio:
+            fila["cambio"] = {"donante": cambio["donante"], "signo_que_sale": cambio["signo_que_sale"],
+                              "prob_signo_que_sale": cambio["p_signo_que_sale"],
+                              "p14_antes": round(cambio["p14_antes"], 6), "p14_despues": round(cambio["p14_despues"], 6),
+                              "mejora_el_14": cambio["p14_despues"] > cambio["p14_antes"], "signos": cambio["signos"]}
+        salida.append(fila)
+    salida.sort(key=lambda r: (-len(r["senales"]), r["prob_fijo"]))
+    return salida
+
+
 def construir_bloque():
     datos = ob.datos_jornada_actual()
     ahora = datetime.now(timezone.utc).isoformat()
@@ -190,6 +247,14 @@ def construir_bloque():
         bloque["meta_14"] = {**_res_compacto(meta), "objetivo": "P14", "fuente_probabilidad": fuente_ref,
                              "nota": "Boleto directo de 18 EUR (1 triple, 3 dobles, 10 fijos) con mas probabilidad de 14. "
                                      "Es la REFERENCIA: el ojeo tiene que mejorarla."}
+        try:
+            prediccion = json.loads(Path(ob.PREDICCION).read_text(encoding="utf-8"))
+            bloque["meta_14"]["fijos"] = revision_de_fijos(prediccion, datos["partidos"], meta["signos"], probs_ref)
+            bloque["meta_14"]["nota_fijos"] = ("Las senales son las de los modulos en sombra: en su backtest no separan "
+                                               "(salio el 24 % de las candidatas con senal y el 23 % sin senal). "
+                                               "No hay fuente de alineaciones: la rotacion no se ve hasta que la mire el ojeador.")
+        except Exception as exc:  # pragma: no cover
+            bloque["meta_14"]["fijos_error"] = f"{type(exc).__name__}: {exc}"[:160]
     except Exception as exc:  # pragma: no cover
         bloque["meta_14"] = {"error": str(exc)[:120]}
     if masa:
