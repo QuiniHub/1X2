@@ -216,6 +216,10 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
    única estructura, no se juega.
 9. **OBLIGATORIO antes de proponer cualquier boleto: pasarlo por el revisor.**
    `python revisar_boleto.py "<14 signos>" --apuestas N --presupuesto X --bote Y`
+   Desde el 09/12/2026 el revisor da también el 13 o más del boleto directo, y con
+   `--cubrir 7:X` dice qué signo saldría de otro partido para cubrir ese sin gastar más
+   y si el 13 o más mejora o empeora. Cada vez que se proponga mover un doble o un
+   triple, se le dice a Marc qué entra y qué sale.
    (y `--sorpresa P:signo` por cada sorpresa nombrada a mano). Aplica las reglas de
    `data/memoria_ia/reglas_boleto.json`, que son la fuente única de lo aprendido con
    Marc. Cada aviso ALTO se corrige o se le explica a Marc en voz alta por qué se deja.
@@ -326,6 +330,8 @@ anotar en ella las sorpresas nombradas y cuáles quedaron cubiertas.
   pagada" y cuenta como error de método propio. Prohibido "ningún dato lo daba". Solo
   si todo lo nombrado estaba cubierto y cayó otra cosa fue una sorpresa de verdad.
 - Tras una jornada loca no se toca nada del motor: se anota y se sigue.
+- Si se mide algo con las fotos pre-cierre: las de J9, J15 y J21 de la 26/27 llevan el
+  mercado de la jornada anterior y se excluyen (`estudio_recalibracion.cargar()`).
 - Apuntar `premio_eur` (0 si no hubo), los aciertos, y actualizar la memoria:
   `project_state.md`, `feedback_metodo_prediccion_manual.md` si se confirma o corrige
   una regla, `CUADERNO_OJEADOR.md` con el porqué futbolero, y
