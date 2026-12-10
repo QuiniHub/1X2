@@ -70,6 +70,44 @@ def comparar(referencia, sellado, oficiales, nombres):
     }
 
 
+def fijos_avisados(snap, oficiales):
+    """Que paso con los fijos de la referencia que la tarjeta aviso ANTES del cierre
+    (10/12/2026, pregunta abierta tras la J28: ¿cubrir un fijo avisado salva mas aciertos
+    de los que cuesta retirar el signo de otro partido?). Solo hay datos si la foto
+    pre-cierre guardo meta_14.fijos. Cada cambio se mira por separado contra la referencia:
+    'salva' si salio el signo que se proponia cubrir; 'cuesta' si salio el signo retirado
+    del doble donante."""
+    meta = ((snap.get("prediccion") or {}).get("optimizador_boleto") or {}).get("meta_14") or {}
+    filas = []
+    for f in meta.get("fijos") or []:
+        k, fijo = f.get("num"), str(f.get("fijo") or "")
+        if not isinstance(k, int) or not 1 <= k <= 14 or fijo not in S:
+            continue
+        senales, c = [str(s) for s in f.get("senales") or []], f.get("cambio") or {}
+        fila = {"num": k, "fijo": fijo, "salio": oficiales[k - 1], "avisado": bool(senales),
+                "aviso_europeo": any("en europa" in s.lower() or "europeos" in s.lower() for s in senales),
+                "cayo": oficiales[k - 1] != fijo}
+        d = c.get("donante")
+        if senales and isinstance(d, int) and 1 <= d <= 14 and f.get("signo_a_cubrir") in S:
+            fila.update({"signo_a_cubrir": f["signo_a_cubrir"], "donante": d, "signo_que_sale": c.get("signo_que_sale"),
+                         "salva": oficiales[k - 1] == f["signo_a_cubrir"],
+                         "cuesta": oficiales[d - 1] == c.get("signo_que_sale")})
+        filas.append(fila)
+    return filas
+
+
+def resumen_avisados(filas_jornadas):
+    todos = [f for fila in filas_jornadas for f in fila.get("fijos_avisados") or []]
+    def cuenta(grupo):
+        con_cambio = [f for f in grupo if "salva" in f]
+        return {"fijos": len(grupo), "cayeron": sum(f["cayo"] for f in grupo), "con_cambio_posible": len(con_cambio),
+                "cambio_salva": sum(f["salva"] for f in con_cambio), "cambio_cuesta": sum(f["cuesta"] for f in con_cambio)}
+    return {"jornadas_con_dato": sum(bool(fila.get("fijos_avisados")) for fila in filas_jornadas),
+            "avisados": cuenta([f for f in todos if f["avisado"]]),
+            "avisados_por_europa": cuenta([f for f in todos if f["aviso_europeo"]]),
+            "sin_aviso": cuenta([f for f in todos if not f["avisado"]])}
+
+
 def construir():
     import estudio_recalibracion as er
     historico = (_json(DATA / "memoria_ia" / "fuente_losilla.json", {}) or {}).get("historico_probabilidades") or {}
@@ -103,6 +141,8 @@ def construir():
         else:
             fila["aciertos_referencia"] = sum(oficiales[i] in referencia[i] for i in range(14))
             fila["fijos_referencia_caidos"] = [i + 1 for i in range(14) if len(referencia[i]) == 1 and oficiales[i] != referencia[i]]
+        if origen == "prospectiva":
+            fila["fijos_avisados"] = fijos_avisados(snap, oficiales)
         filas.append(fila)
     filas.sort(key=lambda f: f["fecha"])
     con = [f for f in filas if "sellado" in f]
@@ -117,6 +157,7 @@ def construir():
         "cambios_que_ganaron_acierto": sum(len(f["cambios_que_ganaron"]) for f in con),
         "cambios_que_perdieron_acierto": sum(len(f["cambios_que_perdieron"]) for f in con),
         "fijos_referencia_caidos_media": round(sum(len(f["fijos_referencia_caidos"]) for f in filas) / len(filas), 2) if filas else None,
+        "fijos_avisados": resumen_avisados(filas),
     }
     return {"version": 1, "actualizado_en": datetime.now(timezone.utc).isoformat(),
             "meta": "Acertar 14 con un boleto directo de 18 EUR (24 columnas). Marc, 09/12/2026.",

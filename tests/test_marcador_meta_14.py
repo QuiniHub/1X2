@@ -31,3 +31,24 @@ class MarcadorMeta14Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FijosAvisadosTests(unittest.TestCase):
+    def test_salva_y_cuesta(self):
+        import marcador_meta_14 as mm
+        snap = {"prediccion": {"optimizador_boleto": {"meta_14": {"fijos": [
+            {"num": 3, "fijo": "1", "senales": ["El fijo ha ganado 1 de sus 5 partidos europeos"], "signo_a_cubrir": "X",
+             "cambio": {"donante": 6, "signo_que_sale": "2"}},
+            {"num": 5, "fijo": "1", "senales": ["Zona de tormenta: algo"], "signo_a_cubrir": "2",
+             "cambio": {"donante": 6, "signo_que_sale": "2"}},
+            {"num": 9, "fijo": "1", "senales": []},
+        ]}}}}
+        oficiales = ["1", "X", "X", "X", "1", "2", "1", "X", "2", "1", "2", "1", "1", "1"]
+        filas = mm.fijos_avisados(snap, oficiales)
+        self.assertEqual([(f["num"], f["cayo"], f.get("salva"), f.get("cuesta")) for f in filas],
+                         [(3, True, True, True), (5, False, False, True), (9, True, None, None)])
+        r = mm.resumen_avisados([{"fijos_avisados": filas}, {}])
+        self.assertEqual(r["jornadas_con_dato"], 1)
+        self.assertEqual(r["avisados"], {"fijos": 2, "cayeron": 1, "con_cambio_posible": 2, "cambio_salva": 1, "cambio_cuesta": 2})
+        self.assertEqual(r["avisados_por_europa"]["fijos"], 1)
+        self.assertEqual(r["sin_aviso"], {"fijos": 1, "cayeron": 1, "con_cambio_posible": 0, "cambio_salva": 0, "cambio_cuesta": 0})
