@@ -407,13 +407,13 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
     if r and europea:
         try:
             import ficha_europea as fe
-            europeos, europa = fe.historial(), fe.cargar_europa()
+            europa = fe.cargar_europa()
         except Exception:
-            europeos, europa = None, {}
+            europa = {}
         for k in sorted(partidos):
-            if europeos is None or len(signos[k - 1]) != 1 or signos[k - 1] == "X" or not fechas.get(k):
+            if not europa or len(signos[k - 1]) != 1 or signos[k - 1] == "X" or not fechas.get(k):
                 continue
-            texto, senales_eu = fe.ficha(partidos[k].get("local", ""), partidos[k].get("visitante", ""), min(fechas.values()), signos[k - 1], europeos, europa)
+            texto, senales_eu = fe.ficha(partidos[k].get("local", ""), partidos[k].get("visitante", ""), min(fechas.values()), signos[k - 1], europa)
             if senales_eu:
                 avisos.append(aviso(r, r["severidad"], f"{nombre(k)}: fijo {signos[k - 1]}. " + "; ".join(senales_eu) + ".",
                                     "revisar el fijo; " + (texto or ""), k))

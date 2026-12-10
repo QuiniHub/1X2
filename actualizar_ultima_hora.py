@@ -63,7 +63,7 @@ ALIAS = {
     "marseille": ["marsella", "marseille", "olympique de marsella"], "napoles": ["napoles", "napoli"],
 }
 # (frase buscada, palabra que si aparece en el titular lo descarta para esa frase)
-CHOQUES = [("inter", "miami"), ("inter", "escaldes"), ("atletico", "baleares"), ("atletico", "mineiro"),
+CHOQUES = [("real madrid", "television"), ("real madrid", "tv"), ("inter", "miami"), ("inter", "escaldes"), ("atletico", "baleares"), ("atletico", "mineiro"),
            ("sporting", "gijon"), ("united", "leeds"), ("united", "newcastle"), ("city", "leicester")]
 # Nombres de equipo que tambien son una palabra corriente: solo valen escritos con mayuscula
 # y sin ser la primera palabra del titular ("creen en De Jong como central" no es el Como).
@@ -80,7 +80,9 @@ def normalizar(texto):
 
 def frases_de(equipo):
     """Frases (normalizadas) con las que la prensa nombra al equipo."""
-    if "(f)" in str(equipo).lower():
+    # Femeninos ('(F)', sufijo 'W') y filiales: los canales son de futbol masculino de
+    # primer equipo y el titular casaria con el homonimo (auditoria de Codex 10/12/2026).
+    if re.search(r"\(f\)|\bw$|\bb$|\bii$", str(equipo).strip(), re.I):
         return []
     base = " ".join(x for x in normalizar(str(equipo).replace("Man.", "Manchester ")).split() if x not in ADORNOS)
     if not base:
@@ -129,13 +131,14 @@ def leer_canal(fuente, url, pedir=None):
 def emparejar(noticias, partidos, ahora, ventana_horas=VENTANA_HORAS):
     """{num: [titulares]} con lo publicado dentro de la ventana que nombra a un equipo del partido."""
     limite = (ahora - timedelta(hours=ventana_horas)).isoformat(timespec="seconds")
+    tope = ahora.astimezone(timezone.utc).isoformat(timespec="seconds")  # nada fechado en el futuro
     por_partido, vistos = {}, set()
     for p in partidos:
         equipos = [(e, frases_de(e)) for e in (p.get("local"), p.get("visitante")) if e]
         filas = []
         for n in noticias:
             tn = normalizar(n["titulo"])
-            if n["fecha"] < limite or any(m in f" {tn} " for m in OTRO_EQUIPO):
+            if n["fecha"] < limite or n["fecha"] > tope or any(m in f" {tn} " for m in OTRO_EQUIPO):
                 continue
             quien = [e for e, fr in equipos if nombra(tn, fr, n["titulo"])]
             if not quien or (p.get("num"), tn) in vistos:

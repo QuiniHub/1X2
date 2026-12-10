@@ -61,3 +61,19 @@ class UltimaHoraTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AuditoriaCodexTests(unittest.TestCase):
+    def test_femeninos_y_filiales_no_se_buscan(self):
+        for nombre in ("Arsenal W", "Real Madrid (F)", "Real Sociedad B"):
+            self.assertEqual(uh.frases_de(nombre), [], nombre)
+
+    def test_real_madrid_television_no_es_el_real_madrid(self):
+        tn = uh.normalizar("La respuesta del Atleti al vídeo del Athletic protestando por Real Madrid Televisión")
+        self.assertFalse(uh.nombra(tn, uh.frases_de("Real Madrid CF")))
+        self.assertTrue(uh.nombra(uh.normalizar("El Real Madrid gana en Londres"), uh.frases_de("Real Madrid CF")))
+
+    def test_titular_fechado_en_el_futuro_no_entra(self):
+        futuro = RSS.replace(b"Wed, 09 Dec 2026 22:21:00 +0100", b"Fri, 11 Dec 2026 22:21:00 +0100")
+        datos = uh.construir(PREDICCION, ahora=AHORA, pedir=lambda url: futuro)
+        self.assertNotIn("8", datos["partidos"])

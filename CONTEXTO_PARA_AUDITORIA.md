@@ -171,3 +171,28 @@ Añadido el 10/12/2026, todo informativo (no toca ninguna probabilidad):
 
 Cada hallazgo, con fichero y línea, la cifra reproducida y cómo se obtuvo. Si algo no se ha podido comprobar, que lo diga.
 
+## 9. Resultado de la auditoría del apartado 8 (10/12/2026) y su estado
+
+Hallazgos contrastados uno a uno en el código antes de tocar nada. Todos los que siguen se reprodujeron.
+
+| Hallazgo | Estado |
+|---|---|
+| El marcador llamaba «prospectiva» a cualquier foto con `meta_14` de 14 signos | Corregido: además exige que la foto se rehiciera antes del primer partido (el más temprano entre el que guardó la foto y el del calendario actual) y que no se haya rehecho a mano tras congelarse. Cada fila guarda los minutos de margen |
+| Una foto ya inmutable se reescribía si el calendario movía el primer partido | Corregido en `guardar_snapshot_prediccion.py`: una foto inmutable no se reabre sola |
+| `sobrescribir=True` reemplaza la foto | Sin llamadas en el repo (solo a mano). Ahora deja la marca `sobrescrito_tras_congelar` y el marcador no la cuenta |
+| Las cuotas de referencia se cortaban a la hora de ejecución | Corregido: el corte es el mínimo entre la hora de ejecución y el primer partido |
+| Bastaba con que coincidiera uno de los dos equipos por casilla | Corregido a medias, a propósito: un equipo como mínimo en cada casilla y los dos en 10 de 14. Exigir los dos en todas tiraba cuotas buenas por nombres escritos distinto (probado en la J28) |
+| Titular con fecha futura aceptado | Corregido |
+| 11 identidades europeas falsas (Espanyol → Barcelona, Sporting → Sporting CP, Real Sociedad B → Real Sociedad, ocho femeninos «W») y dos R15 falsos en la J22 | Corregido: clave igual o alias, nunca palabras contenidas; femeninos y filiales no se buscan; solo hay ficha si los dos equipos están en la misma competición. En la J22 ya no sale ninguna R15 |
+| «Real Madrid Televisión» asociado al Real Madrid; femeninos «W» en los titulares | Corregido |
+| El recuento de fijos avisados cuenta cada aviso por separado | Se mantiene como dato, pero la vara de medir es un solo cambio por jornada (`un_cambio_por_jornada` y `un_cambio_por_jornada_r15`) |
+| Criterio previo para R15 | Adoptado y escrito en `reglas_boleto.json` y en el marcador: con 100 jornadas que ganen o pierdan, 61 o más la suben, 40 a 60 la dejan, 39 o menos la retiran. Binomial recalculada: p = 0,035 y 0,057; potencia 83 % |
+
+Reproducción independiente de las tres cifras: coinciden (188 frente a 183 de 322; 0,37 %; 29 frente a 22). Matices que quedan anotados: en la J18 P14 el motor empata dos signos al 34,6 % y según el desempate son 183 o 182; el +7 del sellado no es a igual presupuesto (ningún sellado era un directo de 24 columnas).
+
+**Sin resolver:**
+
+- La hora oficial de cierre de ventas no está en el repo. El corte sigue siendo el primer partido; por eso se guardan los minutos de margen de cada foto.
+- El fichero europeo guarda la fecha del partido, no cuándo estuvo disponible el resultado. El corte por día es conservador (no cuenta lo jugado el mismo día).
+- Con unas pocas jornadas europeas por temporada, las 100 del criterio de R15 tardarán años. En la práctica R15 se queda como aviso medio.
+

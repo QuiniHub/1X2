@@ -29,11 +29,43 @@ def _json(ruta, defecto=None):
         return defecto
 
 
-def referencia_de_foto(snap):
-    """(signos, origen, fuente). Prospectiva si la foto trae meta_14; si no, retroactiva."""
+def _hora(texto):
+    try:
+        h = datetime.fromisoformat(str(texto).replace("Z", "+00:00"))
+        return h if h.tzinfo else h.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def minutos_antes_del_inicio(snap, jornada=None):
+    """Minutos entre la ultima vez que se rehizo la foto y el primer partido. None si no
+    se puede acreditar. Se usa el inicio MAS TEMPRANO entre el que guardo la foto y el
+    del calendario actual, por si el calendario se movio despues."""
+    hecha = _hora(snap.get("refrescado_en") or snap.get("creado_en"))
+    inicios = [_hora(snap.get("primer_partido_utc"))]
+    if jornada:
+        try:
+            import guardar_snapshot_prediccion as gs
+            inicios.append(gs.primer_inicio_jornada(jornada))
+        except Exception:
+            pass
+    inicios = [i for i in inicios if i]
+    if not hecha or not inicios:
+        return None
+    return round((min(inicios) - hecha).total_seconds() / 60, 1)
+
+
+def referencia_de_foto(snap, jornada=None):
+    """(signos, origen, fuente). Prospectiva SOLO si la foto trae meta_14, se puede acreditar
+    que se hizo antes del primer partido y no se rehizo a mano despues de congelarse
+    (auditoria de Codex 10/12/2026: antes bastaba con que meta_14 tuviera 14 signos).
+    OJO: el corte es el primer partido; la hora oficial de cierre de ventas no esta en el
+    repo. Por eso cada fila guarda los minutos de margen."""
     pred = snap.get("prediccion") or {}
     meta = (pred.get("optimizador_boleto") or {}).get("meta_14") or {}
-    if len(meta.get("signos") or []) == 14:
+    margen = minutos_antes_del_inicio(snap, jornada)
+    if (len(meta.get("signos") or []) == 14 and margen is not None and margen > 0
+            and not snap.get("sobrescrito_tras_congelar")):
         return [str(s) for s in meta["signos"]], "prospectiva", meta.get("fuente_probabilidad") or ""
     partidos = sorted([p for p in pred.get("partidos") or [] if isinstance(p.get("num"), int) and p["num"] <= 14],
                       key=lambda p: p["num"])
@@ -85,15 +117,48 @@ def fijos_avisados(snap, oficiales):
             continue
         senales, c = [str(s) for s in f.get("senales") or []], f.get("cambio") or {}
         fila = {"num": k, "fijo": fijo, "salio": oficiales[k - 1], "avisado": bool(senales),
-                "aviso_europeo": any("en europa" in s.lower() or "europeos" in s.lower() for s in senales),
+                "aviso_europeo": bool(f.get("senales_r15")),  # campo propio de R15, no busqueda en el texto
                 "cayo": oficiales[k - 1] != fijo}
         d = c.get("donante")
         if senales and isinstance(d, int) and 1 <= d <= 14 and f.get("signo_a_cubrir") in S:
             fila.update({"signo_a_cubrir": f["signo_a_cubrir"], "donante": d, "signo_que_sale": c.get("signo_que_sale"),
+                         "p14_despues": c.get("p14_despues"),
                          "salva": oficiales[k - 1] == f["signo_a_cubrir"],
                          "cuesta": oficiales[d - 1] == c.get("signo_que_sale")})
         filas.append(fila)
     return filas
+
+
+CRITERIO_R15 = {
+    "escrito_el": "2026-12-10",
+    "unidad": ("Un solo cambio por jornada: entre los fijos con aviso R15 y cambio posible, el de mayor P(14) tras el "
+               "cambio guardada en la foto (en empate, el partido de numero mas bajo). Gana si salio el signo cubierto "
+               "y no el retirado; pierde al reves; lo demas es empate y no cuenta."),
+    "decision_con_100_jornadas_que_ganan_o_pierden": {"subir_R15": "61 o mas ganadas", "dejarla_en_aviso_medio": "40 a 60",
+                                                      "retirarla_como_guia": "39 o menos"},
+    "calculo": ("Binomial exacta bilateral con jornadas independientes: 61 de 100 da p = 0,035 y 60 de 100 da p = 0,057. "
+                "Con una tasa real del 65 % la potencia es del 83 %. Propuesto por la auditoria de Codex; cifras recalculadas."),
+    "limite": ("Mide aciertos de un cambio al mismo precio, no la frecuencia de 14. Antes de 100 jornadas no se decide nada: "
+               "R15 sigue como aviso medio."),
+}
+
+
+def cambio_elegido(fijos, solo_r15):
+    """El unico cambio que cuenta en una jornada (ver CRITERIO_R15) y su resultado, o None.
+    Auditoria de Codex 10/12/2026: contar cada aviso por separado triplicaba una perdida
+    cuando tres avisos retiraban la misma X del mismo doble."""
+    candidatos = [f for f in fijos or [] if "salva" in f and (f["aviso_europeo"] if solo_r15 else f["avisado"])]
+    if not candidatos:
+        return None
+    f = min(candidatos, key=lambda x: (-(x.get("p14_despues") or 0), x["num"]))
+    resultado = "gana" if f["salva"] and not f["cuesta"] else "pierde" if f["cuesta"] and not f["salva"] else "empate"
+    return {"num": f["num"], "signo_a_cubrir": f["signo_a_cubrir"], "donante": f["donante"],
+            "signo_que_sale": f["signo_que_sale"], "resultado": resultado}
+
+
+def _saldo(elegidos):
+    elegidos = [e for e in elegidos if e]
+    return {"jornadas": len(elegidos), **{r: sum(e["resultado"] == r for e in elegidos) for r in ("gana", "pierde", "empate")}}
 
 
 def resumen_avisados(filas_jornadas):
@@ -102,7 +167,10 @@ def resumen_avisados(filas_jornadas):
         con_cambio = [f for f in grupo if "salva" in f]
         return {"fijos": len(grupo), "cayeron": sum(f["cayo"] for f in grupo), "con_cambio_posible": len(con_cambio),
                 "cambio_salva": sum(f["salva"] for f in con_cambio), "cambio_cuesta": sum(f["cuesta"] for f in con_cambio)}
-    return {"jornadas_con_dato": sum(bool(fila.get("fijos_avisados")) for fila in filas_jornadas),
+    return {"un_cambio_por_jornada": _saldo([fila.get("cambio_elegido") for fila in filas_jornadas]),
+            "un_cambio_por_jornada_r15": _saldo([fila.get("cambio_elegido_r15") for fila in filas_jornadas]),
+            "criterio_r15": CRITERIO_R15,
+            "jornadas_con_dato": sum(bool(fila.get("fijos_avisados")) for fila in filas_jornadas),
             "avisados": cuenta([f for f in todos if f["avisado"]]),
             "avisados_por_europa": cuenta([f for f in todos if f["aviso_europeo"]]),
             "sin_aviso": cuenta([f for f in todos if not f["avisado"]])}
@@ -127,7 +195,7 @@ def construir():
             continue
         if er.mercado_de_otra_jornada(n, (snap.get("prediccion") or {}).get("partidos") or [], historico):
             continue
-        referencia, origen, fuente = referencia_de_foto(snap)
+        referencia, origen, fuente = referencia_de_foto(snap, jor)
         if not referencia:
             continue
         fila = {"jornada": n, "fecha": min(fechas), "referencia": referencia, "origen_referencia": origen,
@@ -142,7 +210,10 @@ def construir():
             fila["aciertos_referencia"] = sum(oficiales[i] in referencia[i] for i in range(14))
             fila["fijos_referencia_caidos"] = [i + 1 for i in range(14) if len(referencia[i]) == 1 and oficiales[i] != referencia[i]]
         if origen == "prospectiva":
+            fila["minutos_antes_del_primer_partido"] = minutos_antes_del_inicio(snap, jor)
             fila["fijos_avisados"] = fijos_avisados(snap, oficiales)
+            fila["cambio_elegido"] = cambio_elegido(fila["fijos_avisados"], solo_r15=False)
+            fila["cambio_elegido_r15"] = cambio_elegido(fila["fijos_avisados"], solo_r15=True)
         filas.append(fila)
     filas.sort(key=lambda f: f["fecha"])
     con = [f for f in filas if "sellado" in f]

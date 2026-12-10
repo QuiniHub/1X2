@@ -112,6 +112,34 @@ def _res_compacto(res):
                                      "P14", "P13plus", "P12plus", "premio_esperado", "segundos")}
 
 
+MIN_CASILLAS_DOS_EQUIPOS = 10
+
+
+def _mismo_equipo(a, b):
+    """Mismo equipo segun el comparador del proyecto o, si no, segun los alias europeos
+    (PSG = Paris Saint-Germain, Napoli = Napoles)."""
+    import cronologia_jornadas as cj
+    if cj.mismo_equipo(a, b):
+        return True
+    try:
+        import ficha_europea as fe
+        ka, kb = fe.clave_europea(a), fe.clave_europea(b)
+        return bool(ka) and ka == kb
+    except Exception:
+        return False
+
+
+def corte_de_referencia(jornada, ahora, directorio=None):
+    """La hora mas temprana entre 'ahora' y el primer partido de la jornada (calendario del repo)."""
+    try:
+        import guardar_snapshot_prediccion as gs
+        ruta = Path(directorio or Path(__file__).resolve().parent / "data" / "jornadas") / f"jornada_{jornada}.json"
+        inicio = gs.primer_inicio_jornada(json.loads(ruta.read_text(encoding="utf-8")))
+    except Exception:
+        inicio = None
+    return min(ahora, inicio) if inicio else ahora
+
+
 def probabilidades_de_referencia(datos, ahora=None):
     """Probabilidades para el boleto de la meta (14 con 18 EUR), por orden de preferencia:
     1) cuotas puras (columna 'real' de Losilla) de la ultima captura fechada anterior al
@@ -122,10 +150,20 @@ def probabilidades_de_referencia(datos, ahora=None):
         import capturas_mercado as cm
         import cronologia_jornadas as cj
         ahora = ahora or datetime.now(timezone.utc)
-        ternas = cm.ternas_al_corte(cm.temporada_de(ahora), datos["jornada"], ahora, "real")
-        if all(p["num"] in ternas and (cj.mismo_equipo(ternas[p["num"]].get("local"), p.get("local"))
-                                       or cj.mismo_equipo(ternas[p["num"]].get("visitante"), p.get("visitante")))
-               for p in partidos):
+        # Auditoria de Codex 10/12/2026: el corte era la hora de ejecucion, asi que una
+        # ejecucion posterior al inicio aceptaba cuotas posteriores; y bastaba con que
+        # coincidiera UNO de los dos equipos en cada casilla. Ahora: nunca despues del
+        # primer partido; en cada casilla un equipo como minimo y, ademas, los DOS en
+        # MIN_CASILLAS_DOS_EQUIPOS de las 14. No se exigen los dos en todas porque la
+        # fuente escribe distinto algunos nombres ("OL. MARSELLA" / "Olympique") y eso
+        # tiraba cuotas buenas (probado con la J28: 3 casillas fallaban solo por el nombre).
+        corte = corte_de_referencia(datos["jornada"], ahora)
+        ternas = cm.ternas_al_corte(cm.temporada_de(ahora), datos["jornada"], corte, "real")
+        lados = [(_mismo_equipo(ternas[p["num"]].get("local"), p.get("local")),
+                  _mismo_equipo(ternas[p["num"]].get("visitante"), p.get("visitante")))
+                 for p in partidos if p["num"] in ternas]
+        if (len(lados) == len(partidos) and all(l or v for l, v in lados)
+                and sum(l and v for l, v in lados) >= min(MIN_CASILLAS_DOS_EQUIPOS, len(partidos))):
             total = lambda t: sum(float(t[s]) for s in ("1", "X", "2"))
             return ([{s: float(ternas[p["num"]]["terna"][s]) / total(ternas[p["num"]]["terna"]) for s in ("1", "X", "2")}
                      for p in partidos], "cuotas (columna real de Losilla, captura fechada)")
@@ -169,16 +207,16 @@ def fichas_por_partido(prediccion, partidos, signos):
         fechas, europea = {}, False
     try:
         import ficha_europea as fe
-        europeos, europa = (fe.historial(), fe.cargar_europa()) if europea and fechas else (None, {})
+        europa = fe.cargar_europa() if europea and fechas else {}
     except Exception:
-        fe, europeos = None, None
+        fe, europa = None, {}
     titulares, generado = ultima_hora_de(prediccion)
     filas = []
     for i, p in enumerate(partidos):
         k, texto = p["num"], None
-        if europeos is not None:
+        if europa:
             try:
-                texto = fe.ficha(p.get("local", ""), p.get("visitante", ""), min(fechas.values()), "", europeos, europa)[0]
+                texto = fe.ficha(p.get("local", ""), p.get("visitante", ""), min(fechas.values()), "", europa)[0]
             except Exception:
                 texto = None
         if texto or titulares.get(k):
@@ -209,9 +247,9 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
         fechas, calendario, europea = {}, None, False
     try:
         import ficha_europea as fe
-        europeos, europa = (fe.historial(), fe.cargar_europa()) if europea else (None, {})
+        europa = fe.cargar_europa() if europea else {}
     except Exception:
-        fe, europeos, europa = None, None, {}
+        fe, europa = None, {}
     titulares = ultima_hora_de(prediccion)[0]
     salida = []
     for i, p in enumerate(partidos):
@@ -235,10 +273,11 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
                         forma += " Fijo de casa fuerte: es el tipo de fijo que mas cumple."
             except Exception:
                 forma = None
-        if forma is None and fechas.get(k) and europeos is not None:
+        senales_r15 = []
+        if forma is None and fechas.get(k) and europa:
             try:
-                forma, senales_eu = fe.ficha(p.get("local", ""), p.get("visitante", ""), min(fechas.values()), fijo, europeos, europa)
-                senales.extend(senales_eu)
+                forma, senales_r15 = fe.ficha(p.get("local", ""), p.get("visitante", ""), min(fechas.values()), fijo, europa)
+                senales.extend(senales_r15)
             except Exception:
                 forma = None
         if nombrada.get("estado") == "ok" and nombrada.get("num") == k and nombrada.get("signo") not in (None, fijo):
@@ -270,6 +309,8 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
         fila = {"num": k, "local": p.get("local"), "visitante": p.get("visitante"), "fijo": fijo,
                 "prob_fijo": round(q[fijo] * 100, 1), "senales": senales, "forma": forma, "signo_a_cubrir": cubrir,
                 "prob_signo_a_cubrir": round(q[cubrir] * 100, 1)}
+        if senales_r15:
+            fila["senales_r15"] = senales_r15  # el marcador identifica R15 por este campo, no por el texto
         con_tema = [t for t in titulares.get(k) or [] if t.get("temas")]
         if con_tema:
             fila["ultima_hora"] = con_tema[:3]

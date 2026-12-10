@@ -108,6 +108,35 @@ class SnapshotInmutableTests(_ConDirectorios):
         self.assertEqual(snap["creado_en"], creado)
         self.assertEqual(snap["prediccion"]["valiente"], {"estado": "ok"})
 
+    def test_foto_congelada_no_se_reabre_si_el_calendario_se_mueve(self):
+        # Auditoria de Codex 10/12/2026: con el primer partido movido al dia siguiente, la
+        # llamada normal reescribia una foto ya inmutable y la dejaba como inmutable: false.
+        util.escribir_jornada(gs.JORNADAS, 23, signos={n: "Pendiente" for n in range(1, 15)})
+        self.ahora = datetime(2026, 11, 20, 9, 0, tzinfo=timezone.utc)
+        gs.crear_snapshot_prediccion(self._prediccion())
+        self.ahora = datetime(2026, 11, 21, 18, 0, tzinfo=timezone.utc)   # ya empezo
+        gs.crear_snapshot_prediccion(self._prediccion())
+        congelada = _leer(gs.BACKTEST / "jornada_23.json")
+        self.assertTrue(congelada["inmutable"])
+        util.escribir_jornada(gs.JORNADAS, 23, fecha="2026-11-22", signos={n: "Pendiente" for n in range(1, 15)})
+        r = gs.crear_snapshot_prediccion(self._prediccion(valiente={"estado": "posterior"}))
+        self.assertFalse(r["creado"])
+        despues = _leer(gs.BACKTEST / "jornada_23.json")
+        self.assertTrue(despues["inmutable"])
+        self.assertEqual(despues["prediccion_hash"], congelada["prediccion_hash"])
+        self.assertNotIn("valiente", despues["prediccion"])
+
+    def test_rehacer_a_mano_una_foto_congelada_queda_marcado(self):
+        util.escribir_jornada(gs.JORNADAS, 23, signos={n: "Pendiente" for n in range(1, 15)})
+        self.ahora = datetime(2026, 11, 20, 9, 0, tzinfo=timezone.utc)
+        gs.crear_snapshot_prediccion(self._prediccion())
+        self.ahora = datetime(2026, 11, 21, 18, 0, tzinfo=timezone.utc)
+        r = gs.crear_snapshot_prediccion(self._prediccion(valiente={"estado": "a mano"}), sobrescribir=True)
+        self.assertTrue(r["creado"])
+        snap = _leer(gs.BACKTEST / "jornada_23.json")
+        self.assertTrue(snap["sobrescrito_tras_congelar"])
+        self.assertTrue(snap["inmutable"])
+
     def test_un_snapshot_del_mismo_numero_de_otra_temporada_no_cuenta(self):
         # 27/28: la J23 nueva se predice antes de su primer partido y en disco
         # sigue el snapshot J23 de la 26/27. No hereda su creado_en ni lo conserva.

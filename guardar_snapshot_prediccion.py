@@ -180,7 +180,11 @@ def crear_snapshot_prediccion(prediccion=None, sobrescribir=False):
     # Auditoria 26/11 (b): marcar inmutable ANTES del corte por resultados.
     # Con el cron cada 6-8 h la primera ejecucion tras el primer partido ya
     # suele ver algun signo oficial y la etiqueta no se ponia nunca (J23, J24).
-    if previo and not abierto and not sobrescribir:
+    # Auditoria de Codex 10/12/2026: si el calendario movia el primer partido a mas tarde,
+    # 'abierto' volvia a ser cierto y la llamada normal reescribia una foto YA congelada
+    # (y la dejaba como inmutable: false). Una foto inmutable no se reabre nunca sola.
+    ya_congelado = bool(previo) and previo.get("inmutable") is True
+    if previo and (not abierto or ya_congelado) and not sobrescribir:
         if previo.get("inmutable") is False:
             previo["inmutable"] = True
             previo["congelado_en"] = ahora.isoformat()
@@ -225,6 +229,11 @@ def crear_snapshot_prediccion(prediccion=None, sobrescribir=False):
         "resumen_jornada_al_crear": resumen,
         "prediccion": prediccion,
     }
+    if sobrescribir and previo and (ya_congelado or not abierto):
+        # Queda escrito que esta foto se rehizo a mano despues de congelarse:
+        # el marcador de la meta no la cuenta como guardada antes del cierre.
+        snapshot["sobrescrito_tras_congelar"] = True
+        snapshot["inmutable"] = True
     guardar_json(destino, snapshot)
     return {"creado": True, "ruta": str(destino), "prediccion_hash": snapshot["prediccion_hash"], "inmutable": snapshot["inmutable"]}
 
