@@ -181,6 +181,11 @@ SCRIPTS_ACTIVOS = [
     # jornada cerrada el boleto de referencia (solo probabilidades) con el sellado y cuenta
     # que cambios ganaron o perdieron un acierto. Corre antes del optimizador, que lo publica.
     "marcador_meta_14.py",
+    # Fichas por partido de la tarjeta "A por 14" (10/12/2026, tras la J28): resultados y
+    # clasificacion de las tres competiciones europeas (ESPN, sin clave) y titulares de
+    # ultima hora de los RSS de AS y Mundo Deportivo. Solo informan; no tocan probabilidades.
+    "actualizar_europa.py",
+    "actualizar_ultima_hora.py",
     "publicar_optimizador_boleto.py",
     # Revisor de boleto (27/11/2026, Marc: "se anota y no se aplica"): pasa
     # las reglas de data/memoria_ia/reglas_boleto.json por el boleto del motor

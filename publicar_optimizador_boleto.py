@@ -144,6 +144,52 @@ def probabilidades_de_referencia(datos, ahora=None):
     return consenso, "consenso Losilla (respaldo: no hay captura de cuotas para los 14)"
 
 
+def ultima_hora_de(prediccion, ruta=None):
+    """{num: [titulares]} del fichero de ultima hora, solo si es de ESTA jornada."""
+    try:
+        ruta = ruta or Path(__file__).resolve().parent / "data" / "memoria_ia" / "ultima_hora.json"
+        datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
+    except Exception:
+        return {}, None
+    if datos.get("jornada") != prediccion.get("jornada"):
+        return {}, None
+    campos = ("titulo", "url", "fuente", "fecha", "temas")
+    return ({int(k): [{c: f.get(c) for c in campos} for f in v] for k, v in (datos.get("partidos") or {}).items()},
+            datos.get("generado_en"))
+
+
+def fichas_por_partido(prediccion, partidos, signos):
+    """Para los 14 partidos: como llegan los dos equipos en Europa (si es partido europeo)
+    y los titulares de ultima hora. Marc, 10/12/2026 (tras la J28): que al revisar un signo
+    se vea junto lo que hizo ese equipo en Europa y lo que ha cambiado desde ayer."""
+    import revisar_boleto as rb
+    try:
+        fechas, europea = rb.contexto_jornada(prediccion)
+    except Exception:
+        fechas, europea = {}, False
+    try:
+        import ficha_europea as fe
+        europeos, europa = (fe.historial(), fe.cargar_europa()) if europea and fechas else (None, {})
+    except Exception:
+        fe, europeos = None, None
+    titulares, generado = ultima_hora_de(prediccion)
+    filas = []
+    for i, p in enumerate(partidos):
+        k, texto = p["num"], None
+        if europeos is not None:
+            try:
+                texto = fe.ficha(p.get("local", ""), p.get("visitante", ""), min(fechas.values()), "", europeos, europa)[0]
+            except Exception:
+                texto = None
+        if texto or titulares.get(k):
+            filas.append({"num": k, "local": p.get("local"), "visitante": p.get("visitante"), "signo": signos[i],
+                          "europa": texto, "ultima_hora": (titulares.get(k) or [])[:4]})
+    return {"generado_en": generado, "partidos": filas,
+            "nota": ("Europa: puesto y puntos antes del primer partido de la jornada, con todos los resultados de la fase liga. "
+                     "Ultima hora: titulares de AS y Mundo Deportivo de las ultimas 72 horas que nombran a un equipo; "
+                     "emparejado por nombre, puede colarse alguno ajeno. Nada de esto pesa en la probabilidad.")}
+
+
 def revision_de_fijos(prediccion, partidos, signos, probs_ref):
     """Para cada FIJO del boleto de la meta: que senales ya calculadas dicen que puede
     fallar, que signo habria que cubrir y que costaria cubrirlo sin gastar mas (que signo
@@ -156,16 +202,17 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
     ranker = (prediccion.get("favoritos_en_riesgo") or {}).get("nombrado") or {}
     radar = {z.get("num"): z for z in (prediccion.get("radar_tormenta") or {}).get("zona") or [] if isinstance(z, dict)}
     try:
-        fechas, _ = rb.contexto_jornada(prediccion)
+        fechas, europea = rb.contexto_jornada(prediccion)
         from sorpresa_nombrada import cargar_calendarios
         calendario = cargar_calendarios()
     except Exception:
-        fechas, calendario = {}, None
+        fechas, calendario, europea = {}, None, False
     try:
         import ficha_europea as fe
-        europeos = fe.historial()
+        europeos, europa = (fe.historial(), fe.cargar_europa()) if europea else (None, {})
     except Exception:
-        fe, europeos = None, None
+        fe, europeos, europa = None, None, {}
+    titulares = ultima_hora_de(prediccion)[0]
     salida = []
     for i, p in enumerate(partidos):
         k, fijo = p["num"], signos[i]
@@ -190,7 +237,7 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
                 forma = None
         if forma is None and fechas.get(k) and europeos is not None:
             try:
-                forma, senales_eu = fe.ficha(p.get("local", ""), p.get("visitante", ""), fechas[k], fijo, europeos)
+                forma, senales_eu = fe.ficha(p.get("local", ""), p.get("visitante", ""), min(fechas.values()), fijo, europeos, europa)
                 senales.extend(senales_eu)
             except Exception:
                 forma = None
@@ -223,6 +270,9 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
         fila = {"num": k, "local": p.get("local"), "visitante": p.get("visitante"), "fijo": fijo,
                 "prob_fijo": round(q[fijo] * 100, 1), "senales": senales, "forma": forma, "signo_a_cubrir": cubrir,
                 "prob_signo_a_cubrir": round(q[cubrir] * 100, 1)}
+        con_tema = [t for t in titulares.get(k) or [] if t.get("temas")]
+        if con_tema:
+            fila["ultima_hora"] = con_tema[:3]
         if cambio:
             fila["cambio"] = {"donante": cambio["donante"], "signo_que_sale": cambio["signo_que_sale"],
                               "prob_signo_que_sale": cambio["p_signo_que_sale"],
@@ -290,6 +340,7 @@ def construir_bloque():
             bloque["meta_14"]["nota_fijos"] = ("Las senales son las de los modulos en sombra: en su backtest no separan "
                                                "(salio el 24 % de las candidatas con senal y el 23 % sin senal). "
                                                "No hay fuente de alineaciones: la rotacion no se ve hasta que la mire el ojeador.")
+            bloque["meta_14"]["fichas"] = fichas_por_partido(prediccion, datos["partidos"], meta["signos"])
         except Exception as exc:  # pragma: no cover
             bloque["meta_14"]["fijos_error"] = f"{type(exc).__name__}: {exc}"[:160]
     except Exception as exc:  # pragma: no cover

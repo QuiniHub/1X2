@@ -43,3 +43,35 @@ class FichaEuropeaTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+EUROPA = {"competiciones": {"uefa.champions": {"nombre": "Champions", "partidos": [
+    {"fecha": "2026-09-16", "local": "Internazionale", "visitante": "AS Roma", "gl": 2, "gv": 0, "fase": "league-phase"},
+    {"fecha": "2026-10-20", "local": "AS Roma", "visitante": "FC Porto", "gl": 1, "gv": 1, "fase": "league-phase"},
+    {"fecha": "2026-10-21", "local": "FC Porto", "visitante": "Internazionale", "gl": 0, "gv": 1, "fase": "league-phase"},
+    {"fecha": "2026-12-08", "local": "AS Roma", "visitante": "Internazionale", "gl": 0, "gv": 0, "fase": "league-phase"},
+]}, "uefa.europa.conf": {"nombre": "Conference", "partidos": [
+    {"fecha": "2026-10-22", "local": "Inter D'Escaldes", "visitante": "Getafe", "gl": 1, "gv": 0, "fase": "league-phase"},
+]}}}
+
+
+class FuenteCompletaTests(unittest.TestCase):
+    def test_nombres_de_quiniela_a_la_fuente(self):
+        self.assertEqual(fe.equipo_en_europa("Inter de Milán", EUROPA), ("uefa.champions", "Internazionale"))
+        self.assertEqual(fe.equipo_en_europa("Inter Club D Escaldes", EUROPA), ("uefa.europa.conf", "Inter D'Escaldes"))
+        self.assertEqual(fe.equipo_en_europa("Oporto", EUROPA)[1], "FC Porto")
+        self.assertEqual(fe.equipo_en_europa("Getafe CF", EUROPA)[1], "Getafe")
+        self.assertEqual(fe.equipo_en_europa("Sevilla FC", EUROPA), (None, None))
+        self.assertEqual(fe.equipo_en_europa("Roma (F)", EUROPA), (None, None))
+
+    def test_tabla_solo_con_lo_jugado_antes(self):
+        t = fe.tabla_antes_de(EUROPA["competiciones"]["uefa.champions"]["partidos"], date(2026, 12, 8))
+        self.assertEqual(t["Internazionale"], (1, 6, 2))
+        self.assertEqual(t["AS Roma"], (3, 1, 2))
+
+    def test_ficha_con_puesto_y_puntos(self):
+        texto, senales = fe.ficha("Roma", "Inter de Milán", date(2026, 12, 8), "1", [], EUROPA)
+        self.assertIn("Roma, Champions: 3.º de 3 con 1 punto (0V 1E 1D; en casa 0V 1E 0D)", texto)
+        self.assertIn("Inter de Milán, Champions: 1.º de 3 con 6 puntos", texto)
+        self.assertNotIn("solo cuentan", texto)
+        self.assertEqual(senales, [])  # con un solo partido fuera no hay senal
