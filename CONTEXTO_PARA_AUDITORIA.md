@@ -151,3 +151,23 @@ Aquí va el porqué, que el fichero no cuenta.
    cortes elegidos después de mirar los datos?
 4. ¿Hay alguna forma de comprar cobertura (columnas concretas, signos poco jugados)
    que mejore el 13 o más a igual precio?
+
+## 8. Cambios del 10/12/2026 y la auditoría que se pide ahora
+
+Añadido el 10/12/2026, todo informativo (no toca ninguna probabilidad):
+
+- `actualizar_europa.py` → `data/memoria_ia/europa/<temporada>.json`: resultados completos de la fase liga de Champions, Europa League y Conference (marcador público de ESPN, un día por consulta) y clasificación.
+- `ficha_europea.py`: puesto, puntos y balance casa/fuera de cada equipo antes del primer partido de la jornada. Regla `R15_fijo_europeo` del revisor (aviso medio; umbrales puestos a mano, sin medir, y diseñados mirando la J28).
+- `actualizar_ultima_hora.py` → `data/memoria_ia/ultima_hora.json`: titulares de 72 horas de los RSS de AS y Mundo Deportivo emparejados por nombre de equipo.
+- `publicar_optimizador_boleto.py`: bloque `meta_14` (boleto directo de 24 columnas que maximiza P(14)) con `fijos` (señales y cambio al mismo precio) y `fichas` (Europa y última hora por partido).
+- `marcador_meta_14.py`: compara la referencia con el boleto sellado y, desde hoy, cuenta qué pasó con los fijos avisados (`resumen.fijos_avisados`). Solo cuentan las jornadas "prospectivas": las que tienen `meta_14` congelado en `data/backtesting/pre_cierre/jornada_N.json`. Hoy hay cero; la primera será la J29.
+
+**Lo que se pide auditar (no se piden funciones nuevas):**
+
+1. **La vara de medir, antes de que empiece a contar.** ¿Puede algún dato posterior al cierre colarse en lo que el marcador llama "prospectivo"? Revisar `congelar_bloques_sombra.py` (cuándo se congela `optimizador_boleto` y si puede reescribirse), la fecha de corte de `ficha_europea.py` y de `probabilidades_de_referencia`, y si `ultima_hora.json` o el fichero de Europa pueden modificar la foto ya congelada.
+2. **Reproducción independiente de tres cifras, desde los datos crudos y sin reutilizar nuestras funciones:** consenso Losilla 188 aciertos frente a motor 183 en 322 partidos; P(14) media del 0,37 % con el mejor boleto de 24 columnas en 23 jornadas; cambios del sellado frente a la referencia, 29 ganaron acierto y 22 lo perdieron. Jornadas válidas: cerradas, con primer partido desde el 10/08/2026, sin las fotos J9, J15 y J21.
+3. **Un criterio escrito ahora para decidir más adelante.** Cuántas jornadas prospectivas hacen falta y qué resultado de `fijos_avisados` justificaría subir R15, dejarla como está o retirarla. Con su cálculo de tamaño de muestra.
+4. **Falsos positivos del emparejado por nombre** en `ficha_europea.py` (quiniela → fuente europea) y en `actualizar_ultima_hora.py` (titular → equipo), con ejemplos reales del repo.
+
+Cada hallazgo, con fichero y línea, la cifra reproducida y cómo se obtuvo. Si algo no se ha podido comprobar, que lo diga.
+
