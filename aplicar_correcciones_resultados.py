@@ -203,7 +203,12 @@ def aplicar_en_calendarios(correcciones):
                     resultado = correccion.get("resultado", "Pendiente")
                     nuevo_resultado = "" if str(resultado).lower() == "pendiente" else resultado
                     nuevo_estado = correccion.get("estado_calendario") or ("Programado" if not nuevo_resultado else "Jugado")
-                    if partido.get("resultado") != nuevo_resultado or partido.get("estado") != nuevo_estado:
+                    # 10/12/2026: un partido suspendido que se reanuda otro dia (Rayo-Athletic,
+                    # 11/10 -> 09/12) tiene que contar en la forma en la fecha en que ACABO.
+                    nueva_fecha = correccion.get("fecha_calendario") or partido.get("fecha")
+                    if (partido.get("resultado") != nuevo_resultado or partido.get("estado") != nuevo_estado
+                            or partido.get("fecha") != nueva_fecha):
+                        partido["fecha"] = nueva_fecha
                         partido["resultado"] = nuevo_resultado
                         partido["estado"] = nuevo_estado
                         partido.pop("actualizado_en", None)

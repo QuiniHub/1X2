@@ -46,6 +46,18 @@ class PartidoSuspendidoTests(unittest.TestCase):
         corr.JORNADAS = self._orig_jornadas
         self._tmp.cleanup()
 
+    def test_la_reanudacion_entra_con_la_fecha_en_que_acabo(self):
+        # 10/12/2026: Rayo-Athletic, suspendido el 11/10 y reanudado el 09/12 (0-5).
+        corr.aplicar_en_calendarios([{"local": "Rayo Vallecano de Madrid", "visitante": "Athletic Club",
+                                      "resultado": "Pendiente", "estado_calendario": "Suspendido"}])
+        correccion = {"local": "Rayo Vallecano de Madrid", "visitante": "Athletic Club", "resultado": "0-5",
+                      "estado_calendario": "Jugado", "fecha_calendario": "2026-12-09", "motivo": "reanudado"}
+        self.assertEqual(corr.aplicar_en_calendarios([correccion]), 1)
+        cal = json.loads((self.base / "calendario_primera.json").read_text(encoding="utf-8"))
+        rayo = cal["jornadas"][0]["partidos"][0]
+        self.assertEqual((rayo["resultado"], rayo["estado"], rayo["fecha"]), ("0-5", "Jugado", "2026-12-09"))
+        self.assertEqual(corr.aplicar_en_calendarios([correccion]), 0)   # idempotente
+
     def test_la_correccion_marca_el_partido_como_suspendido_sin_resultado(self):
         correccion = {"local": "Rayo Vallecano de Madrid", "visitante": "Athletic Club",
                       "resultado": "Pendiente", "estado_calendario": "Suspendido", "motivo": "suspendido al 25'"}
