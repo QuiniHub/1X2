@@ -1,24 +1,24 @@
 {
   "version": "1.2",
-  "precision": 65.99,
+  "precision": 65.94,
   "jornadas_revisadas": 46,
-  "partidos_revisados": 641,
-  "aciertos": 423,
-  "fallos": 218,
+  "partidos_revisados": 643,
+  "aciertos": 424,
+  "fallos": 219,
   "fallos_por_tipo": {
     "Doble insuficiente": 41,
     "Fijo fallado": 112,
-    "No cubrio empate": 65
+    "No cubrio empate": 66
   },
   "fallos_por_signo_real": {
     "1": 63,
     "2": 90,
-    "X": 65
+    "X": 66
   },
   "signos_omitidos_en_fallo": {
     "1": 63,
     "2": 90,
-    "X": 65
+    "X": 66
   },
   "precision_por_tipo": {
     "DOBLE": {
@@ -28,10 +28,10 @@
       "precision": 73.84
     },
     "FIJO": {
-      "total": 381,
-      "aciertos": 208,
-      "fallos": 173,
-      "precision": 54.59
+      "total": 383,
+      "aciertos": 209,
+      "fallos": 174,
+      "precision": 54.57
     },
     "TRIPLE": {
       "total": 88,
@@ -42,10 +42,10 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 276,
-      "aciertos": 213,
+      "total": 277,
+      "aciertos": 214,
       "fallos": 63,
-      "precision": 77.17
+      "precision": 77.26
     },
     "2": {
       "total": 223,
@@ -54,251 +54,13 @@
       "precision": 59.64
     },
     "X": {
-      "total": 142,
+      "total": 143,
       "aciertos": 77,
-      "fallos": 65,
-      "precision": 54.23
+      "fallos": 66,
+      "precision": 53.85
     }
   },
   "detalle": [
-    {
-      "jornada": 10,
-      "partido": "Dinamarca - Portugal",
-      "pronostico": "X2",
-      "tipo_pronostico": "DOBLE",
-      "resultado": "2-4",
-      "resultado_final": "2-4",
-      "signo_real": "2",
-      "signos_cubiertos": "X2",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_10.json",
-      "probabilidades_usadas": {
-        "1": 25.4,
-        "X": 28.1,
-        "2": 46.5
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Dinamarca",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "Portugal",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (46.5%).",
-        "hipotesis_alternativa": "X como alternativa (28.1%).",
-        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_atacable",
-          "probabilidad": 63.6,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision DOBLE X2: margen 18.4 puntos, indice sorpresa 60.1."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 13.66,
-        "lecturas": [
-          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.22,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Dinamarca: ppp=1.92; perfil visitante Portugal: ppp=1.84.",
-          "Memoria autonoma: tendencia de empate conjunta alta (29.8%).",
-          "Memoria autonoma: historial de sorpresa medio elevado (46.2)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Dinamarca",
-        "partidos_total": 4,
-        "puntos_por_partido": 1.71,
-        "empates_pct": 25.35,
-        "surprise_score_medio": 39.74,
-        "forma_5_ppp": 1.75,
-        "forma_10_ppp": 1.75,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Portugal",
-        "partidos_total": 6,
-        "puntos_por_partido": 2.314,
-        "empates_pct": 34.3,
-        "surprise_score_medio": 52.65,
-        "forma_5_ppp": 2.2,
-        "forma_10_ppp": 2.333,
-        "racha_actual": {
-          "tipo": "E",
-          "partidos": 1
-        }
-      }
-    },
-    {
-      "jornada": 11,
-      "partido": "Albacete Balompie - SD Eibar",
-      "pronostico": "2",
-      "tipo_pronostico": "FIJO",
-      "resultado": "1-3",
-      "resultado_final": "1-3",
-      "signo_real": "2",
-      "signos_cubiertos": "2",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_11.json",
-      "probabilidades_usadas": {
-        "1": 20.7,
-        "X": 30.7,
-        "2": 48.6
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Albacete Balompie",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "SD Eibar",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (48.6%).",
-        "hipotesis_alternativa": "X como alternativa (30.7%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 60.5,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision FIJO 2: margen 17.9 puntos, indice sorpresa 87.6."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 14.43,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.05,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Albacete Balompie: ppp=1.51; perfil visitante SD Eibar: ppp=2.20.",
-          "Memoria autonoma: historial de sorpresa medio elevado (45.3)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Albacete Balompie",
-        "partidos_total": 19,
-        "puntos_por_partido": 1.398,
-        "empates_pct": 27.47,
-        "surprise_score_medio": 46.28,
-        "forma_5_ppp": 1.6,
-        "forma_10_ppp": 1.2,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 2
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "SD Eibar",
-        "partidos_total": 19,
-        "puntos_por_partido": 2.193,
-        "empates_pct": 10.25,
-        "surprise_score_medio": 44.27,
-        "forma_5_ppp": 2.4,
-        "forma_10_ppp": 2.2,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 3
-        }
-      }
-    },
     {
       "jornada": 11,
       "partido": "UD Almeria - Burgos CF",
@@ -28157,6 +27919,214 @@
           "partidos": 1
         }
       }
+    },
+    {
+      "jornada": 28,
+      "partido": "Marseille - RC Celta de Vigo",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "1-1",
+      "resultado_final": "1-1",
+      "signo_real": "X",
+      "signos_cubiertos": "1",
+      "signo_omitido": "X",
+      "acierto": false,
+      "motivo_error": "No cubrio empate",
+      "origen": "data/backtesting/pre_cierre/jornada_28.json",
+      "probabilidades_usadas": {
+        "1": 57.2,
+        "X": 22.0,
+        "2": 20.8
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "fallback_posicion_con_contexto+modelo_entrenado"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Marseille",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "RC Celta de Vigo",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (57.2%).",
+        "hipotesis_alternativa": "X como alternativa (22.0%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 47.5,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 1: margen 35.2 puntos, indice sorpresa 23.1."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.27,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.92,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": false,
+        "riesgo_extra": 0.0,
+        "lecturas": []
+      },
+      "perfil_autonomo_local": {},
+      "perfil_autonomo_visitante": {
+        "equipo": "RC Celta de Vigo",
+        "partidos_total": 17,
+        "puntos_por_partido": 0.758,
+        "empates_pct": 27.53,
+        "surprise_score_medio": 48.02,
+        "forma_5_ppp": 0.2,
+        "forma_10_ppp": 0.8,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 4
+        }
+      }
+    },
+    {
+      "jornada": 28,
+      "partido": "Getafe CF - Inter Club D Escaldes",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "4-1",
+      "resultado_final": "4-1",
+      "signo_real": "1",
+      "signos_cubiertos": "1",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_28.json",
+      "probabilidades_usadas": {
+        "1": 70.5,
+        "X": 16.4,
+        "2": 13.1
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "fallback_posicion_con_contexto+modelo_entrenado"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Getafe CF",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Inter Club D Escaldes",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (70.5%).",
+        "hipotesis_alternativa": "X como alternativa (16.4%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 29.5,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 1: margen 54.1 puntos, indice sorpresa 18.2."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.27,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": false,
+        "riesgo_extra": 0.0,
+        "lecturas": []
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Getafe",
+        "partidos_total": 33,
+        "puntos_por_partido": 1.086,
+        "empates_pct": 8.63,
+        "surprise_score_medio": 46.84,
+        "forma_5_ppp": 0.6,
+        "forma_10_ppp": 0.7,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 4
+        }
+      },
+      "perfil_autonomo_visitante": {}
     }
   ],
   "ajustes_recomendados": [
@@ -28176,19 +28146,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 641,
+    "partidos_base": 643,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 34.01,
-      "no_cubrio_empate_sobre_fallos_pct": 29.82,
-      "no_cubrio_empate_sobre_total_pct": 10.14,
-      "fijo_fallado_sobre_fallos_pct": 51.38,
-      "fijo_fallado_sobre_total_pct": 17.47,
-      "doble_insuficiente_sobre_total_pct": 6.4
+      "fallos_total_pct": 34.06,
+      "no_cubrio_empate_sobre_fallos_pct": 30.14,
+      "no_cubrio_empate_sobre_total_pct": 10.26,
+      "fijo_fallado_sobre_fallos_pct": 51.14,
+      "fijo_fallado_sobre_total_pct": 17.42,
+      "doble_insuficiente_sobre_total_pct": 6.38
     },
-    "boost_empate_zona_riesgo": 4.72,
-    "riesgo_extra_fijo_fragil": 7.65,
-    "riesgo_extra_triple_insuficiente": 2.16,
+    "boost_empate_zona_riesgo": 4.83,
+    "riesgo_extra_fijo_fragil": 7.56,
+    "riesgo_extra_triple_insuficiente": 2.14,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,

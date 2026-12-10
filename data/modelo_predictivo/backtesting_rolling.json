@@ -1,11 +1,11 @@
 {
   "estado": "ok",
-  "muestras_backtesting": 974,
+  "muestras_backtesting": 976,
   "metricas": {
-    "muestras": 974,
-    "accuracy_top1": 44.251,
-    "brier_score": 0.645846,
-    "log_loss": 1.069658,
+    "muestras": 976,
+    "accuracy_top1": 44.262,
+    "brier_score": 0.64591,
+    "log_loss": 1.069778,
     "calibration_curve": [
       {
         "bin": "0.3-0.4",
@@ -15,9 +15,9 @@
       },
       {
         "bin": "0.4-0.5",
-        "muestras": 807,
-        "confianza_media": 45.562,
-        "acierto_top1": 42.627
+        "muestras": 809,
+        "confianza_media": 45.558,
+        "acierto_top1": 42.645
       },
       {
         "bin": "0.5-0.6",
@@ -33,9 +33,9 @@
       },
       {
         "bin": "0.9-1.0",
-        "muestras": 974,
-        "confianza_media": 46.315,
-        "acierto_top1": 44.251
+        "muestras": 976,
+        "confianza_media": 46.31,
+        "acierto_top1": 44.262
       }
     ],
     "por_competicion": {
@@ -46,10 +46,10 @@
         "log_loss": 1.008125
       },
       "liga_extranjera": {
-        "muestras": 578,
-        "accuracy_top1": 41.869,
-        "brier_score": 0.655267,
-        "log_loss": 1.083277
+        "muestras": 580,
+        "accuracy_top1": 41.897,
+        "brier_score": 0.655343,
+        "log_loss": 1.083432
       },
       "primera_division": {
         "muestras": 171,
@@ -72,10 +72,10 @@
     },
     "por_signo_real": {
       "1": {
-        "muestras": 438,
-        "accuracy_top1": 97.717,
-        "brier_score": 0.437991,
-        "log_loss": 0.7734
+        "muestras": 439,
+        "accuracy_top1": 97.722,
+        "brier_score": 0.438079,
+        "log_loss": 0.773509
       },
       "2": {
         "muestras": 316,
@@ -84,40 +84,14 @@
         "log_loss": 1.201431
       },
       "X": {
-        "muestras": 220,
+        "muestras": 221,
         "accuracy_top1": 0.0,
-        "brier_score": 0.902273,
-        "log_loss": 1.470207
+        "brier_score": 0.902162,
+        "log_loss": 1.47005
       }
     }
   },
   "ultimas_predicciones": [
-    {
-      "jornada": 20,
-      "num": 8,
-      "competicion": "segunda_division",
-      "y": "2",
-      "probs": {
-        "1": 0.46721879,
-        "X": 0.23242758,
-        "2": 0.30035363
-      },
-      "top": "1",
-      "acierto_top1": false
-    },
-    {
-      "jornada": 20,
-      "num": 11,
-      "competicion": "desconocida",
-      "y": "X",
-      "probs": {
-        "1": 0.48302195,
-        "X": 0.21862171,
-        "2": 0.29835633
-      },
-      "top": "1",
-      "acierto_top1": false
-    },
     {
       "jornada": 20,
       "num": 13,
@@ -1651,6 +1625,32 @@
       },
       "top": "1",
       "acierto_top1": false
+    },
+    {
+      "jornada": 28,
+      "num": 12,
+      "competicion": "liga_extranjera",
+      "y": "X",
+      "probs": {
+        "1": 0.43953532,
+        "X": 0.2380369,
+        "2": 0.32242778
+      },
+      "top": "1",
+      "acierto_top1": false
+    },
+    {
+      "jornada": 28,
+      "num": 14,
+      "competicion": "liga_extranjera",
+      "y": "1",
+      "probs": {
+        "1": 0.43990783,
+        "X": 0.22454242,
+        "2": 0.33554975
+      },
+      "top": "1",
+      "acierto_top1": true
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-10T12:43:25.498577+00:00",
+  "generado_en": "2026-12-10T20:07:17.011054+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 529,
+    "partidos": 531,
     "precision_top": 49.72,
-    "brier_medio": 0.6002,
-    "logloss_medio": 1.0065,
+    "brier_medio": 0.6,
+    "logloss_medio": 1.0062,
     "muestra": "suficiente"
   },
   "por_bucket_top": {
@@ -26,10 +26,10 @@
       "muestra_suficiente": true
     },
     "50-60": {
-      "total": 99,
-      "prob_top_media": 54.48,
-      "precision_real": 62.63,
-      "desviacion_calibracion": 8.14,
+      "total": 100,
+      "prob_top_media": 54.51,
+      "precision_real": 62.0,
+      "desviacion_calibracion": 7.49,
       "muestra_suficiente": true
     },
     "60-70": {
@@ -40,10 +40,10 @@
       "muestra_suficiente": true
     },
     "70-80": {
-      "total": 10,
-      "prob_top_media": 73.36,
-      "precision_real": 80.0,
-      "desviacion_calibracion": 6.64,
+      "total": 11,
+      "prob_top_media": 73.1,
+      "precision_real": 81.82,
+      "desviacion_calibracion": 8.72,
       "muestra_suficiente": false
     },
     "80-90": {
@@ -56,45 +56,15 @@
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 529,
+      "partidos": 531,
       "precision_top": 49.72,
-      "brier_medio": 0.6002,
-      "logloss_medio": 1.0065,
+      "brier_medio": 0.6,
+      "logloss_medio": 1.0062,
       "muestra": "suficiente",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 9,
-      "num": 14,
-      "partido": "Deportivo (F) - Espanyol (F)",
-      "fuente": "data/backtesting/pre_cierre/jornada_9.json",
-      "real": "X",
-      "top": "1",
-      "acierto_top": false,
-      "prob_top": 40.96,
-      "prob_real": 30.97,
-      "bucket_top": "40-50",
-      "brier": 0.7230950867314505,
-      "logloss": 1.1721824818360287,
-      "competicion": "desconocida"
-    },
-    {
-      "jornada": 10,
-      "num": 1,
-      "partido": "Luxemburgo - Islandia",
-      "fuente": "data/backtesting/pre_cierre/jornada_10.json",
-      "real": "2",
-      "top": "2",
-      "acierto_top": true,
-      "prob_top": 36.96,
-      "prob_real": 36.96,
-      "bucket_top": "30-40",
-      "brier": 0.5961091855197749,
-      "logloss": 0.9952517736769504,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 10,
       "num": 2,
@@ -3813,6 +3783,36 @@
       "bucket_top": "30-40",
       "brier": 0.636758,
       "logloss": 1.0412872220488403,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 28,
+      "num": 12,
+      "partido": "Olympique - RC Celta de Vigo",
+      "fuente": "data/backtesting/pre_cierre/jornada_28.json",
+      "real": "X",
+      "top": "1",
+      "acierto_top": false,
+      "prob_top": 57.2,
+      "prob_real": 22.0,
+      "bucket_top": "50-60",
+      "brier": 0.9788480000000002,
+      "logloss": 1.5141277326297755,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 28,
+      "num": 14,
+      "partido": "Getafe CF - Inter Club D Escaldes",
+      "fuente": "data/backtesting/pre_cierre/jornada_28.json",
+      "real": "1",
+      "top": "1",
+      "acierto_top": true,
+      "prob_top": 70.5,
+      "prob_real": 70.5,
+      "bucket_top": "70-80",
+      "brier": 0.131082,
+      "logloss": 0.34955747616986843,
       "competicion": "desconocida"
     }
   ],
