@@ -161,6 +161,11 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
         calendario = cargar_calendarios()
     except Exception:
         fechas, calendario = {}, None
+    try:
+        import ficha_europea as fe
+        europeos = fe.historial()
+    except Exception:
+        fe, europeos = None, None
     salida = []
     for i, p in enumerate(partidos):
         k, fijo = p["num"], signos[i]
@@ -181,6 +186,12 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
                              f"Visitante fuera: {pf:.1f} (ultimos {nf}).").replace(".", ",", 0)
                     if fijo == "1" and q["1"] >= 0.55 and pc >= 2.2:
                         forma += " Fijo de casa fuerte: es el tipo de fijo que mas cumple."
+            except Exception:
+                forma = None
+        if forma is None and fechas.get(k) and europeos is not None:
+            try:
+                forma, senales_eu = fe.ficha(p.get("local", ""), p.get("visitante", ""), fechas[k], fijo, europeos)
+                senales.extend(senales_eu)
             except Exception:
                 forma = None
         if nombrada.get("estado") == "ok" and nombrada.get("num") == k and nombrada.get("signo") not in (None, fijo):

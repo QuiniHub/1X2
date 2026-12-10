@@ -402,6 +402,22 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
                                 + ". Al mismo precio: " + (_texto_cambio(cambio_mismo_precio(signos, partidos, sin_x[0], "X"))
                                                            if apuestas == columnas else "boleto reducido, no se calcula el intercambio")))
 
+    # R15 fijo en partido europeo con mal balance en Europa (10/12/2026, tras la J28)
+    r = reglas.get("R15_fijo_europeo")
+    if r and europea:
+        try:
+            import ficha_europea as fe
+            europeos = fe.historial()
+        except Exception:
+            europeos = None
+        for k in sorted(partidos):
+            if europeos is None or len(signos[k - 1]) != 1 or signos[k - 1] == "X" or not fechas.get(k):
+                continue
+            texto, senales_eu = fe.ficha(partidos[k].get("local", ""), partidos[k].get("visitante", ""), fechas[k], signos[k - 1], europeos)
+            if senales_eu:
+                avisos.append(aviso(r, r["severidad"], f"{nombre(k)}: fijo {signos[k - 1]}. " + "; ".join(senales_eu) + ".",
+                                    "revisar el fijo; " + (texto or ""), k))
+
     # R13 X fija (08/12/2026)
     r = reglas.get("R13_x_fija")
     if r:
