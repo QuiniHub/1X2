@@ -60,7 +60,8 @@ class ReferenciaAlCorteTests(unittest.TestCase):
             tarde = datetime(2026, 12, 12, 13, 20, tzinfo=timezone.utc)
             pronto = datetime(2026, 12, 11, 9, 0, tzinfo=timezone.utc)
             sin_cierres = Path(d, "no_existe.json")
-            self.assertEqual(pob.corte_de_referencia(29, tarde, d, sin_cierres), inicio)
+            from datetime import timedelta
+            self.assertEqual(pob.corte_de_referencia(29, tarde, d, sin_cierres), inicio - timedelta(seconds=1))
             self.assertEqual(pob.corte_de_referencia(29, pronto, d, sin_cierres), pronto)
             self.assertEqual(pob.corte_de_referencia(30, tarde, d), tarde)  # sin calendario no se inventa
             # con el cierre de ventas conocido (12:00 UTC), el corte es ese y no el partido
@@ -68,31 +69,84 @@ class ReferenciaAlCorteTests(unittest.TestCase):
             cierres = Path(d, "cierres.json")
             cv.registrar_desde_estado({"datosGeneralesQuiniela": {"jornada": 29, "temporada": 2027,
                                                                   "cierreParticulares": 1797076800}}, ruta=cierres)
-            self.assertEqual(pob.corte_de_referencia(29, tarde, d, cierres), datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc))
+            self.assertEqual(pob.corte_de_referencia(29, tarde, d, cierres), datetime(2026, 12, 12, 11, 59, 59, tzinfo=timezone.utc))
 
-    def test_tienen_que_coincidir_los_dos_equipos(self):
-        from unittest import mock
-        import publicar_optimizador_boleto as pob
-        equipos = [("Levante UD", "Deportivo Alaves")] + [(f"Local{i}", f"Visitante{i}") for i in range(2, 15)]
+    def _escenario(self, d, capturas):
+        """Calendario J29 (P1 con otro nombre para el local) y capturas en un directorio temporal."""
+        import json
+        from pathlib import Path
+        import capturas_mercado as cm
+        equipos = [("Olympique", "RC Celta de Vigo")] + [(f"Local{i}", f"Visitante{i}") for i in range(2, 15)]
         partidos = [{"num": i + 1, "local": l, "visitante": v, "mercado_losilla": {"1": 50, "X": 30, "2": 20}}
                     for i, (l, v) in enumerate(equipos)]
-        datos = {"jornada": 29, "partidos": partidos, "probs": []}
-        def ternas(otros_visitantes=0, otro_partido=False):
-            # 'otros_visitantes': en cuantas casillas el visitante de la captura es otro equipo.
-            return {p["num"]: {"terna": {"1": 60, "X": 25, "2": 15},
-                               "local": "Otro" if otro_partido and p["num"] == 1 else p["local"],
-                               "visitante": "Otro" if p["num"] <= otros_visitantes else p["visitante"]} for p in partidos}
-        def fuente_con(**kw):
-            with mock.patch("capturas_mercado.ternas_al_corte", return_value=ternas(**kw)):
-                return pob.probabilidades_de_referencia(datos)
-        probs, fuente = fuente_con()
-        self.assertIn("cuotas", fuente)
-        self.assertAlmostEqual(probs[0]["1"], 0.6)
-        self.assertIn("cuotas", fuente_con(otros_visitantes=4)[1])    # nombres escritos distinto: se tolera
-        probs, fuente = fuente_con(otros_visitantes=5)                # demasiadas casillas sin los dos equipos
-        self.assertIn("consenso", fuente)
-        self.assertAlmostEqual(probs[0]["1"], 0.5)
-        self.assertIn("consenso", fuente_con(otros_visitantes=1, otro_partido=True)[1])  # una casilla sin ninguno
+        jornadas = Path(d, "jornadas"); jornadas.mkdir()
+        cal = [{"num": 1, "local": "Marseille", "visitante": "RC Celta de Vigo", "fecha": "2026-12-12", "hora": "14:00"}]
+        cal += [{"num": p["num"], "local": p["local"], "visitante": p["visitante"], "fecha": "2026-12-12", "hora": "16:00"}
+                for p in partidos[1:]]
+        (jornadas / "jornada_29.json").write_text(json.dumps({"partidos": cal}), encoding="utf-8")
+        destino = cm.ruta("2026_2027", 29, Path(d, "capturas"))
+        destino.parent.mkdir(parents=True)
+        destino.write_text(json.dumps({"capturas": capturas(partidos)}), encoding="utf-8")
+        return {"jornada": 29, "partidos": partidos, "probs": []}, Path(d, "capturas"), jornadas
+
+    @staticmethod
+    def _captura(hora, filas):
+        return {"capturado_en": hora, "partidos": filas}
+
+    def _fila(self, p, terna=(60, 25, 15), local=None, visitante=None):
+        return {"num": p["num"], "local": local or p["local"], "visitante": visitante or p["visitante"],
+                "real": dict(zip(("1", "X", "2"), terna))}
+
+    def test_tienen_que_coincidir_los_dos_equipos_en_las_14(self):
+        import tempfile
+        from datetime import datetime, timezone
+        import publicar_optimizador_boleto as pob
+        ahora = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+        # 1) nombre distinto en la prediccion pero el del calendario casa: se aceptan las cuotas
+        with tempfile.TemporaryDirectory() as d:
+            datos, cap, jor = self._escenario(d, lambda ps: [self._captura("2026-12-12T09:00:00+00:00", [
+                self._fila(ps[0], local="OL. MARSELLA", visitante="CELTA")] + [self._fila(p) for p in ps[1:]])])
+            probs, fuente = pob.probabilidades_de_referencia(datos, ahora, cap, jor)
+            self.assertIn("cuotas", fuente)
+            self.assertAlmostEqual(probs[0]["1"], 0.6)
+        # 2) un solo rival distinto: ya no se acepta, y la fuente dice la casilla
+        with tempfile.TemporaryDirectory() as d:
+            datos, cap, jor = self._escenario(d, lambda ps: [self._captura("2026-12-12T09:00:00+00:00", [
+                self._fila(ps[0], local="OL. MARSELLA", visitante="CELTA")] + [self._fila(ps[1], visitante="Otro")]
+                + [self._fila(p) for p in ps[2:]])])
+            probs, fuente = pob.probabilidades_de_referencia(datos, ahora, cap, jor)
+            self.assertIn("consenso", fuente)
+            self.assertIn("P2", fuente)
+            self.assertAlmostEqual(probs[0]["1"], 0.5)
+
+    def test_una_lectura_parcial_con_otro_rival_no_pisa_la_buena(self):
+        import tempfile
+        from datetime import datetime, timezone
+        import publicar_optimizador_boleto as pob
+        ahora = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as d:
+            datos, cap, jor = self._escenario(d, lambda ps: [
+                self._captura("2026-12-12T08:00:00+00:00", [self._fila(ps[0], (36, 28, 36), "OL. MARSELLA", "CELTA")]
+                              + [self._fila(p) for p in ps[1:]]),
+                self._captura("2026-12-12T09:00:00+00:00", [self._fila(ps[0], (10, 20, 70), "OL. MARSELLA", "Otro")])])
+            probs, fuente = pob.probabilidades_de_referencia(datos, ahora, cap, jor)
+            self.assertIn("cuotas", fuente)
+            self.assertAlmostEqual(probs[0]["1"], 0.36)
+
+    def test_no_cuenta_la_captura_del_instante_del_corte_ni_las_posteriores(self):
+        import tempfile
+        from datetime import datetime, timezone
+        import publicar_optimizador_boleto as pob
+        tarde = datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc)   # primer partido: 13:00 UTC
+        with tempfile.TemporaryDirectory() as d:
+            datos, cap, jor = self._escenario(d, lambda ps: [
+                self._captura("2026-12-12T09:00:00+00:00", [self._fila(ps[0], (36, 28, 36), "OL. MARSELLA", "CELTA")]
+                              + [self._fila(p) for p in ps[1:]]),
+                self._captura("2026-12-12T13:00:00+00:00", [self._fila(ps[0], (10, 20, 70), "OL. MARSELLA", "CELTA")]),
+                self._captura("2026-12-12T13:15:00+00:00", [self._fila(ps[0], (5, 5, 90), "OL. MARSELLA", "CELTA")])])
+            probs, fuente = pob.probabilidades_de_referencia(datos, tarde, cap, jor)
+            self.assertIn("cuotas", fuente)
+            self.assertAlmostEqual(probs[0]["1"], 0.36)
 
     def test_alias_europeos_en_la_comparacion(self):
         import publicar_optimizador_boleto as pob

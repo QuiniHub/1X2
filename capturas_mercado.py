@@ -126,11 +126,15 @@ def captura_al_corte(temporada, jornada, corte, directorio=None):
     return max(elegibles, key=lambda c: _parsear(c["capturado_en"])) if elegibles else None
 
 
-def ternas_al_corte(temporada, jornada, corte, fuente="real", directorio=None):
+def ternas_al_corte(temporada, jornada, corte, fuente="real", directorio=None, validar=None):
     """Por partido, la ultima terna de UNA fuente anterior o igual al corte, con su hora.
 
     A diferencia de captura_al_corte, una lectura posterior que no traiga esa fuente
     no tapa la ultima valida. Devuelve {num: {"terna": {...}, "capturado_en": ISO}}.
+
+    'validar(num, local, visitante)' (opcional): solo cuentan las ternas cuyo partido
+    pasa esa comprobacion. Revision de Codex 10/12/2026: una lectura parcial posterior
+    con otro rival en la casilla 1 pisaba la terna buena y cambiaba el boleto.
     """
     corte = corte if isinstance(corte, datetime) else _parsear(corte)
     destino = ruta(temporada, jornada, directorio)
@@ -148,7 +152,7 @@ def ternas_al_corte(temporada, jornada, corte, fuente="real", directorio=None):
         if hora is None or hora > corte:
             continue
         for p in c.get("partidos") or []:
-            if p.get(fuente):
+            if p.get(fuente) and (validar is None or validar(p.get("num"), p.get("local"), p.get("visitante"))):
                 salida[p["num"]] = {"terna": p[fuente], "capturado_en": c["capturado_en"],
                                     "local": p.get("local"), "visitante": p.get("visitante")}
     return salida

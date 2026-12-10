@@ -69,7 +69,7 @@ class AuditoriaCodexTests(unittest.TestCase):
         sin_hora = {**self.META, "primer_partido_utc": "2026-12-12T13:00:00+00:00"}
         self.assertNotEqual(mm.referencia_de_foto(sin_hora)[1], "prospectiva")
         a_mano = {**antes, "sobrescrito_tras_congelar": True}
-        self.assertNotEqual(mm.referencia_de_foto(a_mano)[1], "prospectiva")
+        self.assertEqual(mm.referencia_de_foto(a_mano), (None, None, None))  # ni prospectiva ni historia
 
     def test_el_margen_se_mide_contra_el_cierre_de_ventas(self):
         snap = {**self.META, "refrescado_en": "2026-12-12T12:20:00+00:00", "primer_partido_utc": "2026-12-12T13:00:00+00:00",

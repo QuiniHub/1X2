@@ -196,3 +196,23 @@ Reproducción independiente de las tres cifras: coinciden (188 frente a 183 de 3
 - El fichero europeo guarda la fecha del partido, no cuándo estuvo disponible el resultado. El corte por día es conservador (no cuenta lo jugado el mismo día).
 - Con unas pocas jornadas europeas por temporada, las 100 del criterio de R15 tardarán años. En la práctica R15 se queda como aviso medio.
 
+## 10. Segunda revisión de Codex (10/12/2026, sobre el commit 27c8a38) y su estado
+
+Cada hallazgo se reprodujo antes de tocar nada. Lo que cambió:
+
+| Hallazgo | Estado |
+|---|---|
+| La regla «los dos equipos en 10 de 14» dejaba pasar hasta cuatro rivales distintos, y una lectura parcial posterior con otro rival pisaba la terna buena (P(14) inflada de 0,39 % a 0,63 % en su prueba) | Corregido. Las cuotas de referencia exigen los DOS equipos en las 14 casillas. `capturas_mercado.ternas_al_corte` recibe un validador y, por casilla, se queda con la última terna que sea de ese partido: una lectura con otro rival ya no cuenta. Para no perder cuotas buenas por el nombre se prueba también el nombre del calendario (J28 P12: «Olympique» en la predicción, «Marseille» en el calendario, «OL. MARSELLA» en Losilla). Comprobado con datos reales: J28 y J29 dan 14 de 14. Si falta alguna casilla se cae al consenso y la fuente dice cuáles (`Sin cuotas validas en P…`) |
+| Una captura fechada en el instante exacto del cierre se aceptaba | Corregido: el corte es un segundo antes del cierre |
+| La foto se congelaba al cierre de ventas y lo publicado en la web al primer partido: durante esa hora la tarjeta podía enseñar un boleto rehecho | Corregido: `congelar_bloques_sombra.jornada_empezada` usa lo más temprano entre `cierre_ventas_utc` y `primer_partido_utc` de la foto |
+| Una foto válida pero aún sin marcar se podía rehacer si el primer partido se aplazaba (o Losilla cambiaba el cierre) después de su corte | Corregido: la foto recuerda su propio corte (`corte_guardado_vencido`); pasado ese momento la llamada normal no la sustituye y la marca inmutable |
+| Una foto rehecha a mano (`sobrescrito_tras_congelar`) se excluía como prospectiva pero seguía entrando en el histórico retroactivo | Corregido: `referencia_de_foto` la descarta del todo |
+| P12 de la J28 se quedaba sin ficha europea por el nombre «Olympique» | Corregido: `ficha_con_alternativa` prueba el nombre del calendario. La J28 vuelve a 14 fichas de 14 |
+| El veto de «Real Madrid Televisión» ocultaba un titular cuyo sujeto sí era el Real Madrid | Corregido: solo se tacha la expresión que choca y se mira si el equipo sigue nombrado en el resto del titular |
+
+**Sigue sin resolver (y por qué):**
+
+- El fichero europeo no guarda la hora en que cada resultado estuvo disponible; el corte por día sigue siendo la protección.
+- La ejecución real del cierre de la J29 (sábado 12/12, 12:00 UTC) aún no ha ocurrido: todo lo anterior está probado con reloj simulado.
+- Marcador real: 0 jornadas prospectivas y 0 cambios R15. La J29 será la primera.
+

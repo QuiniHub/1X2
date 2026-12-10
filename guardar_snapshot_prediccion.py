@@ -69,6 +69,19 @@ def primer_inicio_jornada(jornada):
     return min(inicios) if inicios else None
 
 
+def corte_guardado_vencido(snapshot, ahora):
+    """True si ya paso el corte que la propia foto guardo al hacerse: lo mas temprano
+    entre su cierre de ventas y su primer partido."""
+    cortes = []
+    for campo in ("cierre_ventas_utc", "primer_partido_utc"):
+        try:
+            c = datetime.fromisoformat(str(snapshot.get(campo)).replace("Z", "+00:00"))
+            cortes.append(c if c.tzinfo else c.replace(tzinfo=timezone.utc))
+        except (TypeError, ValueError):
+            continue
+    return bool(cortes) and min(cortes) <= ahora
+
+
 def cierre_ventas_de(jornada_num, inicio):
     """Cierre de ventas conocido de la jornada (datetime UTC) o None."""
     try:
@@ -201,7 +214,10 @@ def crear_snapshot_prediccion(prediccion=None, sobrescribir=False):
     # Auditoria de Codex 10/12/2026: si el calendario movia el primer partido a mas tarde,
     # 'abierto' volvia a ser cierto y la llamada normal reescribia una foto YA congelada
     # (y la dejaba como inmutable: false). Una foto inmutable no se reabre nunca sola.
-    ya_congelado = bool(previo) and previo.get("inmutable") is True
+    # Revision de Codex 10/12/2026 (tarde): tampoco si la foto aun no estaba marcada pero
+    # su PROPIO corte (el que guardo al hacerse) ya paso; si no, aplazar el primer partido
+    # o cambiar el cierre de Losilla despues de ese momento permitia rehacerla.
+    ya_congelado = bool(previo) and (previo.get("inmutable") is True or corte_guardado_vencido(previo, ahora))
     if previo and (not abierto or ya_congelado) and not sobrescribir:
         if previo.get("inmutable") is False:
             previo["inmutable"] = True

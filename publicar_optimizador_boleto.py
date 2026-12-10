@@ -14,7 +14,7 @@ real lo decide siempre Marc.
 """
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import optimizador_boleto as ob
@@ -112,9 +112,6 @@ def _res_compacto(res):
                                      "P14", "P13plus", "P12plus", "premio_esperado", "segundos")}
 
 
-MIN_CASILLAS_DOS_EQUIPOS = 10
-
-
 def _mismo_equipo(a, b):
     """Mismo equipo segun el comparador del proyecto o, si no, segun los alias europeos
     (PSG = Paris Saint-Germain, Napoli = Napoles)."""
@@ -140,38 +137,51 @@ def corte_de_referencia(jornada, ahora, directorio=None, ruta_cierres=None):
         limite = cierre_ventas.corte(jornada, inicio, ruta_cierres) if inicio else None
     except Exception:
         limite = None
-    return min(ahora, limite) if limite else ahora
+    # un segundo antes: una captura fechada en el instante exacto del cierre ya no cuenta
+    return min(ahora, limite - timedelta(seconds=1)) if limite else ahora
 
 
-def probabilidades_de_referencia(datos, ahora=None):
+def probabilidades_de_referencia(datos, ahora=None, directorio_capturas=None, directorio_jornadas=None):
     """Probabilidades para el boleto de la meta (14 con 18 EUR), por orden de preferencia:
-    1) cuotas puras (columna 'real' de Losilla) de la ultima captura fechada anterior al
-       primer partido, si estan los 14 y el equipo coincide; 2) consenso Losilla de la
-       prediccion; 3) las del optimizador (motor + mercado). Devuelve (lista de 14, fuente)."""
+    1) cuotas puras (columna 'real' de Losilla): por casilla, la ultima terna fechada antes
+       del corte cuyo partido tiene los DOS equipos de esa casilla; hacen falta las 14;
+    2) consenso Losilla de la prediccion; 3) las del optimizador (motor + mercado).
+    Devuelve (lista de 14, fuente). Si faltan cuotas, la fuente dice en que casillas.
+
+    Historia (auditorias de Codex del 10/12/2026): el corte era la hora de ejecucion;
+    bastaba un equipo por casilla; despues "los dos en 10 de 14", que seguia dejando
+    pasar hasta cuatro rivales distintos y una lectura parcial con otro rival pisaba la
+    buena. Ahora los dos equipos en las 14. Para no tirar cuotas buenas por un nombre
+    escrito distinto se prueba tambien el nombre del calendario (J28 P12: la prediccion
+    decia 'Olympique', el calendario 'Marseille' y Losilla 'OL. MARSELLA')."""
     partidos = datos["partidos"]
+    faltan = []
     try:
         import capturas_mercado as cm
-        import cronologia_jornadas as cj
+        import ficha_europea as fe
         ahora = ahora or datetime.now(timezone.utc)
-        # Auditoria de Codex 10/12/2026: el corte era la hora de ejecucion, asi que una
-        # ejecucion posterior al inicio aceptaba cuotas posteriores; y bastaba con que
-        # coincidiera UNO de los dos equipos en cada casilla. Ahora: nunca despues del
-        # primer partido; en cada casilla un equipo como minimo y, ademas, los DOS en
-        # MIN_CASILLAS_DOS_EQUIPOS de las 14. No se exigen los dos en todas porque la
-        # fuente escribe distinto algunos nombres ("OL. MARSELLA" / "Olympique") y eso
-        # tiraba cuotas buenas (probado con la J28: 3 casillas fallaban solo por el nombre).
-        corte = corte_de_referencia(datos["jornada"], ahora)
-        ternas = cm.ternas_al_corte(cm.temporada_de(ahora), datos["jornada"], corte, "real")
-        lados = [(_mismo_equipo(ternas[p["num"]].get("local"), p.get("local")),
-                  _mismo_equipo(ternas[p["num"]].get("visitante"), p.get("visitante")))
-                 for p in partidos if p["num"] in ternas]
-        if (len(lados) == len(partidos) and all(l or v for l, v in lados)
-                and sum(l and v for l, v in lados) >= min(MIN_CASILLAS_DOS_EQUIPOS, len(partidos))):
+        corte = corte_de_referencia(datos["jornada"], ahora, directorio_jornadas)
+        calendario = fe.nombres_de_calendario(datos["jornada"], directorio_jornadas)
+        parejas = {}
+        for p in partidos:
+            parejas[p["num"]] = [(p.get("local"), p.get("visitante"))]
+            alt = calendario.get(p["num"])
+            # el calendario solo vale como alternativa si es ese mismo partido (un equipo comun)
+            if alt and (_mismo_equipo(alt[0], p.get("local")) or _mismo_equipo(alt[1], p.get("visitante"))):
+                parejas[p["num"]].append(alt)
+
+        def validar(num, local, visitante):
+            return any(_mismo_equipo(local, l) and _mismo_equipo(visitante, v) for l, v in parejas.get(num, []))
+
+        ternas = cm.ternas_al_corte(cm.temporada_de(ahora), datos["jornada"], corte, "real", directorio_capturas, validar)
+        faltan = [p["num"] for p in partidos if p["num"] not in ternas]
+        if not faltan:
             total = lambda t: sum(float(t[s]) for s in ("1", "X", "2"))
             return ([{s: float(ternas[p["num"]]["terna"][s]) / total(ternas[p["num"]]["terna"]) for s in ("1", "X", "2")}
                      for p in partidos], "cuotas (columna real de Losilla, captura fechada)")
     except Exception:
-        pass
+        faltan = []
+    sin = (" Sin cuotas validas en " + ", ".join(f"P{n}" for n in faltan[:14]) + ".") if faltan else ""
     consenso = []
     for p in partidos:
         m = p.get("mercado_losilla") or {}
@@ -182,7 +192,7 @@ def probabilidades_de_referencia(datos, ahora=None):
         if t <= 0:
             return datos["probs"], "motor + mercado (sin cuotas ni consenso completo)"
         consenso.append({s: float(m[s]) / t for s in ("1", "X", "2")})
-    return consenso, "consenso Losilla (respaldo: no hay captura de cuotas para los 14)"
+    return consenso, "consenso Losilla (respaldo: no hay captura de cuotas para los 14)." + sin
 
 
 def ultima_hora_de(prediccion, ruta=None):
@@ -211,15 +221,17 @@ def fichas_por_partido(prediccion, partidos, signos):
     try:
         import ficha_europea as fe
         europa = fe.cargar_europa() if europea and fechas else {}
+        calendario = fe.nombres_de_calendario(prediccion.get("jornada")) if europa else {}
     except Exception:
-        fe, europa = None, {}
+        fe, europa, calendario = None, {}, {}
     titulares, generado = ultima_hora_de(prediccion)
     filas = []
     for i, p in enumerate(partidos):
         k, texto = p["num"], None
         if europa:
             try:
-                texto = fe.ficha(p.get("local", ""), p.get("visitante", ""), min(fechas.values()), "", europa)[0]
+                texto = fe.ficha_con_alternativa([(p.get("local"), p.get("visitante")), calendario.get(k, (None, None))],
+                                                 min(fechas.values()), "", europa)[0]
             except Exception:
                 texto = None
         if texto or titulares.get(k):
@@ -251,8 +263,9 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
     try:
         import ficha_europea as fe
         europa = fe.cargar_europa() if europea else {}
+        calendario = fe.nombres_de_calendario(prediccion.get("jornada")) if europa else {}
     except Exception:
-        fe, europa = None, {}
+        fe, europa, calendario = None, {}, {}
     titulares = ultima_hora_de(prediccion)[0]
     salida = []
     for i, p in enumerate(partidos):
@@ -279,7 +292,8 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
         senales_r15 = []
         if forma is None and fechas.get(k) and europa:
             try:
-                forma, senales_r15 = fe.ficha(p.get("local", ""), p.get("visitante", ""), min(fechas.values()), fijo, europa)
+                forma, senales_r15 = fe.ficha_con_alternativa(
+                    [(p.get("local"), p.get("visitante")), calendario.get(k, (None, None))], min(fechas.values()), fijo, europa)
                 senales.extend(senales_r15)
             except Exception:
                 forma = None

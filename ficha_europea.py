@@ -79,6 +79,24 @@ def equipo_en_europa(nombre, europa):
     return iguales[0] if len(iguales) == 1 else (None, None)
 
 
+def nombres_de_calendario(jornada, directorio=None):
+    """{num: (local, visitante)} tal como los escribe data/jornadas/jornada_N.json. La
+    prediccion a veces trae otro nombre ('Olympique' por 'Marseille', J28 P12)."""
+    datos = _json(Path(directorio or ROOT / "data" / "jornadas") / f"jornada_{jornada}.json") or {}
+    return {p["num"]: (p.get("local"), p.get("visitante")) for p in datos.get("partidos") or []
+            if isinstance(p.get("num"), int)}
+
+
+def ficha_con_alternativa(parejas, hasta, fijo, europa):
+    """ficha() con la primera pareja (local, visitante) que la fuente reconozca."""
+    for local, visitante in parejas:
+        if local and visitante:
+            texto, senales = ficha(local, visitante, hasta, fijo, europa)
+            if texto:
+                return texto, senales
+    return None, []
+
+
 def balance(equipo, hasta, partidos):
     """V-E-D del equipo (nombre de la fuente) antes de 'hasta': total, en casa y fuera."""
     b = {"total": [0, 0, 0], "casa": [0, 0, 0], "fuera": [0, 0, 0]}

@@ -74,9 +74,12 @@ def _fecha(valor):
 
 
 def jornada_empezada(snapshot, ahora):
-    """True si el primer partido del snapshot ya se jugo (o se esta jugando)."""
-    inicio = _fecha(snapshot.get("primer_partido_utc"))
-    return bool(inicio and inicio <= ahora)
+    """True si ya no se puede jugar la jornada del snapshot: paso su cierre de ventas (si la
+    foto lo guardo) o su primer partido. Revision de Codex 10/12/2026: la foto se congelaba
+    al cierre de ventas y lo publicado al primer partido; en esa hora la web podia ensenar
+    un boleto rehecho distinto del de la foto."""
+    cortes = [c for c in (_fecha(snapshot.get("cierre_ventas_utc")), _fecha(snapshot.get("primer_partido_utc"))) if c]
+    return bool(cortes and min(cortes) <= ahora)
 
 
 def congelar(jornada, ahora=None, dir_predicciones=None, dir_snapshots=None, ruta_ultima=None):

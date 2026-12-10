@@ -63,6 +63,8 @@ def referencia_de_foto(snap, jornada=None):
     (auditoria de Codex 10/12/2026: antes bastaba con que meta_14 tuviera 14 signos).
     El corte es el cierre de ventas de Losilla cuando se conoce (cierre_ventas.py, desde la
     J29) y, si no, el primer partido. Cada fila guarda los minutos de margen."""
+    if snap.get("sobrescrito_tras_congelar"):
+        return None, None, None  # rehecha a mano tras el cierre: ni prospectiva ni historia
     pred = snap.get("prediccion") or {}
     meta = (pred.get("optimizador_boleto") or {}).get("meta_14") or {}
     margen = minutos_antes_del_inicio(snap, jornada)

@@ -94,9 +94,15 @@ def frases_de(equipo):
 
 
 def nombra(titulo_norm, frases, titulo=""):
-    t = f" {titulo_norm} "
     for f in frases:
-        if f" {f} " not in t or any(a == f and f" {b} " in t for a, b in CHOQUES):
+        # Se tacha solo la expresion que choca ("real madrid television", "inter miami",
+        # "sporting de gijon") y se mira si el equipo sigue nombrado en el resto: asi un
+        # titular sobre el Real Madrid con declaraciones a Real Madrid Television no se pierde.
+        t = f" {titulo_norm} "
+        for a, b in CHOQUES:
+            if a == f:
+                t = t.replace(f" {a} {b} ", " | ").replace(f" {a} de {b} ", " | ")
+        if f" {f} " not in t:
             continue
         if f in PALABRAS_CORRIENTES and not re.search("[a-záéíóúñ,] " + f.capitalize() + "(?![a-záéíóúñ])", str(titulo)):
             continue

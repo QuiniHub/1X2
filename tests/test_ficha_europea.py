@@ -63,6 +63,14 @@ class FichaTests(unittest.TestCase):
                                    "El visitante no ha perdido fuera en Europa (1V 1E 0D)"])
         self.assertEqual(fe.ficha("Roma", "Inter de Milán", date(2026, 12, 8), "2", EUROPA)[1], [])
 
+    def test_nombre_del_calendario_como_alternativa(self):
+        # J28 P12: la prediccion decia 'Olympique' y el calendario 'Marseille'.
+        self.assertEqual(fe.ficha("Olympique", "Real Sociedad de Futbol", date(2026, 12, 8), "", EUROPA), (None, []))
+        texto, _ = fe.ficha_con_alternativa([("Olympique", "Real Sociedad de Futbol"), ("Lyon", "Real Sociedad de Futbol")],
+                                            date(2026, 12, 8), "", EUROPA)
+        self.assertIn("Lyon, Europa League:", texto)
+        self.assertEqual(fe.ficha_con_alternativa([("Olympique", "X"), (None, None)], date(2026, 12, 8), "", EUROPA), (None, []))
+
     def test_sin_ficha_si_no_comparten_competicion(self):
         # Liga dentro de una jornada mixta: Barcelona (Champions) contra Real Sociedad (Europa League).
         self.assertEqual(fe.ficha("FC Barcelona", "Real Sociedad de Futbol", date(2026, 12, 8), "1", EUROPA), (None, []))

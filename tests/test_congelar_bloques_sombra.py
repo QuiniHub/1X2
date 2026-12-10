@@ -76,6 +76,23 @@ class CongelarTests(unittest.TestCase):
             self.assertEqual(d["partidos"][0]["probabilidades"]["1"], 26.0)
             self.assertNotIn("prediccion_congelada_al_cierre", d)
 
+    def test_lo_publicado_se_congela_al_cierre_de_ventas_como_la_foto(self):
+        # Revision de Codex 10/12/2026: ventas cerradas a las 19:00, primer partido a las 20:00.
+        # A las 19:15 lo publicado ya tiene que ser lo de la foto, no un boleto rehecho.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = _montar(tmp)
+            ruta = tmp / "snap" / "jornada_24.json"
+            foto = json.loads(ruta.read_text(encoding="utf-8"))
+            foto["cierre_ventas_utc"] = "2026-11-24T19:00:00+00:00"
+            ruta.write_text(json.dumps(foto), encoding="utf-8")
+            rutas = dict(dir_predicciones=tmp / "pred", dir_snapshots=tmp / "snap", ruta_ultima=tmp / "ultima.json")
+            antes = cb.congelar(24, ahora=datetime(2026, 11, 24, 18, 50, tzinfo=timezone.utc), **rutas)
+            self.assertEqual(antes["estado"], "jornada_sin_empezar")
+            entre = cb.congelar(24, ahora=datetime(2026, 11, 24, 19, 15, tzinfo=timezone.utc), **rutas)
+            self.assertNotEqual(entre["estado"], "jornada_sin_empezar")
+            d = json.loads((tmp / "pred" / "jornada_24.json").read_text(encoding="utf-8"))
+            self.assertEqual(d["columna_valiente"]["columna"], ["1", "X", "1"])
+
     def test_congela_tambien_la_configuracion(self):
         # Auditoria 26/11: la J24 congelada declaraba configuracion.triples = 2
         # con un solo partido TRIPLE (el motor la recalcula sin mercado).

@@ -72,6 +72,10 @@ class AuditoriaCodexTests(unittest.TestCase):
         tn = uh.normalizar("La respuesta del Atleti al vídeo del Athletic protestando por Real Madrid Televisión")
         self.assertFalse(uh.nombra(tn, uh.frases_de("Real Madrid CF")))
         self.assertTrue(uh.nombra(uh.normalizar("El Real Madrid gana en Londres"), uh.frases_de("Real Madrid CF")))
+        # el equipo es el sujeto y el canal solo el medio: el titular no se pierde
+        tn = uh.normalizar("El Real Madrid recupera a su central, según contó en Real Madrid Televisión")
+        self.assertTrue(uh.nombra(tn, uh.frases_de("Real Madrid CF")))
+        self.assertFalse(uh.nombra(uh.normalizar("El Sporting de Gijón gana"), uh.frases_de("Sporting Lisboa") + ["sporting"]))
 
     def test_titular_fechado_en_el_futuro_no_entra(self):
         futuro = RSS.replace(b"Wed, 09 Dec 2026 22:21:00 +0100", b"Fri, 11 Dec 2026 22:21:00 +0100")

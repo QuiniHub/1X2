@@ -148,6 +148,30 @@ class SnapshotInmutableTests(_ConDirectorios):
         finally:
             gs.cierre_ventas_de = original
 
+    def test_pasado_el_corte_de_la_foto_no_se_rehace_aunque_se_aplace_el_partido(self):
+        # Revision de Codex 10/12/2026: foto valida y aun sin marcar; el primer partido se
+        # aplaza dos dias y el cierre guardado deja de valer. Pasado el corte que la propia
+        # foto guardo, la llamada normal ya no la puede sustituir.
+        util.escribir_jornada(gs.JORNADAS, 23, signos={n: "Pendiente" for n in range(1, 15)})
+        cierre = datetime(2026, 11, 21, 14, 0, tzinfo=timezone.utc)
+        original = gs.cierre_ventas_de
+        gs.cierre_ventas_de = lambda jornada, inicio: cierre
+        try:
+            self.ahora = datetime(2026, 11, 21, 13, 50, tzinfo=timezone.utc)
+            gs.crear_snapshot_prediccion(self._prediccion())
+            foto = _leer(gs.BACKTEST / "jornada_23.json")
+            self.assertFalse(foto["inmutable"])
+            util.escribir_jornada(gs.JORNADAS, 23, fecha="2026-11-23", signos={n: "Pendiente" for n in range(1, 15)})
+            gs.cierre_ventas_de = lambda jornada, inicio: None        # el cierre viejo ya no casa con el nuevo inicio
+            self.ahora = datetime(2026, 11, 21, 15, 21, tzinfo=timezone.utc)
+            r = gs.crear_snapshot_prediccion(self._prediccion(valiente={"estado": "posterior"}))
+            self.assertFalse(r["creado"])
+            despues = _leer(gs.BACKTEST / "jornada_23.json")
+            self.assertTrue(despues["inmutable"])
+            self.assertEqual(despues["prediccion_hash"], foto["prediccion_hash"])
+        finally:
+            gs.cierre_ventas_de = original
+
     def test_rehacer_a_mano_una_foto_congelada_queda_marcado(self):
         util.escribir_jornada(gs.JORNADAS, 23, signos={n: "Pendiente" for n in range(1, 15)})
         self.ahora = datetime(2026, 11, 20, 9, 0, tzinfo=timezone.utc)
