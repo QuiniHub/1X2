@@ -69,6 +69,15 @@ def primer_inicio_jornada(jornada):
     return min(inicios) if inicios else None
 
 
+def cierre_ventas_de(jornada_num, inicio):
+    """Cierre de ventas conocido de la jornada (datetime UTC) o None."""
+    try:
+        import cierre_ventas
+        return cierre_ventas.cierre_de(jornada_num, inicio)
+    except Exception:
+        return None
+
+
 def ahora_utc():
     return datetime.now(timezone.utc)
 
@@ -141,6 +150,11 @@ def marcar_inmutables_vencidos(ahora=None, dir_snapshots=None):
             continue
         if inicio.tzinfo is None:
             inicio = inicio.replace(tzinfo=timezone.utc)
+        try:
+            cierre = datetime.fromisoformat(str(snap.get("cierre_ventas_utc")).replace("Z", "+00:00"))
+            inicio = min(inicio, cierre if cierre.tzinfo else cierre.replace(tzinfo=timezone.utc))
+        except (TypeError, ValueError):
+            pass
         if inicio <= ahora:
             snap["inmutable"] = True
             snap["congelado_en"] = ahora.isoformat()
@@ -167,7 +181,11 @@ def crear_snapshot_prediccion(prediccion=None, sobrescribir=False):
     # backtests "pre-cierre" evaluaban eso en vez de lo que se podia jugar al
     # cierre (10/14). Ahora se refresca en cada ciclo hasta el primer partido;
     # desde entonces es inmutable.
-    abierto = inicio is not None and ahora < inicio
+    # 10/12/2026: las ventas cierran ANTES del primer partido (J29: una hora antes). La foto
+    # es "lo que se podia jugar", asi que se congela al cierre de ventas si se conoce.
+    cierre = cierre_ventas_de(jornada_num, inicio)
+    corte = min(inicio, cierre) if (inicio and cierre) else inicio
+    abierto = corte is not None and ahora < corte
 
     # Auditoria 26/11 (a): el fichero que hay en disco puede ser la jornada
     # del mismo NUMERO de otra temporada. Si lo es, no vale ni para congelar
@@ -223,6 +241,7 @@ def crear_snapshot_prediccion(prediccion=None, sobrescribir=False):
         "creado_en": creado_en or ahora.isoformat(),
         "refrescado_en": ahora.isoformat(),
         "primer_partido_utc": inicio.isoformat() if inicio else None,
+        "cierre_ventas_utc": cierre.isoformat() if cierre else None,
         "jornada": jornada_num,
         "temporada": temporada_de_jornada(jornada, jornada_num),
         "prediccion_hash": hash_json(prediccion),

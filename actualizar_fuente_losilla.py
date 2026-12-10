@@ -526,6 +526,11 @@ def extraer_probabilidades_desde_estado(estado):
 def extraer_probabilidades():
     html = descargar(URL_BOLETOS)
     estado = extraer_estado_embebido(html)
+    try:  # hora de cierre de ventas de la jornada anunciada (cierre_ventas.py)
+        import cierre_ventas
+        print(f"  Cierre de ventas: {cierre_ventas.registrar_desde_estado(estado)}")
+    except Exception as exc:
+        print(f"  Cierre de ventas: no se pudo registrar ({type(exc).__name__})")
     desde_estado = extraer_probabilidades_desde_estado(estado)
     if desde_estado:
         return desde_estado

@@ -126,6 +126,28 @@ class SnapshotInmutableTests(_ConDirectorios):
         self.assertEqual(despues["prediccion_hash"], congelada["prediccion_hash"])
         self.assertNotIn("valiente", despues["prediccion"])
 
+    def test_la_foto_se_congela_al_cierre_de_ventas(self):
+        # 10/12/2026: las ventas cierran antes del primer partido (21/11 16:00 Madrid = 15:00 UTC).
+        util.escribir_jornada(gs.JORNADAS, 23, signos={n: "Pendiente" for n in range(1, 15)})
+        cierre = datetime(2026, 11, 21, 14, 0, tzinfo=timezone.utc)
+        original = gs.cierre_ventas_de
+        gs.cierre_ventas_de = lambda jornada, inicio: cierre
+        try:
+            self.ahora = datetime(2026, 11, 21, 13, 30, tzinfo=timezone.utc)   # ventas abiertas
+            r = gs.crear_snapshot_prediccion(self._prediccion())
+            self.assertTrue(r["creado"])
+            snap = _leer(gs.BACKTEST / "jornada_23.json")
+            self.assertFalse(snap["inmutable"])
+            self.assertEqual(snap["cierre_ventas_utc"], cierre.isoformat())
+            self.ahora = datetime(2026, 11, 21, 14, 20, tzinfo=timezone.utc)   # ventas cerradas, partido sin empezar
+            r = gs.crear_snapshot_prediccion(self._prediccion(valiente={"estado": "tras el cierre"}))
+            self.assertFalse(r["creado"])
+            snap = _leer(gs.BACKTEST / "jornada_23.json")
+            self.assertTrue(snap["inmutable"])
+            self.assertNotIn("valiente", snap["prediccion"])
+        finally:
+            gs.cierre_ventas_de = original
+
     def test_rehacer_a_mano_una_foto_congelada_queda_marcado(self):
         util.escribir_jornada(gs.JORNADAS, 23, signos={n: "Pendiente" for n in range(1, 15)})
         self.ahora = datetime(2026, 11, 20, 9, 0, tzinfo=timezone.utc)

@@ -129,15 +129,18 @@ def _mismo_equipo(a, b):
         return False
 
 
-def corte_de_referencia(jornada, ahora, directorio=None):
-    """La hora mas temprana entre 'ahora' y el primer partido de la jornada (calendario del repo)."""
+def corte_de_referencia(jornada, ahora, directorio=None, ruta_cierres=None):
+    """La hora mas temprana entre 'ahora' y el momento en que ya no se puede jugar: el
+    cierre de ventas si se conoce y, si no, el primer partido (calendario del repo)."""
     try:
+        import cierre_ventas
         import guardar_snapshot_prediccion as gs
         ruta = Path(directorio or Path(__file__).resolve().parent / "data" / "jornadas") / f"jornada_{jornada}.json"
         inicio = gs.primer_inicio_jornada(json.loads(ruta.read_text(encoding="utf-8")))
+        limite = cierre_ventas.corte(jornada, inicio, ruta_cierres) if inicio else None
     except Exception:
-        inicio = None
-    return min(ahora, inicio) if inicio else ahora
+        limite = None
+    return min(ahora, limite) if limite else ahora
 
 
 def probabilidades_de_referencia(datos, ahora=None):

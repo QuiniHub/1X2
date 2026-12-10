@@ -59,9 +59,16 @@ class ReferenciaAlCorteTests(unittest.TestCase):
             inicio = datetime(2026, 12, 12, 13, 0, tzinfo=timezone.utc)  # 14:00 de Madrid
             tarde = datetime(2026, 12, 12, 13, 20, tzinfo=timezone.utc)
             pronto = datetime(2026, 12, 11, 9, 0, tzinfo=timezone.utc)
-            self.assertEqual(pob.corte_de_referencia(29, tarde, d), inicio)
-            self.assertEqual(pob.corte_de_referencia(29, pronto, d), pronto)
+            sin_cierres = Path(d, "no_existe.json")
+            self.assertEqual(pob.corte_de_referencia(29, tarde, d, sin_cierres), inicio)
+            self.assertEqual(pob.corte_de_referencia(29, pronto, d, sin_cierres), pronto)
             self.assertEqual(pob.corte_de_referencia(30, tarde, d), tarde)  # sin calendario no se inventa
+            # con el cierre de ventas conocido (12:00 UTC), el corte es ese y no el partido
+            import cierre_ventas as cv
+            cierres = Path(d, "cierres.json")
+            cv.registrar_desde_estado({"datosGeneralesQuiniela": {"jornada": 29, "temporada": 2027,
+                                                                  "cierreParticulares": 1797076800}}, ruta=cierres)
+            self.assertEqual(pob.corte_de_referencia(29, tarde, d, cierres), datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc))
 
     def test_tienen_que_coincidir_los_dos_equipos(self):
         from unittest import mock

@@ -71,6 +71,13 @@ class AuditoriaCodexTests(unittest.TestCase):
         a_mano = {**antes, "sobrescrito_tras_congelar": True}
         self.assertNotEqual(mm.referencia_de_foto(a_mano)[1], "prospectiva")
 
+    def test_el_margen_se_mide_contra_el_cierre_de_ventas(self):
+        snap = {**self.META, "refrescado_en": "2026-12-12T12:20:00+00:00", "primer_partido_utc": "2026-12-12T13:00:00+00:00",
+                "cierre_ventas_utc": "2026-12-12T12:00:00+00:00"}
+        self.assertEqual(mm.minutos_antes_del_inicio(snap), -20.0)   # antes del partido pero con la venta cerrada
+        self.assertNotEqual(mm.referencia_de_foto(snap)[1], "prospectiva")
+        self.assertEqual(mm.referencia_de_foto({**snap, "refrescado_en": "2026-12-12T11:00:00+00:00"})[1], "prospectiva")
+
     def test_calendario_movido_no_convierte_la_foto_en_prospectiva(self):
         # La foto se rehizo a las 13:05; el calendario actual dice que el primer partido es al dia siguiente.
         snap = {**self.META, "refrescado_en": "2026-12-12T13:05:00+00:00", "primer_partido_utc": "2026-12-12T13:00:00+00:00"}

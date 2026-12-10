@@ -38,15 +38,17 @@ def _hora(texto):
 
 
 def minutos_antes_del_inicio(snap, jornada=None):
-    """Minutos entre la ultima vez que se rehizo la foto y el primer partido. None si no
-    se puede acreditar. Se usa el inicio MAS TEMPRANO entre el que guardo la foto y el
-    del calendario actual, por si el calendario se movio despues."""
+    """Minutos entre la ultima vez que se rehizo la foto y el corte. None si no se puede
+    acreditar. El corte es lo MAS TEMPRANO entre el cierre de ventas (si se conoce) y el
+    primer partido, tanto los que guardo la foto como los del calendario actual."""
     hecha = _hora(snap.get("refrescado_en") or snap.get("creado_en"))
-    inicios = [_hora(snap.get("primer_partido_utc"))]
+    inicios = [_hora(snap.get("primer_partido_utc")), _hora(snap.get("cierre_ventas_utc"))]
     if jornada:
         try:
+            import cierre_ventas
             import guardar_snapshot_prediccion as gs
-            inicios.append(gs.primer_inicio_jornada(jornada))
+            inicio = gs.primer_inicio_jornada(jornada)
+            inicios.extend([inicio, cierre_ventas.cierre_de(snap.get("jornada"), inicio)])
         except Exception:
             pass
     inicios = [i for i in inicios if i]
@@ -59,8 +61,8 @@ def referencia_de_foto(snap, jornada=None):
     """(signos, origen, fuente). Prospectiva SOLO si la foto trae meta_14, se puede acreditar
     que se hizo antes del primer partido y no se rehizo a mano despues de congelarse
     (auditoria de Codex 10/12/2026: antes bastaba con que meta_14 tuviera 14 signos).
-    OJO: el corte es el primer partido; la hora oficial de cierre de ventas no esta en el
-    repo. Por eso cada fila guarda los minutos de margen."""
+    El corte es el cierre de ventas de Losilla cuando se conoce (cierre_ventas.py, desde la
+    J29) y, si no, el primer partido. Cada fila guarda los minutos de margen."""
     pred = snap.get("prediccion") or {}
     meta = (pred.get("optimizador_boleto") or {}).get("meta_14") or {}
     margen = minutos_antes_del_inicio(snap, jornada)
@@ -210,7 +212,7 @@ def construir():
             fila["aciertos_referencia"] = sum(oficiales[i] in referencia[i] for i in range(14))
             fila["fijos_referencia_caidos"] = [i + 1 for i in range(14) if len(referencia[i]) == 1 and oficiales[i] != referencia[i]]
         if origen == "prospectiva":
-            fila["minutos_antes_del_primer_partido"] = minutos_antes_del_inicio(snap, jor)
+            fila["minutos_antes_del_corte"] = minutos_antes_del_inicio(snap, jor)
             fila["fijos_avisados"] = fijos_avisados(snap, oficiales)
             fila["cambio_elegido"] = cambio_elegido(fila["fijos_avisados"], solo_r15=False)
             fila["cambio_elegido_r15"] = cambio_elegido(fila["fijos_avisados"], solo_r15=True)

@@ -192,7 +192,7 @@ Reproducción independiente de las tres cifras: coinciden (188 frente a 183 de 3
 
 **Sin resolver:**
 
-- La hora oficial de cierre de ventas no está en el repo. El corte sigue siendo el primer partido; por eso se guardan los minutos de margen de cada foto.
+- ~~La hora oficial de cierre de ventas no está en el repo.~~ Resuelto el 10/12/2026: `cierre_ventas.py` la lee del estado embebido de la página de boletos de Losilla (`cierreParticulares`, `cierreDnp`) y la guarda por jornada en `data/memoria_ia/cierres_ventas.json`. J29: particulares 12/12 a las 12:00 UTC (13:00 peninsular), una hora antes del primer partido. La foto pre-cierre se congela a esa hora, las cuotas de referencia se cortan ahí y el marcador mide el margen contra ese corte. Para jornadas anteriores a la J29 no hay dato: el corte sigue siendo el primer partido.
 - El fichero europeo guarda la fecha del partido, no cuándo estuvo disponible el resultado. El corte por día es conservador (no cuenta lo jugado el mismo día).
 - Con unas pocas jornadas europeas por temporada, las 100 del criterio de R15 tardarán años. En la práctica R15 se queda como aviso medio.
 
