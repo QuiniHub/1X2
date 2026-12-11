@@ -2047,3 +2047,15 @@ Decisión de Marc: «siempre vamos a por 14», y «acertar los 14 no tiene nada 
 - No cambia: el boleto del motor en los datos (`signo_final`), que es el que usan el historial y el aprendizaje. Unificarlo es tocar el motor y queda a decidir.
 
 Comprobado en la J29 en local: 1T+3D 0,37 %; 1T+4D 0,64 %; 2T+4D 1,51 % (cuotas reales). Suite: 1.527 tests OK. Una ejecución anterior de la suite se quedó colgada sin causa identificada; la repetición pasó en 33 s.
+
+## 2026-12-11 (noche) — Auditoría externa de mejora predictiva: nada cambia el boleto
+
+Auditoría en solo lectura sobre `d4c7ac0da6`, con hipótesis y criterio escritos antes y corrección por contrastes múltiples (15 del boleto, 13 auxiliares). Resultado: **ninguna de las 15 hipótesis supera el criterio para cambiar el boleto**.
+
+- Elegir signos y coberturas con el motor en vez de con las cuotas puras baja la probabilidad de 14 (0,223 % a 0,166 % en 24 jornadas, valorando los dos con las mismas cuotas). La referencia se queda con cuotas puras.
+- No sirven: sobrerreacción a los últimos cinco partidos, reversión tras tres victorias, racha de casa del favorito local, recalibrar fijos de Segunda (empeora), visitante ≤ 15 %, quitar el margen con Shin.
+- Faltan datos: seguir al motor cuando discrepa de las cuotas (16 casos desde el 18/10: 6 cuotas, 3 motor, 7 el tercer signo), Europa y Liga F.
+- **Única señal que sobrevive, reproducida aquí** con `historico_ligas_espana.json`: favoritos de Primera con 70 % o más. En 2024/25 y 2025/26, 88 partidos, previsto 76,1 %, ganaron 79 (89,8 %). En las tres temporadas, 120 partidos: 75,8 % previsto, 87,5 % ganado (z 3,0). En Segunda solo hay 14 casos. No mueve ninguna columna (esos partidos ya van de fijo), pero confirma no gastar cobertura en ellos.
+- Dato nuevo que propone archivar: quién falta del once habitual de cada equipo al cierre, con fuente y hora. La foto ya guarda las lesiones de LaLiga por partido (`lesiones_laliga_local/visitante`); faltan sanciones, Liga F y rotaciones anunciadas. Sin hacer, a decidir con Marc.
+
+No reproducido aquí: la recuperación de las cuotas puras de 24 jornadas desde el historial de Git ni los intervalos por bloques.
