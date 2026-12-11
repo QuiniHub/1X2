@@ -1,0 +1,47 @@
+name: Latido (lanza la actualizacion cada media hora)
+
+# 11/12/2026, aprobado por Marc. El 'schedule' de main.yml esta puesto cada 30 minutos,
+# pero GitHub lo ejecuta cuando quiere: entre el 24/11 y el 10/12 salto 40 veces (2 o 3
+# al dia, con huecos de 8 a 24 horas). La noche del 10/12 la web se quedo con la J28
+# abierta once horas despues de acabar el ultimo partido.
+#
+# Este flujo no depende del programador de GitHub: lanza la actualizacion, espera y se
+# vuelve a lanzar a si mismo. El 'schedule' de aqui es solo un respaldo que rearma la
+# cadena si alguna vez se rompe.
+#
+# Para pararlo: cancelar la ejecucion en curso (una ejecucion cancelada no se rearma)
+# y desactivar este flujo en la pestana Actions.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */3 * * *"
+
+# Una sola cadena: si el respaldo salta con la cadena viva, se queda en cola y la
+# siguiente vuelta de la cadena lo sustituye.
+concurrency:
+  group: latido-quiniela
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Lanzar la actualizacion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run main.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - name: Esperar hasta la siguiente vuelta
+        run: sleep 1620
+
+      - name: Rearmar el siguiente latido
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run latido.yml --repo "$GITHUB_REPOSITORY" --ref main
