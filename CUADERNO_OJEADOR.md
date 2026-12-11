@@ -621,3 +621,30 @@ Combinación ganadora: 2 1 1 1 1 X 2 2 1 1 X 1 X X, pleno M-1 (Sevilla 6-1 Mála
 - Los cuatro triples entraron, pero el del Rayo-Levante (ganó el favorito) fue dinero que hacía falta en el Getafe.
 - Tres pilares: (1) error tonto: sí, el de Claude, un acierto regalado; (2) dobles/triples: 9 de 9 coberturas dentro, pero una mal colocada; (3) bote: no aplicaba.
 
+## J28 (8-10/12/2026, Champions J6 + Europa League + Conference) — cierre, viernes 11/12
+
+Resultados: 1 X X X 1 X 1 X 2 1 2 X 1 1, pleno Barcelona 2-1 Manchester City. Fuente: `data/jornadas/jornada_28.json`; los tres del jueves, contrastados con el marcador de ESPN.
+
+- Sellado (web oficial, 3 dobles, 8 columnas, 6 € + Elige 8 1 €): 7 de 14, sin premio. Pleno 1-M fallado. Elige 8: 5 de 8.
+- Jornada de empates: seis X y dos victorias visitantes en 14. La columna de favoritos de la web se quedó en 6; el boleto de la web de 13,50 €, en 7; la referencia de 18 € con cuotas, en 7. Nadie se acercó al 10.
+- Lo que entró por cobertura: X del Villa-PSG (X2) y X del Betis-Como (1X, la sorpresa que nombraba la web). El 2 del Madrid en Londres entró por el doble 12.
+- Lo que cayó como fijo contra el favorito: el 2 del Inter en Dortmund (el revisor avisó con R02) y la X del Lens-Bodø (aviso R13). Eran las dos corazonadas de la semana y las dos iban sin red.
+- Atlético en Eindhoven: Marc había dicho antes de sellar que no ganaba fuera en Europa y aun así fue fijo 2. Empató.
+- Liverpool-Oporto (2) y Roma-Sporting (X) no los nombró nadie.
+- Frente a la referencia, los cambios hechos a mano quedaron dos a dos: ganan Villa y Betis, pierden Dortmund y Lens.
+- Tras una jornada así no se toca el motor.
+- Tres pilares: (1) error tonto: dos fijos puestos contra el aviso del revisor; (2) dobles: 3 de 3 dentro; (3) bote: no aplicaba.
+
+### Cambios de método del 09 al 11/12/2026
+
+- **Meta escrita (Marc, 09/12):** 14 aciertos con 18 € al directo (1 triple + 3 dobles). La web publica cada jornada ese boleto con su probabilidad de 14 (tarjeta «A por 14») y el marcador lo mide contra el sellado. La J29 es la primera jornada que cuenta como medida limpia.
+- **R11 (sábado):** revisar el primer partido de Primera del sábado; ya no obliga a triple.
+- **R09 (empates):** rehecha tras la auditoría externa; antes no avisaba nunca.
+- **Intercambio al mismo precio:** el revisor dice qué entra y qué sale al mover una cobertura (`--cubrir 7:X`).
+- **Fotos contaminadas:** J9, J15 y J21 llevaban el mercado de la jornada anterior; fuera de todas las cifras.
+- **R15 (fijo europeo):** aviso medio si el fijo llega mal en Europa; con datos completos de ESPN. Criterio para subirla o retirarla escrito antes de tener datos.
+- **Ficha por partido:** cómo llega cada equipo en Europa y titulares de última hora (AS y Mundo Deportivo), en la tarjeta de la web.
+- **Cierre de ventas:** leído de Losilla; la foto y lo publicado se congelan a esa hora, no al primer partido.
+- **Tres auditorías de Codex** (09/12 y dos el 10/12): todos los hallazgos reproducidos y corregidos; detalle en `CONTEXTO_PARA_AUDITORIA.md`.
+- **Dato de entrada que faltaba (aviso de Marc, 10/12):** Rayo 0-5 Athletic, reanudado el 09/12, seguía como suspendido. Corregido.
+
