@@ -30,6 +30,19 @@ class MarcadorMeta14Tests(unittest.TestCase):
         self.assertEqual(mm.referencia_de_foto({"prediccion": {"partidos": []}}), (None, None, None))
 
 
+
+class SelladoAntesDelCorteTests(unittest.TestCase):
+    """Auditoria de Codex 11/12/2026: el sellado tiene que constar antes del corte."""
+    FOTO = {"jornada": 29, "primer_partido_utc": "2026-12-12T13:00:00+00:00", "cierre_ventas_utc": "2026-12-12T12:00:00+00:00"}
+
+    def test_antes_despues_y_sin_dato(self):
+        import marcador_meta_14 as mm
+        self.assertTrue(mm.sellado_antes_del_corte({"validado_en": "2026-12-12T10:30:00+00:00"}, self.FOTO))
+        self.assertFalse(mm.sellado_antes_del_corte({"validado_en": "2026-12-12T12:30:00+00:00"}, self.FOTO))  # entre cierre y partido
+        self.assertIsNone(mm.sellado_antes_del_corte({}, self.FOTO))
+        self.assertIsNone(mm.sellado_antes_del_corte({"validado_en": "2026-12-12T10:30:00+00:00"}, {}))
+
+
 if __name__ == "__main__":
     unittest.main()
 

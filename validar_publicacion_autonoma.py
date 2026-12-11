@@ -296,7 +296,11 @@ def estado_congelacion(pred, ahora=None, dir_snapshots=None, dir_jornadas=None):
             "(otra temporada u otros partidos); no se usa para congelar."
         )
         return salida
-    inicio = _fecha_utc(snap.get("primer_partido_utc"))
+    # Auditoria de Codex 11/12/2026: la foto y el congelador cortan al cierre de ventas, pero
+    # este control seguia mirando el primer partido. Si el congelador fallaba en esa hora, se
+    # publicaba una prediccion distinta de la foto y nada lo paraba. Mismo corte para los tres.
+    cortes = [c for c in (_fecha_utc(snap.get("cierre_ventas_utc")), _fecha_utc(snap.get("primer_partido_utc"))) if c]
+    inicio = min(cortes) if cortes else None
     if not inicio or inicio > ahora:
         return salida
     if (ahora - inicio).days > DIAS_MAX_JORNADA_EN_JUEGO:
@@ -312,7 +316,8 @@ def estado_congelacion(pred, ahora=None, dir_snapshots=None, dir_jornadas=None):
     if not salida["congelada"]:
         salida["error"] = (
             f"La jornada {jornada} esta en juego y la prediccion no esta congelada al cierre "
-            f"(primer partido {snap.get('primer_partido_utc')}): no se publica."
+            f"(cierre de ventas {snap.get('cierre_ventas_utc') or 'sin dato'}, "
+            f"primer partido {snap.get('primer_partido_utc')}): no se publica."
         )
     return salida
 

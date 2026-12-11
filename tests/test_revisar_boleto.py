@@ -165,6 +165,29 @@ class ReglasTests(unittest.TestCase):
         self.assertTrue(filas[0]["cambio"]["mejora_el_14"])   # X al 35 % vale mas que la X al 20 % del doble
         self.assertEqual(filas[-1]["senales"], [])
 
+    def test_los_fijos_traen_la_racha_en_una_jornada_de_liga(self):
+        # 11/12/2026 (auditoria de Codex): al reutilizar el nombre 'calendario' para otra cosa,
+        # las rachas de los fijos salian vacias en la J29. Con historial de Liga tienen que salir.
+        from datetime import date
+        from unittest import mock
+        import publicar_optimizador_boleto as pob
+        from modelo_dixon_coles import clave_equipo
+        historial = []
+        for dia in range(1, 6):
+            for local, visitante in (("Villarreal CF", "Getafe CF"), ("Sevilla FC", "Rayo Vallecano de Madrid")):
+                historial.append({"local": local, "visitante": visitante, "fecha": date(2026, 11, dia), "kl": clave_equipo(local),
+                                  "kv": clave_equipo(visitante), "gl": 2, "gv": 0, "signo": "1"})
+        partidos = [{"num": 1, "local": "Villarreal CF", "visitante": "Rayo Vallecano de Madrid"}] + [
+            {"num": k, "local": f"L{k}", "visitante": f"V{k}"} for k in range(2, 15)]
+        probs = [{"1": 0.6, "X": 0.25, "2": 0.15} for _ in range(14)]
+        fechas = {k: date(2026, 12, 12) for k in range(1, 15)}
+        with mock.patch.object(rb, "contexto_jornada", return_value=(fechas, False)), \
+                mock.patch("sorpresa_nombrada.cargar_calendarios", return_value=historial):
+            filas = pob.revision_de_fijos({"jornada": 29}, partidos, ["1"] * 13 + ["1X2"], probs)
+        fila = [f for f in filas if f["num"] == 1][0]
+        self.assertIn("Local en casa: 3.0 puntos por partido", fila["forma"])
+        self.assertIn("Visitante fuera: 0.0", fila["forma"])
+
     def test_coste_real_del_elige8(self):
         # J26 real: 24 apuestas (18 EUR) + Elige 8 con dobles/triple dentro = 6 EUR -> 24 EUR
         pred = _pred({})

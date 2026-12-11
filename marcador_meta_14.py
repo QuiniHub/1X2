@@ -57,6 +57,30 @@ def minutos_antes_del_inicio(snap, jornada=None):
     return round((min(inicios) - hecha).total_seconds() / 60, 1)
 
 
+def corte_de(snap, jornada=None):
+    """Lo mas temprano entre cierre de ventas y primer partido (foto y calendario actual)."""
+    inicios = [_hora(snap.get("primer_partido_utc")), _hora(snap.get("cierre_ventas_utc"))]
+    if jornada:
+        try:
+            import cierre_ventas
+            import guardar_snapshot_prediccion as gs
+            inicio = gs.primer_inicio_jornada(jornada)
+            inicios.extend([inicio, cierre_ventas.cierre_de(snap.get("jornada"), inicio)])
+        except Exception:
+            pass
+    inicios = [i for i in inicios if i]
+    return min(inicios) if inicios else None
+
+
+def sellado_antes_del_corte(jugada, snap, jornada=None):
+    """True si la jugada consta validada ('validado_en', la hora del resguardo) antes del
+    corte; False si es posterior; None si no se puede saber."""
+    hecha, corte = _hora(jugada.get("validado_en")), corte_de(snap, jornada)
+    if not hecha or not corte:
+        return None
+    return hecha <= corte
+
+
 def referencia_de_foto(snap, jornada=None):
     """(signos, origen, fuente). Prospectiva SOLO si la foto trae meta_14, se puede acreditar
     que se hizo antes del primer partido y no se rehizo a mano despues de congelarse
@@ -197,10 +221,15 @@ def construir():
         oficiales = [p.get("signo_oficial") for p in partidos]
         if len(partidos) != 14 or any(o not in S for o in oficiales):
             continue
-        if er.mercado_de_otra_jornada(n, (snap.get("prediccion") or {}).get("partidos") or [], historico):
-            continue
         referencia, origen, fuente = referencia_de_foto(snap, jor)
         if not referencia:
+            continue
+        # El filtro de foto contaminada compara el mercado de la foto con el historico de
+        # Losilla. Una referencia prospectiva hecha con cuotas fechadas y validadas por
+        # equipos no usa ese mercado: no depende del filtro (auditoria de Codex 11/12/2026:
+        # tocar el historico despues hacia desaparecer la fila prospectiva).
+        con_cuotas_fechadas = origen == "prospectiva" and str(fuente).startswith("cuotas")
+        if not con_cuotas_fechadas and er.mercado_de_otra_jornada(n, (snap.get("prediccion") or {}).get("partidos") or [], historico):
             continue
         fila = {"jornada": n, "fecha": min(fechas), "referencia": referencia, "origen_referencia": origen,
                 "fuente_referencia": fuente, "oficiales": oficiales}
@@ -214,6 +243,10 @@ def construir():
             fila["aciertos_referencia"] = sum(oficiales[i] in referencia[i] for i in range(14))
             fila["fijos_referencia_caidos"] = [i + 1 for i in range(14) if len(referencia[i]) == 1 and oficiales[i] != referencia[i]]
         if origen == "prospectiva":
+            # El sellado solo cuenta como medida limpia si consta registrado antes del corte
+            # (auditoria de Codex 11/12/2026: un sellado editado despues seguia contando).
+            if "sellado" in fila:
+                fila["sellado_antes_del_corte"] = sellado_antes_del_corte(jugadas[n], snap, jor)
             fila["minutos_antes_del_corte"] = minutos_antes_del_inicio(snap, jor)
             fila["fijos_avisados"] = fijos_avisados(snap, oficiales)
             fila["cambio_elegido"] = cambio_elegido(fila["fijos_avisados"], solo_r15=False)
@@ -224,6 +257,9 @@ def construir():
     resumen = {
         "jornadas": len(filas), "jornadas_con_boleto_sellado": len(con),
         "jornadas_prospectivas": sum(f["origen_referencia"] == "prospectiva" for f in filas),
+        "prospectivas_con_sellado_antes_del_corte": sum(f.get("sellado_antes_del_corte") is True for f in filas),
+        "prospectivas_cambios_ganaron": sum(len(f["cambios_que_ganaron"]) for f in con if f.get("sellado_antes_del_corte") is True),
+        "prospectivas_cambios_perdieron": sum(len(f["cambios_que_perdieron"]) for f in con if f.get("sellado_antes_del_corte") is True),
         "referencia_14": sum(f["aciertos_referencia"] == 14 for f in filas),
         "referencia_13_o_mas": sum(f["aciertos_referencia"] >= 13 for f in filas),
         "referencia_media_aciertos": round(sum(f["aciertos_referencia"] for f in filas) / len(filas), 2) if filas else None,

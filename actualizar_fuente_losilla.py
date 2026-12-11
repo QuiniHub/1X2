@@ -531,6 +531,12 @@ def extraer_probabilidades():
         print(f"  Cierre de ventas: {cierre_ventas.registrar_desde_estado(estado)}")
     except Exception as exc:
         print(f"  Cierre de ventas: no se pudo registrar ({type(exc).__name__})")
+    try:  # horas de los partidos: las de Losilla corrigen las del calendario de la jornada
+        import horarios_losilla
+        for c in horarios_losilla.corregir_jornada(estado):
+            print(f"  Hora corregida con Losilla: P{c['num']} {c['partido']}: {c['antes']} -> {c['ahora']}")
+    except Exception as exc:
+        print(f"  Horas de Losilla: no se pudieron contrastar ({type(exc).__name__})")
     desde_estado = extraer_probabilidades_desde_estado(estado)
     if desde_estado:
         return desde_estado

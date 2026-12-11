@@ -408,14 +408,14 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
         try:
             import ficha_europea as fe
             europa = fe.cargar_europa()
-            calendario = fe.nombres_de_calendario(prediccion.get("jornada"))
+            nombres_jornada = fe.nombres_de_calendario(prediccion.get("jornada"))
         except Exception:
-            europa, calendario = {}, {}
+            europa, nombres_jornada = {}, {}
         for k in sorted(partidos):
             if not europa or len(signos[k - 1]) != 1 or signos[k - 1] == "X" or not fechas.get(k):
                 continue
             texto, senales_eu = fe.ficha_con_alternativa(
-                [(partidos[k].get("local"), partidos[k].get("visitante")), calendario.get(k, (None, None))],
+                [(partidos[k].get("local"), partidos[k].get("visitante")), nombres_jornada.get(k, (None, None))],
                 min(fechas.values()), signos[k - 1], europa)
             if senales_eu:
                 avisos.append(aviso(r, r["severidad"], f"{nombre(k)}: fijo {signos[k - 1]}. " + "; ".join(senales_eu) + ".",

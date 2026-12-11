@@ -152,6 +152,18 @@ class CongelacionTests(unittest.TestCase):
         self.assertFalse(estado["en_juego"])
         self.assertNotIn("error", estado)
 
+    def test_tras_el_cierre_de_ventas_y_sin_congelar_tambien_es_error(self):
+        # Auditoria de Codex 11/12/2026: ventas cerradas una hora antes del primer partido.
+        # En esa hora, si el congelador falla, la publicacion no puede pasar.
+        snap = {"jornada": 25, "primer_partido_utc": INICIO.isoformat(),
+                "cierre_ventas_utc": (INICIO - timedelta(hours=1)).isoformat(), "prediccion": self.pred}
+        self.escribir_snapshot(json.dumps(snap))
+        antes = self.estado(ahora=INICIO - timedelta(minutes=90))
+        self.assertFalse(antes["en_juego"])
+        entre = self.estado(ahora=INICIO - timedelta(minutes=30))
+        self.assertTrue(entre["en_juego"])
+        self.assertTrue(vpa.es_error_critico(entre["error"]))
+
     def test_en_juego_y_sin_congelar_es_error_critico(self):
         estado = self.estado()
         self.assertTrue(estado["en_juego"])

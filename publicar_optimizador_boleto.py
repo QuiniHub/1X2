@@ -263,9 +263,12 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
     try:
         import ficha_europea as fe
         europa = fe.cargar_europa() if europea else {}
-        calendario = fe.nombres_de_calendario(prediccion.get("jornada")) if europa else {}
+        # OJO: 'calendario' es el historial de Liga para las rachas. El 10/12 se reutilizo ese
+        # nombre para los nombres de la jornada y las rachas de los fijos salieron vacias en
+        # la J29 (lo encontro la auditoria de Codex del 11/12). Nombre propio.
+        nombres_jornada = fe.nombres_de_calendario(prediccion.get("jornada")) if europa else {}
     except Exception:
-        fe, europa, calendario = None, {}, {}
+        fe, europa, nombres_jornada = None, {}, {}
     titulares = ultima_hora_de(prediccion)[0]
     salida = []
     for i, p in enumerate(partidos):
@@ -293,7 +296,7 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
         if forma is None and fechas.get(k) and europa:
             try:
                 forma, senales_r15 = fe.ficha_con_alternativa(
-                    [(p.get("local"), p.get("visitante")), calendario.get(k, (None, None))], min(fechas.values()), fijo, europa)
+                    [(p.get("local"), p.get("visitante")), nombres_jornada.get(k, (None, None))], min(fechas.values()), fijo, europa)
                 senales.extend(senales_r15)
             except Exception:
                 forma = None
