@@ -216,3 +216,23 @@ Cada hallazgo se reprodujo antes de tocar nada. Lo que cambió:
 - La ejecución real del cierre de la J29 (sábado 12/12, 12:00 UTC) aún no ha ocurrido: todo lo anterior está probado con reloj simulado.
 - Marcador real: 0 jornadas prospectivas y 0 cambios R15. La J29 será la primera.
 
+## 11. Auditoría de Codex previa al cierre de la J29 (11/12/2026, sobre f6e9bcb) y su estado
+
+Cada hallazgo se contrastó antes de tocar nada (ESPN, estado embebido de Losilla, web del club, Mundo Deportivo).
+
+| Hallazgo | Estado |
+|---|---|
+| Mallorca–Burgos (P10) a las 16:30 en `jornada_29.json`; se juega a las 18:30 | Corregido. `horarios_losilla.py` guarda las horas del estado embebido de Losilla (`data/memoria_ia/horarios_losilla.json`) y corrige el fichero de la jornada en cada ciclo, también después de que Losilla pase a la jornada siguiente. Solo toca una casilla si coinciden los dos equipos. En producción desde el ciclo de las 10:11 UTC |
+| Si fallan las dos pasadas del congelador entre el cierre de ventas y el primer partido, el validador dejaba publicar una predicción distinta de la foto | Corregido: `validar_publicacion_autonoma.estado_congelacion` usa el mismo corte que la foto y el congelador (lo más temprano entre `cierre_ventas_utc` y `primer_partido_utc`) |
+| Los diez fijos de la J29 salían con `forma: null` | Error introducido el 10/12 al reutilizar la variable `calendario`. Corregido y con prueba. Publicado: 7 de 10 con racha (los 3 de Liga F no tienen calendario) |
+| Salida de Funes del Málaga sin registrar | Añadida a `ceses_actuales.json` (web oficial del club: interino Francis Bravo). El motor ya activa el ajuste en P3 |
+| El marcador seguía contando un sellado editado después del corte | Cada fila prospectiva lleva `sellado_antes_del_corte` (según `validado_en`, la hora del resguardo) y el resumen cuenta aparte los cambios de las que lo acreditan |
+| Tocar el histórico de mercado hacía desaparecer la fila prospectiva | Una referencia prospectiva hecha con cuotas fechadas ya no pasa por el filtro de foto contaminada, que compara un mercado que esa referencia no usa |
+
+**Sin resolver (y por qué):**
+
+- 42 fechas del calendario de Liga difieren un día de la real: los partidos llevan la fecha de referencia de su jornada. No cambia el orden de los últimos cinco de casa o fuera; sí puede errar en un día los días de descanso.
+- Bajas: Gerenabarrena (Athletic, sancionado; Mundo Deportivo 09/12) no está en las listas de lesiones, que no recogen sanciones recientes. Las de Liga F están vacías. Las del Mallorca son las del miércoles (partido aplazado de la jornada 13). Son límites de la fuente; se cubren a mano en el ojeo.
+- La referencia cambia con cada captura de cuotas (0,38 % a las 07:11 UTC, 0,33 % a las 07:50, 0,39 % a las 10:11) y con empate entre dos repartos el triple salta de casilla. La que cuenta es la de la foto congelada al cierre.
+- `latido.yml`: verificadas las vueltas del 11/12; no se ha observado todavía un rearme por el cron de respaldo.
+
