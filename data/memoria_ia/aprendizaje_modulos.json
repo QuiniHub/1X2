@@ -2,7 +2,7 @@
   "version": 1,
   "descripcion": "Cuaderno de meta-aprendizaje por modulo (15/10/2026): que prometio cada modulo y que entrego, jornada a jornada, con datos pre-cierre (snapshots inmutables + % LAE versionados). Los semaforos y auto-correcciones llevan sus frenos prerregistrados.",
   "temporada": "2026_2027",
-  "actualizado_en": "2026-12-10T20:05:56.857783+00:00",
+  "actualizado_en": "2026-12-11T07:12:06.271932+00:00",
   "jornadas_cerradas": [
     1,
     2,
@@ -30,7 +30,8 @@
     24,
     25,
     26,
-    27
+    27,
+    28
   ],
   "jornadas": {
     "1": {
@@ -3535,6 +3536,148 @@
         ],
         "fijos_sin_probabilidad": 0
       }
+    },
+    "28": {
+      "dixon_coles": {
+        "estado": "sin_cobertura",
+        "partidos": 0,
+        "sin_cobertura": 14,
+        "motivo": "Dixon-Coles no cubre ningun partido de la jornada (selecciones/ligas extranjeras).",
+        "version_calculo": 1
+      },
+      "boleto_ev": {
+        "estado": "ok",
+        "fuente_boleto_ev": "snapshot_pre_cierre",
+        "signos_ev": [
+          "1",
+          "12",
+          "1",
+          "1",
+          "1",
+          "X2",
+          "12",
+          "1",
+          "1",
+          "1X2",
+          "1X",
+          "2",
+          "1",
+          "1"
+        ],
+        "apuestas_ev": 48,
+        "aciertos_ev": 7,
+        "aciertos_conservador": 7,
+        "aciertos_jugado": 7,
+        "nota": "Premios hipoteticos de quiniela (categorias 10-14) con la tabla REAL del escrutinio; sin Elige 8 ni Pleno al 15, igual para los tres boletos.",
+        "premios_tabla_real_eur": {
+          "ev": 0.0,
+          "conservador": 0.0,
+          "jugado": 0.0
+        }
+      },
+      "valiente": {
+        "estado": "sin_dato",
+        "fuente": null
+      },
+      "revulsivo": {
+        "estado": "ok",
+        "casos": [],
+        "fuente": "snapshot_pre_cierre"
+      },
+      "fijos_banda": {
+        "estado": "ok",
+        "fijos": [
+          {
+            "num": 1,
+            "partido": "Villarreal CF - Sabah",
+            "signo": "1",
+            "probabilidad": 76.0,
+            "banda": "70-80",
+            "acierto": true
+          },
+          {
+            "num": 2,
+            "partido": "Manchester United - Leipzig",
+            "signo": "1",
+            "probabilidad": 53.5,
+            "banda": "50-60",
+            "acierto": false
+          },
+          {
+            "num": 3,
+            "partido": "Roma - Sporting De Portugal",
+            "signo": "1",
+            "probabilidad": 59.1,
+            "banda": "50-60",
+            "acierto": false
+          },
+          {
+            "num": 5,
+            "partido": "Nápoles - Brujas",
+            "signo": "1",
+            "probabilidad": 57.2,
+            "banda": "50-60",
+            "acierto": true
+          },
+          {
+            "num": 7,
+            "partido": "Borussia Dortmund - Inter de Milán",
+            "signo": "2",
+            "probabilidad": 29.9,
+            "banda": "20-30",
+            "acierto": false
+          },
+          {
+            "num": 8,
+            "partido": "Psv - Club Atletico de Madrid",
+            "signo": "2",
+            "probabilidad": 56.3,
+            "banda": "50-60",
+            "acierto": false
+          },
+          {
+            "num": 9,
+            "partido": "Liverpool - Oporto",
+            "signo": "1",
+            "probabilidad": 71.7,
+            "banda": "70-80",
+            "acierto": false
+          },
+          {
+            "num": 10,
+            "partido": "Lens - Bodo Glimt",
+            "signo": "X",
+            "probabilidad": 26.0,
+            "banda": "20-30",
+            "acierto": false
+          },
+          {
+            "num": 12,
+            "partido": "Olympique - RC Celta de Vigo",
+            "signo": "1",
+            "probabilidad": 57.2,
+            "banda": "50-60",
+            "acierto": false
+          },
+          {
+            "num": 13,
+            "partido": "Real Sociedad de Futbol - Sc Uniao Torreense",
+            "signo": "1",
+            "probabilidad": 75.4,
+            "banda": "70-80",
+            "acierto": true
+          },
+          {
+            "num": 14,
+            "partido": "Getafe CF - Inter Club D Escaldes",
+            "signo": "1",
+            "probabilidad": 70.5,
+            "banda": "70-80",
+            "acierto": true
+          }
+        ],
+        "fijos_sin_probabilidad": 0
+      }
     }
   },
   "resumen": {
@@ -3556,16 +3699,16 @@
       "valor": 39.67,
       "comparacion": 441.41,
       "conservador_eur": 147.11,
-      "jornadas": 16,
+      "jornadas": 17,
       "promesa": "Maximizar euros, no aciertos. Umbral de sanidad prerregistrado: cobrar >=50% de lo realmente jugado (es estrategia de cola: pierde premios pequeños a cambio de colas raras).",
       "ultimo_ajuste": {
         "estado": "ajustado",
-        "valor": 1.035,
-        "mediana_sin_acotar": 1.035,
-        "escrutinios": 27,
-        "celdas": 120,
+        "valor": 1.043,
+        "mediana_sin_acotar": 1.043,
+        "escrutinios": 28,
+        "celdas": 123,
         "freno": "Solo con >=10 escrutinios reales; mediana real/modelo sobre celdas con >=10 acertantes; acotado a [0.5x - 2.0x].",
-        "actualizado_en": "2026-12-10T20:05:56.857783+00:00",
+        "actualizado_en": "2026-12-11T07:12:06.271932+00:00",
         "historial": [
           {
             "fecha": "2026-10-15T06:46:27.417986+00:00",
@@ -3656,6 +3799,12 @@
             "valor": 1.035,
             "escrutinios": 27,
             "celdas": 120
+          },
+          {
+            "fecha": "2026-12-11T07:12:06.271932+00:00",
+            "valor": 1.043,
+            "escrutinios": 28,
+            "celdas": 123
           }
         ]
       }
@@ -3694,7 +3843,7 @@
         "estado": "sin_ajuste",
         "senales_suspendidas": [],
         "freno": "Una señal con >=8 valientes propias y aciertos < 50% de esperados se suspende sola (senal_valiente.py) y se anuncia. Ningun umbral estructural se auto-cambia.",
-        "actualizado_en": "2026-12-10T20:05:56.857783+00:00",
+        "actualizado_en": "2026-12-11T07:12:06.271932+00:00",
         "motivo": "Ninguna señal cumple el freno de suspension (>=8 propias y <50% de esperados)."
       }
     },
@@ -3715,16 +3864,16 @@
         },
         "estado": "sin_ajuste",
         "motivo": "Freno: hacen falta >=10 casos nuevos 26/27 por lado (hay fuera=2, casa=2).",
-        "actualizado_en": "2026-12-10T20:05:56.857783+00:00"
+        "actualizado_en": "2026-12-11T07:12:06.271932+00:00"
       }
     },
     "fijos_banda": {
       "semaforo": "verde",
       "texto_semaforo": "cumple su promesa: tus fijos rinden lo que promete su banda real",
-      "titular": "128 de 213 fijos vs 120,1 esperados",
-      "valor": 128,
-      "comparacion": 120.13,
-      "fijos_evaluados": 213,
+      "titular": "132 de 224 fijos vs 126,7 esperados",
+      "valor": 132,
+      "comparacion": 126.72,
+      "fijos_evaluados": 224,
       "por_banda": {
         "10-20": {
           "jugados": 3,
@@ -3733,10 +3882,10 @@
           "acierto_pct": 33.3
         },
         "20-30": {
-          "jugados": 19,
+          "jugados": 21,
           "aciertos": 6,
           "promesa_pct": null,
-          "acierto_pct": 31.6
+          "acierto_pct": 28.6
         },
         "30-40": {
           "jugados": 25,
@@ -3751,10 +3900,10 @@
           "acierto_pct": 52.5
         },
         "50-60": {
-          "jugados": 54,
-          "aciertos": 37,
-          "promesa_pct": 69.0,
-          "acierto_pct": 68.5
+          "jugados": 59,
+          "aciertos": 38,
+          "promesa_pct": 68.4,
+          "acierto_pct": 64.4
         },
         "60-70": {
           "jugados": 43,
@@ -3763,10 +3912,10 @@
           "acierto_pct": 76.7
         },
         "70-80": {
-          "jugados": 7,
-          "aciertos": 6,
+          "jugados": 11,
+          "aciertos": 9,
           "promesa_pct": null,
-          "acierto_pct": 85.7
+          "acierto_pct": 81.8
         },
         "80-90": {
           "jugados": 1,

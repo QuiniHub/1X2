@@ -1,12 +1,12 @@
 {
   "version": "1.1",
-  "generado_en": "2026-12-10T20:07:19.409658+00:00",
+  "generado_en": "2026-12-11T07:12:56.371373+00:00",
   "descripcion": "Backtesting solo con snapshots guardados antes de que hubiera resultados oficiales.",
   "resumen": {
-    "jornadas_snapshot": 38,
-    "partidos_cerrados": 531,
-    "aciertos": 353,
-    "precision": 66.48
+    "jornadas_snapshot": 39,
+    "partidos_cerrados": 532,
+    "aciertos": 354,
+    "precision": 66.54
   },
   "resumen_por_temporada": {
     "2025_2026": {
@@ -16,10 +16,10 @@
       "precision": 55.19
     },
     "2026_2027": {
-      "jornadas_snapshot": 27,
-      "partidos_cerrados": 377,
-      "aciertos": 268,
-      "precision": 71.09
+      "jornadas_snapshot": 28,
+      "partidos_cerrados": 378,
+      "aciertos": 269,
+      "precision": 71.16
     }
   },
   "jornadas": [
@@ -9483,9 +9483,9 @@
       "creado_en": "2026-12-08T03:46:09.480399+00:00",
       "prediccion_generada_en": "2026-12-08T15:29:26.120474+00:00",
       "estado": "cerrada_o_parcial",
-      "partidos_cerrados": 13,
-      "aciertos": 6,
-      "precision": 46.15,
+      "partidos_cerrados": 14,
+      "aciertos": 7,
+      "precision": 50.0,
       "configuracion": {
         "dobles": 4,
         "triples": 1,
@@ -9508,8 +9508,8 @@
       },
       "por_tipo": {
         "FIJO": {
-          "total": 8,
-          "aciertos": 3
+          "total": 9,
+          "aciertos": 4
         },
         "DOBLE": {
           "total": 4,
@@ -9702,6 +9702,21 @@
           "probabilidad_sorpresa": 47.5
         },
         {
+          "num": 13,
+          "partido": "Real Sociedad de Futbol - Sc Uniao Torreense",
+          "jugado": "1",
+          "tipo": "FIJO",
+          "oficial": "1",
+          "acierto": true,
+          "probabilidades": {
+            "1": 75.4,
+            "X": 14.0,
+            "2": 10.6
+          },
+          "incertidumbre": 77.69,
+          "probabilidad_sorpresa": 24.6
+        },
+        {
           "num": 14,
           "partido": "Getafe CF - Inter Club D Escaldes",
           "jugado": "1",
@@ -9717,6 +9732,53 @@
           "probabilidad_sorpresa": 29.5
         }
       ]
+    },
+    {
+      "jornada": 29,
+      "temporada": "2026_2027",
+      "fecha": "2026-12-12",
+      "snapshot": "data/backtesting/pre_cierre/jornada_29.json",
+      "creado_en": "2026-12-11T07:12:56.222049+00:00",
+      "prediccion_generada_en": "2026-12-11T07:12:24.734636+00:00",
+      "estado": "pendiente_resultados",
+      "partidos_cerrados": 0,
+      "aciertos": 0,
+      "precision": null,
+      "configuracion": {
+        "dobles": 4,
+        "triples": 1,
+        "elige8": true,
+        "elige8_modo": "economico",
+        "elige8_modos_disponibles": [
+          "economico",
+          "maxima_seguridad"
+        ],
+        "cobertura_auto": true,
+        "elige8_modo_real": "probabilidad_real_de_acierto_por_coste",
+        "elige8_recomendado": true
+      },
+      "coste": {
+        "apuestas": 48,
+        "apuestas_elige8": 1,
+        "importe_quiniela": 36.0,
+        "importe_elige8": 0.5,
+        "importe_total": 36.5
+      },
+      "por_tipo": {
+        "FIJO": {
+          "total": 0,
+          "aciertos": 0
+        },
+        "DOBLE": {
+          "total": 0,
+          "aciertos": 0
+        },
+        "TRIPLE": {
+          "total": 0,
+          "aciertos": 0
+        }
+      },
+      "partidos": []
     }
   ]
 }

@@ -1,25 +1,12 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-10T20:07:17.406970+00:00",
+  "generado_en": "2026-12-11T07:12:55.175327+00:00",
   "estado": "operativo_con_avisos",
   "score_salud": 79,
   "lectura": "Sistema util para prediccion probabilistica y aprendizaje, pero no perfecto: debe controlar azar, fuentes incompletas y memoria propia persistente.",
   "jornadas": {
     "total_jornadas": 76,
     "jornada_actual": {
-      "jornada": 28,
-      "fecha": "Jueves, 10 de diciembre de 2026",
-      "fecha_orden": "2026-12-10",
-      "estado": "en_juego",
-      "partidos": 14,
-      "cerrados": 13,
-      "pendientes": 1,
-      "pendientes_totales_con_pleno15": 1,
-      "pleno15_cerrado": true,
-      "ultima_actualizacion_partido": "2026-12-10T20:04:58Z",
-      "path": "data/jornadas/jornada_28.json"
-    },
-    "proxima_jornada": {
       "jornada": 29,
       "fecha": "Domingo, 13 de diciembre de 2026",
       "fecha_orden": "2026-12-13",
@@ -31,6 +18,19 @@
       "pleno15_cerrado": false,
       "ultima_actualizacion_partido": "",
       "path": "data/jornadas/jornada_29.json"
+    },
+    "proxima_jornada": {
+      "jornada": 30,
+      "fecha": "Miércoles, 16 de diciembre de 2026",
+      "fecha_orden": "2026-12-17",
+      "estado": "abierta",
+      "partidos": 14,
+      "cerrados": 0,
+      "pendientes": 14,
+      "pendientes_totales_con_pleno15": 15,
+      "pleno15_cerrado": false,
+      "ultima_actualizacion_partido": "",
+      "path": "data/jornadas/jornada_30.json"
     },
     "ultimas": [
       {
@@ -50,13 +50,13 @@
         "jornada": 28,
         "fecha": "Jueves, 10 de diciembre de 2026",
         "fecha_orden": "2026-12-10",
-        "estado": "en_juego",
+        "estado": "cerrada",
         "partidos": 14,
-        "cerrados": 13,
-        "pendientes": 1,
-        "pendientes_totales_con_pleno15": 1,
+        "cerrados": 14,
+        "pendientes": 0,
+        "pendientes_totales_con_pleno15": 0,
         "pleno15_cerrado": true,
-        "ultima_actualizacion_partido": "2026-12-10T20:04:58Z",
+        "ultima_actualizacion_partido": "2026-12-11T07:10:31Z",
         "path": "data/jornadas/jornada_28.json"
       },
       {
@@ -103,9 +103,9 @@
   "memoria_quinielas": {
     "jugadas_persistidas_json": 45,
     "jornadas_validadas_historial": 45,
-    "jornadas_memoria_real_total": 131,
-    "jornadas_con_signo_nuestro": 41,
-    "signos_nuestros_en_jornadas": 574,
+    "jornadas_memoria_real_total": 132,
+    "jornadas_con_signo_nuestro": 42,
+    "signos_nuestros_en_jornadas": 588,
     "estado": "memoria_propia_disponible",
     "fuentes_validas": [
       "data/quinielas_jugadas.json",
@@ -115,25 +115,22 @@
     "nota": "Las validaciones guardadas solo en localStorage del navegador no son visibles para GitHub Actions hasta pasarlas a Quinielas o Historial persistente."
   },
   "prediccion": {
-    "jornada": 28,
-    "generado_en": "2026-12-10T20:06:30.478781+00:00",
+    "jornada": 29,
+    "generado_en": "2026-12-11T07:12:24.734636+00:00",
     "partidos": 14,
     "resumen": {
       "fijos": 9,
       "dobles": 4,
       "triples": 1,
-      "elige8_seleccionados": 8,
+      "elige8_seleccionados": 0,
       "favoritos_atacables": 4,
       "indice_sorpresa_max": 100.0,
       "calidad_datos": {
-        "alta": 0,
+        "alta": 10,
         "media": 0,
-        "media_baja": 9,
-        "baja": 5
-      },
-      "elige8_seguro_recomendado": true,
-      "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-      "elige8_aviso": "Modo economico: 3.2% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P4 Aston Villa - Paris Saint-Germain al 57.1%). Modo maxima seguridad: 13.3% pagando +23.50€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+3.29€ por +23.50€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+        "media_baja": 4,
+        "baja": 0
+      }
     },
     "retenida_por_compuerta": false,
     "motivo_bloqueo": null
@@ -187,9 +184,9 @@
     }
   },
   "fuentes": {
-    "memoria_horas": 0.02,
+    "memoria_horas": 0.01,
     "estado_vivo_horas": 0.01,
-    "contexto_equipos_horas": 0.03,
+    "contexto_equipos_horas": 0.02,
     "modulos": {
       "resultados_directo": {
         "estado": "conectado_fragil",
@@ -201,7 +198,7 @@
       },
       "cuotas": {
         "estado": "conectado_mercado_losilla",
-        "detalle": "Mercado Losilla activo (actualizado hace 0.03 h); es la fuente de mercado que usa el motor."
+        "detalle": "Mercado Losilla activo (actualizado hace 0.02 h); es la fuente de mercado que usa el motor."
       },
       "xg": {
         "estado": "pendiente_fuente",
@@ -260,23 +257,23 @@
   "backtesting_pre_cierre": {
     "estado": "operativo",
     "jornadas_snapshot": 38,
-    "partidos_cerrados": 529,
-    "aciertos": 352,
-    "precision": 66.54,
-    "generado_en": "2026-12-10T12:43:27.849112+00:00",
+    "partidos_cerrados": 531,
+    "aciertos": 353,
+    "precision": 66.48,
+    "generado_en": "2026-12-10T20:07:19.409658+00:00",
     "nota": "Solo cuenta predicciones congeladas antes de existir resultados oficiales."
   },
   "alertas": [
     {
       "nivel": "media",
       "titulo": "Jornada actual incompleta",
-      "detalle": "La jornada 28 tiene 13 partidos cerrados, 1 partidos normales pendientes.",
+      "detalle": "La jornada 29 tiene 0 partidos cerrados, 14 partidos normales pendientes y el Pleno al 15 pendiente.",
       "accion": "Mantener lectura provisional y no cerrar aprendizaje fuerte hasta completar todos los resultados."
     },
     {
       "nivel": "media",
       "titulo": "Jornada con azar alto",
-      "detalle": "Hay 8 partidos con riesgo de sorpresa, empate o margen corto.",
+      "detalle": "Hay 7 partidos con riesgo de sorpresa, empate o margen corto.",
       "accion": "Marcar trampas y no usar esos partidos como Elige 8 salvo que cambie el contexto."
     },
     {
@@ -295,7 +292,7 @@
   ],
   "control_calidad": {
     "version": "1.0",
-    "generado_en": "2026-12-10T20:07:17.406970+00:00",
+    "generado_en": "2026-12-11T07:12:55.175327+00:00",
     "estado": "operativo",
     "score": 100,
     "alertas": [],
@@ -334,8 +331,8 @@
           "fecha": "Jueves, 10 de diciembre de 2026",
           "fecha_orden": "2026-12-10",
           "partidos": 14,
-          "cerrados": 13,
-          "pendientes": 1,
+          "cerrados": 14,
+          "pendientes": 0,
           "path": "data/jornadas/jornada_28.json"
         },
         {
@@ -405,28 +402,25 @@
       }
     },
     "contexto_competitivo": {
-      "generado_en": "2026-12-10T20:06:04.007314+00:00"
+      "generado_en": "2026-12-11T07:12:11.031926+00:00"
     },
     "prediccion": {
-      "jornada": 28,
-      "generado_en": "2026-12-10T20:06:30.478781+00:00",
+      "jornada": 29,
+      "generado_en": "2026-12-11T07:12:24.734636+00:00",
       "partidos": 14,
       "resumen": {
         "fijos": 9,
         "dobles": 4,
         "triples": 1,
-        "elige8_seleccionados": 8,
+        "elige8_seleccionados": 0,
         "favoritos_atacables": 4,
         "indice_sorpresa_max": 100.0,
         "calidad_datos": {
-          "alta": 0,
+          "alta": 10,
           "media": 0,
-          "media_baja": 9,
-          "baja": 5
-        },
-        "elige8_seguro_recomendado": true,
-        "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-        "elige8_aviso": "Modo economico: 3.2% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P4 Aston Villa - Paris Saint-Germain al 57.1%). Modo maxima seguridad: 13.3% pagando +23.50€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+3.29€ por +23.50€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+          "media_baja": 4,
+          "baja": 0
+        }
       },
       "retenida_por_compuerta": false,
       "motivo_bloqueo": null
@@ -468,8 +462,8 @@
         "fecha": "Jueves, 10 de diciembre de 2026",
         "fecha_orden": "2026-12-10",
         "partidos": 14,
-        "cerrados": 13,
-        "pendientes": 1,
+        "cerrados": 14,
+        "pendientes": 0,
         "path": "data/jornadas/jornada_28.json"
       },
       {
@@ -539,6 +533,6 @@
     }
   },
   "contexto_competitivo_control": {
-    "generado_en": "2026-12-10T20:06:04.007314+00:00"
+    "generado_en": "2026-12-11T07:12:11.031926+00:00"
   }
 }

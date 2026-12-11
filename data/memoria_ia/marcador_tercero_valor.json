@@ -2,7 +2,7 @@
   "version": 1,
   "descripcion": "Marcador de sombra del Tercero de Valor: el tercero mejor pagado por jornada (prob calibrada muy por encima del % de masa), publicado y medido sin dinero. El pago hipotetico es ilustrativo (1 EUR por chip a cuota justa pari-mutuel 100/% masa).",
   "criterio_graduacion": "Prerregistrado: con >=12 terceros evaluados, si aciertos reales >= esperados (suma de probabilidades CALIBRADAS declaradas) y aciertos >= 3 -> 'candidata_a_dinero' (avisar a Marc); si aciertos < 60% de lo esperado -> 'suspendida'; en otro caso sigue 'en_sombra'. El criterio no se cambia despues de ver los datos.",
-  "actualizado_en": "2026-12-10T20:05:56.481597+00:00",
+  "actualizado_en": "2026-12-11T07:12:06.061570+00:00",
   "terceros": [
     {
       "temporada": "2026_2027",
@@ -179,15 +179,31 @@
       "pago_hipotetico_eur": 0.0,
       "modo": "sombra",
       "registrado_en": "2026-12-07T20:10:51.694389+00:00"
+    },
+    {
+      "temporada": "2026_2027",
+      "jornada": 28,
+      "num": 12,
+      "partido": "Olympique - RC Celta de Vigo",
+      "signo": "2",
+      "prob_declarada": 23.9,
+      "prob_motor": 20.8,
+      "masa_pct": 13.0,
+      "calibracion_metodo": "factor_global_por_signo",
+      "signo_real": "X",
+      "acierto": false,
+      "pago_hipotetico_eur": 0.0,
+      "modo": "sombra",
+      "registrado_en": "2026-12-11T07:12:06.061570+00:00"
     }
   ],
   "resumen": {
-    "evaluados": 11,
+    "evaluados": 12,
     "aciertos": 1,
-    "esperados": 2.98,
-    "apostado_hipotetico_eur": 11.0,
+    "esperados": 3.22,
+    "apostado_hipotetico_eur": 12.0,
     "cobrado_hipotetico_eur": 5.0,
-    "estado": "en_sombra",
+    "estado": "suspendida",
     "avisar_a_marc": false
   }
 }
