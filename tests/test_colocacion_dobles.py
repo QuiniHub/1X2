@@ -107,7 +107,23 @@ class MarcadorColocacionTests(unittest.TestCase):
         self.assertEqual(mm.intercambio_x(referencia, snap, ["1", "2"] + ["1"] * 12)["resultado"], "pierde")
         self.assertEqual(mm.intercambio_x(referencia, snap, ["1", "1"] + ["1"] * 12)["resultado"], "igual")
         r = mm.resumen_intercambio_x([{"intercambio_x": gana, "origen_referencia": "prospectiva"}])
-        self.assertEqual((r["todas"]["gana"], r["prospectivas"]["jornadas"]), (1, 1))
+        self.assertEqual((r["todas"]["gana"], r["prospectivas"]["jornadas"]), (1, 0))   # recalculado despues: no es prospectivo
+
+    def test_el_cambio_guardado_en_la_foto_es_el_que_cuenta(self):
+        probs = [{"1": 0.36, "X": 0.30, "2": 0.34}, {"1": 0.40, "X": 0.22, "2": 0.38}] + [{"1": 0.70, "X": 0.20, "2": 0.10}] * 12
+        referencia = ["1", "12"] + ["1"] * 12
+        g = pub.intercambio_x_de_referencia(referencia, probs)
+        self.assertEqual((g["entra_x_en"], g["donante"], g["signo_que_sale"]), (1, 2, "2"))
+        self.assertEqual(g["signos"][:2], ["1X", "1"])
+        self.assertAlmostEqual(g["p14_despues"] / g["p14_antes"], (0.66 / 0.36) * (0.40 / 0.78), places=3)
+        snap = {"prediccion": {"optimizador_boleto": {"meta_14": {"signos": referencia, "intercambio_x": g}}, "partidos": []}}
+        fila = mm.intercambio_x(referencia, snap, ["X", "1"] + ["1"] * 12)
+        self.assertEqual((fila["resultado"], fila["guardado_antes_del_cierre"]), ("gana", True))
+        r = mm.resumen_intercambio_x([{"intercambio_x": fila, "origen_referencia": "prospectiva"}])
+        self.assertEqual(r["prospectivas"]["gana"], 1)
+        # si la referencia de la foto es otra, el cambio guardado no vale
+        self.assertIsNone(mm.intercambio_x(["1"] * 14, snap, ["X"] + ["1"] * 13))
+        self.assertIsNone(pub.intercambio_x_de_referencia(["1X2"] * 14, probs + []))
 
     def test_foto_sin_mercado_no_se_mide(self):
         self.assertIsNone(mm.mercado_de_la_foto({"prediccion": {"partidos": [{"num": 1}]}}))

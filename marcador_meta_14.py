@@ -230,6 +230,16 @@ def intercambio_x(referencia, snap, oficiales):
     11/12/2026: 'por cada cambio, cuantos aciertos salvo la X que entro y cuantos costo
     el signo que salio')."""
     import revisar_boleto as rb
+    # Si la foto ya trae el cambio guardado antes del cierre (desde la J29) y es de ESTA
+    # referencia, se usa ese: es el unico que cuenta como medida limpia.
+    meta = ((snap.get("prediccion") or {}).get("optimizador_boleto") or {}).get("meta_14") or {}
+    g = meta.get("intercambio_x")
+    if isinstance(g, dict) and [str(s) for s in meta.get("signos") or []] == list(referencia):
+        gana = oficiales[g["entra_x_en"] - 1] == "X"
+        pierde = oficiales[g["donante"] - 1] == g["signo_que_sale"]
+        return {"entra_x_en": g["entra_x_en"], "donante": g["donante"], "signo_que_sale": g["signo_que_sale"],
+                "mejoraba_el_14": bool(g.get("mejora_el_14")), "guardado_antes_del_cierre": True,
+                "resultado": "gana" if gana and not pierde else "pierde" if pierde and not gana else "igual"}
     partidos = {p["num"]: p for p in ((snap.get("prediccion") or {}).get("partidos") or [])
                 if isinstance(p.get("num"), int) and p["num"] <= 14}
     if len(partidos) != 14:
@@ -254,7 +264,9 @@ def resumen_intercambio_x(filas):
         buenos = [v for v in x if v["mejoraba_el_14"]]
         cuenta = lambda grupo: {r: sum(v["resultado"] == r for v in grupo) for r in ("gana", "pierde", "igual")}
         return {"jornadas": len(x), **cuenta(x), "solo_los_que_mejoraban_el_14": {"jornadas": len(buenos), **cuenta(buenos)}}
-    return {"todas": suma(filas), "prospectivas": suma([f for f in filas if f.get("origen_referencia") == "prospectiva"]),
+    return {"todas": suma(filas),
+            "prospectivas": suma([f for f in filas if f.get("origen_referencia") == "prospectiva"
+                                  and (f.get("intercambio_x") or {}).get("guardado_antes_del_cierre")]),
             "criterio": {"escrito_el": "2026-12-11",
                          "unidad": ("Un cambio por jornada sobre la referencia: la X fuera con mas probabilidad que tenga "
                                     "donante del mismo tamano. Gana si salio esa X y no el signo retirado; pierde al reves."),

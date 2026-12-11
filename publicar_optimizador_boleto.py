@@ -141,6 +141,43 @@ def corte_de_referencia(jornada, ahora, directorio=None, ruta_cierres=None):
     return min(ahora, limite - timedelta(seconds=1)) if limite else ahora
 
 
+def intercambio_x_de_referencia(signos, probs):
+    """El cambio de X al MISMO precio sobre el boleto de referencia, para guardarlo en la
+    foto antes del cierre y medirlo despues (auditoria externa 11/12/2026): entra la X con
+    mas probabilidad de las que estan fuera y sale el signo menos probable de otra casilla
+    con una cobertura mas. Usa las mismas probabilidades que la referencia. None si no
+    hay ningun cambio posible."""
+    S = ("1", "X", "2")
+    cub = [sum(q[s] for s in sig) for sig, q in zip(signos, probs)]
+    if len(signos) != 14 or any(c <= 0 for c in cub):
+        return None
+    antes = 1.0
+    for c in cub:
+        antes *= c
+    fuera = sorted((i for i in range(14) if "X" not in signos[i] and len(signos[i]) < 3),
+                   key=lambda i: -probs[i]["X"])
+    for k in fuera:
+        mejor = None
+        for d in range(14):
+            if d == k or len(signos[d]) != len(signos[k]) + 1:
+                continue
+            sale = min(signos[d], key=lambda s: probs[d][s])
+            factor = ((cub[k] + probs[k]["X"]) / cub[k]) * ((cub[d] - probs[d][sale]) / cub[d])
+            if mejor is None or factor > mejor[0]:
+                mejor = (factor, d, sale)
+        if mejor is None:
+            continue
+        factor, d, sale = mejor
+        nuevo = list(signos)
+        nuevo[k] = "".join(s for s in S if s in signos[k] + "X")
+        nuevo[d] = signos[d].replace(sale, "")
+        return {"entra_x_en": k + 1, "prob_x": round(probs[k]["X"] * 100, 1),
+                "donante": d + 1, "signo_que_sale": sale, "prob_signo_que_sale": round(probs[d][sale] * 100, 1),
+                "p14_antes": round(antes, 6), "p14_despues": round(antes * factor, 6),
+                "mejora_el_14": factor > 1.0, "signos": nuevo}
+    return None
+
+
 def desempatar_con_consenso(probs, partidos, epsilon=1e-9):
     """Las cuotas de Losilla vienen en enteros y dos signos empatan a menudo (J29 P6:
     28/28/44). El optimizador desempataba por orden (1 antes que X, X antes que 2): un
@@ -418,6 +455,10 @@ def construir_bloque():
         bloque["meta_14"] = {**_res_compacto(meta), "objetivo": "P14", "fuente_probabilidad": fuente_ref,
                              "nota": "Boleto directo de 18 EUR (1 triple, 3 dobles, 10 fijos) con mas probabilidad de 14. "
                                      "Es la REFERENCIA: el ojeo tiene que mejorarla."}
+        try:
+            bloque["meta_14"]["intercambio_x"] = intercambio_x_de_referencia([str(s) for s in meta["signos"]], probs_ref)
+        except Exception:
+            bloque["meta_14"]["intercambio_x"] = None
         try:
             marcador = json.loads((Path(__file__).resolve().parent / "data" / "memoria_ia" / "marcador_meta_14.json").read_text(encoding="utf-8"))
             bloque["meta_14"]["marcador"] = marcador.get("resumen")
