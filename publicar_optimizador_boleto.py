@@ -178,29 +178,23 @@ def intercambio_x_de_referencia(signos, probs):
     return None
 
 
-def desempatar_con_consenso(probs, partidos, epsilon=1e-9):
+def consenso_para_desempate(partidos):
     """Las cuotas de Losilla vienen en enteros y dos signos empatan a menudo (J29 P6:
     28/28/44). El optimizador desempataba por orden (1 antes que X, X antes que 2): un
-    motivo que no es futbol. Aqui, solo en las casillas con empate, se suma una
-    milmillonesima del consenso Losilla a cada signo: el orden lo decide el consenso y la
-    probabilidad no cambia en lo que se publica (Marc, 11/12/2026)."""
+    motivo que no es futbol. Esto devuelve el consenso Losilla de cada casilla para que el
+    optimizador lo use como SEGUNDA clave, solo entre signos con la misma probabilidad
+    exacta (Marc, 11/12/2026). Las probabilidades no se tocan. Casilla sin consenso
+    completo: sin preferencia (decide el orden de siempre)."""
     salida = []
-    for q, p in zip(probs, partidos):
-        valores = [q[s] for s in ("1", "X", "2")]
-        if len({round(v, 9) for v in valores}) == 3:
-            salida.append(q)
-            continue
+    for p in partidos:
         m = p.get("mercado_losilla") or {}
         try:
-            t = sum(float(m.get(s) or 0) for s in ("1", "X", "2"))
-        except (TypeError, ValueError):
-            t = 0
-        if t <= 0:
-            salida.append(q)
-            continue
-        nuevo = {s: q[s] + epsilon * float(m.get(s) or 0) / t for s in ("1", "X", "2")}
-        z = sum(nuevo.values())
-        salida.append({s: nuevo[s] / z for s in ("1", "X", "2")})
+            v = [float(m[s]) for s in ("1", "X", "2")]
+        except (KeyError, TypeError, ValueError):
+            v = []
+        t = sum(v)
+        salida.append({s: (v[i] / t if len(v) == 3 and t > 0 and min(v) >= 0 else 1 / 3)
+                       for i, s in enumerate(("1", "X", "2"))})
     return salida
 
 
@@ -240,9 +234,8 @@ def probabilidades_de_referencia(datos, ahora=None, directorio_capturas=None, di
         faltan = [p["num"] for p in partidos if p["num"] not in ternas]
         if not faltan:
             total = lambda t: sum(float(t[s]) for s in ("1", "X", "2"))
-            return (desempatar_con_consenso(
-                        [{s: float(ternas[p["num"]]["terna"][s]) / total(ternas[p["num"]]["terna"]) for s in ("1", "X", "2")}
-                         for p in partidos], partidos),
+            return ([{s: float(ternas[p["num"]]["terna"][s]) / total(ternas[p["num"]]["terna"]) for s in ("1", "X", "2")}
+                     for p in partidos],
                     "cuotas (columna real de Losilla, captura fechada)")
     except Exception:
         faltan = []
@@ -451,7 +444,8 @@ def construir_bloque():
     # Se optimiza P(14), no P(13+): las coberturas pueden caer en partidos distintos.
     try:
         probs_ref, fuente_ref = probabilidades_de_referencia(datos)
-        meta = ob.optimizar(probs_ref, masa, COLUMNAS_META_14, objetivo="P14", **kw)
+        meta = ob.optimizar(probs_ref, masa, COLUMNAS_META_14, objetivo="P14",
+                            desempate=consenso_para_desempate(datos["partidos"]), **kw)
         bloque["meta_14"] = {**_res_compacto(meta), "objetivo": "P14", "fuente_probabilidad": fuente_ref,
                              "nota": "Boleto directo de 18 EUR (1 triple, 3 dobles, 10 fijos) con mas probabilidad de 14. "
                                      "Es la REFERENCIA: el ojeo tiene que mejorarla."}

@@ -147,7 +147,10 @@ def boleto_mercado(probs, t, d, con_x=False):
     gan_t = [1 / q[o[0]] for q, o in zip(probs, ords)]
     gan_d = [(q[o[0]] + q[o[1]]) / q[o[0]] for q, o in zip(probs, ords)]
     mejor = None
-    idx = sorted(range(14), key=lambda i: probs[i][ords[i][0]])[:min(14, t + d + 4)]
+    # Las 14 casillas son candidatas. Antes se recortaba a las t+d+4 de favorito mas bajo y
+    # eso podia saltarse el maximo (un 44/43/13 rinde mas de doble que un 40/30/30). La
+    # auditoria externa del 11/12/2026 comprobo que en las 23 jornadas no cambiaba nada.
+    idx = list(range(14))
     from itertools import combinations
     for T in combinations(idx, t):
         resto = [i for i in idx if i not in T]
@@ -169,6 +172,18 @@ def boleto_mercado(probs, t, d, con_x=False):
         else:
             signos.append(o[0])
     return signos
+
+
+def desglose_de_aciertos(sellado, mercado, oficiales):
+    """Separa la diferencia de aciertos en dos partes (auditoria externa 11/12/2026): los
+    partidos que son FIJO en los dos boletos (ahi la diferencia es haber elegido otro signo,
+    no la colocacion) y los partidos donde alguno de los dos lleva doble o triple (eso si
+    es colocar la cobertura)."""
+    fijos = [i for i in range(14) if len(sellado[i]) == 1 and len(mercado[i]) == 1]
+    cob = [i for i in range(14) if i not in fijos]
+    ac = lambda bol, idx: sum(oficiales[i] in bol[i] for i in idx)
+    return {"fijos_en_ambos": {"partidos": len(fijos), "sellado": ac(sellado, fijos), "mercado": ac(mercado, fijos)},
+            "con_cobertura_en_alguno": {"partidos": len(cob), "sellado": ac(sellado, cob), "mercado": ac(mercado, cob)}}
 
 
 def dobles_que_salvan(boleto, probs, oficiales):
@@ -197,6 +212,7 @@ def medir_colocacion(sellado, probs, oficiales):
     return {"estructura": f"{t}T+{d}D", "mercado_misma_estructura": mercado,
             "aciertos_sellado": sum(o in s for s, o in zip(sellado, oficiales)),
             "aciertos_mercado": sum(o in s for s, o in zip(mercado, oficiales)),
+            "desglose": desglose_de_aciertos(sellado, mercado, oficiales),
             "dobles": ds, "dobles_sellado_salvaron": ss, "dobles_mercado_salvaron": sm,
             "dobles_sellado_sin_dueno": ns, "dobles_mercado_sin_dueno": nm}
 
@@ -217,6 +233,8 @@ def parte_c(jornadas):
     aciertos = {"sellado": 0, "mercado": 0, "mercado_con_x": 0}
     en_sin_dueno = {"sellado": [0, 0], "mercado": [0, 0]}
     fav_medio = {"sellado": [], "mercado": []}
+    desglose = {"fijos_en_ambos": {"partidos": 0, "sellado": 0, "mercado": 0},
+                "con_cobertura_en_alguno": {"partidos": 0, "sellado": 0, "mercado": 0}}
     detalle, n = [], 0
     for j in jornadas:
         sel = j.get("sellado")
@@ -229,6 +247,9 @@ def parte_c(jornadas):
         mer = boleto_mercado(probs, t, d)
         mex = boleto_mercado(probs, t, d, con_x=True)
         fila = {"jornada": j["jornada"], "estructura": f"{t}T+{d}D"}
+        for parte, v in desglose_de_aciertos(sel, mer, ofi).items():
+            for k in v:
+                desglose[parte][k] += v[k]
         for nombre, bol in (("sellado", sel), ("mercado", mer), ("mercado_con_x", mex)):
             ac = sum(o in s for s, o in zip(bol, ofi))
             aciertos[nombre] += ac
@@ -270,6 +291,12 @@ def parte_c(jornadas):
                 "favorito_medio_pct": round(sum(fav_medio[k]) / len(fav_medio[k]) * 100, 1) if fav_medio[k] else None}
             for k, v in en_sin_dueno.items()},
         "C3_aciertos_misma_estructura": {k: {"total": v, "media": round(v / n, 2) if n else None} for k, v in aciertos.items()},
+        "C3_desglose_sellado_frente_a_mercado": {
+            **desglose,
+            "lectura": ("La diferencia total mezcla dos cosas. 'fijos_en_ambos': partidos que los dos boletos llevan de "
+                        "fijo; la diferencia es de signo elegido, no de colocacion. 'con_cobertura_en_alguno': lo que "
+                        "de verdad mide donde van dobles y triples. Las jugadas reducidas cuentan por su combinacion "
+                        "base, y las fotos de estas jornadas no llevan hora de cierre de ventas: es descripcion, no prueba.")},
         "C3_por_jornada": detalle,
     }
 

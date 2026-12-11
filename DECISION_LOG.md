@@ -2018,3 +2018,22 @@ Cambios en la web:
 4. `index.html`: el aviso de empates restaba el número de casillas con X a los empates esperados (fallo señalado por la auditoría externa). Ahora suma la probabilidad de X de las casillas sin X, como el revisor, y enseña qué X entra, qué signo sale y cómo cambia el 14 al mismo precio.
 
 Suite: 1.510 tests OK. Web verificada en local sin errores de consola.
+
+## 2026-12-11 (tarde) — Segunda auditoría externa de los cambios de la X y los dobles
+
+Auditoría en solo lectura sobre `c5a5bac`. Cada hallazgo se leyó en el código antes de tocar nada; todos los que siguen eran ciertos.
+
+1. **Marcador (`marcador_meta_14.py`).** Una foto con el bloque del optimizador fechado después del cierre contaba como prospectiva; el cambio de X guardado se puntuaba sin comprobar que cuadrase con la referencia (y sin `donante` rompía con `KeyError`); una foto hecha 2 segundos antes del corte quedaba como retroactiva por el redondeo. Ahora: `horas_internas_coherentes`, `intercambio_guardado_valido` (rehace el cambio sobre la referencia) y clasificación con segundos exactos.
+2. **Filtro de fotos contaminadas, por contador.** Con referencia hecha con cuotas fechadas, la colocación y la X en partidos sin dueño seguían leyendo un consenso que podía ser de otra jornada. Ahora ese consenso no se usa para esos dos contadores, y el cambio de X guardado vale aunque falte el consenso.
+3. **Desempate.** Se sumaba una fracción mínima del consenso a las probabilidades; en un caso límite movía la cifra publicada. Ahora es una segunda clave de ordenación dentro de `optimizador_boleto.orden_signos` (parámetro `desempate`), solo entre signos con la misma probabilidad exacta; las probabilidades no se tocan. El paso del triple de P14 a P8 y luego a P1 en la J29 fue por el movimiento de las cuotas entre capturas, no por el desempate.
+4. **R16 (`revisar_boleto.py`).** Avisaba aunque el cambio empeorase el 14, callaba cambios buenos con menos de 10 puntos de margen, fallaba en el margen exacto por coma flotante y nombraba un doble distinto del que usaba en la cuenta. Ahora, en boleto directo con las 14 probabilidades, decide la cuenta: avisa si mover el doble sube el 14 al menos un 10 % (`mejora_minima_relativa`) y nombra el doble del que sale el signo. El margen queda para reducidas y datos incompletos.
+5. **R09 y aviso de la web.** Si la X con más opciones fuera no tenía donante, se decía «no hay cambio» aunque la siguiente sí lo tuviera: ahora se recorren (`primer_cambio_de_x`). «Al mismo precio» pasa a «con las mismas columnas» y se avisa si el cambio encarece el Elige 8. Una terna a medias ya no vale como mercado (`probs_mercado`).
+6. **Aviso de empates de `index.html`.** El cálculo pasa a una función pura, `calcularAvisoEmpates`, con el mismo criterio que R09. Jugada incompleta o sin las 14 probabilidades: se dice y no se da cifra. Dice la fuente y «deja igual» cuando la diferencia no se ve con dos decimales. Prueba nueva que ejecuta ese JavaScript con Node y lo compara con el revisor (se omite donde no hay Node).
+7. **Estudio de dobles.** `boleto_mercado` busca ya en las 14 casillas (el recorte no cambiaba ninguna de las 23 jornadas). Desglose nuevo: de los 14 aciertos de ventaja del mercado, 4 vienen de partidos que eran fijo en los dos boletos (102 frente a 106) y 10 de donde hay cobertura (128 frente a 138). La colocación explica 10, no 14. El criterio del marcador decide ahora solo con esa parte.
+8. **Criterio del cambio de X.** 18 de 30 sale por azar el 18 % de las veces; el listón sube a 20 de 30 (5 %) y pasa de «aplicar» a «proponer a Marc».
+
+Sin hacer, a decidir con Marc: el generador del boleto automático de la web (`planAssignments`) reparte los dobles con otra prioridad (umbral del 40 %) que la tarjeta «A por 14». Comprobado en la J29: deja Mallorca–Burgos a 1X y Espanyol F–Sevilla F de fijo; el propio aviso dice que mover esa X sube el 14 de 0,86 % a 0,98 %.
+
+No verificable hoy: el cierre real de la J29 (sigue abierta) y la hora de cierre de ventas de las 23 jornadas históricas.
+
+Suite: 1.524 tests OK (4 omitidas). Web verificada en local sin errores de consola.

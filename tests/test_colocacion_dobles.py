@@ -29,21 +29,35 @@ def _r16(signos, pred, **kw):
 
 class DesempateTests(unittest.TestCase):
     def test_el_empate_lo_decide_el_consenso_y_no_el_orden(self):
-        probs = [{"1": 0.28, "X": 0.28, "2": 0.44}]
-        partidos = [{"num": 6, "mercado_losilla": {"1": 27, "X": 30.5, "2": 42.5}}]
-        q = pub.desempatar_con_consenso(probs, partidos)[0]
-        self.assertGreater(q["X"], q["1"])                      # antes ganaba el 1 por ir primero
-        self.assertAlmostEqual(q["X"], 0.28, places=5)          # la probabilidad publicada no cambia
-        self.assertAlmostEqual(sum(q.values()), 1.0, places=9)
+        import optimizador_boleto as ob
+        d = pub.consenso_para_desempate([{"num": 6, "mercado_losilla": {"1": 27, "X": 30.5, "2": 42.5}}])[0]
+        self.assertEqual(ob.orden_signos([0.28, 0.28, 0.44]), [2, 0, 1])                       # antes: el 1 por ir primero
+        self.assertEqual(ob.orden_signos([0.28, 0.28, 0.44], desempate_i=[d["1"], d["X"], d["2"]]), [2, 1, 0])
+        self.assertEqual(ob.orden_signos([0.36, 0.36, 0.28], desempate_i=[0.3, 0.4, 0.3]), [1, 0, 2])  # tambien el signo base
 
-    def test_sin_empate_no_se_toca(self):
-        probs = [{"1": 0.36, "X": 0.25, "2": 0.39}]
-        partidos = [{"num": 9, "mercado_losilla": {"1": 10, "X": 80, "2": 10}}]
-        self.assertEqual(pub.desempatar_con_consenso(probs, partidos)[0], probs[0])
+    def test_sin_empate_exacto_el_consenso_no_pinta_nada(self):
+        import optimizador_boleto as ob
+        self.assertEqual(ob.orden_signos([0.36, 0.25, 0.39], desempate_i=[0.1, 0.8, 0.1]), [2, 0, 1])
+        # casi empate (auditoria externa 11/12/2026): una diezmilmillonesima de diferencia sigue mandando
+        self.assertEqual(ob.orden_signos([0.3333333334, 0.3333333333, 0.3333333333], desempate_i=[0.1, 0.1, 0.8]), [0, 2, 1])
+        self.assertEqual(ob.orden_signos([0.3333333333, 0.3333333334, 0.3333333333], desempate_i=[0.8, 0.1, 0.1]), [1, 0, 2])
 
-    def test_empate_sin_consenso_se_deja_igual(self):
-        probs = [{"1": 0.35, "X": 0.30, "2": 0.35}]
-        self.assertEqual(pub.desempatar_con_consenso(probs, [{"num": 14}])[0], probs[0])
+    def test_empate_sin_consenso_se_queda_el_orden_de_siempre(self):
+        import optimizador_boleto as ob
+        d = pub.consenso_para_desempate([{"num": 14}, {"num": 13, "mercado_losilla": {"1": 50, "X": 20}}])
+        self.assertEqual(d[0], {"1": 1 / 3, "X": 1 / 3, "2": 1 / 3})
+        self.assertEqual(d[1], {"1": 1 / 3, "X": 1 / 3, "2": 1 / 3})                           # terna parcial: no se usa
+        self.assertEqual(ob.orden_signos([0.35, 0.30, 0.35], desempate_i=[1 / 3] * 3), [0, 2, 1])
+
+    def test_el_desempate_no_cambia_la_probabilidad_de_14(self):
+        import optimizador_boleto as ob
+        probs = [{"1": 0.28, "X": 0.28, "2": 0.44}] * 6 + [{"1": 0.70, "X": 0.20, "2": 0.10}] * 8
+        des = [{"1": 0.27, "X": 0.31, "2": 0.42}] * 14
+        a = ob.optimizar(probs, None, 8, objetivo="P14")
+        b = ob.optimizar(probs, None, 8, objetivo="P14", desempate=des)
+        self.assertEqual(a["valor_objetivo"], b["valor_objetivo"])
+        self.assertEqual([s for s in a["signos"] if len(s) == 2], ["12"] * 3)
+        self.assertEqual([s for s in b["signos"] if len(s) == 2], ["X2"] * 3)
 
 
 class ReglaR16Tests(unittest.TestCase):
@@ -61,6 +75,92 @@ class ReglaR16Tests(unittest.TestCase):
     def test_no_avisa_entre_dos_partidos_parecidos(self):
         pred = _pred({1: {"1": 40, "X": 28, "2": 32}, 5: {"1": 44, "X": 30, "2": 26}})
         self.assertEqual(_r16("1 1 1 1 1X 1 1 1 1 1 1 1 1 1", pred, apuestas=2), [])
+
+
+class AuditoriaExterna1112Tests(unittest.TestCase):
+    """Casos que reprodujo la auditoria externa del 11/12/2026 sobre R16, R09 y el marcador."""
+
+    def test_r16_no_avisa_si_mover_el_doble_empeora_el_14(self):
+        pred = _pred({1: {"1": 44, "X": 28, "2": 28}, 5: {"1": 54, "X": 45, "2": 1}})
+        self.assertEqual(_r16("1 1 1 1 1X 1 1 1 1 1 1 1 1 1", pred, apuestas=2), [])
+
+    def test_r16_avisa_aunque_el_margen_sea_pequeno_si_el_14_sube(self):
+        pred = _pred({1: {"1": 44, "X": 43, "2": 13}, 5: {"1": 50, "X": 25, "2": 25}})
+        avisos = _r16("1 1 1 1 1X 1 1 1 1 1 1 1 1 1", pred, apuestas=2)
+        self.assertEqual([a["partido"] for a in avisos], [1])
+        self.assertIn("mejora el 14", avisos[0]["sugerencia"])
+
+    def test_r16_nombra_el_doble_del_que_sale_el_signo(self):
+        pred = _pred({1: {"1": 42, "X": 30, "2": 28}, 2: {"1": 65, "X": 20, "2": 15}, 3: {"1": 49, "X": 26, "2": 25}})
+        avisos = _r16("1 1X 1X 1 1 1 1 1 1 1 1 1 1 1", pred, apuestas=4)
+        self.assertEqual(len(avisos), 1)
+        donante = "P2" if "de P2" in avisos[0]["sugerencia"] else "P3"
+        self.assertIn(f"doble en {donante} ", avisos[0]["mensaje"])
+        self.assertNotIn("P3" if donante == "P2" else "P2", avisos[0]["mensaje"])
+
+    def test_r16_en_reducida_el_margen_exacto_de_10_puntos_avisa(self):
+        pred = _pred({1: {"1": 34, "X": 33, "2": 33}, 5: {"1": 44, "X": 30, "2": 26}})
+        avisos = _r16("1 1 1 1 1X 1 1 1 1 1 1 1 1 1", pred, apuestas=1)      # 1 apuesta != 2 columnas: reducida
+        self.assertEqual([a["partido"] for a in avisos], [1])
+        self.assertIn("reducido", avisos[0]["sugerencia"])
+
+    def test_el_cambio_avisa_si_encarece_el_elige_8(self):
+        pred = _pred({1: {"1": 36, "X": 28, "2": 36}, 5: {"1": 76, "X": 16, "2": 8}})
+        dentro = _r16("1 1 1 1 1X 1 1 1 1 1 1 1 1 1", pred, apuestas=2, elige8_partidos=[1, 2, 3, 4, 6, 7, 8, 9])
+        self.assertIn("OJO: el Elige 8 pasa de 0.50 a 1.00 EUR", dentro[0]["sugerencia"])
+        igual = _r16("1 1 1 1 1X 1 1 1 1 1 1 1 1 1", pred, apuestas=2, elige8_partidos=[1, 2, 3, 4, 5, 6, 7, 8])
+        self.assertNotIn("OJO", igual[0]["sugerencia"])
+
+    def test_r09_busca_otro_cambio_si_la_x_mas_alta_no_tiene_donante(self):
+        # P8 ya es doble (12) y no hay triple del que quitar; P1 (fijo) si tiene donante: el doble de P11.
+        m = {k: {"1": 45, "X": 30, "2": 25} for k in range(1, 15)}
+        m[8] = {"1": 36, "X": 34, "2": 30}
+        m[1] = {"1": 40, "X": 32, "2": 28}
+        m[11] = {"1": 80, "X": 12, "2": 8}
+        res = rb.revisar("1 1 1 1 1 1 1 12 1 1 1X 1 1 1", _pred(m), reglas=REGLAS, fechas={}, europea=False, calendario=[], apuestas=4)
+        r09 = [a for a in res["avisos"] if a["regla"] == "R09_x_cubiertas"]
+        self.assertEqual(len(r09), 1)
+        self.assertIn("P8", r09[0]["sugerencia"])
+        self.assertIn("cubrir X en P1", r09[0]["sugerencia"])
+        self.assertNotIn("no hay otra cobertura", r09[0]["sugerencia"])
+
+    def test_una_terna_a_medias_no_vale_como_mercado(self):
+        q, fuente = rb.probs_mercado({"mercado_losilla": {"1": 50, "X": 20}, "probabilidades": {"1": 40, "X": 30, "2": 30}})
+        self.assertEqual((fuente, q["2"]), ("probabilidades", 0.3))
+        self.assertEqual(rb.probs_mercado({"mercado_losilla": {"1": 50, "X": 20}})[1], "uniforme")
+
+    FOTO = {"refrescado_en": "2026-12-12T11:59:58+00:00", "cierre_ventas_utc": "2026-12-12T12:00:00+00:00",
+            "primer_partido_utc": "2026-12-12T13:00:00+00:00"}
+
+    def _foto(self, **bloque):
+        return {**self.FOTO, "prediccion": {"optimizador_boleto": {
+            "meta_14": {"signos": ["1", "12"] + ["1"] * 12, "fuente_probabilidad": "cuotas"}, **bloque}}}
+
+    def test_dos_segundos_antes_del_corte_sigue_siendo_prospectiva(self):
+        self.assertEqual(mm.minutos_antes_del_inicio(self._foto()), 0.0)        # lo que se ensena, redondeado
+        self.assertEqual(mm.referencia_de_foto(self._foto())[1], "prospectiva")  # lo que clasifica, exacto
+
+    def test_bloque_calculado_despues_del_corte_no_es_prospectivo(self):
+        self.assertFalse(mm.horas_internas_coherentes(self._foto(generado_en="2026-12-12T12:05:00+00:00")))
+        self.assertNotEqual(mm.referencia_de_foto(self._foto(generado_en="2026-12-12T12:05:00+00:00"))[1], "prospectiva")
+        self.assertTrue(mm.horas_internas_coherentes(self._foto(generado_en="2026-12-12T11:59:40+00:00")))
+        # bloque fechado mas de un minuto DESPUES de la propia foto: tampoco
+        self.assertFalse(mm.horas_internas_coherentes(self._foto(generado_en="2026-12-12T11:59:59.5+00:00") | {"refrescado_en": "2026-12-12T11:00:00+00:00"}))
+
+    def test_el_cambio_guardado_tiene_que_poder_rehacerse(self):
+        ref = ["1", "12"] + ["1"] * 12
+        bueno = {"entra_x_en": 1, "donante": 2, "signo_que_sale": "2", "signos": ["1X", "1"] + ["1"] * 12}
+        self.assertEqual(mm.intercambio_guardado_valido(bueno, ref), (1, 2, "2"))
+        self.assertIsNone(mm.intercambio_guardado_valido({**bueno, "signos": ["1X", "12"] + ["1"] * 12}, ref))  # no cuadra
+        self.assertIsNone(mm.intercambio_guardado_valido({"entra_x_en": 1, "signo_que_sale": "2"}, ref))        # sin donante
+        self.assertIsNone(mm.intercambio_guardado_valido({**bueno, "signo_que_sale": "X"}, ref))                # el donante no lleva X
+        self.assertIsNone(mm.intercambio_guardado_valido({**bueno, "donante": 3}, ref))                         # P3 es fijo
+        oficiales = ["X", "1"] + ["1"] * 12
+        snap = {"prediccion": {"optimizador_boleto": {"meta_14": {"signos": ref, "intercambio_x": {"entra_x_en": 1, "signo_que_sale": "2"}}}}}
+        self.assertIsNone(mm.intercambio_x(ref, snap, oficiales, recalcular=False))                             # antes: KeyError
+        snap["prediccion"]["optimizador_boleto"]["meta_14"]["intercambio_x"] = bueno
+        self.assertTrue(mm.intercambio_x(ref, snap, oficiales, recalcular=False)["guardado_antes_del_cierre"])  # vale sin consenso
+        self.assertIsNone(mm.intercambio_x(ref, snap, oficiales, prospectiva=False, recalcular=False))
 
 
 class MarcadorColocacionTests(unittest.TestCase):
@@ -131,3 +231,70 @@ class MarcadorColocacionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AvisoEmpatesWebTests(unittest.TestCase):
+    """El aviso de empates de la pagina (JavaScript) tiene que dar lo mismo que R09 del
+    revisor. La auditoria externa del 11/12/2026 señalo que ninguna prueba ejecutaba ese
+    codigo: aqui se saca la funcion pura de index.html y se ejecuta con Node (en la
+    integracion continua lo hay; sin Node la prueba de paridad se omite)."""
+    HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+
+    def _funcion(self):
+        ini, fin = self.HTML.index("// <calculo-empates>"), self.HTML.index("// </calculo-empates>")
+        return self.HTML[ini:fin]
+
+    def test_contrato_del_aviso(self):
+        js = self._funcion()
+        self.assertIn("function calcularAvisoEmpates(entrada, elige8Nums)", js)
+        self.assertIn("res.fuera > 2.25", js)                       # mismo umbral que R09
+        self.assertEqual(REGLAS["R09_x_cubiertas"]["parametros"]["x_sin_cubrir_maxima"], 2.25)
+        self.assertNotIn("xCubiertas", self.HTML)                   # el recuento viejo de casillas
+        self.assertIn("calcularAvisoEmpates(partidos.map(", self.HTML)
+        self.assertIn("jugada incompleta", self.HTML)
+
+    def test_paridad_con_el_revisor(self):
+        import json
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("sin Node en esta maquina")
+        m = {k: {"1": 45, "X": 30, "2": 25} for k in range(1, 15)}
+        m.update({1: {"1": 40, "X": 32, "2": 28}, 6: {"1": 28, "X": 28, "2": 44}, 8: {"1": 36, "X": 34, "2": 30},
+                  11: {"1": 80, "X": 12, "2": 8}, 3: {"1": 10, "X": 15, "2": 75}})
+        pred = _pred(m)
+        partidos = {p["num"]: p for p in pred["partidos"]}
+        boletos = ["1 1 1 1 1 1 1 12 1 1 1X 1 1 1", "1X2 1 2 1 1 2 1 12 12 1 1 1 1 12", "1 1 X2 1 1 2 1 12 1 1 1X 1 1 1",
+                   "1 1 2 1 1 2 1 1 1 1 1 1 1 1", "1X 1X 2 1X 1 X2 1 1X2 1 1 1 1 1 1X"]
+        casos = [[{"num": k, "mercado": m[k], "respaldo": m[k], "signos": s} for k, s in zip(range(1, 15), b.split())] for b in boletos]
+        guion = self._funcion() + "\nconst casos = " + json.dumps(casos) + ";\n" + (
+            "console.log(JSON.stringify(casos.map(c => { const r = calcularAvisoEmpates(c, []); "
+            "return [r.esperadas, r.fuera, r.alerta, r.sinX, r.cambio && [r.cambio.entra, r.cambio.donante, r.cambio.sale, r.cambio.p14Antes, r.cambio.p14Despues]]; })));\n"
+            "const p = casos[0].map(c => ({...c})); p[5] = {num: 6, mercado: {'1': 50, 'X': 20}, respaldo: null, signos: '1'};\n"
+            "const r = calcularAvisoEmpates(p, []); console.log(JSON.stringify([r.conProbabilidad, r.completa]));\n"
+            "const q = casos[0].map(c => ({...c})); q[13].signos = '';\n"
+            "const s = calcularAvisoEmpates(q, []); console.log(JSON.stringify([s.marcadas, s.completa, s.cambio]));\n"
+            "const e = calcularAvisoEmpates(casos[1], [2, 3, 4, 5, 6, 7, 8, 9]); console.log(JSON.stringify([e.cambio.elige8Antes, e.cambio.elige8Despues]));\n")
+        salida = subprocess.run([node, "-e", guion], capture_output=True, text=True, timeout=60)
+        self.assertEqual(salida.returncode, 0, salida.stderr)
+        lineas = [json.loads(x) for x in salida.stdout.strip().splitlines()]
+        for boleto, (esp, fuera, alerta, sin_x, cambio) in zip(boletos, lineas[0]):
+            signos = rb.normalizar_signos(boleto.split())
+            px = {k: rb.probs_mercado(partidos[k])[0]["X"] for k in partidos}
+            fuera_py = sum(v for k, v in px.items() if "X" not in signos[k - 1])
+            orden = sorted((k for k in px if "X" not in signos[k - 1]), key=lambda k: px[k], reverse=True)
+            c = rb.primer_cambio_de_x(signos, partidos, orden)
+            self.assertAlmostEqual(esp, sum(px.values()), places=9, msg=boleto)
+            self.assertAlmostEqual(fuera, fuera_py, places=9, msg=boleto)
+            self.assertEqual(alerta, fuera_py > 2.25, boleto)
+            self.assertEqual(sin_x, orden[:3], boleto)
+            if c is None:
+                self.assertIsNone(cambio, boleto)
+            else:
+                self.assertEqual(cambio[:3], [c["partido"], c["donante"], c["signo_que_sale"]], boleto)
+                self.assertAlmostEqual(cambio[3], c["p14_antes"], places=12, msg=boleto)
+                self.assertAlmostEqual(cambio[4], c["p14_despues"], places=12, msg=boleto)
+        self.assertEqual(lineas[1], [13, False])                    # terna a medias: no se mide
+        self.assertEqual(lineas[2], [13, False, None])              # jugada incompleta: no se calcula
+        self.assertEqual(lineas[3], [2.0, 3.0])                     # el cambio encarece el Elige 8

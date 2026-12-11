@@ -367,16 +367,21 @@ class Evaluador:
 # ---------------------------------------------------------------------------
 # reglas de ranking y construccion de subconjuntos
 # ---------------------------------------------------------------------------
-def orden_signos(probs_i, masa_i=None, contra_masa=False):
+def orden_signos(probs_i, masa_i=None, contra_masa=False, desempate_i=None):
     """Orden de preferencia de los signos de un partido: el base primero
-    (argmax p, o argmax p/s si contra_masa), luego el resto por p."""
+    (argmax p, o argmax p/s si contra_masa), luego el resto por p.
+    desempate_i (opcional): segunda clave SOLO entre signos con la misma probabilidad
+    exacta (cuotas en enteros: 28/28/44). No cambia ninguna probabilidad ni el orden
+    de signos distintos (auditoria externa 11/12/2026: antes se sumaba una fraccion
+    minima del consenso a las probabilidades y eso podia mover la cifra publicada)."""
     p = np.asarray(probs_i, dtype=float)
+    d = np.asarray(desempate_i, dtype=float) if desempate_i is not None else np.zeros(3)
     if contra_masa and masa_i is not None:
         edge = p / np.clip(np.asarray(masa_i, dtype=float), 1e-4, None)
         base = int(np.argmax(edge))
     else:
-        base = int(np.argmax(p))
-    resto = sorted((j for j in range(3) if j != base), key=lambda j: (-p[j], j))
+        base = min(range(3), key=lambda j: (-p[j], -d[j], j))
+    resto = sorted((j for j in range(3) if j != base), key=lambda j: (-p[j], -d[j], j))
     return [base] + resto
 
 
@@ -508,7 +513,7 @@ def _motivo(signos, ratios_i, tam):
 
 def optimizar(partidos_probs, masa, presupuesto_columnas, objetivo="premio_esperado",
               contra_masa=False, recaudacion=None, factor_acertantes=1.0,
-              n_arranques=N_ARRANQUES):
+              n_arranques=N_ARRANQUES, desempate=None):
     """Mejor sistema producto para 14 partidos dentro de un presupuesto.
 
     partidos_probs: 14 dicts {1,X,2} (probabilidad real, % o fraccion).
@@ -535,7 +540,9 @@ def optimizar(partidos_probs, masa, presupuesto_columnas, objetivo="premio_esper
         recaudacion = RECAUDACION_DEFECTO
     ev = Evaluador(probs, masa_m, recaudacion=recaudacion, factor_acertantes=factor_acertantes)
     n = probs.shape[0]
-    ordenes = [orden_signos(probs[i], masa_m[i] if masa_m is not None else None, contra_masa) for i in range(n)]
+    des_m = matriz_probs(desempate) if desempate is not None else None
+    ordenes = [orden_signos(probs[i], masa_m[i] if masa_m is not None else None, contra_masa,
+                            des_m[i] if des_m is not None else None) for i in range(n)]
     ratios = ratios_ranking(probs)
 
     # 1) estructuras rellenadas por ranking

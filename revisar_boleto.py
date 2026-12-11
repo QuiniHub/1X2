@@ -66,12 +66,14 @@ def probs_mercado(partido):
     """Probabilidades (0-1) del mercado Losilla del partido; si no hay, las publicadas."""
     for clave in ("mercado_losilla", "probabilidades"):
         m = partido.get(clave) or {}
+        # Hacen falta los TRES signos: una terna a medias (50/20/-) es una lectura parcial,
+        # no un 0 % (auditoria externa 11/12/2026: la web la descartaba y esto la aceptaba).
         try:
-            total = sum(float(m.get(s) or 0) for s in SIGNOS)
-        except (TypeError, ValueError):
-            total = 0
-        if total > 0:
-            return {s: float(m.get(s) or 0) / total for s in SIGNOS}, clave
+            v = [float(m[s]) for s in SIGNOS]
+        except (KeyError, TypeError, ValueError):
+            continue
+        if sum(v) > 0 and min(v) >= 0:
+            return {s: x / sum(v) for s, x in zip(SIGNOS, v)}, clave
     return {s: 1 / 3 for s in SIGNOS}, "uniforme"
 
 
@@ -124,18 +126,43 @@ def cambio_mismo_precio(signos, partidos, k, signo):
                      "p_signo_que_sale": round(p[fuera] * 100, 1),
                      "p13_mas_antes": antes["p13_mas"], "p13_mas_despues": despues["p13_mas"],
                      "p14_antes": antes["p14"], "p14_despues": despues["p14"],
-                     "signos": nuevo}
+                     "signos_antes": list(signos), "signos": nuevo}
     return mejor
 
 
-def _texto_cambio(c):
+def primer_cambio_de_x(signos, partidos, candidatos):
+    """El primer cambio de X posible recorriendo los candidatos en orden (mas P(X) primero).
+    Antes se miraba solo el primero: si esa casilla ya era doble y no habia triple del que
+    quitar, se decia 'no hay cambio' aunque el siguiente si lo tuviera (auditoria externa
+    11/12/2026). Mismo criterio que guarda la foto (publicar_optimizador_boleto)."""
+    for k in candidatos:
+        c = cambio_mismo_precio(signos, partidos, k, "X")
+        if c:
+            return c
+    return None
+
+
+def _texto_cambio(c, elige8=None):
+    """elige8: los 8 partidos del Elige 8 si se juega. El cambio mantiene las columnas de la
+    Quiniela, pero mover una cobertura dentro o fuera de esos 8 cambia el coste del Elige 8."""
     if not c:
         return "no hay otra cobertura del mismo tamano que mover"
     pct = lambda v: f"{v * 100:.2f}".replace(".", ",") + " %"
-    veredicto = "mejora" if c["p14_despues"] > c["p14_antes"] else "EMPEORA"
-    return (f"cubrir {c['signo']} en P{c['partido']} ({c['p_signo_que_entra']} %) quitando el {c['signo_que_sale']} de P{c['donante']} "
-            f"({c['p_signo_que_sale']} %) {veredicto} el 14: {pct(c['p14_antes'])} -> {pct(c['p14_despues'])} "
-            f"(13 o mas: {pct(c['p13_mas_antes'])} -> {pct(c['p13_mas_despues'])})")
+    a, b = pct(c["p14_antes"]), pct(c["p14_despues"])
+    veredicto = "deja igual" if a == b else "mejora" if c["p14_despues"] > c["p14_antes"] else "EMPEORA"
+    texto = (f"cubrir {c['signo']} en P{c['partido']} ({c['p_signo_que_entra']} %) quitando el {c['signo_que_sale']} de P{c['donante']} "
+             f"({c['p_signo_que_sale']} %) {veredicto} el 14: {a} -> {b} "
+             f"(13 o mas: {pct(c['p13_mas_antes'])} -> {pct(c['p13_mas_despues'])})")
+    if elige8:
+        def coste(sig):
+            n = 1
+            for k in elige8:
+                n *= len(sig[k - 1])
+            return 0.5 * n
+        antes, despues = coste(c["signos_antes"]), coste(c["signos"])
+        if abs(antes - despues) > 1e-9:
+            texto += f". OJO: el Elige 8 pasa de {antes:.2f} a {despues:.2f} EUR"
+    return texto
 
 
 def _fecha(valor):
@@ -310,7 +337,7 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
                                     f"(mercado 1 {q['1']*100:.0f} / X {q['X']*100:.0f} / 2 {q['2']*100:.0f}).",
                                     "revisarlo; si piensas en ampliarle la cobertura, mira que signo dejarias fuera en el otro partido y decide cual vale mas"
                                     + (f". Coberturas en Primera del domingo: {', '.join(donantes)}" if donantes else "")
-                                    + (f". Al mismo precio: {_texto_cambio(cambio)}" if cambio else ""), primero))
+                                    + (f". Con las mismas columnas: {_texto_cambio(cambio)}" if cambio else ""), primero))
     r = reglas.get("R12_segunda_sabado")
     if r:
         umbral = r["parametros"].get("prob_maxima_fijo", 55) / 100
@@ -354,6 +381,7 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
     apuestas = apuestas or columnas
     # Elige 8: cada doble o triple DENTRO de los ocho elegidos multiplica su coste (auditoria 09/12/2026)
     apuestas_e8 = 0
+    nums_e8 = sorted(set(int(k) for k in elige8_partidos)) if elige8_partidos else []
     if elige8_partidos:
         elige8 = True
         nums = sorted(set(int(k) for k in elige8_partidos))
@@ -399,8 +427,8 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
             avisos.append(aviso(r, r["severidad"],
                                 f"De {esperadas:.1f} empates esperados, {fuera:.1f} quedan fuera del boleto (lo habitual en nuestros boletos: 1,9).",
                                 "la X con mas opciones sin cubrir esta en " + ", ".join(f"P{k}" for k in sin_x[:3])
-                                + ". Al mismo precio: " + (_texto_cambio(cambio_mismo_precio(signos, partidos, sin_x[0], "X"))
-                                                           if apuestas == columnas else "boleto reducido, no se calcula el intercambio")))
+                                + ". Con las mismas columnas: " + (_texto_cambio(primer_cambio_de_x(signos, partidos, sin_x), nums_e8)
+                                                                   if apuestas == columnas else "boleto reducido, no se calcula el intercambio")))
 
     # R16 dobles mal colocados (11/12/2026): un doble en un partido con favorito claro
     # mientras un partido sin dueño va de fijo.
@@ -415,18 +443,36 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
                 fav[k] = (max(q.values()), q)
         dobles = sorted((k for k in fav if len(signos[k - 1]) == 2), key=lambda k: -fav[k][0])
         fijos_sin_dueno = sorted((k for k in fav if len(signos[k - 1]) == 1 and fav[k][0] < limite), key=lambda k: fav[k][0])
+        # Auditoria externa 11/12/2026: el margen del favorito es una PISTA, no la prueba. En
+        # un boleto directo con las 14 probabilidades decide la cuenta: se avisa solo si mover
+        # el doble sube el 14 al menos `mejora_minima_relativa`, y se nombra el doble del que
+        # sale el signo (antes se avisaba aunque el cambio empeorase, se callaba un cambio
+        # bueno con menos de 10 puntos de margen y el doble nombrado no era el del calculo).
+        # El margen queda para las reducidas y para cuando falta alguna probabilidad.
+        mejora_minima = r["parametros"].get("mejora_minima_relativa", 0.10)
+        se_puede_calcular = apuestas == columnas and prob_13_o_mas(signos, partidos) is not None
         for k in fijos_sin_dueno:
-            peores = [d for d in dobles if fav[d][0] >= fav[k][0] + margen]
-            if not peores:
-                continue
             q = fav[k][1]
             entra = max((s for s in SIGNOS if s not in signos[k - 1]), key=lambda s: q[s])
+            if se_puede_calcular:
+                c = cambio_mismo_precio(signos, partidos, k, entra)
+                if not c or c["p14_despues"] < c["p14_antes"] * (1 + mejora_minima):
+                    continue
+                d = c["donante"]
+                avisos.append(aviso(r, r["severidad"],
+                                    f"{nombre(k)} va de fijo con el favorito al {fav[k][0] * 100:.0f} % y hay doble en "
+                                    f"P{d} (favorito {fav[d][0] * 100:.0f} %).",
+                                    "el doble rinde mas aqui. Con las mismas columnas: " + _texto_cambio(c, nums_e8), k))
+                continue
+            peores = [d for d in dobles if fav[d][0] >= fav[k][0] + margen - 1e-9]
+            if not peores:
+                continue
             avisos.append(aviso(r, r["severidad"],
                                 f"{nombre(k)} va de fijo con el favorito al {fav[k][0] * 100:.0f} % y hay doble en "
                                 + ", ".join(f"P{d} (favorito {fav[d][0] * 100:.0f} %)" for d in peores[:3]) + ".",
-                                "el doble rinde mas donde el favorito es mas flojo. Al mismo precio: "
-                                + (_texto_cambio(cambio_mismo_precio(signos, partidos, k, entra))
-                                   if apuestas == columnas else "boleto reducido, no se calcula el intercambio"), k))
+                                "revisar donde va cada doble: "
+                                + ("boleto reducido, no se calcula el intercambio" if apuestas != columnas
+                                   else "faltan probabilidades para calcular el intercambio"), k))
 
     # R15 fijo en partido europeo con mal balance en Europa (10/12/2026, tras la J28)
     r = reglas.get("R15_fijo_europeo")

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado_en": "2026-12-11T16:54:18.130177+00:00",
+ "actualizado_en": "2026-12-11T17:07:34.384256+00:00",
  "meta": "Acertar 14 con un boleto directo de 18 EUR (24 columnas). Marc, 09/12/2026.",
  "aviso": "Las jornadas 'retroactivas' recalculan la referencia con el consenso Losilla de la foto y el boleto sellado no siempre costaba 18 EUR ni era directo: sirven de historia, no de prueba. La medicion valida empieza en las 'prospectivas' (referencia congelada antes del cierre).",
  "resumen": {
@@ -70,11 +70,19 @@
     "jornadas": 23,
     "aciertos_sellado": 230,
     "aciertos_mercado_misma_estructura": 244,
+    "solo_donde_hay_cobertura": {
+     "aciertos_sellado": 128,
+     "aciertos_mercado": 138
+    },
+    "solo_fijos_en_ambos": {
+     "aciertos_sellado": 102,
+     "aciertos_mercado": 106
+    },
     "jornadas_gana_mercado": 12,
     "jornadas_gana_sellado": 4,
     "dobles": 76,
     "dobles_sellado_salvaron": 19,
-    "dobles_mercado_salvaron": 26,
+    "dobles_mercado_salvaron": 25,
     "dobles_sellado_sin_dueno": 20,
     "dobles_mercado_sin_dueno": 37
    },
@@ -82,6 +90,14 @@
     "jornadas": 0,
     "aciertos_sellado": 0,
     "aciertos_mercado_misma_estructura": 0,
+    "solo_donde_hay_cobertura": {
+     "aciertos_sellado": 0,
+     "aciertos_mercado": 0
+    },
+    "solo_fijos_en_ambos": {
+     "aciertos_sellado": 0,
+     "aciertos_mercado": 0
+    },
     "jornadas_gana_mercado": 0,
     "jornadas_gana_sellado": 0,
     "dobles": 0,
@@ -92,12 +108,13 @@
    },
    "criterio": {
     "escrito_el": "2026-12-11",
-    "unidad": "Por jornada con boleto sellado: aciertos del sellado frente a los del boleto con los mismos triples y dobles colocados por mercado (partidos con el favorito mas bajo, los dos signos mas probables). Solo cuentan las prospectivas con sellado registrado antes del corte.",
+    "unidad": "Por jornada con boleto sellado: aciertos del sellado frente a los del boleto con los mismos triples y dobles colocados por mercado (partidos con el favorito mas bajo, los dos signos mas probables). Solo cuentan las prospectivas con sellado registrado antes del corte. La decision se toma con 'solo_donde_hay_cobertura' (partidos donde alguno de los dos boletos lleva doble o triple): los partidos que son fijo en los dos miden el signo elegido, no la colocacion. Las reducidas cuentan por su combinacion base.",
     "decision_con_20_jornadas_prospectivas": {
-     "colocar_por_mercado": "el mercado suma 10 aciertos o mas que el sellado: mover un doble de sitio exige señal nombrada",
-     "retirar_R16": "el sellado iguala o supera al mercado",
+     "colocar_por_mercado": "en solo_donde_hay_cobertura el mercado suma 10 aciertos o mas que el sellado: mover un doble de sitio exige señal nombrada",
+     "retirar_R16": "en solo_donde_hay_cobertura el sellado iguala o supera al mercado",
      "seguir_midiendo": "cualquier otro resultado"
     },
+    "revisado_el": "2026-12-11, antes de tener ninguna jornada prospectiva, tras la auditoria externa: de la ventaja de 14 aciertos del mercado en las retroactivas, 4 venian de partidos que eran fijo en los dos boletos.",
     "nota": "Las retroactivas (26/27 hasta la J28) son las que motivaron la regla R16: 230 aciertos sellados frente a 244 por mercado en 23 jornadas. Sirven de historia, no de prueba."
    }
   },
@@ -153,9 +170,10 @@
     "escrito_el": "2026-12-11",
     "unidad": "Un cambio por jornada sobre la referencia: la X fuera con mas probabilidad que tenga donante del mismo tamano. Gana si salio esa X y no el signo retirado; pierde al reves.",
     "decision_con_30_jornadas_prospectivas_que_ganan_o_pierden": {
-     "aplicar_el_cambio_a_la_referencia": "gana al menos el 60 % de las que ganan o pierden",
+     "proponerlo_a_marc": "gana al menos 20 de 30 (con moneda al aire eso pasa el 5 % de las veces; 18 de 30, el 18 %: no bastaba, auditoria externa 11/12/2026)",
      "dejarlo_en_aviso": "cualquier otro resultado"
-    }
+    },
+    "nota": "'solo_los_que_mejoraban_el_14' estara casi siempre vacio: la referencia ya maximiza el 14 con sus propias cuotas, asi que el cambio forzado empata o empeora por construccion."
    }
   }
  },
@@ -262,6 +280,18 @@
     ],
     "aciertos_sellado": 9,
     "aciertos_mercado": 9,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 7,
+      "sellado": 3,
+      "mercado": 3
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 7,
+      "sellado": 6,
+      "mercado": 6
+     }
+    },
     "dobles": 5,
     "dobles_sellado_salvaron": 2,
     "dobles_mercado_salvaron": 2,
@@ -404,6 +434,18 @@
     ],
     "aciertos_sellado": 5,
     "aciertos_mercado": 10,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 4,
+      "sellado": 2,
+      "mercado": 2
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 10,
+      "sellado": 3,
+      "mercado": 8
+     }
+    },
     "dobles": 6,
     "dobles_sellado_salvaron": 1,
     "dobles_mercado_salvaron": 4,
@@ -532,6 +574,18 @@
     ],
     "aciertos_sellado": 10,
     "aciertos_mercado": 10,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 6,
+      "sellado": 5,
+      "mercado": 4
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 8,
+      "sellado": 5,
+      "mercado": 6
+     }
+    },
     "dobles": 3,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 1,
@@ -681,6 +735,18 @@
     ],
     "aciertos_sellado": 9,
     "aciertos_mercado": 10,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 5,
+      "sellado": 4,
+      "mercado": 4
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 9,
+      "sellado": 5,
+      "mercado": 6
+     }
+    },
     "dobles": 5,
     "dobles_sellado_salvaron": 2,
     "dobles_mercado_salvaron": 2,
@@ -784,6 +850,18 @@
     ],
     "aciertos_sellado": 13,
     "aciertos_mercado": 13,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 7,
+      "sellado": 6,
+      "mercado": 6
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 7,
+      "sellado": 7,
+      "mercado": 7
+     }
+    },
     "dobles": 4,
     "dobles_sellado_salvaron": 1,
     "dobles_mercado_salvaron": 1,
@@ -913,6 +991,18 @@
     ],
     "aciertos_sellado": 10,
     "aciertos_mercado": 9,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 8,
+      "sellado": 5,
+      "mercado": 6
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 6,
+      "sellado": 5,
+      "mercado": 3
+     }
+    },
     "dobles": 2,
     "dobles_sellado_salvaron": 1,
     "dobles_mercado_salvaron": 0,
@@ -1034,6 +1124,18 @@
     ],
     "aciertos_sellado": 7,
     "aciertos_mercado": 9,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 8,
+      "sellado": 5,
+      "mercado": 5
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 6,
+      "sellado": 2,
+      "mercado": 4
+     }
+    },
     "dobles": 2,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 1,
@@ -1155,6 +1257,18 @@
     ],
     "aciertos_sellado": 10,
     "aciertos_mercado": 11,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 6,
+      "sellado": 4,
+      "mercado": 4
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 8,
+      "sellado": 6,
+      "mercado": 7
+     }
+    },
     "dobles": 3,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 2,
@@ -1270,6 +1384,18 @@
     ],
     "aciertos_sellado": 8,
     "aciertos_mercado": 9,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 10,
+      "sellado": 4,
+      "mercado": 5
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 4,
+      "sellado": 4,
+      "mercado": 4
+     }
+    },
     "dobles": 2,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 0,
@@ -1406,6 +1532,18 @@
     ],
     "aciertos_sellado": 9,
     "aciertos_mercado": 10,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 7,
+      "sellado": 4,
+      "mercado": 4
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 7,
+      "sellado": 5,
+      "mercado": 6
+     }
+    },
     "dobles": 1,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 0,
@@ -1533,6 +1671,18 @@
     ],
     "aciertos_sellado": 12,
     "aciertos_mercado": 10,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 7,
+      "sellado": 6,
+      "mercado": 6
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 7,
+      "sellado": 6,
+      "mercado": 4
+     }
+    },
     "dobles": 3,
     "dobles_sellado_salvaron": 2,
     "dobles_mercado_salvaron": 0,
@@ -1661,6 +1811,18 @@
     ],
     "aciertos_sellado": 9,
     "aciertos_mercado": 11,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 9,
+      "sellado": 6,
+      "mercado": 6
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 5,
+      "sellado": 3,
+      "mercado": 5
+     }
+    },
     "dobles": 2,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 2,
@@ -1770,8 +1932,8 @@
      "1X",
      "2",
      "1",
-     "1X",
      "1X2",
+     "12",
      "1X",
      "1",
      "1",
@@ -1780,9 +1942,21 @@
     ],
     "aciertos_sellado": 12,
     "aciertos_mercado": 13,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 7,
+      "sellado": 6,
+      "mercado": 6
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 7,
+      "sellado": 6,
+      "mercado": 7
+     }
+    },
     "dobles": 3,
     "dobles_sellado_salvaron": 0,
-    "dobles_mercado_salvaron": 1,
+    "dobles_mercado_salvaron": 0,
     "dobles_sellado_sin_dueno": 1,
     "dobles_mercado_sin_dueno": 2
    },
@@ -1901,6 +2075,18 @@
     ],
     "aciertos_sellado": 12,
     "aciertos_mercado": 12,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 4,
+      "sellado": 3,
+      "mercado": 3
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 10,
+      "sellado": 9,
+      "mercado": 9
+     }
+    },
     "dobles": 6,
     "dobles_sellado_salvaron": 2,
     "dobles_mercado_salvaron": 4,
@@ -2004,6 +2190,18 @@
     ],
     "aciertos_sellado": 12,
     "aciertos_mercado": 13,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 4,
+      "sellado": 4,
+      "mercado": 4
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 10,
+      "sellado": 8,
+      "mercado": 9
+     }
+    },
     "dobles": 6,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 1,
@@ -2139,6 +2337,18 @@
     ],
     "aciertos_sellado": 13,
     "aciertos_mercado": 13,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 5,
+      "sellado": 5,
+      "mercado": 5
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 9,
+      "sellado": 8,
+      "mercado": 8
+     }
+    },
     "dobles": 1,
     "dobles_sellado_salvaron": 1,
     "dobles_mercado_salvaron": 1,
@@ -2252,6 +2462,18 @@
     ],
     "aciertos_sellado": 10,
     "aciertos_mercado": 11,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 9,
+      "sellado": 6,
+      "mercado": 6
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 5,
+      "sellado": 4,
+      "mercado": 5
+     }
+    },
     "dobles": 2,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 1,
@@ -2373,6 +2595,18 @@
     ],
     "aciertos_sellado": 11,
     "aciertos_mercado": 11,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 3,
+      "sellado": 2,
+      "mercado": 2
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 11,
+      "sellado": 9,
+      "mercado": 9
+     }
+    },
     "dobles": 4,
     "dobles_sellado_salvaron": 1,
     "dobles_mercado_salvaron": 1,
@@ -2545,6 +2779,18 @@
     ],
     "aciertos_sellado": 12,
     "aciertos_mercado": 11,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 6,
+      "sellado": 6,
+      "mercado": 6
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 8,
+      "sellado": 6,
+      "mercado": 5
+     }
+    },
     "dobles": 4,
     "dobles_sellado_salvaron": 1,
     "dobles_mercado_salvaron": 0,
@@ -2665,6 +2911,18 @@
     ],
     "aciertos_sellado": 8,
     "aciertos_mercado": 10,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 10,
+      "sellado": 5,
+      "mercado": 7
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 4,
+      "sellado": 3,
+      "mercado": 3
+     }
+    },
     "dobles": 1,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 0,
@@ -2778,6 +3036,18 @@
     ],
     "aciertos_sellado": 12,
     "aciertos_mercado": 11,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 8,
+      "sellado": 6,
+      "mercado": 6
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 6,
+      "sellado": 6,
+      "mercado": 5
+     }
+    },
     "dobles": 3,
     "dobles_sellado_salvaron": 2,
     "dobles_mercado_salvaron": 1,
@@ -2898,6 +3168,18 @@
     ],
     "aciertos_sellado": 10,
     "aciertos_mercado": 11,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 3,
+      "sellado": 1,
+      "mercado": 1
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 11,
+      "sellado": 9,
+      "mercado": 10
+     }
+    },
     "dobles": 5,
     "dobles_sellado_salvaron": 0,
     "dobles_mercado_salvaron": 0,
@@ -3036,6 +3318,18 @@
     ],
     "aciertos_sellado": 7,
     "aciertos_mercado": 7,
+    "desglose": {
+     "fijos_en_ambos": {
+      "partidos": 10,
+      "sellado": 4,
+      "mercado": 5
+     },
+     "con_cobertura_en_alguno": {
+      "partidos": 4,
+      "sellado": 3,
+      "mercado": 2
+     }
+    },
     "dobles": 3,
     "dobles_sellado_salvaron": 3,
     "dobles_mercado_salvaron": 1,

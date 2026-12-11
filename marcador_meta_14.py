@@ -41,20 +41,34 @@ def minutos_antes_del_inicio(snap, jornada=None):
     """Minutos entre la ultima vez que se rehizo la foto y el corte. None si no se puede
     acreditar. El corte es lo MAS TEMPRANO entre el cierre de ventas (si se conoce) y el
     primer partido, tanto los que guardo la foto como los del calendario actual."""
-    hecha = _hora(snap.get("refrescado_en") or snap.get("creado_en"))
-    inicios = [_hora(snap.get("primer_partido_utc")), _hora(snap.get("cierre_ventas_utc"))]
-    if jornada:
-        try:
-            import cierre_ventas
-            import guardar_snapshot_prediccion as gs
-            inicio = gs.primer_inicio_jornada(jornada)
-            inicios.extend([inicio, cierre_ventas.cierre_de(snap.get("jornada"), inicio)])
-        except Exception:
-            pass
-    inicios = [i for i in inicios if i]
-    if not hecha or not inicios:
+    s = segundos_antes_del_corte(snap, jornada)
+    return None if s is None else round(s / 60, 1)
+
+
+def segundos_antes_del_corte(snap, jornada=None):
+    """Lo mismo, exacto: es lo que se usa para CLASIFICAR. El redondeo a decimas de minuto
+    dejaba como retroactiva una foto hecha 2 segundos antes del corte (auditoria externa
+    11/12/2026); el redondeo es solo para ensenar."""
+    hecha, corte = _hora(snap.get("refrescado_en") or snap.get("creado_en")), corte_de(snap, jornada)
+    if not hecha or not corte:
         return None
-    return round((min(inicios) - hecha).total_seconds() / 60, 1)
+    return (corte - hecha).total_seconds()
+
+
+def horas_internas_coherentes(snap, jornada=None):
+    """False si la prediccion o el bloque del optimizador dicen haberse calculado en el
+    corte o despues, o despues de la hora de la propia foto (auditoria externa 11/12/2026:
+    una foto de las 11:59 con el bloque fechado a las 12:05 contaba como prospectiva).
+    Un bloque sin hora no se puede contrastar y se deja a la hora exterior de la foto."""
+    hecha, corte = _hora(snap.get("refrescado_en") or snap.get("creado_en")), corte_de(snap, jornada)
+    pred = snap.get("prediccion") or {}
+    for texto in (pred.get("generado_en"), (pred.get("optimizador_boleto") or {}).get("generado_en")):
+        h = _hora(texto) if texto else None
+        if h is None:
+            continue
+        if (corte and h >= corte) or (hecha and (h - hecha).total_seconds() > 60):
+            return False
+    return True
 
 
 def corte_de(snap, jornada=None):
@@ -91,8 +105,9 @@ def referencia_de_foto(snap, jornada=None):
         return None, None, None  # rehecha a mano tras el cierre: ni prospectiva ni historia
     pred = snap.get("prediccion") or {}
     meta = (pred.get("optimizador_boleto") or {}).get("meta_14") or {}
-    margen = minutos_antes_del_inicio(snap, jornada)
+    margen = segundos_antes_del_corte(snap, jornada)
     if (len(meta.get("signos") or []) == 14 and margen is not None and margen > 0
+            and horas_internas_coherentes(snap, jornada)
             and not snap.get("sobrescrito_tras_congelar")):
         return [str(s) for s in meta["signos"]], "prospectiva", meta.get("fuente_probabilidad") or ""
     partidos = sorted([p for p in pred.get("partidos") or [] if isinstance(p.get("num"), int) and p["num"] <= 14],
@@ -223,7 +238,29 @@ def mercado_de_la_foto(snap):
     return salida
 
 
-def intercambio_x(referencia, snap, oficiales):
+def intercambio_guardado_valido(g, referencia):
+    """(entra_x_en, donante, signo_que_sale) si el cambio guardado en la foto se puede
+    REHACER sobre la referencia y da los mismos signos que declara; None si falta un campo
+    o no cuadra (auditoria externa 11/12/2026: se puntuaba un cambio incompatible con la
+    referencia y uno sin 'donante' rompia el marcador)."""
+    try:
+        k, d, sale = int(g["entra_x_en"]), int(g["donante"]), str(g["signo_que_sale"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not (1 <= k <= 14 and 1 <= d <= 14) or k == d or sale not in S or len(referencia) != 14:
+        return None
+    a, b = referencia[k - 1], referencia[d - 1]
+    if "X" in a or len(a) >= 3 or sale not in b or len(b) != len(a) + 1:
+        return None
+    nuevo = list(referencia)
+    nuevo[k - 1] = "".join(s for s in S if s in a + "X")
+    nuevo[d - 1] = b.replace(sale, "")
+    if g.get("signos") is not None and [str(s) for s in g["signos"]] != nuevo:
+        return None
+    return k, d, sale
+
+
+def intercambio_x(referencia, snap, oficiales, prospectiva=True, recalcular=True):
     """El cambio que ensena el revisor (R09) sobre la referencia: entra la X con mas
     opciones de las que estan fuera y sale el signo menos probable de otra casilla del
     mismo tamano. Se anota si habria ganado o perdido un acierto (auditoria externa
@@ -234,12 +271,16 @@ def intercambio_x(referencia, snap, oficiales):
     # referencia, se usa ese: es el unico que cuenta como medida limpia.
     meta = ((snap.get("prediccion") or {}).get("optimizador_boleto") or {}).get("meta_14") or {}
     g = meta.get("intercambio_x")
-    if isinstance(g, dict) and [str(s) for s in meta.get("signos") or []] == list(referencia):
-        gana = oficiales[g["entra_x_en"] - 1] == "X"
-        pierde = oficiales[g["donante"] - 1] == g["signo_que_sale"]
-        return {"entra_x_en": g["entra_x_en"], "donante": g["donante"], "signo_que_sale": g["signo_que_sale"],
+    valido = intercambio_guardado_valido(g, list(referencia)) if isinstance(g, dict) else None
+    if prospectiva and valido and [str(s) for s in meta.get("signos") or []] == list(referencia):
+        k, d, sale = valido
+        gana = oficiales[k - 1] == "X"
+        pierde = oficiales[d - 1] == sale
+        return {"entra_x_en": k, "donante": d, "signo_que_sale": sale,
                 "mejoraba_el_14": bool(g.get("mejora_el_14")), "guardado_antes_del_cierre": True,
                 "resultado": "gana" if gana and not pierde else "pierde" if pierde and not gana else "igual"}
+    if not recalcular:
+        return None
     partidos = {p["num"]: p for p in ((snap.get("prediccion") or {}).get("partidos") or [])
                 if isinstance(p.get("num"), int) and p["num"] <= 14}
     if len(partidos) != 14:
@@ -271,20 +312,28 @@ def resumen_intercambio_x(filas):
                          "unidad": ("Un cambio por jornada sobre la referencia: la X fuera con mas probabilidad que tenga "
                                     "donante del mismo tamano. Gana si salio esa X y no el signo retirado; pierde al reves."),
                          "decision_con_30_jornadas_prospectivas_que_ganan_o_pierden": {
-                             "aplicar_el_cambio_a_la_referencia": "gana al menos el 60 % de las que ganan o pierden",
-                             "dejarlo_en_aviso": "cualquier otro resultado"}}}
+                             "proponerlo_a_marc": ("gana al menos 20 de 30 (con moneda al aire eso pasa el 5 % de las veces; "
+                                                   "18 de 30, el 18 %: no bastaba, auditoria externa 11/12/2026)"),
+                             "dejarlo_en_aviso": "cualquier otro resultado"},
+                         "nota": ("'solo_los_que_mejoraban_el_14' estara casi siempre vacio: la referencia ya maximiza el 14 "
+                                  "con sus propias cuotas, asi que el cambio forzado empata o empeora por construccion.")}}
 
 
 CRITERIO_COLOCACION = {
     "escrito_el": "2026-12-11",
     "unidad": ("Por jornada con boleto sellado: aciertos del sellado frente a los del boleto con los mismos triples y "
                "dobles colocados por mercado (partidos con el favorito mas bajo, los dos signos mas probables). "
-               "Solo cuentan las prospectivas con sellado registrado antes del corte."),
+               "Solo cuentan las prospectivas con sellado registrado antes del corte. La decision se toma con "
+               "'solo_donde_hay_cobertura' (partidos donde alguno de los dos boletos lleva doble o triple): los partidos "
+               "que son fijo en los dos miden el signo elegido, no la colocacion. Las reducidas cuentan por su combinacion base."),
     "decision_con_20_jornadas_prospectivas": {
-        "colocar_por_mercado": "el mercado suma 10 aciertos o mas que el sellado: mover un doble de sitio exige señal nombrada",
-        "retirar_R16": "el sellado iguala o supera al mercado",
+        "colocar_por_mercado": ("en solo_donde_hay_cobertura el mercado suma 10 aciertos o mas que el sellado: mover un "
+                                "doble de sitio exige señal nombrada"),
+        "retirar_R16": "en solo_donde_hay_cobertura el sellado iguala o supera al mercado",
         "seguir_midiendo": "cualquier otro resultado",
     },
+    "revisado_el": ("2026-12-11, antes de tener ninguna jornada prospectiva, tras la auditoria externa: de la ventaja de "
+                    "14 aciertos del mercado en las retroactivas, 4 venian de partidos que eran fijo en los dos boletos."),
     "nota": ("Las retroactivas (26/27 hasta la J28) son las que motivaron la regla R16: 230 aciertos sellados frente a "
              "244 por mercado en 23 jornadas. Sirven de historia, no de prueba."),
 }
@@ -308,6 +357,12 @@ def _suma_colocacion(filas):
         "jornadas": len(c),
         "aciertos_sellado": sum(x["aciertos_sellado"] for x in c),
         "aciertos_mercado_misma_estructura": sum(x["aciertos_mercado"] for x in c),
+        "solo_donde_hay_cobertura": {
+            "aciertos_sellado": sum((x.get("desglose") or {}).get("con_cobertura_en_alguno", {}).get("sellado", 0) for x in c),
+            "aciertos_mercado": sum((x.get("desglose") or {}).get("con_cobertura_en_alguno", {}).get("mercado", 0) for x in c)},
+        "solo_fijos_en_ambos": {
+            "aciertos_sellado": sum((x.get("desglose") or {}).get("fijos_en_ambos", {}).get("sellado", 0) for x in c),
+            "aciertos_mercado": sum((x.get("desglose") or {}).get("fijos_en_ambos", {}).get("mercado", 0) for x in c)},
         "jornadas_gana_mercado": sum(x["aciertos_mercado"] > x["aciertos_sellado"] for x in c),
         "jornadas_gana_sellado": sum(x["aciertos_mercado"] < x["aciertos_sellado"] for x in c),
         "dobles": sum(x["dobles"] for x in c),
@@ -363,7 +418,8 @@ def construir():
         # equipos no usa ese mercado: no depende del filtro (auditoria de Codex 11/12/2026:
         # tocar el historico despues hacia desaparecer la fila prospectiva).
         con_cuotas_fechadas = origen == "prospectiva" and str(fuente).startswith("cuotas")
-        if not con_cuotas_fechadas and er.mercado_de_otra_jornada(n, (snap.get("prediccion") or {}).get("partidos") or [], historico):
+        consenso_ajeno = er.mercado_de_otra_jornada(n, (snap.get("prediccion") or {}).get("partidos") or [], historico)
+        if consenso_ajeno and not con_cuotas_fechadas:
             continue
         fila = {"jornada": n, "fecha": min(fechas), "referencia": referencia, "origen_referencia": origen,
                 "fuente_referencia": fuente, "oficiales": oficiales}
@@ -378,13 +434,20 @@ def construir():
             fila["fijos_referencia_caidos"] = [i + 1 for i in range(14) if len(referencia[i]) == 1 and oficiales[i] != referencia[i]]
         # Colocacion de dobles y X en partidos sin dueño (Marc, 11/12/2026): se mide con el
         # mercado Losilla de la foto. Sin las 14 probabilidades no se mide.
-        probs_foto = mercado_de_la_foto(snap)
+        # El filtro va POR CONTADOR (auditoria externa 11/12/2026): si el consenso de la foto
+        # es de otra jornada, no se mide con el colocacion ni calibracion aunque la referencia
+        # (hecha con cuotas fechadas) si valga; y el cambio de X guardado con esa referencia
+        # vale aunque falte el consenso.
+        probs_foto = None if consenso_ajeno else mercado_de_la_foto(snap)
+        if consenso_ajeno:
+            fila["consenso_de_otra_jornada"] = True
         if probs_foto:
             import estudio_colocacion_dobles as ecd
             fila["x_sin_dueno"] = ecd.medir_x_sin_dueno(probs_foto, oficiales)
             if "sellado" in fila:
                 fila["colocacion"] = ecd.medir_colocacion(fila["sellado"], probs_foto, oficiales)
-            fila["intercambio_x"] = intercambio_x(referencia, snap, oficiales)
+        fila["intercambio_x"] = intercambio_x(referencia, snap, oficiales, prospectiva=origen == "prospectiva",
+                                              recalcular=bool(probs_foto))
         if origen == "prospectiva":
             # El sellado solo cuenta como medida limpia si consta registrado antes del corte
             # (auditoria de Codex 11/12/2026: un sellado editado despues seguia contando).
