@@ -1602,23 +1602,58 @@
       // el 55% de las veces, cuando sale 1 solo el 22%. En cada boleto se
       // compara cuantas X se esperan (suma de probabilidades de X) con
       // cuantas cubre lo jugado AHORA MISMO; brecha > 2 = recolocar dobles.
+      // 11/12/2026 (auditoria externa): el aviso restaba el NUMERO de casillas
+      // con X a los empates esperados (unidades distintas): dos X de poca
+      // probabilidad marcaban "2 de ~3,1" sin alerta aunque quedaran fuera
+      // 2,9 empates. Ahora, igual que revisar_boleto.py (R09): empates que
+      // quedan FUERA = suma de P(X) de las casillas sin X; alerta por encima
+      // de 2,25 (lo habitual en nuestros boletos sellados: 1,9).
       if (partidos.length) {
-        let xEsperadas = 0, xCubiertas = 0;
+        let xEsperadas = 0, xFuera = 0, casillasConX = 0;
+        const casillas = [];
         partidos.forEach(m => {
-          const probs = m.probabilidades || m.probabilidad_signos || {};
-          xEsperadas += (Number(probs.X) || 0) / 100;
-          if (normalizeSignText(selectedSigns(m) || '').includes('X')) xCubiertas += 1;
+          const merc = m.mercado_losilla || {};
+          const probs = (Number(merc['1']) + Number(merc.X) + Number(merc['2']) > 0) ? merc : (m.probabilidades || m.probabilidad_signos || {});
+          const total = (Number(probs['1']) || 0) + (Number(probs.X) || 0) + (Number(probs['2']) || 0);
+          const q = { '1': total > 0 ? (Number(probs['1']) || 0) / total : 0, X: total > 0 ? (Number(probs.X) || 0) / total : 0, '2': total > 0 ? (Number(probs['2']) || 0) / total : 0 };
+          const sel = ['1', 'X', '2'].filter(s => normalizeSignText(selectedSigns(m) || '').includes(s));
+          xEsperadas += q.X;
+          if (sel.includes('X')) casillasConX += 1;
+          else xFuera += q.X;
+          casillas.push({ m, q, sel, cov: sel.reduce((a, s) => a + q[s], 0) });
         });
+        // Que X compensa cubrir SIN gastar mas (Marc y auditoria externa, 11/12/2026):
+        // entra la X con mas opciones de las que estan fuera y sale el signo menos
+        // probable de otra casilla del mismo tamano; se ensena como cambia el 14.
+        const intercambioX = (() => {
+          if (casillas.length !== 14 || casillas.some(c => !c.sel.length || c.cov <= 0)) return '';
+          const k = casillas.filter(c => !c.sel.includes('X') && c.sel.length < 3).sort((a, b) => b.q.X - a.q.X)[0];
+          if (!k) return '';
+          const pct = v => (v * 100).toFixed(2).replace('.', ',') + ' %';
+          const nombreK = `P${k.m.num} ${escapeHtml(String(k.m.local || ''))} – ${escapeHtml(String(k.m.visitante || ''))}`;
+          let mejor = null;
+          casillas.forEach(d => {
+            if (d === k || d.sel.length !== k.sel.length + 1) return;
+            const sale = d.sel.slice().sort((a, b) => d.q[a] - d.q[b])[0];
+            const factor = ((k.cov + k.q.X) / k.cov) * ((d.cov - d.q[sale]) / d.cov);
+            if (!mejor || factor > mejor.factor) mejor = { d, sale, factor };
+          });
+          const cabecera = `La X con más opciones fuera: <b>${nombreK}</b> (${Math.round(k.q.X * 100)} %).`;
+          if (!mejor) return `${cabecera} No hay otra cobertura del mismo tamaño que mover.`;
+          const antes = casillas.reduce((a, c) => a * c.cov, 1);
+          const despues = antes * mejor.factor;
+          return `${cabecera} Al mismo precio: entra esa X y sale el ${mejor.sale} de P${mejor.d.m.num} (${Math.round(mejor.d.q[mejor.sale] * 100)} %): el 14 ${despues > antes ? 'mejora' : '<b>empeora</b>'}, ${pct(antes)} → ${pct(despues)}.`;
+        })();
         const hayJugada = partidos.some(m => normalizeSignText(selectedSigns(m) || ''));
-        const bolas = '●'.repeat(Math.min(xCubiertas, 8)) + '○'.repeat(Math.max(0, Math.round(xEsperadas) - xCubiertas));
+        const LIMITE_X_FUERA = 2.25;
         if (xEsperadas < 0.5) {
           // prediccion bloqueada o sin probabilidades publicadas: sin datos
           // no hay medidor que valga (evita el "se esperan ~0.0 X")
         } else if (!hayJugada) {
-          items.push(`<li>⚖ <strong>Regla 15</strong>: se esperan ~${xEsperadas.toFixed(1)} X <span style="color:var(--muted)">(marca tu quiniela para medir cobertura)</span></li>`);
+          items.push(`<li>⚖ <strong>Empates</strong>: se esperan ~${xEsperadas.toFixed(1)} X <span style="color:var(--muted)">(marca tu quiniela para ver cuántos dejas fuera)</span></li>`);
         } else {
-          const brecha = xEsperadas - xCubiertas;
-          items.push(`<li>${brecha > 2 ? '🚨' : '⚖'} <strong>Regla 15</strong>: X cubiertas <b>${xCubiertas}</b> de ~${xEsperadas.toFixed(1)} ${bolas}${brecha > 2 ? ' · <b style="color:#b91c1c">brecha alta: recoloca dobles</b>' : ''}</li>`);
+          const alta = xFuera > LIMITE_X_FUERA;
+          items.push(`<li>${alta ? '🚨' : '⚖'} <strong>Empates</strong>: de ~${xEsperadas.toFixed(1)} X esperadas, tu boleto deja fuera <b>~${xFuera.toFixed(1)}</b> <span style="color:var(--muted)">(${casillasConX} casilla${casillasConX === 1 ? '' : 's'} con X; lo habitual en nuestros boletos: 1,9)</span>${alta ? ' · <b style="color:#b91c1c">muchos empates fuera: mira dónde va cada doble</b>' : ''}${intercambioX ? `<br><span style="color:var(--muted)">${intercambioX}</span>` : ''}</li>`);
         }
       }
       // 💎 Regla de los Terceros (19/10/2026, hallazgo con datos propios

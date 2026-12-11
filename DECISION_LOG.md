@@ -1999,3 +1999,22 @@ Marc: "aprendizaje para la memoria, pero para el algoritmo de uso para predecir"
 
 - J25 sellada por Marc en Losilla (operación 62425311, 28/11 10:35): 3T+3D a medida al Super 13, 24 apuestas, 18,00 €. Signos 1 · 2 · 2 · 1 · 1X · 2 · 1X2 · 12 · 1 · 1X2 · 1X · 1 · 1X2 · 1, pleno Espanyol-Getafe 2-1, sin Elige 8. Pasó por revisar_boleto.py antes de sellar.
 - Correcciones desde el listado de operaciones de Losilla: premio J18 39,54 € (figuraba 0), premio J23 2,96 €, J19 sin premio, J21 costó 7,50 € (incluía Elige 8, figuraba 4,50). Actualizados quinielas_jugadas.json y memoria_socio.
+
+## 2026-12-11 — La X sin cubrir y la colocación de los dobles (Marc: "con todos los boletos que llevamos ya debería saber leerlo")
+
+Medido, con hipótesis escritas antes de ejecutar (`estudio_colocacion_dobles.py`, `estudio_x_pocos_goles.py`, informes en `reports/`):
+
+- **Hecho:** 39 de nuestros 92 fallos sellados en 26/27 fueron una X sin cubrir (42 %; la X es el 23 % de los resultados). De 76 fijos caídos, 38 fueron con X. La auditoría externa del mismo día, con las 27 jugadas, da 46 de 112.
+- **Colocación (lo que sí falla):** solo el 26 % de nuestros 76 dobles estaba en partidos sin dueño (favorito < 45 %); con la misma estructura colocada por mercado, el 49 %. Nuestros dobles salvaron acierto el 25 % de las veces; los del mercado, el 34 %. Aciertos con la misma estructura: 230 sellados frente a 244 (mercado gana 12 jornadas, empata 7, pierde 4).
+- **No confirmado:** que la X salga más de lo previsto en partidos sin dueño. En 26/27, 32 de 87 con 25,3 esperados (z 1,57); en el histórico independiente 2023-26 (1.149 partidos), prevista 30,1 % y salió 30,1 %.
+- **No confirmado:** que el mercado de menos de 2,5 goles mejore la X (2.525 partidos, z 1,35 con listón 1,64; la mejora de Brier fuera de muestra es de 0,0001-0,0002). En Primera sola z 1,89: descripción, no prueba.
+- **Meter la X por meterla cuesta:** sobre la referencia, el cambio "entra la X con más opciones, sale el signo menos probable de otra casilla" habría ganado 3 jornadas y perdido 7 de 24.
+
+Cambios en la web:
+
+1. `revisar_boleto.py` + `reglas_boleto.json`: regla **R16** (doble en partido con favorito claro mientras un partido sin dueño va de fijo; enseña el intercambio al mismo precio).
+2. `marcador_meta_14.py`: tres contadores con criterio escrito el 11/12 y medición prospectiva desde la J29: `colocacion_dobles` (sellado frente a mercado con la misma estructura), `x_sin_dueno` e `intercambio_x`.
+3. `publicar_optimizador_boleto.py`: `desempatar_con_consenso`. Las cuotas reales vienen en enteros; con dos signos empatados el optimizador elegía por orden (1 antes que X). Ahora decide el consenso Losilla, sin cambiar la probabilidad publicada.
+4. `index.html`: el aviso de empates restaba el número de casillas con X a los empates esperados (fallo señalado por la auditoría externa). Ahora suma la probabilidad de X de las casillas sin X, como el revisor, y enseña qué X entra, qué signo sale y cómo cambia el 14 al mismo precio.
+
+Suite: 1.510 tests OK. Web verificada en local sin errores de consola.

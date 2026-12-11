@@ -204,6 +204,128 @@ def resumen_avisados(filas_jornadas):
             "sin_aviso": cuenta([f for f in todos if not f["avisado"]])}
 
 
+def mercado_de_la_foto(snap):
+    """Las 14 probabilidades (0-1) del mercado Losilla guardado en la foto, o None."""
+    partidos = sorted([p for p in ((snap.get("prediccion") or {}).get("partidos") or [])
+                       if isinstance(p.get("num"), int) and p["num"] <= 14], key=lambda p: p["num"])
+    if len(partidos) != 14:
+        return None
+    salida = []
+    for p in partidos:
+        m = p.get("mercado_losilla") or {}
+        try:
+            t = sum(float(m.get(s) or 0) for s in S)
+        except (TypeError, ValueError):
+            t = 0
+        if t <= 0:
+            return None
+        salida.append({s: float(m.get(s) or 0) / t for s in S})
+    return salida
+
+
+def intercambio_x(referencia, snap, oficiales):
+    """El cambio que ensena el revisor (R09) sobre la referencia: entra la X con mas
+    opciones de las que estan fuera y sale el signo menos probable de otra casilla del
+    mismo tamano. Se anota si habria ganado o perdido un acierto (auditoria externa
+    11/12/2026: 'por cada cambio, cuantos aciertos salvo la X que entro y cuantos costo
+    el signo que salio')."""
+    import revisar_boleto as rb
+    partidos = {p["num"]: p for p in ((snap.get("prediccion") or {}).get("partidos") or [])
+                if isinstance(p.get("num"), int) and p["num"] <= 14}
+    if len(partidos) != 14:
+        return None
+    fuera = sorted((k for k in partidos if "X" not in referencia[k - 1] and len(referencia[k - 1]) < 3),
+                   key=lambda k: rb.probs_mercado(partidos[k])[0]["X"], reverse=True)
+    for k in fuera:
+        c = rb.cambio_mismo_precio(referencia, partidos, k, "X")
+        if not c:
+            continue
+        gana = oficiales[k - 1] == "X"
+        pierde = oficiales[c["donante"] - 1] == c["signo_que_sale"]
+        return {"entra_x_en": k, "donante": c["donante"], "signo_que_sale": c["signo_que_sale"],
+                "mejoraba_el_14": c["p14_despues"] > c["p14_antes"],
+                "resultado": "gana" if gana and not pierde else "pierde" if pierde and not gana else "igual"}
+    return None
+
+
+def resumen_intercambio_x(filas):
+    def suma(lista):
+        x = [f["intercambio_x"] for f in lista if f.get("intercambio_x")]
+        buenos = [v for v in x if v["mejoraba_el_14"]]
+        cuenta = lambda grupo: {r: sum(v["resultado"] == r for v in grupo) for r in ("gana", "pierde", "igual")}
+        return {"jornadas": len(x), **cuenta(x), "solo_los_que_mejoraban_el_14": {"jornadas": len(buenos), **cuenta(buenos)}}
+    return {"todas": suma(filas), "prospectivas": suma([f for f in filas if f.get("origen_referencia") == "prospectiva"]),
+            "criterio": {"escrito_el": "2026-12-11",
+                         "unidad": ("Un cambio por jornada sobre la referencia: la X fuera con mas probabilidad que tenga "
+                                    "donante del mismo tamano. Gana si salio esa X y no el signo retirado; pierde al reves."),
+                         "decision_con_30_jornadas_prospectivas_que_ganan_o_pierden": {
+                             "aplicar_el_cambio_a_la_referencia": "gana al menos el 60 % de las que ganan o pierden",
+                             "dejarlo_en_aviso": "cualquier otro resultado"}}}
+
+
+CRITERIO_COLOCACION = {
+    "escrito_el": "2026-12-11",
+    "unidad": ("Por jornada con boleto sellado: aciertos del sellado frente a los del boleto con los mismos triples y "
+               "dobles colocados por mercado (partidos con el favorito mas bajo, los dos signos mas probables). "
+               "Solo cuentan las prospectivas con sellado registrado antes del corte."),
+    "decision_con_20_jornadas_prospectivas": {
+        "colocar_por_mercado": "el mercado suma 10 aciertos o mas que el sellado: mover un doble de sitio exige señal nombrada",
+        "retirar_R16": "el sellado iguala o supera al mercado",
+        "seguir_midiendo": "cualquier otro resultado",
+    },
+    "nota": ("Las retroactivas (26/27 hasta la J28) son las que motivaron la regla R16: 230 aciertos sellados frente a "
+             "244 por mercado en 23 jornadas. Sirven de historia, no de prueba."),
+}
+
+CRITERIO_X_SIN_DUENO = {
+    "escrito_el": "2026-12-11",
+    "unidad": "Partidos con favorito por debajo del 45 % en el mercado de la foto: empates previstos frente a empates que salen.",
+    "decision_con_150_partidos_prospectivos": {
+        "candidata": "z >= 1,64 (sale mas X de la prevista): proponer a Marc cubrir la X en los dobles sin dueño",
+        "cerrar_como_ruido": "z < 1,64",
+    },
+    "nota": ("Visto en 26/27 hasta la J28: 32 empates en 87 partidos sin dueño cuando se esperaban 25,3 (z 1,57). "
+             "En el historico independiente 2023-26 (1.149 partidos) NO aparece: prevista 30,1 %, salio 30,1 %. "
+             "Hasta que el marcador prospectivo diga otra cosa, no cambia ningun boleto."),
+}
+
+
+def _suma_colocacion(filas):
+    c = [f["colocacion"] for f in filas if f.get("colocacion")]
+    return {
+        "jornadas": len(c),
+        "aciertos_sellado": sum(x["aciertos_sellado"] for x in c),
+        "aciertos_mercado_misma_estructura": sum(x["aciertos_mercado"] for x in c),
+        "jornadas_gana_mercado": sum(x["aciertos_mercado"] > x["aciertos_sellado"] for x in c),
+        "jornadas_gana_sellado": sum(x["aciertos_mercado"] < x["aciertos_sellado"] for x in c),
+        "dobles": sum(x["dobles"] for x in c),
+        "dobles_sellado_salvaron": sum(x["dobles_sellado_salvaron"] for x in c),
+        "dobles_mercado_salvaron": sum(x["dobles_mercado_salvaron"] for x in c),
+        "dobles_sellado_sin_dueno": sum(x["dobles_sellado_sin_dueno"] for x in c),
+        "dobles_mercado_sin_dueno": sum(x["dobles_mercado_sin_dueno"] for x in c),
+    }
+
+
+def resumen_colocacion(filas):
+    limpias = [f for f in filas if f.get("origen_referencia") == "prospectiva" and f.get("sellado_antes_del_corte") is True]
+    return {"todas": _suma_colocacion(filas), "prospectivas": _suma_colocacion(limpias), "criterio": CRITERIO_COLOCACION}
+
+
+def _suma_x(filas):
+    x = [f["x_sin_dueno"] for f in filas if f.get("x_sin_dueno")]
+    n = sum(v["partidos"] for v in x)
+    esperadas = sum(v["x_previstas"] for v in x)
+    salieron = sum(v["x_salieron"] for v in x)
+    varianza = sum(v["varianza"] for v in x)
+    return {"partidos": n, "x_previstas": round(esperadas, 1), "x_salieron": salieron,
+            "z": round((salieron - esperadas) / varianza ** 0.5, 2) if varianza > 0 else None}
+
+
+def resumen_x_sin_dueno(filas):
+    return {"todas": _suma_x(filas), "prospectivas": _suma_x([f for f in filas if f.get("origen_referencia") == "prospectiva"]),
+            "criterio": CRITERIO_X_SIN_DUENO}
+
+
 def construir():
     import estudio_recalibracion as er
     historico = (_json(DATA / "memoria_ia" / "fuente_losilla.json", {}) or {}).get("historico_probabilidades") or {}
@@ -242,6 +364,15 @@ def construir():
         else:
             fila["aciertos_referencia"] = sum(oficiales[i] in referencia[i] for i in range(14))
             fila["fijos_referencia_caidos"] = [i + 1 for i in range(14) if len(referencia[i]) == 1 and oficiales[i] != referencia[i]]
+        # Colocacion de dobles y X en partidos sin dueño (Marc, 11/12/2026): se mide con el
+        # mercado Losilla de la foto. Sin las 14 probabilidades no se mide.
+        probs_foto = mercado_de_la_foto(snap)
+        if probs_foto:
+            import estudio_colocacion_dobles as ecd
+            fila["x_sin_dueno"] = ecd.medir_x_sin_dueno(probs_foto, oficiales)
+            if "sellado" in fila:
+                fila["colocacion"] = ecd.medir_colocacion(fila["sellado"], probs_foto, oficiales)
+            fila["intercambio_x"] = intercambio_x(referencia, snap, oficiales)
         if origen == "prospectiva":
             # El sellado solo cuenta como medida limpia si consta registrado antes del corte
             # (auditoria de Codex 11/12/2026: un sellado editado despues seguia contando).
@@ -269,6 +400,9 @@ def construir():
         "cambios_que_perdieron_acierto": sum(len(f["cambios_que_perdieron"]) for f in con),
         "fijos_referencia_caidos_media": round(sum(len(f["fijos_referencia_caidos"]) for f in filas) / len(filas), 2) if filas else None,
         "fijos_avisados": resumen_avisados(filas),
+        "colocacion_dobles": resumen_colocacion(filas),
+        "x_sin_dueno": resumen_x_sin_dueno(filas),
+        "intercambio_x": resumen_intercambio_x(filas),
     }
     return {"version": 1, "actualizado_en": datetime.now(timezone.utc).isoformat(),
             "meta": "Acertar 14 con un boleto directo de 18 EUR (24 columnas). Marc, 09/12/2026.",

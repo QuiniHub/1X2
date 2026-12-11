@@ -141,6 +141,32 @@ def corte_de_referencia(jornada, ahora, directorio=None, ruta_cierres=None):
     return min(ahora, limite - timedelta(seconds=1)) if limite else ahora
 
 
+def desempatar_con_consenso(probs, partidos, epsilon=1e-9):
+    """Las cuotas de Losilla vienen en enteros y dos signos empatan a menudo (J29 P6:
+    28/28/44). El optimizador desempataba por orden (1 antes que X, X antes que 2): un
+    motivo que no es futbol. Aqui, solo en las casillas con empate, se suma una
+    milmillonesima del consenso Losilla a cada signo: el orden lo decide el consenso y la
+    probabilidad no cambia en lo que se publica (Marc, 11/12/2026)."""
+    salida = []
+    for q, p in zip(probs, partidos):
+        valores = [q[s] for s in ("1", "X", "2")]
+        if len({round(v, 9) for v in valores}) == 3:
+            salida.append(q)
+            continue
+        m = p.get("mercado_losilla") or {}
+        try:
+            t = sum(float(m.get(s) or 0) for s in ("1", "X", "2"))
+        except (TypeError, ValueError):
+            t = 0
+        if t <= 0:
+            salida.append(q)
+            continue
+        nuevo = {s: q[s] + epsilon * float(m.get(s) or 0) / t for s in ("1", "X", "2")}
+        z = sum(nuevo.values())
+        salida.append({s: nuevo[s] / z for s in ("1", "X", "2")})
+    return salida
+
+
 def probabilidades_de_referencia(datos, ahora=None, directorio_capturas=None, directorio_jornadas=None):
     """Probabilidades para el boleto de la meta (14 con 18 EUR), por orden de preferencia:
     1) cuotas puras (columna 'real' de Losilla): por casilla, la ultima terna fechada antes
@@ -177,8 +203,10 @@ def probabilidades_de_referencia(datos, ahora=None, directorio_capturas=None, di
         faltan = [p["num"] for p in partidos if p["num"] not in ternas]
         if not faltan:
             total = lambda t: sum(float(t[s]) for s in ("1", "X", "2"))
-            return ([{s: float(ternas[p["num"]]["terna"][s]) / total(ternas[p["num"]]["terna"]) for s in ("1", "X", "2")}
-                     for p in partidos], "cuotas (columna real de Losilla, captura fechada)")
+            return (desempatar_con_consenso(
+                        [{s: float(ternas[p["num"]]["terna"][s]) / total(ternas[p["num"]]["terna"]) for s in ("1", "X", "2")}
+                         for p in partidos], partidos),
+                    "cuotas (columna real de Losilla, captura fechada)")
     except Exception:
         faltan = []
     sin = (" Sin cuotas validas en " + ", ".join(f"P{n}" for n in faltan[:14]) + ".") if faltan else ""

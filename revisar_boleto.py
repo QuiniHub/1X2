@@ -402,6 +402,32 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
                                 + ". Al mismo precio: " + (_texto_cambio(cambio_mismo_precio(signos, partidos, sin_x[0], "X"))
                                                            if apuestas == columnas else "boleto reducido, no se calcula el intercambio")))
 
+    # R16 dobles mal colocados (11/12/2026): un doble en un partido con favorito claro
+    # mientras un partido sin dueño va de fijo.
+    r = reglas.get("R16_colocacion_de_dobles")
+    if r:
+        limite = r["parametros"].get("sin_dueno", 0.45)
+        margen = r["parametros"].get("margen", 0.10)
+        fav = {}
+        for k, p in partidos.items():
+            q, fuente_q = probs_mercado(p)
+            if fuente_q != "uniforme":
+                fav[k] = (max(q.values()), q)
+        dobles = sorted((k for k in fav if len(signos[k - 1]) == 2), key=lambda k: -fav[k][0])
+        fijos_sin_dueno = sorted((k for k in fav if len(signos[k - 1]) == 1 and fav[k][0] < limite), key=lambda k: fav[k][0])
+        for k in fijos_sin_dueno:
+            peores = [d for d in dobles if fav[d][0] >= fav[k][0] + margen]
+            if not peores:
+                continue
+            q = fav[k][1]
+            entra = max((s for s in SIGNOS if s not in signos[k - 1]), key=lambda s: q[s])
+            avisos.append(aviso(r, r["severidad"],
+                                f"{nombre(k)} va de fijo con el favorito al {fav[k][0] * 100:.0f} % y hay doble en "
+                                + ", ".join(f"P{d} (favorito {fav[d][0] * 100:.0f} %)" for d in peores[:3]) + ".",
+                                "el doble rinde mas donde el favorito es mas flojo. Al mismo precio: "
+                                + (_texto_cambio(cambio_mismo_precio(signos, partidos, k, entra))
+                                   if apuestas == columnas else "boleto reducido, no se calcula el intercambio"), k))
+
     # R15 fijo en partido europeo con mal balance en Europa (10/12/2026, tras la J28)
     r = reglas.get("R15_fijo_europeo")
     if r and europea:

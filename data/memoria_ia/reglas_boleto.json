@@ -185,6 +185,19 @@
       "parametros": {},
       "severidad": "media",
       "activa": true
+    },
+    {
+      "id": "R16_colocacion_de_dobles",
+      "titulo": "Dobles mal colocados: el doble va donde el favorito es mas flojo",
+      "origen": "Marc 11/12/2026 ('fallamos siempre en los dobles porque los colocamos mal'; 'con todos los boletos que llevamos ya deberia saber leerlo')",
+      "dato": "Medido en los 23 boletos sellados de 26/27 (reports/estudio_colocacion_dobles.json): solo el 26 % de nuestros 76 dobles estaba en partidos sin dueño (favorito < 45 %); colocados por mercado con la misma estructura habria sido el 49 %. Nuestros dobles salvaron un acierto el 25 % de las veces; los del mercado, el 34 %. Misma estructura: 230 aciertos nuestros frente a 244 (gana 12 jornadas, empata 7, pierde 4). De 76 fijos caidos, 38 fueron con X. NO confirmado: que la X salga mas de lo previsto en partidos sin dueño (historico 2023-26, 1.149 partidos: prevista 30,1 %, salio 30,1 %).",
+      "comprobacion": "Aviso por cada fijo en partido sin dueño (favorito < sin_dueno) cuando hay un doble en un partido cuyo favorito le saca al menos `margen`. Ensena el intercambio al mismo precio.",
+      "parametros": {
+        "sin_dueno": 0.45,
+        "margen": 0.1
+      },
+      "severidad": "media",
+      "activa": true
     }
   ]
 }

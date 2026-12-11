@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado_en": "2026-12-11T16:27:06.858704+00:00",
+ "actualizado_en": "2026-12-11T16:42:24.177456+00:00",
  "meta": "Acertar 14 con un boleto directo de 18 EUR (24 columnas). Marc, 09/12/2026.",
  "aviso": "Las jornadas 'retroactivas' recalculan la referencia con el consenso Losilla de la foto y el boleto sellado no siempre costaba 18 EUR ni era directo: sirven de historia, no de prueba. La medicion valida empieza en las 'prospectivas' (referencia congelada antes del cierre).",
  "resumen": {
@@ -63,6 +63,99 @@
     "con_cambio_posible": 0,
     "cambio_salva": 0,
     "cambio_cuesta": 0
+   }
+  },
+  "colocacion_dobles": {
+   "todas": {
+    "jornadas": 23,
+    "aciertos_sellado": 230,
+    "aciertos_mercado_misma_estructura": 244,
+    "jornadas_gana_mercado": 12,
+    "jornadas_gana_sellado": 4,
+    "dobles": 76,
+    "dobles_sellado_salvaron": 19,
+    "dobles_mercado_salvaron": 26,
+    "dobles_sellado_sin_dueno": 20,
+    "dobles_mercado_sin_dueno": 37
+   },
+   "prospectivas": {
+    "jornadas": 0,
+    "aciertos_sellado": 0,
+    "aciertos_mercado_misma_estructura": 0,
+    "jornadas_gana_mercado": 0,
+    "jornadas_gana_sellado": 0,
+    "dobles": 0,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 0,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 0
+   },
+   "criterio": {
+    "escrito_el": "2026-12-11",
+    "unidad": "Por jornada con boleto sellado: aciertos del sellado frente a los del boleto con los mismos triples y dobles colocados por mercado (partidos con el favorito mas bajo, los dos signos mas probables). Solo cuentan las prospectivas con sellado registrado antes del corte.",
+    "decision_con_20_jornadas_prospectivas": {
+     "colocar_por_mercado": "el mercado suma 10 aciertos o mas que el sellado: mover un doble de sitio exige señal nombrada",
+     "retirar_R16": "el sellado iguala o supera al mercado",
+     "seguir_midiendo": "cualquier otro resultado"
+    },
+    "nota": "Las retroactivas (26/27 hasta la J28) son las que motivaron la regla R16: 230 aciertos sellados frente a 244 por mercado en 23 jornadas. Sirven de historia, no de prueba."
+   }
+  },
+  "x_sin_dueno": {
+   "todas": {
+    "partidos": 87,
+    "x_previstas": 25.3,
+    "x_salieron": 32,
+    "z": 1.57
+   },
+   "prospectivas": {
+    "partidos": 0,
+    "x_previstas": 0,
+    "x_salieron": 0,
+    "z": null
+   },
+   "criterio": {
+    "escrito_el": "2026-12-11",
+    "unidad": "Partidos con favorito por debajo del 45 % en el mercado de la foto: empates previstos frente a empates que salen.",
+    "decision_con_150_partidos_prospectivos": {
+     "candidata": "z >= 1,64 (sale mas X de la prevista): proponer a Marc cubrir la X en los dobles sin dueño",
+     "cerrar_como_ruido": "z < 1,64"
+    },
+    "nota": "Visto en 26/27 hasta la J28: 32 empates en 87 partidos sin dueño cuando se esperaban 25,3 (z 1,57). En el historico independiente 2023-26 (1.149 partidos) NO aparece: prevista 30,1 %, salio 30,1 %. Hasta que el marcador prospectivo diga otra cosa, no cambia ningun boleto."
+   }
+  },
+  "intercambio_x": {
+   "todas": {
+    "jornadas": 24,
+    "gana": 3,
+    "pierde": 7,
+    "igual": 14,
+    "solo_los_que_mejoraban_el_14": {
+     "jornadas": 0,
+     "gana": 0,
+     "pierde": 0,
+     "igual": 0
+    }
+   },
+   "prospectivas": {
+    "jornadas": 0,
+    "gana": 0,
+    "pierde": 0,
+    "igual": 0,
+    "solo_los_que_mejoraban_el_14": {
+     "jornadas": 0,
+     "gana": 0,
+     "pierde": 0,
+     "igual": 0
+    }
+   },
+   "criterio": {
+    "escrito_el": "2026-12-11",
+    "unidad": "Un cambio por jornada sobre la referencia: la X fuera con mas probabilidad que tenga donante del mismo tamano. Gana si salio esa X y no el signo retirado; pierde al reves.",
+    "decision_con_30_jornadas_prospectivas_que_ganan_o_pierden": {
+     "aplicar_el_cambio_a_la_referencia": "gana al menos el 60 % de las que ganan o pierden",
+     "dejarlo_en_aviso": "cualquier otro resultado"
+    }
    }
   }
  },
@@ -142,7 +235,46 @@
      "salio": "X"
     }
    ],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 2,
+    "x_previstas": 0.65,
+    "varianza": 0.4377,
+    "x_salieron": 0
+   },
+   "colocacion": {
+    "estructura": "0T+5D",
+    "mercado_misma_estructura": [
+     "1X",
+     "1X",
+     "2",
+     "1",
+     "1X",
+     "1",
+     "1",
+     "1X",
+     "1",
+     "1",
+     "1X",
+     "1",
+     "1",
+     "1"
+    ],
+    "aciertos_sellado": 9,
+    "aciertos_mercado": 9,
+    "dobles": 5,
+    "dobles_sellado_salvaron": 2,
+    "dobles_mercado_salvaron": 2,
+    "dobles_sellado_sin_dueno": 2,
+    "dobles_mercado_sin_dueno": 2
+   },
+   "intercambio_x": {
+    "entra_x_en": 10,
+    "donante": 8,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "pierde"
+   }
   },
   {
    "jornada": 2,
@@ -245,7 +377,46 @@
      "sellado": "X2",
      "salio": "1"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 5,
+    "x_previstas": 1.558,
+    "varianza": 1.0715,
+    "x_salieron": 3
+   },
+   "colocacion": {
+    "estructura": "0T+6D",
+    "mercado_misma_estructura": [
+     "1",
+     "1X",
+     "2",
+     "1",
+     "2",
+     "1",
+     "1X",
+     "1",
+     "2",
+     "X2",
+     "1X",
+     "1",
+     "1X",
+     "12"
+    ],
+    "aciertos_sellado": 5,
+    "aciertos_mercado": 10,
+    "dobles": 6,
+    "dobles_sellado_salvaron": 1,
+    "dobles_mercado_salvaron": 4,
+    "dobles_sellado_sin_dueno": 2,
+    "dobles_mercado_sin_dueno": 5
+   },
+   "intercambio_x": {
+    "entra_x_en": 11,
+    "donante": 7,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "pierde"
+   }
   },
   {
    "jornada": 3,
@@ -334,7 +505,46 @@
      "sellado": "X2",
      "salio": "1"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 4,
+    "x_previstas": 1.218,
+    "varianza": 0.8466,
+    "x_salieron": 0
+   },
+   "colocacion": {
+    "estructura": "2T+3D",
+    "mercado_misma_estructura": [
+     "2",
+     "1",
+     "2",
+     "1",
+     "1X2",
+     "1X",
+     "1",
+     "1X",
+     "1X",
+     "1",
+     "1",
+     "1X2",
+     "1",
+     "1"
+    ],
+    "aciertos_sellado": 10,
+    "aciertos_mercado": 10,
+    "dobles": 3,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 1,
+    "dobles_mercado_sin_dueno": 2
+   },
+   "intercambio_x": {
+    "entra_x_en": 9,
+    "donante": 6,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "gana"
+   }
   },
   {
    "jornada": 4,
@@ -444,7 +654,46 @@
      "sellado": "1",
      "salio": "2"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 6,
+    "x_previstas": 1.73,
+    "varianza": 1.23,
+    "x_salieron": 3
+   },
+   "colocacion": {
+    "estructura": "1T+5D",
+    "mercado_misma_estructura": [
+     "12",
+     "1",
+     "1",
+     "2",
+     "1X",
+     "12",
+     "1X",
+     "12",
+     "1X2",
+     "1",
+     "2",
+     "2",
+     "1",
+     "1"
+    ],
+    "aciertos_sellado": 9,
+    "aciertos_mercado": 10,
+    "dobles": 5,
+    "dobles_sellado_salvaron": 2,
+    "dobles_mercado_salvaron": 2,
+    "dobles_sellado_sin_dueno": 3,
+    "dobles_mercado_sin_dueno": 5
+   },
+   "intercambio_x": {
+    "entra_x_en": 7,
+    "donante": 6,
+    "signo_que_sale": "2",
+    "mejoraba_el_14": false,
+    "resultado": "gana"
+   }
   },
   {
    "jornada": 5,
@@ -508,7 +757,46 @@
    ],
    "cambios": 3,
    "cambios_que_ganaron": [],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 3,
+    "x_previstas": 0.847,
+    "varianza": 0.6081,
+    "x_salieron": 1
+   },
+   "colocacion": {
+    "estructura": "1T+4D",
+    "mercado_misma_estructura": [
+     "1",
+     "2",
+     "12",
+     "1",
+     "1",
+     "1",
+     "1X",
+     "2",
+     "1X2",
+     "1",
+     "12",
+     "1",
+     "1",
+     "12"
+    ],
+    "aciertos_sellado": 13,
+    "aciertos_mercado": 13,
+    "dobles": 4,
+    "dobles_sellado_salvaron": 1,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 2,
+    "dobles_mercado_sin_dueno": 2
+   },
+   "intercambio_x": {
+    "entra_x_en": 14,
+    "donante": 9,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "pierde"
+   }
   },
   {
    "jornada": 6,
@@ -598,7 +886,46 @@
      "sellado": "X",
      "salio": "1"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 4,
+    "x_previstas": 1.228,
+    "varianza": 0.8502,
+    "x_salieron": 0
+   },
+   "colocacion": {
+    "estructura": "3T+2D",
+    "mercado_misma_estructura": [
+     "1",
+     "2",
+     "1X",
+     "1X2",
+     "1",
+     "1",
+     "1",
+     "1X2",
+     "1X2",
+     "1X",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "aciertos_sellado": 10,
+    "aciertos_mercado": 9,
+    "dobles": 2,
+    "dobles_sellado_salvaron": 1,
+    "dobles_mercado_salvaron": 0,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 1
+   },
+   "intercambio_x": {
+    "entra_x_en": 3,
+    "donante": 9,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 7,
@@ -680,7 +1007,46 @@
      "sellado": "1",
      "salio": "2"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 2,
+    "x_previstas": 0.56,
+    "varianza": 0.4031,
+    "x_salieron": 0
+   },
+   "colocacion": {
+    "estructura": "2T+2D",
+    "mercado_misma_estructura": [
+     "1",
+     "1",
+     "2",
+     "1",
+     "1X",
+     "1",
+     "1X2",
+     "1",
+     "2",
+     "1",
+     "2",
+     "1",
+     "1X2",
+     "12"
+    ],
+    "aciertos_sellado": 7,
+    "aciertos_mercado": 9,
+    "dobles": 2,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 0
+   },
+   "intercambio_x": {
+    "entra_x_en": 1,
+    "donante": 14,
+    "signo_que_sale": "2",
+    "mejoraba_el_14": false,
+    "resultado": "pierde"
+   }
   },
   {
    "jornada": 8,
@@ -762,7 +1128,46 @@
      "sellado": "2",
      "salio": "X"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 5,
+    "x_previstas": 1.47,
+    "varianza": 1.0375,
+    "x_salieron": 2
+   },
+   "colocacion": {
+    "estructura": "2T+3D",
+    "mercado_misma_estructura": [
+     "1X",
+     "1",
+     "2",
+     "1",
+     "1X2",
+     "1",
+     "1X2",
+     "12",
+     "1",
+     "1",
+     "1",
+     "2",
+     "1",
+     "1X"
+    ],
+    "aciertos_sellado": 10,
+    "aciertos_mercado": 11,
+    "dobles": 3,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 2,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 3
+   },
+   "intercambio_x": {
+    "entra_x_en": 4,
+    "donante": 1,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "pierde"
+   }
   },
   {
    "jornada": 10,
@@ -838,7 +1243,46 @@
      "sellado": "X",
      "salio": "1"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 2,
+    "x_previstas": 0.578,
+    "varianza": 0.4105,
+    "x_salieron": 1
+   },
+   "colocacion": {
+    "estructura": "2T+2D",
+    "mercado_misma_estructura": [
+     "1X2",
+     "1",
+     "2",
+     "1",
+     "1",
+     "2",
+     "X2",
+     "1",
+     "2",
+     "1",
+     "1X2",
+     "2",
+     "1",
+     "X2"
+    ],
+    "aciertos_sellado": 8,
+    "aciertos_mercado": 9,
+    "dobles": 2,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 0,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 0
+   },
+   "intercambio_x": {
+    "entra_x_en": 1,
+    "donante": 11,
+    "signo_que_sale": "1",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 11,
@@ -935,7 +1379,46 @@
      "sellado": "2",
      "salio": "1"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 4,
+    "x_previstas": 1.133,
+    "varianza": 0.8105,
+    "x_salieron": 1
+   },
+   "colocacion": {
+    "estructura": "3T+1D",
+    "mercado_misma_estructura": [
+     "2",
+     "1",
+     "1X2",
+     "1",
+     "1X2",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "2",
+     "1X2",
+     "12"
+    ],
+    "aciertos_sellado": 9,
+    "aciertos_mercado": 10,
+    "dobles": 1,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 0,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 1
+   },
+   "intercambio_x": {
+    "entra_x_en": 5,
+    "donante": 3,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 12,
@@ -1023,7 +1506,46 @@
      "salio": "X"
     }
    ],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 6,
+    "x_previstas": 1.725,
+    "varianza": 1.2281,
+    "x_salieron": 4
+   },
+   "colocacion": {
+    "estructura": "3T+3D",
+    "mercado_misma_estructura": [
+     "12",
+     "2",
+     "1",
+     "1X2",
+     "1",
+     "1",
+     "12",
+     "1X2",
+     "1X",
+     "2",
+     "1",
+     "1",
+     "1",
+     "1X2"
+    ],
+    "aciertos_sellado": 12,
+    "aciertos_mercado": 10,
+    "dobles": 3,
+    "dobles_sellado_salvaron": 2,
+    "dobles_mercado_salvaron": 0,
+    "dobles_sellado_sin_dueno": 2,
+    "dobles_mercado_sin_dueno": 3
+   },
+   "intercambio_x": {
+    "entra_x_en": 9,
+    "donante": 8,
+    "signo_que_sale": "1",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 13,
@@ -1112,7 +1634,46 @@
      "sellado": "1X",
      "salio": "2"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 3,
+    "x_previstas": 0.792,
+    "varianza": 0.5823,
+    "x_salieron": 2
+   },
+   "colocacion": {
+    "estructura": "2T+2D",
+    "mercado_misma_estructura": [
+     "1",
+     "1",
+     "1",
+     "2",
+     "1",
+     "2",
+     "12",
+     "2",
+     "1",
+     "2",
+     "12",
+     "1X2",
+     "2",
+     "1X2"
+    ],
+    "aciertos_sellado": 9,
+    "aciertos_mercado": 11,
+    "dobles": 2,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 2,
+    "dobles_sellado_sin_dueno": 1,
+    "dobles_mercado_sin_dueno": 1
+   },
+   "intercambio_x": {
+    "entra_x_en": 12,
+    "donante": 14,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 14,
@@ -1192,7 +1753,46 @@
      "sellado": "1",
      "salio": "X"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 5,
+    "x_previstas": 1.472,
+    "varianza": 1.0382,
+    "x_salieron": 2
+   },
+   "colocacion": {
+    "estructura": "3T+3D",
+    "mercado_misma_estructura": [
+     "2",
+     "1",
+     "2",
+     "1X2",
+     "1X",
+     "2",
+     "1",
+     "1X",
+     "1X2",
+     "1X",
+     "1",
+     "1",
+     "1X2",
+     "1"
+    ],
+    "aciertos_sellado": 12,
+    "aciertos_mercado": 13,
+    "dobles": 3,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 1,
+    "dobles_mercado_sin_dueno": 2
+   },
+   "intercambio_x": {
+    "entra_x_en": 5,
+    "donante": 13,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 16,
@@ -1274,7 +1874,46 @@
      "salio": "X"
     }
    ],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 4,
+    "x_previstas": 1.185,
+    "varianza": 0.8336,
+    "x_salieron": 2
+   },
+   "colocacion": {
+    "estructura": "2T+6D",
+    "mercado_misma_estructura": [
+     "1",
+     "1X2",
+     "1",
+     "1",
+     "X2",
+     "1",
+     "1X",
+     "X2",
+     "1",
+     "1X",
+     "1X2",
+     "1X",
+     "X2",
+     "1"
+    ],
+    "aciertos_sellado": 12,
+    "aciertos_mercado": 12,
+    "dobles": 6,
+    "dobles_sellado_salvaron": 2,
+    "dobles_mercado_salvaron": 4,
+    "dobles_sellado_sin_dueno": 3,
+    "dobles_mercado_sin_dueno": 2
+   },
+   "intercambio_x": {
+    "entra_x_en": 10,
+    "donante": 8,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 17,
@@ -1338,7 +1977,46 @@
    ],
    "cambios": 7,
    "cambios_que_ganaron": [],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 1,
+    "x_previstas": 0.268,
+    "varianza": 0.1959,
+    "x_salieron": 0
+   },
+   "colocacion": {
+    "estructura": "2T+6D",
+    "mercado_misma_estructura": [
+     "2",
+     "2",
+     "X2",
+     "2",
+     "12",
+     "X2",
+     "2",
+     "2",
+     "1X2",
+     "1X2",
+     "2",
+     "X2",
+     "X2",
+     "12"
+    ],
+    "aciertos_sellado": 12,
+    "aciertos_mercado": 13,
+    "dobles": 6,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 0
+   },
+   "intercambio_x": {
+    "entra_x_en": 10,
+    "donante": 9,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 18,
@@ -1434,7 +2112,46 @@
      "salio": "X"
     }
    ],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 6,
+    "x_previstas": 1.815,
+    "varianza": 1.2651,
+    "x_salieron": 1
+   },
+   "colocacion": {
+    "estructura": "7T+1D",
+    "mercado_misma_estructura": [
+     "2",
+     "1X2",
+     "1",
+     "1",
+     "1X2",
+     "2",
+     "1X2",
+     "1X2",
+     "1X2",
+     "2",
+     "X2",
+     "1X2",
+     "2",
+     "1X2"
+    ],
+    "aciertos_sellado": 13,
+    "aciertos_mercado": 13,
+    "dobles": 1,
+    "dobles_sellado_salvaron": 1,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 0
+   },
+   "intercambio_x": {
+    "entra_x_en": 5,
+    "donante": 7,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 19,
@@ -1508,7 +2225,46 @@
      "sellado": "1",
      "salio": "2"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 1,
+    "x_previstas": 0.253,
+    "varianza": 0.1887,
+    "x_salieron": 0
+   },
+   "colocacion": {
+    "estructura": "2T+2D",
+    "mercado_misma_estructura": [
+     "1",
+     "1",
+     "12",
+     "2",
+     "2",
+     "2",
+     "1",
+     "1X2",
+     "1X2",
+     "2",
+     "2",
+     "1",
+     "12",
+     "2"
+    ],
+    "aciertos_sellado": 10,
+    "aciertos_mercado": 11,
+    "dobles": 2,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 1
+   },
+   "intercambio_x": {
+    "entra_x_en": 9,
+    "donante": 8,
+    "signo_que_sale": "2",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 20,
@@ -1590,7 +2346,46 @@
      "salio": "X"
     }
    ],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 6,
+    "x_previstas": 1.768,
+    "varianza": 1.2451,
+    "x_salieron": 2
+   },
+   "colocacion": {
+    "estructura": "4T+4D",
+    "mercado_misma_estructura": [
+     "1X2",
+     "X2",
+     "2",
+     "X2",
+     "1",
+     "1",
+     "1",
+     "1X2",
+     "1X2",
+     "1X",
+     "2",
+     "1X2",
+     "X2",
+     "1"
+    ],
+    "aciertos_sellado": 11,
+    "aciertos_mercado": 11,
+    "dobles": 4,
+    "dobles_sellado_salvaron": 1,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 2
+   },
+   "intercambio_x": {
+    "entra_x_en": 12,
+    "donante": 8,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "gana"
+   }
   },
   {
    "jornada": 22,
@@ -1630,7 +2425,20 @@
     "2"
    ],
    "aciertos_referencia": 14,
-   "fijos_referencia_caidos": []
+   "fijos_referencia_caidos": [],
+   "x_sin_dueno": {
+    "partidos": 2,
+    "x_previstas": 0.512,
+    "varianza": 0.381,
+    "x_salieron": 1
+   },
+   "intercambio_x": {
+    "entra_x_en": 6,
+    "donante": 4,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "pierde"
+   }
   },
   {
    "jornada": 23,
@@ -1710,7 +2518,46 @@
      "salio": "2"
     }
    ],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 2,
+    "x_previstas": 0.647,
+    "varianza": 0.4379,
+    "x_salieron": 1
+   },
+   "colocacion": {
+    "estructura": "3T+4D",
+    "mercado_misma_estructura": [
+     "1X2",
+     "1X",
+     "1",
+     "1",
+     "1X2",
+     "1",
+     "2",
+     "1X2",
+     "1X",
+     "1X",
+     "2",
+     "2",
+     "1",
+     "1X"
+    ],
+    "aciertos_sellado": 12,
+    "aciertos_mercado": 11,
+    "dobles": 4,
+    "dobles_sellado_salvaron": 1,
+    "dobles_mercado_salvaron": 0,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 0
+   },
+   "intercambio_x": {
+    "entra_x_en": 5,
+    "donante": 9,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 24,
@@ -1791,7 +2638,46 @@
      "sellado": "2",
      "salio": "1"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 3,
+    "x_previstas": 0.823,
+    "varianza": 0.5963,
+    "x_salieron": 1
+   },
+   "colocacion": {
+    "estructura": "2T+1D",
+    "mercado_misma_estructura": [
+     "1",
+     "1X2",
+     "1",
+     "1",
+     "2",
+     "2",
+     "2",
+     "2",
+     "1",
+     "1",
+     "1X2",
+     "12",
+     "2",
+     "1"
+    ],
+    "aciertos_sellado": 8,
+    "aciertos_mercado": 10,
+    "dobles": 1,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 0,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 1
+   },
+   "intercambio_x": {
+    "entra_x_en": 2,
+    "donante": 11,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 25,
@@ -1865,7 +2751,46 @@
      "salio": "2"
     }
    ],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 3,
+    "x_previstas": 0.912,
+    "varianza": 0.6346,
+    "x_salieron": 1
+   },
+   "colocacion": {
+    "estructura": "3T+3D",
+    "mercado_misma_estructura": [
+     "1",
+     "2",
+     "2",
+     "1",
+     "1X",
+     "2",
+     "1X2",
+     "1X",
+     "1",
+     "1X2",
+     "1X",
+     "1",
+     "1X2",
+     "1"
+    ],
+    "aciertos_sellado": 12,
+    "aciertos_mercado": 11,
+    "dobles": 3,
+    "dobles_sellado_salvaron": 2,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 0,
+    "dobles_mercado_sin_dueno": 0
+   },
+   "intercambio_x": {
+    "entra_x_en": 11,
+    "donante": 5,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "pierde"
+   }
   },
   {
    "jornada": 27,
@@ -1946,7 +2871,46 @@
      "salio": "X"
     }
    ],
-   "cambios_que_perdieron": []
+   "cambios_que_perdieron": [],
+   "x_sin_dueno": {
+    "partidos": 4,
+    "x_previstas": 1.202,
+    "varianza": 0.8368,
+    "x_salieron": 3
+   },
+   "colocacion": {
+    "estructura": "4T+5D",
+    "mercado_misma_estructura": [
+     "1X2",
+     "1X",
+     "1",
+     "1",
+     "1X",
+     "2",
+     "1X2",
+     "1",
+     "1",
+     "1X",
+     "12",
+     "1X",
+     "1X2",
+     "1X2"
+    ],
+    "aciertos_sellado": 10,
+    "aciertos_mercado": 11,
+    "dobles": 5,
+    "dobles_sellado_salvaron": 0,
+    "dobles_mercado_salvaron": 0,
+    "dobles_sellado_sin_dueno": 1,
+    "dobles_mercado_sin_dueno": 1
+   },
+   "intercambio_x": {
+    "entra_x_en": 14,
+    "donante": 13,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   },
   {
    "jornada": 28,
@@ -2045,7 +3009,46 @@
      "sellado": "X",
      "salio": "1"
     }
-   ]
+   ],
+   "x_sin_dueno": {
+    "partidos": 4,
+    "x_previstas": 0.995,
+    "varianza": 0.747,
+    "x_salieron": 1
+   },
+   "colocacion": {
+    "estructura": "0T+3D",
+    "mercado_misma_estructura": [
+     "1",
+     "1",
+     "1",
+     "2",
+     "1",
+     "12",
+     "1",
+     "2",
+     "1",
+     "12",
+     "12",
+     "1",
+     "1",
+     "1"
+    ],
+    "aciertos_sellado": 7,
+    "aciertos_mercado": 7,
+    "dobles": 3,
+    "dobles_sellado_salvaron": 3,
+    "dobles_mercado_salvaron": 1,
+    "dobles_sellado_sin_dueno": 2,
+    "dobles_mercado_sin_dueno": 3
+   },
+   "intercambio_x": {
+    "entra_x_en": 10,
+    "donante": 7,
+    "signo_que_sale": "X",
+    "mejoraba_el_14": false,
+    "resultado": "igual"
+   }
   }
  ]
 }

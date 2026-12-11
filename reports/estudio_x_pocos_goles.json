@@ -1,0 +1,105 @@
+{
+  "generado": "2026-12-11",
+  "pregunta": "¿la X esta infravalorada cuando se esperan pocos goles?",
+  "datos": {
+    "partidos": 2525,
+    "cuota_de_goles_usada_por_liga_temporada": {
+      "primera 2023/2024": {
+        "B365>2.5": 380
+      },
+      "segunda 2023/2024": {
+        "B365>2.5": 461
+      },
+      "primera 2024/2025": {
+        "B365>2.5": 380
+      },
+      "segunda 2024/2025": {
+        "B365>2.5": 462
+      },
+      "primera 2025/2026": {
+        "B365>2.5": 380
+      },
+      "segunda 2025/2026": {
+        "B365>2.5": 462
+      }
+    }
+  },
+  "G1_pendiente": {
+    "todo": {
+      "n": 2525,
+      "media_pU": 0.5446,
+      "b": 0.1161,
+      "error_estandar": 0.0862,
+      "z": 1.35,
+      "p_una_cola": 0.0889
+    },
+    "primera": {
+      "n": 1140,
+      "media_pU": 0.5171,
+      "b": 0.2049,
+      "error_estandar": 0.1086,
+      "z": 1.89,
+      "p_una_cola": 0.0296
+    },
+    "segunda": {
+      "n": 1385,
+      "media_pU": 0.5673,
+      "b": 0.0241,
+      "error_estandar": 0.1558,
+      "z": 0.15,
+      "p_una_cola": 0.4386
+    }
+  },
+  "G2_fuera_de_muestra": {
+    "2024/2025": {
+      "entrena_con": [
+        "2023/2024"
+      ],
+      "b": 0.0649,
+      "n_prueba": 842,
+      "brier_cuotas": 0.1934,
+      "brier_ajustado": 0.19331,
+      "mejora": true,
+      "diferencia": -9e-05
+    },
+    "2025/2026": {
+      "entrena_con": [
+        "2023/2024",
+        "2024/2025"
+      ],
+      "b": 0.0956,
+      "n_prueba": 842,
+      "brier_cuotas": 0.18336,
+      "brier_ajustado": 0.18316,
+      "mejora": true,
+      "diferencia": -0.0002
+    }
+  },
+  "G3_terciles_sin_dueno": [
+    {
+      "tercil": "mas goles esperados",
+      "n": 383,
+      "pU_medio_pct": 50.4,
+      "x_prevista_pct": 28.2,
+      "x_salio_pct": 29.5,
+      "z": 0.58
+    },
+    {
+      "tercil": "intermedio",
+      "n": 383,
+      "pU_medio_pct": 58.9,
+      "x_prevista_pct": 30.3,
+      "x_salio_pct": 32.6,
+      "z": 1.01
+    },
+    {
+      "tercil": "menos goles esperados",
+      "n": 383,
+      "pU_medio_pct": 65.2,
+      "x_prevista_pct": 31.8,
+      "x_salio_pct": 28.2,
+      "z": -1.52
+    }
+  ],
+  "decision_prerregistrada": "NO CONFIRMADA por el criterio escrito antes (hace falta z >= 1,64 en G1 y mejora de Brier en las dos temporadas de prueba). No se toca ningun boleto ni el motor; lo que salga por liga o por tercil es descripcion, no prueba."
+}
