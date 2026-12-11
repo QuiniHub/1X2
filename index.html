@@ -1264,18 +1264,53 @@
     //      salen como en predecir(): triple 1X2; doble = los dos signos mas
     //      probables, o favorito + X si hay cobertura de autor; fijo =
     //      signo_base, o X si hay X de autor.
+    // 'Siempre vamos a por 14' (Marc, 11/12/2026). El boleto directo con mas
+    // probabilidad de 14 para ESTE numero de triples y dobles, tal como lo publica
+    // publicar_optimizador_boleto.py (meta_14.por_estructura: mismas cuotas y mismo
+    // criterio que la tarjeta 'A por 14'). null si la prediccion no lo trae (fotos
+    // antiguas) o no cuadra con los 14 partidos: entonces vale el reparto de siempre.
+    function boletoPor14(triples, dobles) {
+      const tabla = state.prediccion?.optimizador_boleto?.meta_14?.por_estructura;
+      const fila = tabla && tabla[`${triples}T+${dobles}D`];
+      if (!fila) return null;
+      const lista = String(fila.signos || '').split(' ').map(s => normalizeSignText(s));
+      const matches = predictionMatches();
+      if (lista.length !== 14 || matches.length !== 14 || lista.some(s => !s)) return null;
+      const tipos = {}, signos = {};
+      let t = 0, d = 0;
+      for (const m of matches) {
+        const num = Number(m.num ?? m.numero ?? m.partido);
+        if (!(num >= 1 && num <= 14) || signos[num]) return null;
+        const s = lista[num - 1];
+        signos[num] = s;
+        tipos[num] = s.length >= 3 ? 'triple' : s.length === 2 ? 'doble' : 'fijo';
+        if (s.length >= 3) t++; else if (s.length === 2) d++;
+      }
+      if (t !== triples || d !== dobles) return null;
+      return { tipos, signos, p14: Number(fila.P14) };
+    }
+
     function planAssignments(elige8Activo = state.elige8) {
       const matches = predictionMatches();
       const tipos = {}, signos = {};
       const numDe = m => m.num ?? m.numero ?? m.partido;
       const publicado = boletoPublicadoMotor();
-      const esElPublicado = !!publicado && publicado.dobles === state.dobles && publicado.triples === state.triples;
+      // A por 14 primero: si la prediccion trae el boleto de 14 para esta estructura,
+      // es ese. El boleto del motor y su reparto por prioridades quedan de respaldo.
+      const por14 = boletoPor14(state.triples, state.dobles);
+      const esElPublicado = !por14 && !!publicado && publicado.dobles === state.dobles && publicado.triples === state.triples;
       let partiendoDelPublicado = false;
       const signosOrdenados = m => {
         const probs = m.probabilidades || m.probabilidad_signos || {};
         return ['1','X','2'].sort((a, b) => (Number(probs[b]) || 0) - (Number(probs[a]) || 0));
       };
-      if (esElPublicado) {
+      if (por14) {
+        matches.forEach(m => {
+          const num = numDe(m);
+          tipos[num] = por14.tipos[num];
+          signos[num] = por14.signos[num];
+        });
+      } else if (esElPublicado) {
         matches.forEach(m => {
           const num = numDe(m);
           tipos[num] = publicado.tipos[num];
@@ -1389,7 +1424,7 @@
           elige8Set = new Set(ranking.slice(0, 8).map(numDe));
         }
       }
-      return { tipos, signos, elige8Set, esElPublicado };
+      return { tipos, signos, elige8Set, esElPublicado, esElDe14: !!por14 };
     }
 
     function computeAssignments() {
@@ -1672,6 +1707,15 @@
       // 2,9 empates. Ahora, igual que revisar_boleto.py (R09): empates que
       // quedan FUERA = suma de P(X) de las casillas sin X; alerta por encima
       // de 2,25 (lo habitual en nuestros boletos sellados: 1,9).
+      // Que boleto se esta viendo: si lo jugado es el de 'a por 14' para esta
+      // estructura, se dice con su probabilidad; si se ha tocado a mano, no.
+      if (partidos.length) {
+        const de14 = boletoPor14(state.triples, state.dobles);
+        if (de14 && partidos.every(m => normalizeSignText(selectedSigns(m) || '') === de14.signos[Number(m.num ?? m.numero ?? m.partido)])) {
+          const fuente14 = state.prediccion?.optimizador_boleto?.meta_14?.fuente_probabilidad || '';
+          items.push(`<li>🎯 <strong>A por 14</strong>: ${state.triples} triple${state.triples === 1 ? '' : 's'} y ${state.dobles} doble${state.dobles === 1 ? '' : 's'} colocados donde más sube la probabilidad de 14${Number.isFinite(de14.p14) ? `: <b>${(de14.p14 * 100).toFixed(2).replace('.', ',')} %</b>` : ''} <span style="color:var(--muted)">(${escapeHtml(fuente14.split(' (')[0] || 'probabilidades de referencia')})</span></li>`);
+        }
+      }
       // 11/12/2026, segunda auditoria externa: el calculo vive en calcularAvisoEmpates()
       // (funcion pura, mismo criterio que R09 del revisor). Jugada incompleta o sin
       // las 14 probabilidades: se dice, no se da una cifra a medias.
@@ -5954,11 +5998,20 @@ No inventes — solo lo que ves con fondo oscuro.`;
       // Auditoria 26/11 (fuente unica del boleto): los contadores arrancan con
       // la estructura del boleto que publica el motor, para que "Generar"
       // ensene exactamente ese boleto. Solo si Marc no los ha tocado ya.
+      // 11/12/2026 ('siempre vamos a por 14'): si la prediccion trae el boleto de
+      // referencia de 18 EUR, se arranca con SU estructura y 'Generar' ensena ese.
       const publicadoInicial = boletoPublicadoMotor();
-      if (publicadoInicial && !state.contadoresTocados && !state.generated) {
-        state.dobles = publicadoInicial.dobles;
-        state.triples = publicadoInicial.triples;
-        updateConfigUI();
+      const meta14Inicial = pred?.optimizador_boleto?.meta_14;
+      if (!state.contadoresTocados && !state.generated) {
+        if (meta14Inicial && boletoPor14(Number(meta14Inicial.triples), Number(meta14Inicial.dobles))) {
+          state.dobles = Number(meta14Inicial.dobles);
+          state.triples = Number(meta14Inicial.triples);
+          updateConfigUI();
+        } else if (publicadoInicial) {
+          state.dobles = publicadoInicial.dobles;
+          state.triples = publicadoInicial.triples;
+          updateConfigUI();
+        }
       }
       state.pleno15Data = pleno;
       state.aprendizaje = apr;

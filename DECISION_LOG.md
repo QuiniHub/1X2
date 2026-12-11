@@ -2037,3 +2037,13 @@ Sin hacer, a decidir con Marc: el generador del boleto automático de la web (`p
 No verificable hoy: el cierre real de la J29 (sigue abierta) y la hora de cierre de ventas de las 23 jornadas históricas.
 
 Suite: 1.524 tests OK (4 omitidas). Web verificada en local sin errores de consola.
+
+## 2026-12-11 (noche) — «Siempre vamos a por 14»: el generador de la web coloca por probabilidad de 14
+
+Decisión de Marc: «siempre vamos a por 14», y «acertar los 14 no tiene nada que ver con los 18 €: al final siempre vamos subiendo los dobles y triples». La meta es el 14 con la estructura que se juegue esa semana; los 18 € son la referencia mínima, no el límite.
+
+- `publicar_optimizador_boleto.boletos_por_estructura`: para cada número de triples (0 a 7) y dobles (0 a 10), el boleto directo con más probabilidad de 14, con las mismas probabilidades que la tarjeta «A por 14» (cuotas reales de Losilla si están las 14). Búsqueda exacta. Se publica en `optimizador_boleto.meta_14.por_estructura`; la entrada de la propia referencia se copia tal cual.
+- `index.html`: `boletoPor14()` y `planAssignments` usan esa tabla antes que el boleto del motor y su reparto por prioridades (que quedan de respaldo para fotos antiguas o estructuras fuera de la tabla). Los contadores arrancan con la estructura de la referencia (1 triple y 3 dobles). Línea nueva en los avisos: «A por 14», con la probabilidad de 14 del boleto que se está viendo.
+- No cambia: el boleto del motor en los datos (`signo_final`), que es el que usan el historial y el aprendizaje. Unificarlo es tocar el motor y queda a decidir.
+
+Comprobado en la J29 en local: 1T+3D 0,37 %; 1T+4D 0,64 %; 2T+4D 1,51 % (cuotas reales). Suite: 1.527 tests OK. Una ejecución anterior de la suite se quedó colgada sin causa identificada; la repetición pasó en 33 s.

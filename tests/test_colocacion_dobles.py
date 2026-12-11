@@ -298,3 +298,54 @@ class AvisoEmpatesWebTests(unittest.TestCase):
         self.assertEqual(lineas[1], [13, False])                    # terna a medias: no se mide
         self.assertEqual(lineas[2], [13, False, None])              # jugada incompleta: no se calcula
         self.assertEqual(lineas[3], [2.0, 3.0])                     # el cambio encarece el Elige 8
+
+
+class SiempreAPor14Tests(unittest.TestCase):
+    """Marc, 11/12/2026: 'siempre vamos a por 14', sea cual sea el numero de dobles y
+    triples. La pagina coloca las coberturas con la tabla que publica el optimizador."""
+    PROBS = ([{"1": 0.36, "X": 0.30, "2": 0.34}, {"1": 0.44, "X": 0.43, "2": 0.13}, {"1": 0.40, "X": 0.30, "2": 0.30},
+              {"1": 0.28, "X": 0.28, "2": 0.44}, {"1": 0.50, "X": 0.27, "2": 0.23}]
+             + [{"1": 0.70 - 0.01 * i, "X": 0.20, "2": 0.10 + 0.01 * i} for i in range(9)])
+
+    def _p14(self, signos):
+        v = 1.0
+        for s, q in zip(signos.split(), self.PROBS):
+            v *= sum(q[x] for x in s)
+        return v
+
+    def test_cada_estructura_es_la_de_mas_probabilidad_de_14(self):
+        from itertools import combinations
+        tabla = pub.boletos_por_estructura(self.PROBS, max_triples=2, max_dobles=3)
+        self.assertEqual(len(tabla), 12)
+        orden = [sorted(q, key=lambda s: -q[s]) for q in self.PROBS]
+        for t in range(3):
+            for d in range(4):
+                mejor = 0.0
+                for T in combinations(range(14), t):
+                    for D in combinations([i for i in range(14) if i not in T], d):
+                        v = 1.0
+                        for i, q in enumerate(self.PROBS):
+                            v *= 1.0 if i in T else q[orden[i][0]] + q[orden[i][1]] if i in D else q[orden[i][0]]
+                        mejor = max(mejor, v)
+                fila = tabla[f"{t}T+{d}D"]
+                signos = fila["signos"].split()
+                self.assertEqual((sum(len(s) == 3 for s in signos), sum(len(s) == 2 for s in signos)), (t, d))
+                self.assertAlmostEqual(self._p14(fila["signos"]), mejor, places=12)
+                self.assertAlmostEqual(fila["P14"], mejor, places=6)
+
+    def test_el_doble_va_al_44_43_antes_que_al_40_30_30_y_el_empate_lo_decide_el_consenso(self):
+        tabla = pub.boletos_por_estructura(self.PROBS)
+        self.assertEqual(tabla["0T+1D"]["signos"].split()[1], "1X")           # P2 (44/43/13) rinde mas de doble
+        des = [{"1": 0.27, "X": 0.31, "2": 0.42}] * 14
+        self.assertEqual(pub.boletos_por_estructura(self.PROBS)["0T+4D"]["signos"].split()[3], "12")
+        self.assertEqual(pub.boletos_por_estructura(self.PROBS, des)["0T+4D"]["signos"].split()[3], "X2")
+        self.assertEqual(pub.boletos_por_estructura(self.PROBS[:13]), {})
+
+    def test_la_pagina_usa_esa_tabla_antes_que_el_reparto_del_motor(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("function boletoPor14(triples, dobles)", html)
+        self.assertIn("meta_14?.por_estructura", html)
+        plan = html[html.index("function planAssignments("):html.index("function computeAssignments(")]
+        self.assertLess(plan.index("if (por14) {"), plan.index("} else if (esElPublicado) {"))
+        self.assertIn("const esElPublicado = !por14 &&", plan)
+        self.assertIn("boletoPor14(Number(meta14Inicial.triples), Number(meta14Inicial.dobles))", html)

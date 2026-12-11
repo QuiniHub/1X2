@@ -178,6 +178,49 @@ def intercambio_x_de_referencia(signos, probs):
     return None
 
 
+def boletos_por_estructura(probs, desempate=None, max_triples=7, max_dobles=10):
+    """Para cada numero de triples y dobles, el boleto DIRECTO con mas probabilidad de 14
+    (Marc, 11/12/2026: 'siempre vamos a por 14'). La pagina lo usa para que 'Generar
+    quiniela' coloque las coberturas con el mismo criterio que la tarjeta 'A por 14',
+    sea cual sea la estructura que se elija, en vez del reparto por prioridades del motor.
+    Busqueda exacta: todas las combinaciones de triples y, para cada una, los dobles que
+    mas multiplican. Triple = 1X2; doble = los dos signos mas probables; fijo = el mas
+    probable; los empates exactos los decide `desempate` (consenso Losilla).
+    Devuelve {"1T+3D": {"signos": "1X2 1 2 ...", "P14": 0.0037}, ...}."""
+    import math
+    from itertools import combinations
+    import optimizador_boleto as ob
+    S = ("1", "X", "2")
+    if len(probs) != 14:
+        return {}
+    ords = []
+    for i, q in enumerate(probs):
+        d = [float(desempate[i][s]) for s in S] if desempate else None
+        ords.append([S[j] for j in ob.orden_signos([float(q[s]) for s in S], desempate_i=d)])
+    base = [float(q[o[0]]) for q, o in zip(probs, ords)]
+    if min(base) <= 0:
+        return {}
+    gan_t = [1.0 / b for b in base]
+    gan_d = [(float(q[o[0]]) + float(q[o[1]])) / b for q, o, b in zip(probs, ords, base)]
+    p_fijos = math.prod(base)
+    salida = {}
+    for t in range(max_triples + 1):
+        mejores = {}
+        for T in combinations(range(14), t):
+            v = math.prod(gan_t[i] for i in T)
+            resto = sorted((i for i in range(14) if i not in T), key=lambda i: (-gan_d[i], i))
+            for d in range(min(max_dobles, len(resto)) + 1):
+                if d:
+                    v *= gan_d[resto[d - 1]]
+                if d not in mejores or v > mejores[d][0] * (1 + 1e-12):
+                    mejores[d] = (v, set(T), set(resto[:d]))
+        for d, (v, T, D) in sorted(mejores.items()):
+            signos = ["1X2" if i in T else "".join(s for s in S if s in ords[i][:2]) if i in D else ords[i][0]
+                      for i in range(14)]
+            salida[f"{t}T+{d}D"] = {"signos": " ".join(signos), "P14": round(p_fijos * v, 6)}
+    return salida
+
+
 def consenso_para_desempate(partidos):
     """Las cuotas de Losilla vienen en enteros y dos signos empatan a menudo (J29 P6:
     28/28/44). El optimizador desempataba por orden (1 antes que X, X antes que 2): un
@@ -453,6 +496,17 @@ def construir_bloque():
             bloque["meta_14"]["intercambio_x"] = intercambio_x_de_referencia([str(s) for s in meta["signos"]], probs_ref)
         except Exception:
             bloque["meta_14"]["intercambio_x"] = None
+        # 'Siempre vamos a por 14' (Marc, 11/12/2026): el boleto con mas probabilidad de 14
+        # para cada estructura, con las mismas probabilidades que la referencia. La de la
+        # propia referencia se copia tal cual para que tarjeta y generador digan lo mismo.
+        try:
+            tabla = boletos_por_estructura(probs_ref, consenso_para_desempate(datos["partidos"]))
+            if tabla:
+                tabla[f"{meta['triples']}T+{meta['dobles']}D"] = {"signos": " ".join(str(s) for s in meta["signos"]),
+                                                                  "P14": bloque["meta_14"].get("P14")}
+            bloque["meta_14"]["por_estructura"] = tabla
+        except Exception:
+            bloque["meta_14"]["por_estructura"] = {}
         try:
             marcador = json.loads((Path(__file__).resolve().parent / "data" / "memoria_ia" / "marcador_meta_14.json").read_text(encoding="utf-8"))
             bloque["meta_14"]["marcador"] = marcador.get("resumen")
