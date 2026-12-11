@@ -648,3 +648,30 @@ Resultados: 1 X X X 1 X 1 X 2 1 2 X 1 1, pleno Barcelona 2-1 Manchester City. Fu
 - **Tres auditorías de Codex** (09/12 y dos el 10/12): todos los hallazgos reproducidos y corregidos; detalle en `CONTEXTO_PARA_AUDITORIA.md`.
 - **Dato de entrada que faltaba (aviso de Marc, 10/12):** Rayo 0-5 Athletic, reanudado el 09/12, seguía como suspendido. Corregido.
 
+## J29 (12-13/12/2026) — los dos boletos antes del cierre, viernes 11/12 (20:15 peninsular)
+
+Marc pidió el de la web y el mío juntos, con presupuesto de hasta 48 €. Cuotas reales de Losilla de la predicción de las 19:09 UTC.
+
+| Partido | Web 48 € (6 dobles) | Claude 40,50 € (3 triples + 1 doble) |
+|---|---|---|
+| P1 Levante – Alavés | 12 | 1X2 |
+| P2 Villarreal – Rayo | 1 | 1 |
+| P3 Málaga – Barcelona | 2 | 2 |
+| P4 Betis – Racing | 1 | 1 |
+| P5 Atlético – Valencia | 1 | 1 |
+| P6 Deportivo – Athletic | 12 | 2 |
+| P7 Real Sociedad – Getafe | 1 | 1 |
+| P8 Granada – Girona | 12 | 1X2 |
+| P9 Córdoba – Castellón | 12 | 12 |
+| P10 Mallorca – Burgos | 1 | 1 |
+| P11 Valencia F – Barcelona F | 2 | 2 |
+| P12 Alavés F – Real Madrid F | 2 | 2 |
+| P13 Real Sociedad F – Atlético F | 12 | 2 |
+| P14 Espanyol F – Sevilla F | 12 | 1X2 |
+| Pleno Real Madrid – Osasuna | M-0 | 2-0 |
+
+- **Web:** la estructura que más sube el 14 con 64 columnas según las cuotas: 0,774 %. Ningún empate cubierto. El revisor avisa (R09: 3,1 empates esperados, todos fuera; R11: Levante–Alavés con 12).
+- **Claude:** misma colocación por cuotas, pero con triples en los tres partidos sin dueño (P1, P8, P14). 0,733 % con cuotas; con el consenso del revisor 1,22 % frente a 1,07 % de la web. Cubre la X que nombré en P1 y el 1 del Levante que nombra la web. **Fuera por dinero, dicho antes:** la X de Dépor–Athletic y la X de Mallorca–Burgos.
+- Por qué triples y no seis dobles: el 42 % de nuestros fallos sellados de la temporada son X y el primer partido del sábado no puede tumbar el boleto. Mover dobles a mano hacia la X (P1 X2, P14 1X) lo probé y lo descarté: bajaba el 14 a 0,64 % y el revisor lo marcaba (R01 y R03).
+- A 18 €: web `12 1 2 1 1 2 1 1X2 12 1 2 2 2 12` (0,375 %); el mío de la tarde, con el triple en P1 y doble en P8 (0,370 %).
+- Sancionados que no tenía en el ojeo de la tarde (futbolfantasy, sin segunda fuente): Zubeldia (Real Sociedad), Unai López (Rayo), Pablo Ramón (Racing), Pyshchur (Girona), Luengo (Burgos), Tchouaméni (Real Madrid, pleno). Ninguno cambia un signo.
