@@ -234,6 +234,13 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
     J29 (11/12/2026), propuse 2-0 sin motivo cuando la tabla daba M-0 cuatro veces más
     probable; Marc lo vio ("me chirría el pleno").
 
+11. **Cuando Marc elige boleto, se registra ANTES del cierre lo que deja fuera:**
+    `python decisiones_boleto.py registrar "<14 signos>" --pleno M-0 --elige8 1,3,...
+    --nota '6:X:motivo de fútbol|fuente'` (una `--nota` por sorpresa nombrada a mano).
+    Guarda cuotas, lo nombrado con su motivo y fuente, y el cambio al mismo precio que
+    lo habría cubierto. Tras el cierre se niega: un registro posterior no mide nada. Si
+    Marc cambia el boleto antes de sellar, se vuelve a lanzar.
+
 El listón de diseño es el 13 o más: lo que recupera dinero. El "entrar en premio" con
 10 u 11 no se usa como argumento.
 

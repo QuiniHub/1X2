@@ -2071,3 +2071,15 @@ Marc: «todo lo que ayude a predecir más y mejor». Es la propuesta de la audit
 - Pregunta escrita antes de tener datos (va dentro del bloque): en Primera y Segunda, el favorito de las cuotas con 3 o más bajas seguras, ¿gana menos de lo previsto? Se mira con 20 jornadas; z ≤ −1,64 pasa a candidata, cualquier otro resultado se cierra como ruido.
 
 Sin fuente gratuita encontrada: bajas de Liga F y de rivales europeos; rotaciones anunciadas (solo las que salgan en titulares). J29 comprobada en local: 11 partidos con fuente para los dos equipos, 10 sancionados, 4 partidos de Liga F sin fuente. Suite: 1.538 tests OK.
+
+## 2026-12-11 (noche) — Registro de lo que el boleto real deja fuera, antes del cierre
+
+Marc pegó una propuesta externa (guardar qué se vio, qué se dejó fuera y por qué; al cerrar, comprobar qué habría cambiado; convertir lo aprendido en regla medible) y preguntó «¿esto lo hace la web?». Contrastado con el código: en parte.
+
+- **Ya estaba:** la foto guarda cuotas, el boleto de la web con sus avisos, la sorpresa nombrada con sus señales, el cambio de X de la referencia de 18 € y, desde hoy, quién falta con fuente y hora. El marcador mide ese cambio de X solo sobre la referencia.
+- **Faltaba:** el boleto que Marc va a jugar no entraba en ningún sitio hasta el resguardo, y lo que deja fuera quedaba en texto libre. No había forma de decir al cierre si cubrirlo habría ganado o perdido aciertos con su estructura real.
+- **Nuevo `decisiones_boleto.py`:** `registrar` guarda, antes del cierre (después se niega), el boleto acordado y cada signo dejado fuera con 20 % o más: cuotas, si estaba nombrado (web o a mano, con motivo y fuente), bajas de cada equipo y el cambio al mismo precio (qué entra, qué sale, cuánto mueve el 14). Sin argumentos, evalúa las jornadas cerradas: acierto ganado, acierto perdido, saldo y si habría dado 14. Salida: `data/memoria_ia/decisiones_boleto/<temporada>/jornada_N.json` y `data/memoria_ia/marcador_decisiones.json`. En el flujo, tras `marcador_meta_14.py`.
+- **Pregunta escrita antes de tener datos:** los cambios al mismo precio para cubrir un signo nombrado, ¿ganan más de lo que pierden? Con 30 cambios nombrados que muevan aciertos: 20 de 30 → proponerlo a Marc; si no, seguir colocando por probabilidad.
+- **J29 registrada a las 19:56 UTC** (corte 12/12 12:00 UTC): 3T+1D de 40,50 €, 8 signos fuera, 2 nombrados (X de Dépor–Athletic y X de Mallorca–Burgos). El Elige 8 va anotado aparte y no entra en la comparación.
+
+Sin hacer: enseñarlo en la página; el punto 3 de la propuesta (registro automático de una señal nueva en todos los partidos donde aparezca) sigue siendo manual, módulo a módulo.
