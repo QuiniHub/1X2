@@ -241,6 +241,12 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
     lo habría cubierto. Tras el cierre se niega: un registro posterior no mide nada. Si
     Marc cambia el boleto antes de sellar, se vuelve a lanzar.
 
+12. **Al entregar un boleto se dicen TODOS los empates que deja fuera, no solo los
+    nombrados.** Cada doble 12 deja fuera una X: se lista con su porcentaje, junto a
+    cuántas X cubre el boleto en total, y se relaya el aviso R09 del revisor tal cual.
+    Origen: J29 (11/12/2026), entregué un boleto con los tres dobles en 12 diciendo solo
+    las dos X nombradas; Marc tuvo que añadir las de Córdoba–Castellón y Espanyol F–Sevilla F.
+
 El listón de diseño es el 13 o más: lo que recupera dinero. El "entrar en premio" con
 10 u 11 no se usa como argumento.
 
