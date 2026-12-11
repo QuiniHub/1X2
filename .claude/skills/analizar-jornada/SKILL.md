@@ -227,6 +227,13 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
    su comprobación en el revisor), no solo una línea en el cuaderno. Origen: Marc,
    27/11/2026, "se anota y no se aplica".
 
+10. **El pleno al 15 sale de la tabla de Losilla, no de la intuición.** Marcador más
+    probable según `data/memoria_ia/fuente_losilla.json` → `probabilidades.pleno_al_15`
+    → `fuentes_detalle.real` (goles 0/1/2/M de cada equipo). Solo se cambia con un
+    motivo de fútbol dicho en voz alta, y diciendo cuánto vale cada marcador. Origen:
+    J29 (11/12/2026), propuse 2-0 sin motivo cuando la tabla daba M-0 cuatro veces más
+    probable; Marc lo vio ("me chirría el pleno").
+
 El listón de diseño es el 13 o más: lo que recupera dinero. El "entrar en premio" con
 10 u 11 no se usa como argumento.
 
