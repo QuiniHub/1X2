@@ -2059,3 +2059,15 @@ Auditoría en solo lectura sobre `d4c7ac0da6`, con hipótesis y criterio escrito
 - Dato nuevo que propone archivar: quién falta del once habitual de cada equipo al cierre, con fuente y hora. La foto ya guarda las lesiones de LaLiga por partido (`lesiones_laliga_local/visitante`); faltan sanciones, Liga F y rotaciones anunciadas. Sin hacer, a decidir con Marc.
 
 No reproducido aquí: la recuperación de las cuotas puras de 24 jornadas desde el historial de Git ni los intervalos por bloques.
+
+## 2026-12-11 (noche) — La foto del cierre guarda quién falta en cada equipo
+
+Marc: «todo lo que ayude a predecir más y mejor». Es la propuesta de la auditoría de mejora predictiva: archivar antes del cierre, con fuente y hora, quién falta, para medirlo cuando haya jornadas suficientes. **Solo archivo: no pesa en ninguna probabilidad ni mueve ningún signo.**
+
+- `actualizar_fuente_sanciones_laliga.py` (nuevo): sancionados de Primera y Segunda desde futbolfantasy.com (`/laliga/sancionados`, `/laliga2/sancionados`; robots.txt sin restricciones; cliente identificado). Guarda la jornada de liga que dice la página. Si una división falla, conserva lo anterior de esa división. Salida: `data/memoria_ia/fuente_sanciones_laliga.json`.
+- `actualizar_ultima_hora.py`: dos canales de fútbol femenino (AS y Marca) que solo se cruzan con los equipos «(F)». Los partidos de Liga F no tenían ningún titular.
+- `publicar_disponibilidad.py` (nuevo): bloque `disponibilidad` dentro de la predicción, por partido (1 a 14 y el pleno): lesionados, dudas, sancionados y titulares. Las lesiones son del equipo; las sanciones solo se anotan si el partido es de liga. Equipo que la fuente no lleva (Liga F, rivales europeos): `sin_fuente`, que significa desconocido, no «sin bajas».
+- Como va dentro de la predicción, la foto pre-cierre lo guarda y lo congela sin tocar `guardar_snapshot_prediccion.py`; añadido a `BLOQUES_SOMBRA` para que tras el primer partido se enseñe lo que guardó la foto.
+- Pregunta escrita antes de tener datos (va dentro del bloque): en Primera y Segunda, el favorito de las cuotas con 3 o más bajas seguras, ¿gana menos de lo previsto? Se mira con 20 jornadas; z ≤ −1,64 pasa a candidata, cualquier otro resultado se cierra como ruido.
+
+Sin fuente gratuita encontrada: bajas de Liga F y de rivales europeos; rotaciones anunciadas (solo las que salgan en titulares). J29 comprobada en local: 11 partidos con fuente para los dos equipos, 10 sancionados, 4 partidos de Liga F sin fuente. Suite: 1.538 tests OK.

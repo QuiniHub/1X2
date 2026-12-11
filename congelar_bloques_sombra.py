@@ -39,7 +39,10 @@ PREDICCIONES_DIR = DATA / "predicciones"
 SNAPSHOTS_DIR = DATA / "backtesting" / "pre_cierre"
 
 BLOQUES_SOMBRA = ("valiente", "tercero_valor", "radar_tormenta", "sorpresa_nombrada", "columna_valiente",
-                  "favoritos_en_riesgo", "optimizador_boleto", "elige8_ev", "revision_boleto")
+                  "favoritos_en_riesgo", "optimizador_boleto", "elige8_ev", "revision_boleto",
+                  # 11/12/2026: quien faltaba en cada equipo AL CIERRE (solo archivo). Tras el
+                  # primer partido se ensena lo que guardo la foto, no lo que se sepa despues.
+                  "disponibilidad")
 # Bloques de decision que tambien se congelan (si existen en el snapshot).
 BLOQUES_DECISION = ("coste", "boleto_millonario", "boleto_ev_premio", "criterio_cobertura", "calibracion_cobertura",
                     "ataques_favorito_prioritarios", "ranking_incertidumbre_coberturas", "ranking_elige8_confianza_real",

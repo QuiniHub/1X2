@@ -66,6 +66,9 @@ SCRIPTS_ACTIVOS = [
     "actualizar_porcentajes_lae.py",
     "actualizar_fuente_lesiones_laliga.py",
     "actualizar_fuente_lesiones_jornadaperfecta.py",
+    # Sancionados de 1a y 2a (11/12/2026): la lista de lesionados no los trae. Solo archivo;
+    # lo recoge publicar_disponibilidad.py para la foto pre-cierre.
+    "actualizar_fuente_sanciones_laliga.py",
     # Liga F real (Wikipedia, gratis): clasificacion + resultados para que los
     # partidos "(F)" dejen de ir a ciegas (auditoria 16/11/2026).
     "actualizar_liga_f.py",
@@ -186,6 +189,9 @@ SCRIPTS_ACTIVOS = [
     # ultima hora de los RSS de AS y Mundo Deportivo. Solo informan; no tocan probabilidades.
     "actualizar_europa.py",
     "actualizar_ultima_hora.py",
+    # Quien falta en cada equipo y que se publico, dentro de la prediccion para que la foto
+    # pre-cierre lo guarde (11/12/2026, auditoria externa de mejora predictiva). Solo archivo.
+    "publicar_disponibilidad.py",
     "publicar_optimizador_boleto.py",
     # Revisor de boleto (27/11/2026, Marc: "se anota y no se aplica"): pasa
     # las reglas de data/memoria_ia/reglas_boleto.json por el boleto del motor

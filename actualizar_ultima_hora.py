@@ -33,6 +33,13 @@ CANALES = [
     ("AS", _AS + "uefa/"), ("AS", _AS + "copa_del_rey/"),
     ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol.xml"),
 ]
+# Futbol femenino (11/12/2026, Marc: "todo lo que ayude a predecir mas y mejor"): los partidos
+# de Liga F de la quiniela no tenian ni un titular, porque los canales de arriba son de
+# futbol masculino. Estos dos son solo de femenino y solo se cruzan con los equipos '(F)'.
+CANALES_FEMENINO = [
+    ("AS", _AS + "femenino/"),
+    ("Marca", "https://e00-marca.uecdn.es/rss/futbol/futbol-femenino.xml"),
+]
 TEMAS = {
     "bajas": ["lesion", "lesionado", "baja ", "bajas", "rotura", "parte medico", "enfermeria", "sancion", "sancionado",
               "expulsion", "se pierde", "descartado", "no viaja", "fuera de la lista"],
@@ -69,6 +76,7 @@ CHOQUES = [("real madrid", "television"), ("real madrid", "tv"), ("inter", "miam
 # y sin ser la primera palabra del titular ("creen en De Jong como central" no es el Como).
 PALABRAS_CORRIENTES = {"como"}
 OTRO_EQUIPO = ("femenino", "femenina", "liga f", "juvenil", "filial", "cadete", "futbol sala", "baloncesto")
+OTRO_EQUIPO_FEMENINO = ("juvenil", "filial", "cadete", "futbol sala", "baloncesto")
 
 
 def normalizar(texto):
@@ -91,6 +99,19 @@ def frases_de(equipo):
     if not frases:
         frases = [base] + [x for x in base.split() if x not in GENERICAS and len(x) >= 4 and len(base.split()) > 1]
     return list(dict.fromkeys(frases))
+
+
+def es_femenino(equipo):
+    return bool(re.search(r"\(f\)", str(equipo or ""), re.I))
+
+
+def frases_de_femenino(equipo):
+    """Frases para un equipo '(F)': las del nombre sin la marca. Solo se usan contra los
+    canales de futbol femenino, asi que no hay cruce con el homonimo masculino."""
+    if not es_femenino(equipo):
+        return []
+    base = re.sub(r"\(f\)", " ", str(equipo), flags=re.I).replace("At.", "Atletico ")
+    return frases_de(base)
 
 
 def nombra(titulo_norm, frases, titulo=""):
@@ -140,13 +161,17 @@ def emparejar(noticias, partidos, ahora, ventana_horas=VENTANA_HORAS):
     tope = ahora.astimezone(timezone.utc).isoformat(timespec="seconds")  # nada fechado en el futuro
     por_partido, vistos = {}, set()
     for p in partidos:
-        equipos = [(e, frases_de(e)) for e in (p.get("local"), p.get("visitante")) if e]
+        equipos = [(e, es_femenino(e), frases_de_femenino(e) if es_femenino(e) else frases_de(e))
+                   for e in (p.get("local"), p.get("visitante")) if e]
         filas = []
         for n in noticias:
             tn = normalizar(n["titulo"])
-            if n["fecha"] < limite or n["fecha"] > tope or any(m in f" {tn} " for m in OTRO_EQUIPO):
+            femenina = n.get("seccion") == "femenino"
+            if n["fecha"] < limite or n["fecha"] > tope or any(m in f" {tn} " for m in (OTRO_EQUIPO_FEMENINO if femenina else OTRO_EQUIPO)):
                 continue
-            quien = [e for e, fr in equipos if nombra(tn, fr, n["titulo"])]
+            # Cada noticia solo vale para equipos de su seccion: la del canal femenino para
+            # los '(F)' y el resto para los masculinos.
+            quien = [e for e, ef, fr in equipos if ef == femenina and nombra(tn, fr, n["titulo"])]
             if not quien or (p.get("num"), tn) in vistos:
                 continue
             vistos.add((p.get("num"), tn))
@@ -165,22 +190,28 @@ def construir(prediccion, anterior=None, ahora=None, pedir=None):
     if isinstance(pleno, dict) and pleno.get("local"):
         partidos = [p for p in partidos if p["num"] <= 14] + [{**pleno, "num": 15}]
     noticias, canales = [], []
-    for fuente, url in CANALES:
+    hay_femenino = any(es_femenino(p.get("local")) or es_femenino(p.get("visitante")) for p in partidos)
+    lista = [(f, u, None) for f, u in CANALES] + ([(f, u, "femenino") for f, u in CANALES_FEMENINO] if hay_femenino else [])
+    for fuente, url, seccion in lista:
+        ficha = {"fuente": fuente, "url": url, **({"seccion": seccion} if seccion else {})}
         try:
             leidas = leer_canal(fuente, url, pedir)
+            if seccion:
+                leidas = [{**x, "seccion": seccion} for x in leidas]
             noticias.extend(leidas)
-            canales.append({"fuente": fuente, "url": url, "estado": "ok", "titulares": len(leidas)})
+            canales.append({**ficha, "estado": "ok", "titulares": len(leidas)})
         except Exception as e:
-            canales.append({"fuente": fuente, "url": url, "estado": f"fallo: {type(e).__name__}", "titulares": 0})
+            canales.append({**ficha, "estado": f"fallo: {type(e).__name__}", "titulares": 0})
     if anterior and anterior.get("jornada") == prediccion.get("jornada"):
         for filas in (anterior.get("partidos") or {}).values():
-            noticias.extend({k: f[k] for k in ("titulo", "url", "fuente", "fecha")} for f in filas)
+            noticias.extend({k: f[k] for k in ("titulo", "url", "fuente", "fecha", "seccion") if k in f} for f in filas)
     unicas = {n["url"]: n for n in noticias}
     return {
         "jornada": prediccion.get("jornada"),
         "generado_en": ahora.isoformat(timespec="seconds"),
         "ventana_horas": VENTANA_HORAS,
-        "nota": ("Titulares de AS y Mundo Deportivo que nombran a un equipo del partido. Emparejado por nombre: "
+        "nota": ("Titulares de AS y Mundo Deportivo que nombran a un equipo del partido (para los equipos '(F)', "
+                 "de los canales de futbol femenino de AS y Marca). Emparejado por nombre: "
                  "puede colarse alguno de otro equipo. No pesan en ninguna probabilidad."),
         "canales": canales,
         "partidos": emparejar(list(unicas.values()), partidos, ahora),
