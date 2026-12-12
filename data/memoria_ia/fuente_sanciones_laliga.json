@@ -5,11 +5,11 @@
     "primera": "https://www.futbolfantasy.com/laliga/sancionados",
     "segunda": "https://www.futbolfantasy.com/laliga2/sancionados"
   },
-  "actualizado_en": "2026-12-12T09:40:27+00:00",
+  "actualizado_en": "2026-12-12T09:42:50+00:00",
   "nota": "Sancionados para la PROXIMA jornada de liga de cada division (la que dice 'jornada_liga'). Un equipo que no aparece no tiene sancionados segun la fuente. Solo se archiva.",
   "divisiones": {
     "primera": {
-      "estado": "ok",
+      "estado": "fallo: ValueError; se conserva lo anterior",
       "jornada_liga": 16,
       "leido_en": "2026-12-11T18:51:16+00:00",
       "equipos_con_sancionados": 8,
@@ -17,7 +17,7 @@
       "nota": "se conserva la jornada 16: aun tiene partidos pendientes"
     },
     "segunda": {
-      "estado": "ok",
+      "estado": "fallo: ValueError; se conserva lo anterior",
       "jornada_liga": 18,
       "leido_en": "2026-12-12T09:40:27+00:00",
       "equipos_con_sancionados": 11
@@ -217,5 +217,8 @@
       }
     ]
   },
-  "avisos": []
+  "avisos": [
+    "primera: no se pudo leer (ValueError: la pagina no es la de sancionados: '')",
+    "segunda: no se pudo leer (ValueError: la pagina no es la de sancionados: '')"
+  ]
 }
