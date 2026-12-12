@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-12T21:25:38.800735+00:00",
+  "generado_en": "2026-12-12T21:52:43.792321+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 536,
-    "precision_top": 50.0,
-    "brier_medio": 0.5964,
-    "logloss_medio": 1.001,
+    "partidos": 537,
+    "precision_top": 50.09,
+    "brier_medio": 0.5955,
+    "logloss_medio": 0.9997,
     "muestra": "suficiente"
   },
   "por_bucket_top": {
@@ -40,10 +40,10 @@
       "muestra_suficiente": true
     },
     "70-80": {
-      "total": 12,
-      "prob_top_media": 73.29,
-      "precision_real": 83.33,
-      "desviacion_calibracion": 10.04,
+      "total": 13,
+      "prob_top_media": 73.42,
+      "precision_real": 84.62,
+      "desviacion_calibracion": 11.19,
       "muestra_suficiente": false
     },
     "80-90": {
@@ -56,30 +56,15 @@
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 536,
-      "precision_top": 50.0,
-      "brier_medio": 0.5964,
-      "logloss_medio": 1.001,
+      "partidos": 537,
+      "precision_top": 50.09,
+      "brier_medio": 0.5955,
+      "logloss_medio": 0.9997,
       "muestra": "suficiente",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 10,
-      "num": 7,
-      "partido": "Escocia - Suiza",
-      "fuente": "data/backtesting/pre_cierre/jornada_10.json",
-      "real": "2",
-      "top": "2",
-      "acierto_top": true,
-      "prob_top": 44.0,
-      "prob_real": 44.0,
-      "bucket_top": "40-50",
-      "brier": 0.47079200000000004,
-      "logloss": 0.8209805520698302,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 10,
       "num": 8,
@@ -3813,6 +3798,21 @@
       "bucket_top": "80-90",
       "brier": 0.03500000000000001,
       "logloss": 0.16251892949777494,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 29,
+      "num": 12,
+      "partido": "Alavés (F) - Real Madrid (F)",
+      "fuente": "data/backtesting/pre_cierre/jornada_29.json",
+      "real": "2",
+      "top": "2",
+      "acierto_top": true,
+      "prob_top": 75.0,
+      "prob_real": 75.0,
+      "bucket_top": "70-80",
+      "brier": 0.094718,
+      "logloss": 0.2876820724517809,
       "competicion": "desconocida"
     }
   ],
