@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "modulo": "calibracion_x",
-  "generado_en": "2026-12-12T17:20:01.321025+00:00",
+  "generado_en": "2026-12-12T17:47:05.544184+00:00",
   "criterios_prerregistrados": {
     "fecha": "2026-11-26",
     "descripcion": "Se despliega calibrar_x SOLO si (1) el log-loss walk-forward de las probabilidades calibradas sobre los snapshots pre-cierre con resultado es MENOR que el del motor sin calibrar, Y (2) en TODAS las franjas del favorito con n>0 la cuenta real de X cae dentro del intervalo 95% Poisson-binomial de la cuenta de X predicha por las probabilidades calibradas (walk-forward). En otro caso veredicto NO_DESPLEGAR y la funcion devuelve las probabilidades sin tocar (factor 1).",
@@ -437,7 +437,7 @@
   },
   "snapshots": {
     "n_jornadas": 39,
-    "n_partidos": 534,
+    "n_partidos": 535,
     "orden_cronologico": [
       {
         "jornada": 66,
@@ -632,23 +632,23 @@
       {
         "jornada": 29,
         "creado_en": "2026-12-11T07:12:56.222049+00:00",
-        "n": 2
+        "n": 3
       }
     ],
     "walk_forward": {
-      "n": 534,
+      "n": 535,
       "sin_calibrar": {
-        "n": 534,
+        "n": 535,
         "x_reales": 121,
-        "x_predichas": 161.46,
-        "x_pct_real": 22.66,
-        "x_pct_predicho": 30.24,
-        "log_loss": 1.00412,
-        "rps": 0.20967,
-        "brier": 0.59851,
+        "x_predichas": 161.56,
+        "x_pct_real": 22.62,
+        "x_pct_predicho": 30.2,
+        "log_loss": 1.00255,
+        "rps": 0.2093,
+        "brier": 0.59746,
         "intervalo_95": {
-          "n": 534,
-          "esperadas": 161.46,
+          "n": 535,
+          "esperadas": 161.56,
           "lo": 141,
           "hi": 182,
           "observadas": 121,
@@ -752,17 +752,17 @@
             }
           },
           ">=80": {
-            "n": 1,
+            "n": 2,
             "x_reales": 0,
-            "x_predichas": 0.11,
+            "x_predichas": 0.21,
             "x_pct_real": 0.0,
-            "x_pct_predicho": 11.09,
-            "log_loss": 3.08011,
-            "rps": 0.81056,
-            "brier": 1.63341,
+            "x_pct_predicho": 10.54,
+            "log_loss": 1.62132,
+            "rps": 0.41153,
+            "brier": 0.83421,
             "intervalo_95": {
-              "n": 1,
-              "esperadas": 0.11,
+              "n": 2,
+              "esperadas": 0.21,
               "lo": 0,
               "hi": 1,
               "observadas": 0,
@@ -984,27 +984,43 @@
             }
           },
           ">=80": {
-            "n": 0
+            "n": 1,
+            "x_reales": 0,
+            "x_predichas": 0.1,
+            "x_pct_real": 0.0,
+            "x_pct_predicho": 10.0,
+            "log_loss": 0.16252,
+            "rps": 0.0125,
+            "brier": 0.035,
+            "intervalo_95": {
+              "n": 1,
+              "esperadas": 0.1,
+              "lo": 0,
+              "hi": 1,
+              "observadas": 0,
+              "dentro": true,
+              "p_valor": 1.0
+            }
           }
         }
       },
       "calibrado": {
-        "n": 534,
+        "n": 535,
         "x_reales": 121,
-        "x_predichas": 138.01,
-        "x_pct_real": 22.66,
-        "x_pct_predicho": 25.84,
-        "log_loss": 0.99936,
-        "rps": 0.20861,
-        "brier": 0.59414,
+        "x_predichas": 138.11,
+        "x_pct_real": 22.62,
+        "x_pct_predicho": 25.81,
+        "log_loss": 0.9978,
+        "rps": 0.20825,
+        "brier": 0.59309,
         "intervalo_95": {
-          "n": 534,
-          "esperadas": 138.01,
+          "n": 535,
+          "esperadas": 138.11,
           "lo": 119,
           "hi": 158,
           "observadas": 121,
           "dentro": true,
-          "p_valor": 0.095
+          "p_valor": 0.0931
         },
         "por_franja": {
           "<40": {
@@ -1103,17 +1119,17 @@
             }
           },
           ">=80": {
-            "n": 1,
+            "n": 2,
             "x_reales": 0,
-            "x_predichas": 0.11,
+            "x_predichas": 0.21,
             "x_pct_real": 0.0,
-            "x_pct_predicho": 11.09,
-            "log_loss": 3.08011,
-            "rps": 0.81056,
-            "brier": 1.63341,
+            "x_pct_predicho": 10.54,
+            "log_loss": 1.62132,
+            "rps": 0.41153,
+            "brier": 0.83421,
             "intervalo_95": {
-              "n": 1,
-              "esperadas": 0.11,
+              "n": 2,
+              "esperadas": 0.21,
               "lo": 0,
               "hi": 1,
               "observadas": 0,
@@ -1335,7 +1351,23 @@
             }
           },
           ">=80": {
-            "n": 0
+            "n": 1,
+            "x_reales": 0,
+            "x_predichas": 0.1,
+            "x_pct_real": 0.0,
+            "x_pct_predicho": 10.0,
+            "log_loss": 0.16252,
+            "rps": 0.0125,
+            "brier": 0.035,
+            "intervalo_95": {
+              "n": 1,
+              "esperadas": 0.1,
+              "lo": 0,
+              "hi": 1,
+              "observadas": 0,
+              "dentro": true,
+              "p_valor": 1.0
+            }
           }
         }
       },
@@ -1761,13 +1793,13 @@
         {
           "jornada": 29,
           "orden": "2026-12-11T07:12:56.222049+00:00",
-          "n": 2,
+          "n": 3,
           "n_historia": 532,
-          "log_loss_sin": 0.81595,
-          "log_loss_con": 0.82253,
+          "log_loss_sin": 0.59814,
+          "log_loss_con": 0.60252,
           "x_reales": 1,
-          "x_pred_sin": 0.51,
-          "x_pred_con": 0.42
+          "x_pred_sin": 0.6,
+          "x_pred_con": 0.52
         }
       ],
       "jornadas_mejoran": 21,
@@ -1856,17 +1888,17 @@
         "factor": 0.9882
       },
       ">=80": {
-        "n": 0,
+        "n": 1,
         "x_obs": 0,
-        "x_pred": 0,
-        "factor_bruto": 1.0,
-        "factor": 1.0
+        "x_pred": 0.1,
+        "factor_bruto": 0.0,
+        "factor": 0.9524
       }
     }
   },
   "veredicto": "DESPLEGAR",
   "motivos_veredicto": [
-    "(1) log-loss walk-forward calibrado 0.99936 vs sin calibrar 1.00412: CUMPLE",
+    "(1) log-loss walk-forward calibrado 0.9978 vs sin calibrar 1.00255: CUMPLE",
     "(2) X reales dentro del intervalo 95% de las X predichas calibradas en todas las franjas: CUMPLE"
   ],
   "aviso": "Cuaderno de Laboratorio: el motor no usa calibrar_x hasta que el veredicto sea DESPLEGAR y Marc de el OK. Con ~500 partidos de snapshot no se puede demostrar una mejora de log-loss < 0.005; el walk-forward solo evita la fuga de futuro, no sustituye a mas temporadas."

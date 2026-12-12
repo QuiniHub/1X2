@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-12T17:20:56.316667+00:00",
+  "generado_en": "2026-12-12T17:48:19.834186+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 534,
-    "precision_top": 49.81,
-    "brier_medio": 0.5985,
-    "logloss_medio": 1.0041,
+    "partidos": 535,
+    "precision_top": 49.91,
+    "brier_medio": 0.5975,
+    "logloss_medio": 1.0025,
     "muestra": "suficiente"
   },
   "por_bucket_top": {
@@ -47,39 +47,24 @@
       "muestra_suficiente": false
     },
     "80-90": {
-      "total": 1,
-      "prob_top_media": 84.32,
-      "precision_real": 0.0,
-      "desviacion_calibracion": -84.32,
+      "total": 2,
+      "prob_top_media": 84.66,
+      "precision_real": 50.0,
+      "desviacion_calibracion": -34.66,
       "muestra_suficiente": false
     }
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 534,
-      "precision_top": 49.81,
-      "brier_medio": 0.5985,
-      "logloss_medio": 1.0041,
+      "partidos": 535,
+      "precision_top": 49.91,
+      "brier_medio": 0.5975,
+      "logloss_medio": 1.0025,
       "muestra": "suficiente",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 10,
-      "num": 5,
-      "partido": "Bulgaria - Estonia",
-      "fuente": "data/backtesting/pre_cierre/jornada_10.json",
-      "real": "X",
-      "top": "1",
-      "acierto_top": false,
-      "prob_top": 52.4,
-      "prob_real": 27.7,
-      "bucket_top": "50-60",
-      "brier": 0.8369060000000001,
-      "logloss": 1.2837377727947987,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 10,
       "num": 6,
@@ -3813,6 +3798,21 @@
       "bucket_top": "60-70",
       "brier": 0.19819799999999999,
       "logloss": 0.45098562340997367,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 29,
+      "num": 11,
+      "partido": "Valencia (F) - Barcelona (F)",
+      "fuente": "data/backtesting/pre_cierre/jornada_29.json",
+      "real": "2",
+      "top": "2",
+      "acierto_top": true,
+      "prob_top": 85.0,
+      "prob_real": 85.0,
+      "bucket_top": "80-90",
+      "brier": 0.03500000000000001,
+      "logloss": 0.16251892949777494,
       "competicion": "desconocida"
     }
   ],
