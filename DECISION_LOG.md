@@ -2083,3 +2083,14 @@ Marc pegó una propuesta externa (guardar qué se vio, qué se dejó fuera y por
 - **J29 registrada a las 19:56 UTC** (corte 12/12 12:00 UTC): 3T+1D de 40,50 €, 8 signos fuera, 2 nombrados (X de Dépor–Athletic y X de Mallorca–Burgos). El Elige 8 va anotado aparte y no entra en la comparación.
 
 Sin hacer: enseñarlo en la página; el punto 3 de la propuesta (registro automático de una señal nueva en todos los partidos donde aparezca) sigue siendo manual, módulo a módulo.
+
+## 2026-12-12 — Estudio «de abajo contra de arriba»: NO CONFIRMADA
+
+Marc, tras los dos partidos del viernes (Elche 19º 0-0 Sevilla 5º, empate al 27 % en las cuotas de DraftKings vía ESPN; Almería 2º 3-3 Albacete 17º, empate al 26 %): quiere que la web ponga en valor la X o la sorpresa «contra las matemáticas». Probado su patrón con prerregistro (`estudio_x_abajo_contra_arriba.py`, informe en `reports/`): 1ª y 2ª, tres temporadas, cuotas Bet365, clasificación reconstruida antes de cada partido, los dos equipos con 8 o más jugados.
+
+- De abajo (5 últimos) contra de arriba (6 primeros), 276 partidos: empate previsto 24,3 %, salió 22,1 % (z −0,86). Solo una de las tres temporadas por encima de lo previsto.
+- De abajo en casa (caso Elche–Sevilla), 145: empate 28,3 % frente a 27,3 % previsto. Las cuotas aciertan.
+- De arriba en casa (caso Almería–Albacete), 131: empate 15,3 % frente a 21,0 %; el favorito ganó el 75,6 % frente al 64,9 % previsto (z 2,63). Lo contrario de la sorpresa.
+- Resto de partidos, 1.745: empate 27,6 % frente a 27,8 %; el favorito ganó 50,8 % frente a 47,6 % (z 2,73).
+
+Veredicto escrito antes: no se toca nada. Dos lecturas descriptivas (no eran la pregunta): las cuotas clavan el empate en conjunto, y el favorito gana algo más de lo que dicen, en línea con la auditoría predictiva del 11/12. Lo que sí hace ya la web con la X: contar cuántas deja fuera cada boleto, decir cuál es gratis cubrir y medir si lo nombrado sale (`decisiones_boleto.py`).
