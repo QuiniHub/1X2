@@ -1,9 +1,10 @@
 {
   "version": "1.0",
-  "actualizado_en": "2026-12-12T08:18:46+00:00",
+  "actualizado_en": "2026-12-12T08:27:17+00:00",
   "aviso": "Solo medida: que habria pasado al cubrir lo que el boleto real dejo fuera, al mismo precio.",
   "resumen": {
     "jornadas": 0,
+    "descartadas_por_no_coincidir_con_el_sellado": 0,
     "vistas_y_no_pagadas": 0,
     "cambios_nombrados": {
       "cambios": 0,
@@ -23,8 +24,11 @@
       "jornadas": 0,
       "aciertos_real": 0,
       "aciertos_solo_cuotas": 0,
+      "saldo_de_aciertos": 0,
+      "catorces_real": 0,
+      "catorces_solo_cuotas": 0,
       "entrados_por_informacion": {
-        "signos": 0,
+        "partidos": 0,
         "salieron": 0,
         "esperados": 0,
         "z": null
@@ -33,14 +37,16 @@
       "criterio": {
         "escrito_el": "2026-12-12",
         "pregunta": "Los signos que entran en el boleto real por una informacion (y no estan en el de solo cuotas al mismo precio), ¿salen mas de lo que dicen sus cuotas?",
-        "cuando": "con 40 signos entrados por informacion y evaluados",
+        "cuando": "con 40 partidos con signos entrados por informacion y evaluados (los signos de un mismo partido cuentan una vez)",
         "decision": {
-          "candidata": "z >= 1,64 (salieron frente a suma de sus cuotas, una cola)",
+          "candidata": "z >= 1,64 (salieron frente a suma de sus cuotas, una cola) Y el boleto real suma mas aciertos que el de solo cuotas",
+          "no_es_regla": "z >= 1,64 pero el boleto real no gana aciertos: lo que se quita para pagar cuesta mas",
           "cerrar_como_ruido": "cualquier otro resultado"
         },
-        "nota": "Se cuenta tambien lo que SALE del boleto por ese motivo: el saldo de aciertos frente al de solo cuotas es el dato que manda."
+        "revisado_el": "2026-12-12, antes de tener datos: unidad = partido y exigencia de saldo de aciertos (revision externa)",
+        "nota": "Se registra tambien cuantas veces llega a 14 cada boleto."
       },
-      "estado": "midiendo: 0 de 40 signos entrados por informacion"
+      "estado": "midiendo: 0 de 40 partidos con signos entrados por informacion"
     },
     "criterio": {
       "escrito_el": "2026-12-11",

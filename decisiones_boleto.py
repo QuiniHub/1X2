@@ -57,9 +57,12 @@ CRITERIO_INFORMACION = {
     "escrito_el": "2026-12-12",
     "pregunta": ("Los signos que entran en el boleto real por una informacion (y no estan en el de solo cuotas "
                  "al mismo precio), ¿salen mas de lo que dicen sus cuotas?"),
-    "cuando": "con 40 signos entrados por informacion y evaluados",
-    "decision": {"candidata": "z >= 1,64 (salieron frente a suma de sus cuotas, una cola)", "cerrar_como_ruido": "cualquier otro resultado"},
-    "nota": "Se cuenta tambien lo que SALE del boleto por ese motivo: el saldo de aciertos frente al de solo cuotas es el dato que manda.",
+    "cuando": "con 40 partidos con signos entrados por informacion y evaluados (los signos de un mismo partido cuentan una vez)",
+    "decision": {"candidata": "z >= 1,64 (salieron frente a suma de sus cuotas, una cola) Y el boleto real suma mas aciertos que el de solo cuotas",
+                 "no_es_regla": "z >= 1,64 pero el boleto real no gana aciertos: lo que se quita para pagar cuesta mas",
+                 "cerrar_como_ruido": "cualquier otro resultado"},
+    "revisado_el": "2026-12-12, antes de tener datos: unidad = partido y exigencia de saldo de aciertos (revision externa)",
+    "nota": "Se registra tambien cuantas veces llega a 14 cada boleto.",
 }
 
 
@@ -280,42 +283,79 @@ def _frente_a_solo_cuotas(registro, oficiales, aciertos):
             "elige8_web": e8(ref, (registro.get("solo_cuotas") or {}).get("elige8"))}
 
 
+def _cuentan(evaluaciones):
+    """Registros que valen para decidir: hechos antes del cierre y, si la jornada tiene
+    resguardo, con los mismos signos que el boleto sellado."""
+    return [e for e in evaluaciones if e.get("antes_del_cierre") and e.get("coincide_con_el_sellado") is not False]
+
+
 def resumen_informacion(evaluaciones):
-    """Por tipo de motivo: cuantos signos entraron, cuantos salieron y cuantos se esperaban
-    por sus cuotas. Y el saldo de aciertos del boleto real frente al de solo cuotas."""
-    validas = [e for e in evaluaciones if e.get("antes_del_cierre") and e.get("frente_a_solo_cuotas")]
-    por_tipo = {}
+    """Lo que mete la informacion frente al boleto de solo cuotas al mismo precio.
+
+    Revision externa del 12/12/2026 (antes de tener ningun dato), reproducida: la etiqueta
+    miraba solo si los signos que ENTRAN salen mas de lo previsto, y podia decir
+    'candidata' con el boleto real 20 aciertos por debajo del de solo cuotas (lo que se
+    quita para pagar tambien cuenta). Ademas contaba el 1 y la X del mismo partido como
+    dos pruebas, cuando solo puede salir uno. Ahora:
+      - la unidad es el PARTIDO: sus signos entrados se juntan (suma de cuotas; sale o no);
+      - 'candidata' exige las dos cosas: z >= 1,64 Y saldo de aciertos a favor del boleto real;
+      - se cuenta cuantas veces llega a 14 cada boleto."""
+    validas = [e for e in _cuentan(evaluaciones) if e.get("frente_a_solo_cuotas")]
+    por_tipo, grupos = {}, []
     for e in validas:
+        del_partido = {}
         for s in e["frente_a_solo_cuotas"]["signos"]:
             t = por_tipo.setdefault(f"{s['sentido']}:{s['tipo']}", {"signos": 0, "salieron": 0, "esperados": 0.0})
             t["signos"] += 1
             t["salieron"] += int(s["salio"])
             t["esperados"] = round(t["esperados"] + s["cuota"] / 100, 2)
-    entran = [s for e in validas for s in e["frente_a_solo_cuotas"]["signos"] if s["sentido"] == "entra" and s["tipo"] != "sin_motivo_anotado"]
-    n, k, esp = len(entran), sum(int(s["salio"]) for s in entran), sum(s["cuota"] / 100 for s in entran)
-    var = sum((s["cuota"] / 100) * (1 - s["cuota"] / 100) for s in entran)
+            if s["sentido"] == "entra" and s["tipo"] != "sin_motivo_anotado":
+                g = del_partido.setdefault(s["num"], {"p": 0.0, "salio": False})
+                g["p"] = min(g["p"] + s["cuota"] / 100, 0.999)
+                g["salio"] = g["salio"] or bool(s["salio"])
+        grupos += list(del_partido.values())
+    n, k, esp = len(grupos), sum(int(g["salio"]) for g in grupos), sum(g["p"] for g in grupos)
+    var = sum(g["p"] * (1 - g["p"]) for g in grupos)
     z = round((k - esp) / var ** 0.5, 2) if var > 0 else None
+    real = sum(e["frente_a_solo_cuotas"]["aciertos_real"] for e in validas)
+    cuotas = sum(e["frente_a_solo_cuotas"]["aciertos_solo_cuotas"] for e in validas)
+    if n < 40:
+        estado = "midiendo: %d de 40 partidos con signos entrados por informacion" % n
+    elif z is not None and z >= 1.64 and real > cuotas:
+        estado = "candidata"
+    elif z is not None and z >= 1.64:
+        estado = "no_es_regla: lo que entra sale mas de lo previsto, pero el boleto real no gana aciertos al de solo cuotas"
+    else:
+        estado = "cerrar_como_ruido"
     return {"jornadas": len(validas),
-            "aciertos_real": sum(e["frente_a_solo_cuotas"]["aciertos_real"] for e in validas),
-            "aciertos_solo_cuotas": sum(e["frente_a_solo_cuotas"]["aciertos_solo_cuotas"] for e in validas),
-            "entrados_por_informacion": {"signos": n, "salieron": k, "esperados": round(esp, 2), "z": z},
-            "por_tipo": por_tipo, "criterio": CRITERIO_INFORMACION,
-            "estado": ("midiendo: %d de 40 signos entrados por informacion" % n) if n < 40
-                      else ("candidata" if z is not None and z >= 1.64 else "cerrar_como_ruido")}
+            "aciertos_real": real, "aciertos_solo_cuotas": cuotas, "saldo_de_aciertos": real - cuotas,
+            "catorces_real": sum(1 for e in validas if e["frente_a_solo_cuotas"]["catorce_real"]),
+            "catorces_solo_cuotas": sum(1 for e in validas if e["frente_a_solo_cuotas"]["catorce_solo_cuotas"]),
+            "entrados_por_informacion": {"partidos": n, "salieron": k, "esperados": round(esp, 2), "z": z},
+            "por_tipo": por_tipo, "criterio": CRITERIO_INFORMACION, "estado": estado}
 
 
 def resumen(evaluaciones):
-    """Solo cuentan los registros hechos antes del cierre."""
-    validas = [e for e in evaluaciones if e.get("antes_del_cierre")]
+    """Solo cuentan los registros hechos antes del cierre (y que coinciden con el sellado).
+    La unidad es el partido: dos signos nombrados del mismo partido son un solo cambio
+    (gana si alguno gana; pierde si ninguno gana y alguno cuesta un acierto)."""
+    validas = _cuentan(evaluaciones)
     def cuenta(filtro):
-        cambios = [c for e in validas for c in e["cambios"] if "saldo" in c and filtro(c)]
-        return {"cambios": len(cambios), "ganan": sum(1 for c in cambios if c["saldo"] > 0),
-                "pierden": sum(1 for c in cambios if c["saldo"] < 0), "igual": sum(1 for c in cambios if c["saldo"] == 0),
-                "habrian_dado_14": sum(1 for c in cambios if c.get("habria_dado_14"))}
+        grupos = []
+        for e in validas:
+            del_partido = {}
+            for c in e["cambios"]:
+                if "saldo" in c and filtro(c):
+                    del_partido.setdefault(c["num"], []).append(c)
+            grupos += list(del_partido.values())
+        saldos = [1 if any(c["saldo"] > 0 for c in g) else -1 if any(c["saldo"] < 0 for c in g) else 0 for g in grupos]
+        return {"cambios": len(grupos), "ganan": saldos.count(1), "pierden": saldos.count(-1), "igual": saldos.count(0),
+                "habrian_dado_14": sum(1 for g in grupos if any(c.get("habria_dado_14") for c in g))}
     nombrados = cuenta(lambda c: c["nombrado"])
     decisivos = nombrados["ganan"] + nombrados["pierden"]
     return {
         "jornadas": len(validas),
+        "descartadas_por_no_coincidir_con_el_sellado": sum(1 for e in evaluaciones if e.get("coincide_con_el_sellado") is False),
         "vistas_y_no_pagadas": sum(e["vistas_y_no_pagadas"] for e in validas),
         "cambios_nombrados": nombrados,
         "cambios_sin_nombrar": cuenta(lambda c: not c["nombrado"]),
@@ -326,6 +366,17 @@ def resumen(evaluaciones):
     }
 
 
+def coincide_con_el_sellado(registro, jugada):
+    """True si el boleto registrado es el del resguardo; False si no; None si aun no hay
+    resguardo. Un registro que no es el boleto sellado no mide nuestras decisiones."""
+    if not jugada:
+        return None
+    try:
+        return rb.normalizar_signos(jugada["signos"][:14]) == registro["boleto"]["signos"]
+    except Exception:
+        return False
+
+
 def ruta_registro(temporada, jornada):
     return DIR_REGISTROS / str(temporada) / f"jornada_{jornada}.json"
 
@@ -334,6 +385,8 @@ def construir_marcador():
     """Evalua todos los registros cuya jornada este cerrada y sea la misma jornada real."""
     import cronologia_jornadas as cj
     evaluaciones = []
+    jugadas = {(j.get("temporada"), j.get("jornada")): j for j in (_json(DATA / "quinielas_jugadas.json", {}) or {}).get("jugadas") or []
+               if len(j.get("signos") or []) >= 14}
     for ruta in sorted(DIR_REGISTROS.glob("*/jornada_*.json")):
         reg = _json(ruta, {}) or {}
         jor = _json(DATA / "jornadas" / f"jornada_{reg.get('jornada')}.json", {}) or {}
@@ -346,7 +399,8 @@ def construir_marcador():
         propios = {d["num"]: d["partido"] for d in reg.get("dejados_fuera") or []}
         if any(not all(cj.mismo_equipo(a, b) for a, b in zip(propios[n].split(" - "), nombres[n - 1].split(" - "))) for n in propios):
             continue
-        evaluaciones.append({**evaluar(reg, oficiales), "temporada": ruta.parent.name, "guardado_en": reg.get("guardado_en")})
+        evaluaciones.append({**evaluar(reg, oficiales), "temporada": ruta.parent.name, "guardado_en": reg.get("guardado_en"),
+                             "coincide_con_el_sellado": coincide_con_el_sellado(reg, jugadas.get((ruta.parent.name, reg.get("jornada"))))})
     return {"version": "1.0", "actualizado_en": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             "aviso": "Solo medida: que habria pasado al cubrir lo que el boleto real dejo fuera, al mismo precio.",
             "resumen": resumen(evaluaciones), "jornadas": evaluaciones}

@@ -2106,3 +2106,13 @@ Marc: «antes de sellar la nuestra, necesitamos que genere una quini con la mism
 - J29 registrada de nuevo a las 08:10 UTC (corte 12:00 UTC): la web sola jugaría `12 1 2 1 1 2 1 1X2 12 1 2 2 12 1X2` (14 al 0,860 %); el nuestro, con el triple en Riazor, 0,817 %. Entran por información el 1 del Dépor (corazonada de Marc) y la X del Dépor (lectura mía); salen el 1 de la Real Sociedad F y la X de Espanyol F–Sevilla F. Elige 8 y pleno coinciden.
 
 Suite: 1.550 tests OK.
+
+## 2026-12-12 — Revisión externa del marcador de decisiones: tres correcciones antes de tener datos
+
+Nota externa pegada por Marc. Reproducido con la versión anterior: con 40 signos entrados que salen todos y el boleto real en 400 aciertos frente a 420 del de solo cuotas, el estado decía «candidata».
+
+- **La etiqueta exige el saldo.** «Candidata» solo si los signos que entran salen más de lo previsto (z ≥ 1,64) Y el boleto real suma más aciertos que el de solo cuotas al mismo precio. Con z alto y saldo en contra: «no_es_regla». Se cuenta cuántas veces llega a 14 cada boleto.
+- **La unidad es el partido.** El 1 y la X del Dépor son dos signos, pero solo puede salir uno: se juntan (suma de cuotas; sale o no). Lo mismo en el contador de cambios nombrados: dos signos nombrados del mismo partido son un cambio. El desglose por motivo sigue por signo, como descripción.
+- **El registro tiene que ser el boleto sellado.** Si hay resguardo en `quinielas_jugadas.json` y sus signos no coinciden con el registro, esa jornada no cuenta (`coincide_con_el_sellado`).
+
+Criterio revisado el mismo día en que se escribió y con 0 jornadas evaluadas. J29 registrada de nuevo a las 08:27 UTC.

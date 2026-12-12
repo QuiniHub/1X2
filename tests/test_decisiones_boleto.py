@@ -97,9 +97,10 @@ class EvaluacionTests(unittest.TestCase):
         gana = db.evaluar(self.reg, ["1", "X"] + ["1"] * 12)
         pierde = db.evaluar(self.reg, ["1", "1", "2"] + ["1"] * 11)
         r = db.resumen([gana] * 3 + [pierde])
-        # por jornada hay dos cambios nombrados (X y 2 de P2) con el mismo donante
-        self.assertEqual((r["cambios_nombrados"]["ganan"], r["cambios_nombrados"]["pierden"], r["cambios_nombrados"]["habrian_dado_14"]), (3, 2, 3))
-        self.assertTrue(r["estado"].startswith("midiendo: 5 de 30"))
+        # la X y el 2 de P2 estan nombrados los dos, pero son UN partido: cuentan una vez
+        self.assertEqual((r["cambios_nombrados"]["cambios"], r["cambios_nombrados"]["ganan"], r["cambios_nombrados"]["pierden"],
+                          r["cambios_nombrados"]["habrian_dado_14"]), (4, 3, 1, 3))
+        self.assertTrue(r["estado"].startswith("midiendo: 4 de 30"))
         self.assertEqual(db.resumen([gana] * 30)["estado"], "proponerlo_a_marc")
         self.assertEqual(db.resumen([pierde] * 30)["estado"], "seguir_por_probabilidad")
 
@@ -172,6 +173,39 @@ class InformacionFrenteACuotasTests(unittest.TestCase):
         self.assertEqual(db.resumen([pierde] * 40)["informacion_frente_a_cuotas"]["estado"], "cerrar_como_ruido")
         tardio = db.evaluar(self._reg(ahora=datetime(2026, 12, 12, 13, 0, tzinfo=timezone.utc)), ["1", "X", "1"] + ["1"] * 11)
         self.assertEqual(db.resumen([tardio])["informacion_frente_a_cuotas"]["jornadas"], 0)
+
+    def test_no_es_candidata_si_el_boleto_real_pierde_aciertos(self):
+        """Revision externa 12/12/2026: 40 signos entrados que salen todos, pero el boleto real
+        20 aciertos por debajo del de solo cuotas -> antes decia 'candidata'."""
+        def ev(real, cuotas):
+            return {"antes_del_cierre": True, "cambios": [], "vistas_y_no_pagadas": 0,
+                    "frente_a_solo_cuotas": {"aciertos_real": real, "aciertos_solo_cuotas": cuotas, "saldo": real - cuotas,
+                                             "catorce_real": real == 14, "catorce_solo_cuotas": cuotas == 14,
+                                             "signos": [{"num": 2, "signo": "X", "sentido": "entra", "cuota": 28.0, "tipo": "baja", "salio": True},
+                                                        {"num": 3, "signo": "2", "sentido": "sale", "cuota": 35.0, "tipo": "paga_el_cambio", "salio": False}]}}
+        r = db.resumen_informacion([ev(10, 10)] * 20 + [ev(10, 11)] * 20)
+        self.assertEqual((r["saldo_de_aciertos"], r["entrados_por_informacion"]["salieron"]), (-20, 40))
+        self.assertTrue(r["estado"].startswith("no_es_regla"))
+        r = db.resumen_informacion([ev(14, 13)] * 39 + [ev(13, 14)])
+        self.assertEqual((r["estado"], r["catorces_real"], r["catorces_solo_cuotas"]), ("candidata", 39, 1))
+
+    def test_el_1_y_la_x_del_mismo_partido_cuentan_una_vez(self):
+        e = {"antes_del_cierre": True, "cambios": [], "vistas_y_no_pagadas": 0,
+             "frente_a_solo_cuotas": {"aciertos_real": 11, "aciertos_solo_cuotas": 10, "saldo": 1, "catorce_real": False, "catorce_solo_cuotas": False,
+                                      "signos": [{"num": 6, "signo": "1", "sentido": "entra", "cuota": 29.0, "tipo": "corazonada", "salio": True},
+                                                 {"num": 6, "signo": "X", "sentido": "entra", "cuota": 28.0, "tipo": "lectura_de_futbol", "salio": False}]}}
+        r = db.resumen_informacion([e])
+        self.assertEqual(r["entrados_por_informacion"], {"partidos": 1, "salieron": 1, "esperados": 0.57, "z": round((1 - 0.57) / (0.57 * 0.43) ** 0.5, 2)})
+        self.assertEqual(r["por_tipo"]["entra:corazonada"]["salieron"], 1)        # el desglose por motivo sigue por signo
+
+    def test_un_registro_que_no_es_el_boleto_sellado_no_cuenta(self):
+        reg = self._reg()
+        self.assertIsNone(db.coincide_con_el_sellado(reg, None))
+        self.assertTrue(db.coincide_con_el_sellado(reg, {"signos": self.REAL.split()}))
+        self.assertFalse(db.coincide_con_el_sellado(reg, {"signos": self.SOLO_CUOTAS.split()}))
+        ev = {**db.evaluar(reg, ["1", "X", "1"] + ["1"] * 11), "coincide_con_el_sellado": False}
+        r = db.resumen([ev])
+        self.assertEqual((r["jornadas"], r["descartadas_por_no_coincidir_con_el_sellado"], r["informacion_frente_a_cuotas"]["jornadas"]), (0, 1, 0))
 
 
 if __name__ == "__main__":
