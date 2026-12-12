@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 66.05,
+  "precision": 66.1,
   "jornadas_revisadas": 47,
-  "partidos_revisados": 645,
-  "aciertos": 426,
+  "partidos_revisados": 646,
+  "aciertos": 427,
   "fallos": 219,
   "fallos_por_tipo": {
     "Doble insuficiente": 41,
@@ -28,10 +28,10 @@
       "precision": 73.99
     },
     "FIJO": {
-      "total": 384,
-      "aciertos": 210,
+      "total": 385,
+      "aciertos": 211,
       "fallos": 174,
-      "precision": 54.69
+      "precision": 54.81
     },
     "TRIPLE": {
       "total": 88,
@@ -42,10 +42,10 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 278,
-      "aciertos": 215,
+      "total": 279,
+      "aciertos": 216,
       "fallos": 63,
-      "precision": 77.34
+      "precision": 77.42
     },
     "2": {
       "total": 223,
@@ -61,125 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 11,
-      "partido": "Sabadell - FC Andorra",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "0-0",
-      "resultado_final": "0-0",
-      "signo_real": "X",
-      "signos_cubiertos": "1",
-      "signo_omitido": "X",
-      "acierto": false,
-      "motivo_error": "No cubrio empate",
-      "origen": "data/backtesting/pre_cierre/jornada_11.json",
-      "probabilidades_usadas": {
-        "1": 49.9,
-        "X": 30.9,
-        "2": 19.2
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Sabadell",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "FC Andorra",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (49.9%).",
-        "hipotesis_alternativa": "X como alternativa (30.9%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 56.9,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision FIJO 1: margen 19.0 puntos, indice sorpresa 76.3."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 14.43,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Sabadell: ppp=0.50; perfil visitante FC Andorra: ppp=1.27.",
-          "Memoria autonoma: tendencia de empate conjunta alta (47.1%)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Sabadell",
-        "partidos_total": 4,
-        "puntos_por_partido": 0.739,
-        "empates_pct": 73.91,
-        "surprise_score_medio": 43.14,
-        "forma_5_ppp": 0.75,
-        "forma_10_ppp": 0.75,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "FC Andorra",
-        "partidos_total": 22,
-        "puntos_por_partido": 1.486,
-        "empates_pct": 20.26,
-        "surprise_score_medio": 46.21,
-        "forma_5_ppp": 1.0,
-        "forma_10_ppp": 1.2,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 1
-        }
-      }
-    },
     {
       "jornada": 11,
       "partido": "R. Sociedad B - Granada CF",
@@ -28126,6 +28007,124 @@
           "partidos": 2
         }
       }
+    },
+    {
+      "jornada": 29,
+      "partido": "Villarreal CF - Rayo Vallecano de Madrid",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "2-0",
+      "resultado_final": "2-0",
+      "signo_real": "1",
+      "signos_cubiertos": "1",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_29.json",
+      "probabilidades_usadas": {
+        "1": 63.7,
+        "X": 19.8,
+        "2": 16.5
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Villarreal CF",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Rayo Vallecano de Madrid",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (63.7%).",
+        "hipotesis_alternativa": "X como alternativa (19.8%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 36.7,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 1: margen 43.9 puntos, indice sorpresa 12.2."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 9.67,
+        "lecturas": [
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.0,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Villarreal: ppp=2.22; perfil visitante Rayo Vallecano de Madrid: ppp=1.38."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Villarreal",
+        "partidos_total": 38,
+        "puntos_por_partido": 1.662,
+        "empates_pct": 12.23,
+        "surprise_score_medio": 35.15,
+        "forma_5_ppp": 3.0,
+        "forma_10_ppp": 2.1,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 5
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Rayo Vallecano de Madrid",
+        "partidos_total": 12,
+        "puntos_por_partido": 1.446,
+        "empates_pct": 16.11,
+        "surprise_score_medio": 51.53,
+        "forma_5_ppp": 1.8,
+        "forma_10_ppp": 1.4,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 2
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28146,19 +28145,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 645,
+    "partidos_base": 646,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.95,
+      "fallos_total_pct": 33.9,
       "no_cubrio_empate_sobre_fallos_pct": 30.14,
-      "no_cubrio_empate_sobre_total_pct": 10.23,
+      "no_cubrio_empate_sobre_total_pct": 10.22,
       "fijo_fallado_sobre_fallos_pct": 51.14,
-      "fijo_fallado_sobre_total_pct": 17.36,
-      "doble_insuficiente_sobre_total_pct": 6.36
+      "fijo_fallado_sobre_total_pct": 17.34,
+      "doble_insuficiente_sobre_total_pct": 6.35
     },
-    "boost_empate_zona_riesgo": 4.82,
-    "riesgo_extra_fijo_fragil": 7.52,
-    "riesgo_extra_triple_insuficiente": 2.12,
+    "boost_empate_zona_riesgo": 4.81,
+    "riesgo_extra_fijo_fragil": 7.5,
+    "riesgo_extra_triple_insuficiente": 2.11,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,
