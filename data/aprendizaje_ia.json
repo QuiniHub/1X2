@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 65.99,
-  "jornadas_revisadas": 46,
-  "partidos_revisados": 644,
-  "aciertos": 425,
+  "precision": 66.05,
+  "jornadas_revisadas": 47,
+  "partidos_revisados": 645,
+  "aciertos": 426,
   "fallos": 219,
   "fallos_por_tipo": {
     "Doble insuficiente": 41,
@@ -22,10 +22,10 @@
   },
   "precision_por_tipo": {
     "DOBLE": {
-      "total": 172,
-      "aciertos": 127,
+      "total": 173,
+      "aciertos": 128,
       "fallos": 45,
-      "precision": 73.84
+      "precision": 73.99
     },
     "FIJO": {
       "total": 384,
@@ -54,133 +54,13 @@
       "precision": 59.64
     },
     "X": {
-      "total": 143,
-      "aciertos": 77,
+      "total": 144,
+      "aciertos": 78,
       "fallos": 66,
-      "precision": 53.85
+      "precision": 54.17
     }
   },
   "detalle": [
-    {
-      "jornada": 11,
-      "partido": "Cadiz CF - CD Leganes",
-      "pronostico": "2",
-      "tipo_pronostico": "FIJO",
-      "resultado": "4-0",
-      "resultado_final": "4-0",
-      "signo_real": "1",
-      "signos_cubiertos": "2",
-      "signo_omitido": "1",
-      "acierto": false,
-      "motivo_error": "Fijo fallado",
-      "origen": "data/backtesting/pre_cierre/jornada_11.json",
-      "probabilidades_usadas": {
-        "1": 23.1,
-        "X": 32.8,
-        "2": 44.1
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Cadiz CF",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "CD Leganes",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (44.1%).",
-        "hipotesis_alternativa": "X como alternativa (32.8%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 65.9,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision FIJO 2: margen 11.3 puntos, indice sorpresa 100.0."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 14.43,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.4,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Cadiz CF: ppp=0.59; perfil visitante CD Leganes: ppp=0.64.",
-          "Memoria autonoma: tendencia de empate conjunta alta (31.1%).",
-          "Memoria autonoma: historial de sorpresa medio elevado (47.2)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Cadiz CF",
-        "partidos_total": 29,
-        "puntos_por_partido": 0.767,
-        "empates_pct": 35.6,
-        "surprise_score_medio": 50.91,
-        "forma_5_ppp": 0.2,
-        "forma_10_ppp": 0.6,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 2
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "CD Leganes",
-        "partidos_total": 22,
-        "puntos_por_partido": 1.016,
-        "empates_pct": 26.51,
-        "surprise_score_medio": 43.53,
-        "forma_5_ppp": 0.2,
-        "forma_10_ppp": 0.8,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 2
-        }
-      }
-    },
     {
       "jornada": 11,
       "partido": "Sabadell - FC Andorra",
@@ -28127,6 +28007,125 @@
         }
       },
       "perfil_autonomo_visitante": {}
+    },
+    {
+      "jornada": 29,
+      "partido": "Levante UD - Deportivo Alaves",
+      "pronostico": "X2",
+      "tipo_pronostico": "DOBLE",
+      "resultado": "3-3",
+      "resultado_final": "3-3",
+      "signo_real": "X",
+      "signos_cubiertos": "X2",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_29.json",
+      "probabilidades_usadas": {
+        "1": 32.6,
+        "X": 30.7,
+        "2": 36.7
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Levante UD",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Deportivo Alaves",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "2 como signo dominante (36.7%).",
+        "hipotesis_alternativa": "1 como alternativa (32.6%).",
+        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
+        "riesgo_de_sorpresa": {
+          "categoria": "favorito_muy_atacable",
+          "probabilidad": 70.0,
+          "favorito_atacable": true
+        },
+        "justificacion_final": "Decision DOBLE X2: margen 4.1 puntos, indice sorpresa 100.0."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.47,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.92,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.61,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Levante: ppp=0.99; perfil visitante Deportivo Alaves: ppp=1.08.",
+          "Memoria autonoma: historial de sorpresa medio elevado (48.4)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Levante",
+        "partidos_total": 28,
+        "puntos_por_partido": 0.999,
+        "empates_pct": 28.32,
+        "surprise_score_medio": 43.48,
+        "forma_5_ppp": 0.4,
+        "forma_10_ppp": 0.9,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Deportivo Alaves",
+        "partidos_total": 11,
+        "puntos_por_partido": 1.2,
+        "empates_pct": 9.05,
+        "surprise_score_medio": 53.33,
+        "forma_5_ppp": 1.2,
+        "forma_10_ppp": 1.3,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 2
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28147,19 +28146,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 644,
+    "partidos_base": 645,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 34.01,
+      "fallos_total_pct": 33.95,
       "no_cubrio_empate_sobre_fallos_pct": 30.14,
-      "no_cubrio_empate_sobre_total_pct": 10.25,
+      "no_cubrio_empate_sobre_total_pct": 10.23,
       "fijo_fallado_sobre_fallos_pct": 51.14,
-      "fijo_fallado_sobre_total_pct": 17.39,
-      "doble_insuficiente_sobre_total_pct": 6.37
+      "fijo_fallado_sobre_total_pct": 17.36,
+      "doble_insuficiente_sobre_total_pct": 6.36
     },
-    "boost_empate_zona_riesgo": 4.83,
-    "riesgo_extra_fijo_fragil": 7.54,
-    "riesgo_extra_triple_insuficiente": 2.13,
+    "boost_empate_zona_riesgo": 4.82,
+    "riesgo_extra_fijo_fragil": 7.52,
+    "riesgo_extra_triple_insuficiente": 2.12,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,

@@ -1,12 +1,12 @@
 {
   "version": "1.1",
-  "generado_en": "2026-12-12T15:05:02.611650+00:00",
+  "generado_en": "2026-12-12T15:32:49.600266+00:00",
   "descripcion": "Backtesting solo con snapshots guardados antes de que hubiera resultados oficiales.",
   "resumen": {
     "jornadas_snapshot": 39,
-    "partidos_cerrados": 532,
-    "aciertos": 354,
-    "precision": 66.54
+    "partidos_cerrados": 533,
+    "aciertos": 355,
+    "precision": 66.6
   },
   "resumen_por_temporada": {
     "2025_2026": {
@@ -17,9 +17,9 @@
     },
     "2026_2027": {
       "jornadas_snapshot": 28,
-      "partidos_cerrados": 378,
-      "aciertos": 269,
-      "precision": 71.16
+      "partidos_cerrados": 379,
+      "aciertos": 270,
+      "precision": 71.24
     }
   },
   "jornadas": [
@@ -9740,10 +9740,10 @@
       "snapshot": "data/backtesting/pre_cierre/jornada_29.json",
       "creado_en": "2026-12-11T07:12:56.222049+00:00",
       "prediccion_generada_en": "2026-12-12T11:54:21.492303+00:00",
-      "estado": "pendiente_resultados",
-      "partidos_cerrados": 0,
-      "aciertos": 0,
-      "precision": null,
+      "estado": "cerrada_o_parcial",
+      "partidos_cerrados": 1,
+      "aciertos": 1,
+      "precision": 100.0,
       "configuracion": {
         "dobles": 4,
         "triples": 1,
@@ -9770,15 +9770,31 @@
           "aciertos": 0
         },
         "DOBLE": {
-          "total": 0,
-          "aciertos": 0
+          "total": 1,
+          "aciertos": 1
         },
         "TRIPLE": {
           "total": 0,
           "aciertos": 0
         }
       },
-      "partidos": []
+      "partidos": [
+        {
+          "num": 1,
+          "partido": "Levante UD - Deportivo Alaves",
+          "jugado": "X2",
+          "tipo": "DOBLE",
+          "oficial": "X",
+          "acierto": true,
+          "probabilidades": {
+            "1": 32.6,
+            "X": 30.7,
+            "2": 36.7
+          },
+          "incertidumbre": 149.65,
+          "probabilidad_sorpresa": 70
+        }
+      ]
     }
   ]
 }
