@@ -677,3 +677,13 @@ Marc pidió el de la web y el mío juntos, con presupuesto de hasta 48 €. Cuot
 - Sancionados que no tenía en el ojeo de la tarde (futbolfantasy, sin segunda fuente): Zubeldia (Real Sociedad), Unai López (Rayo), Pablo Ramón (Racing), Pyshchur (Girona), Luengo (Burgos), Tchouaméni (Real Madrid, pleno). Ninguno cambia un signo.
 - **Corrección del pleno (11/12, 20:40 peninsular):** Marc avisó de que el 2-0 le chirriaba y tenía razón. La columna real de Losilla da Madrid 3 o más goles 69 % y Osasuna a cero 53 %: M-0 vale en torno al 37 %, M-1 el 23 % y mi 2-0 el 10 %. Mi pleno pasa a M-0. Marc se inclina por el boleto de 40,50 € con Elige 8 (P2, P3, P4, P5, P7, P10, P11, P12; 0,50 €).
 - **Elige 8 con dos triples dentro (decisión de Marc, 11/12 noche):** P1 y P8 (triples) + P3, P4, P5, P7, P11, P12. 9 apuestas, 4,50 €; total del boleto 45 €. 8 de 8: 17 % con cuotas reales, 20 % con la calculadora de la web. Premio típico si sale según la calculadora: 5,79 € (tabla de premios tosca, bandera no desplegable). Con ocho fijos costaba 0,50 € y salía un 5 %.
+
+### J29 — boleto final acordado (12/12, antes del cierre) y por qué
+
+Sustituye a lo anterior de esta jornada (el Elige 8 con dos triples ya no vale).
+
+- P1 Levante–Alavés 12 · P2 Villarreal–Rayo 1 · P3 Málaga–Barcelona 2 · P4 Betis–Racing 1 · P5 Atlético–Valencia 1 · P6 Deportivo–Athletic 1X2 · P7 Real Sociedad–Getafe 1 · P8 Granada–Girona 1X2 · P9 Córdoba–Castellón 12 · P10 Mallorca–Burgos 1 · P11 Valencia F–Barcelona F 2 · P12 Alavés F–Real Madrid F 2 · P13 Real Sociedad F–Atlético F 2 · P14 Espanyol F–Sevilla F 12. 72 columnas, 54 €.
+- Elige 8, solo fijos: P2, P3, P4, P5, P7, P10, P11, P12 (0,50 €).
+- **Triple en Riazor (idea de Marc):** ve ganar al Dépor tras el anuncio de la compra del club por la familia Escotet (08/12). Lo paga el triple que iba en Levante–Alavés, que baja a 12.
+- **Empates que quedan fuera, dichos antes:** Levante–Alavés, Mallorca–Burgos, Córdoba–Castellón, Espanyol F–Sevilla F, Villarreal–Rayo y Real Sociedad–Getafe.
+- **Pleno 2-1 (de Marc):** «Osasuna con Arrasate ha mejorado y el Madrid con Vinicius sufre». Lo que dice el calendario del repo: con Arrasate (desde el 12/10) Osasuna lleva 3 victorias, 2 empates y 2 derrotas, cuatro partidos seguidos sin perder y ha marcado en 2 de sus 3 salidas; el Madrid, en sus cuatro últimos, 2-1 al Celta, 1-2 con el Alavés (los dos en casa), 0-4 en Anoeta y 1-1 en San Mamés. La tabla de goles de Losilla prefiere M-0; la web sola se queda con M-0 y queda guardado para comparar.
