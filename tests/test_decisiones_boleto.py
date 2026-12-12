@@ -109,5 +109,70 @@ class EvaluacionTests(unittest.TestCase):
         self.assertEqual(db._parsear_nota("6:x:motivo con: dos puntos|fuente")[0], (6, "X"))
 
 
+class InformacionFrenteACuotasTests(unittest.TestCase):
+    """12/12/2026: en que se aparta el boleto real del de solo cuotas, y por que motivo."""
+    SOLO_CUOTAS = "12 1 12 1 1 1 1 1 1 1 1 1 1 1"
+    REAL = "12 1X 1 1 1 1 1 1 1 1 1 1 1 1"          # mueve el doble de P3 a P2 por una baja
+
+    def _reg(self, ahora=AHORA):
+        pred = _prediccion()
+        pred["optimizador_boleto"] = {"meta_14": {"por_estructura": {"0T+2D": {"signos": self.SOLO_CUOTAS, "P14": 0.1}}}}
+        notas = dict([db._parsear_nota("2:X:baja del goleador local|diario 11/12|baja")])
+        return db.construir_registro(self.REAL, pred, notas, None, None, CORTE, ahora, cuotas=_cuotas(pred))
+
+    def test_guarda_el_boleto_de_solo_cuotas_y_cada_diferencia_con_su_motivo(self):
+        r = self._reg()
+        self.assertEqual(r["solo_cuotas"]["signos"][:3], ["12", "1", "12"])
+        dif = [(d["num"], d["signo"], d["sentido"], d["tipo"], d["cuota"]) for d in r["diferencias_con_solo_cuotas"]]
+        self.assertEqual(dif, [(2, "X", "entra", "baja", 28.0), (3, "2", "sale", "paga_el_cambio", 35.0)])
+        self.assertEqual(r["diferencias_con_solo_cuotas"][0]["fuente_motivo"], "diario 11/12")
+        self.assertEqual(r["criterio_informacion"]["escrito_el"], "2026-12-12")
+
+    def test_la_web_guarda_su_propio_elige8_con_las_mismas_apuestas(self):
+        pred = _prediccion()
+        pred["optimizador_boleto"] = {"meta_14": {"por_estructura": {"0T+2D": {"signos": self.SOLO_CUOTAS, "P14": 0.1}}}}
+        pred["pleno15"] = {"pronostico_marcador": "M-0"}
+        r = db.construir_registro(self.REAL, pred, None, [4, 5, 6, 7, 8, 9, 10, 11], "2-0", CORTE, AHORA, cuotas=_cuotas(pred))
+        self.assertEqual((r["elige8"]["apuestas"], r["elige8"]["coste_eur"]), (1, 0.5))
+        web = r["solo_cuotas"]["elige8"]
+        self.assertEqual((web["apuestas"], web["partidos"]), (1, [4, 5, 6, 7, 8, 9, 10, 11]))   # ocho fijos al 80 %: los primeros
+        self.assertEqual(r["solo_cuotas"]["pleno15"], "M-0")
+        # con un doble dentro (2 apuestas), la web elige su doble mas cubierto y siete fijos
+        r2 = db.construir_registro(self.REAL, pred, None, [2, 5, 6, 7, 8, 9, 10, 11], None, CORTE, AHORA, cuotas=_cuotas(pred))
+        self.assertEqual((r2["elige8"]["apuestas"], r2["solo_cuotas"]["elige8"]["apuestas"]), (2, 2))
+        self.assertIn(3, r2["solo_cuotas"]["elige8"]["partidos"])          # P3 12 cubre 75 %, P1 12 el 70 %
+        ev = db.evaluar(r, ["1"] * 14)["frente_a_solo_cuotas"]
+        self.assertEqual((ev["elige8_real"]["ocho_de_ocho"], ev["elige8_web"]["aciertos"]), (True, 8))
+        ev = db.evaluar(r, ["1"] * 3 + ["2"] + ["1"] * 10)["frente_a_solo_cuotas"]
+        self.assertEqual((ev["elige8_real"]["aciertos"], ev["elige8_real"]["ocho_de_ocho"]), (7, False))
+
+    def test_sin_tabla_publicada_no_inventa_referencia(self):
+        pred = _prediccion()
+        r = db.construir_registro(self.REAL, pred, None, None, None, CORTE, AHORA, cuotas=_cuotas(pred))
+        self.assertIsNone(r["solo_cuotas"])
+        self.assertEqual(r["diferencias_con_solo_cuotas"], [])
+        self.assertIsNone(db.evaluar(r, ["1"] * 14)["frente_a_solo_cuotas"])
+
+    def test_al_cierre_dice_que_gano_y_que_costo_la_informacion(self):
+        ev = db.evaluar(self._reg(), ["1", "X", "1"] + ["1"] * 11)["frente_a_solo_cuotas"]     # salio la X nombrada
+        self.assertEqual((ev["aciertos_real"], ev["aciertos_solo_cuotas"], ev["saldo"], ev["catorce_real"], ev["catorce_solo_cuotas"]),
+                         (14, 13, 1, True, False))
+        ev = db.evaluar(self._reg(), ["1", "1", "2"] + ["1"] * 11)["frente_a_solo_cuotas"]     # salio lo que se quito
+        self.assertEqual((ev["saldo"], [s["salio"] for s in ev["signos"]]), (-1, [False, True]))
+
+    def test_resumen_por_tipo_y_decision_con_cuarenta(self):
+        gana = db.evaluar(self._reg(), ["1", "X", "1"] + ["1"] * 11)
+        pierde = db.evaluar(self._reg(), ["1", "1", "2"] + ["1"] * 11)
+        r = db.resumen([gana, pierde, pierde])["informacion_frente_a_cuotas"]
+        self.assertEqual((r["jornadas"], r["aciertos_real"], r["aciertos_solo_cuotas"]), (3, 40, 41))
+        self.assertEqual(r["por_tipo"]["entra:baja"], {"signos": 3, "salieron": 1, "esperados": 0.84})
+        self.assertEqual(r["por_tipo"]["sale:paga_el_cambio"]["salieron"], 2)
+        self.assertTrue(r["estado"].startswith("midiendo: 3 de 40"))
+        self.assertEqual(db.resumen([gana] * 40)["informacion_frente_a_cuotas"]["estado"], "candidata")
+        self.assertEqual(db.resumen([pierde] * 40)["informacion_frente_a_cuotas"]["estado"], "cerrar_como_ruido")
+        tardio = db.evaluar(self._reg(ahora=datetime(2026, 12, 12, 13, 0, tzinfo=timezone.utc)), ["1", "X", "1"] + ["1"] * 11)
+        self.assertEqual(db.resumen([tardio])["informacion_frente_a_cuotas"]["jornadas"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

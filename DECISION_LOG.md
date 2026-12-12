@@ -2094,3 +2094,15 @@ Marc, tras los dos partidos del viernes (Elche 19º 0-0 Sevilla 5º, empate al 2
 - Resto de partidos, 1.745: empate 27,6 % frente a 27,8 %; el favorito ganó 50,8 % frente a 47,6 % (z 2,73).
 
 Veredicto escrito antes: no se toca nada. Dos lecturas descriptivas (no eran la pregunta): las cuotas clavan el empate en conjunto, y el favorito gana algo más de lo que dicen, en línea con la auditoría predictiva del 11/12. Lo que sí hace ya la web con la X: contar cuántas deja fuera cada boleto, decir cuál es gratis cubrir y medir si lo nombrado sale (`decisiones_boleto.py`).
+
+## 2026-12-12 — El registro guarda también el boleto que la web hace sola
+
+Marc: «antes de sellar la nuestra, necesitamos que genere una quini con la misma cantidad de dobles y triples y Elige 8, por sí sola, y guardar esa aunque no sea la que al final sellamos. Es la única manera de que aprenda por sí sola». Coincide con lo que una nota externa echaba en falta: medir si una información concreta ayuda frente al boleto de solo cuotas al mismo precio.
+
+- `decisiones_boleto.py registrar` guarda ahora, junto al boleto acordado: el boleto de la web con la MISMA estructura (`meta_14.por_estructura`, solo cuotas), su pleno (tabla de Losilla) y su Elige 8 con el mismo número de apuestas (los 8 partidos con más probabilidad de 8 de 8 sobre su propio boleto).
+- Cada signo en que el boleto real se aparta del de la web queda anotado con su sentido (entra/sale), su cuota y su motivo: `corazonada`, `baja`, `rotacion`, `lectura_de_futbol`; lo que sale para pagar el cambio, `paga_el_cambio`.
+- Al cierre: aciertos de los dos boletos, si alguno hizo 14, qué signos entrados o salidos salieron, y los dos Elige 8.
+- Pregunta escrita antes de tener datos: los signos que entran por una información, ¿salen más de lo que dicen sus cuotas? Con 40 signos: z ≥ 1,64 candidata; si no, ruido. El saldo de aciertos frente al boleto de la web es el dato que manda.
+- J29 registrada de nuevo a las 08:10 UTC (corte 12:00 UTC): la web sola jugaría `12 1 2 1 1 2 1 1X2 12 1 2 2 12 1X2` (14 al 0,860 %); el nuestro, con el triple en Riazor, 0,817 %. Entran por información el 1 del Dépor (corazonada de Marc) y la X del Dépor (lectura mía); salen el 1 de la Real Sociedad F y la X de Espanyol F–Sevilla F. Elige 8 y pleno coinciden.
+
+Suite: 1.550 tests OK.

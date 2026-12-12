@@ -49,6 +49,52 @@ CRITERIO = {
 }
 
 
+# 12/12/2026 (Marc, sobre una nota externa: "¿la web ya hace esto?"). Faltaba medir si una
+# INFORMACION concreta (una baja, una rotacion, una corazonada) ayuda a elegir mejor: se
+# guarda el boleto de SOLO CUOTAS con la misma estructura y, signo a signo, en que se
+# aparta de el el boleto real y por que. Pregunta escrita antes de tener datos:
+CRITERIO_INFORMACION = {
+    "escrito_el": "2026-12-12",
+    "pregunta": ("Los signos que entran en el boleto real por una informacion (y no estan en el de solo cuotas "
+                 "al mismo precio), ¿salen mas de lo que dicen sus cuotas?"),
+    "cuando": "con 40 signos entrados por informacion y evaluados",
+    "decision": {"candidata": "z >= 1,64 (salieron frente a suma de sus cuotas, una cola)", "cerrar_como_ruido": "cualquier otro resultado"},
+    "nota": "Se cuenta tambien lo que SALE del boleto por ese motivo: el saldo de aciertos frente al de solo cuotas es el dato que manda.",
+}
+
+
+def boleto_solo_cuotas(prediccion, signos):
+    """El boleto que mas sube el 14 con la MISMA estructura, segun la tabla publicada
+    (optimizador_boleto.meta_14.por_estructura). None si no esta."""
+    t, d = sum(1 for s in signos if len(s) == 3), sum(1 for s in signos if len(s) == 2)
+    fila = ((((prediccion.get("optimizador_boleto") or {}).get("meta_14") or {}).get("por_estructura") or {}).get(f"{t}T+{d}D")) or {}
+    try:
+        return rb.normalizar_signos(str(fila.get("signos") or "").split()) if fila.get("signos") else None
+    except Exception:
+        return None
+
+
+def ficha_elige8(signos, nums, vara):
+    apuestas, p = 1, 1.0
+    for n in nums:
+        apuestas *= len(signos[n - 1])
+        p *= sum(vara[n - 1][c] for c in signos[n - 1])
+    return {"partidos": sorted(nums), "apuestas": apuestas, "coste_eur": round(apuestas * 0.5, 2), "p_8de8": round(p, 6)}
+
+
+def elige8_de_la_web(signos_web, vara, apuestas):
+    """El Elige 8 que la web elegiria SOLA sobre su boleto, con el mismo numero de apuestas
+    que el real (Marc, 12/12/2026: "la misma cantidad... y elige 8 en caso de que se haga"):
+    los 8 partidos con mas probabilidad de 8 de 8 cuyo producto de signos da ese numero."""
+    from itertools import combinations
+    mejor = None
+    for nums in combinations(range(1, 15), 8):
+        ficha = ficha_elige8(signos_web, nums, vara)
+        if ficha["apuestas"] == apuestas and (mejor is None or ficha["p_8de8"] > mejor["p_8de8"]):
+            mejor = ficha
+    return mejor
+
+
 def _json(ruta, defecto=None):
     try:
         return json.loads(Path(ruta).read_text(encoding="utf-8"))
@@ -97,8 +143,10 @@ def _bajas(prediccion, num, lado):
 
 
 def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, corte=None, ahora=None,
-                       cuotas=None, origen="acordado_en_chat"):
-    """notas: {(num, signo): {"motivo", "fuente"}} para lo nombrado a mano."""
+                       cuotas=None, origen="acordado_en_chat", solo_cuotas=None):
+    """notas: {(num, signo): {"motivo", "fuente", "tipo"}} para lo nombrado a mano, este
+    dentro o fuera del boleto. solo_cuotas: 14 signos del boleto de referencia con la misma
+    estructura (por defecto, el de la tabla publicada)."""
     ahora = ahora or datetime.now(timezone.utc)
     signos = rb.normalizar_signos(signos)
     notas = notas or {}
@@ -145,6 +193,20 @@ def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, 
     columnas = 1
     for s in signos:
         columnas *= len(s)
+    solo_cuotas = solo_cuotas or boleto_solo_cuotas(prediccion, signos)
+    diferencias = []
+    if solo_cuotas and all(vara[n - 1] is not None for n in range(1, 15)):
+        for n in range(1, 15):
+            for s in S:
+                dentro, en_cuotas = s in signos[n - 1], s in solo_cuotas[n - 1]
+                if dentro == en_cuotas:
+                    continue
+                nota = notas.get((n, s)) or {}
+                diferencias.append({
+                    "num": n, "partido": f"{partidos[n].get('local')} - {partidos[n].get('visitante')}", "signo": s,
+                    "sentido": "entra" if dentro else "sale", "cuota": round(vara[n - 1][s] * 100, 1),
+                    "tipo": nota.get("tipo") or ("sin_motivo_anotado" if dentro else "paga_el_cambio"),
+                    "motivo": nota.get("motivo"), "fuente_motivo": nota.get("fuente")})
     return {
         "version": "1.0",
         "jornada": prediccion.get("jornada"),
@@ -157,9 +219,17 @@ def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, 
         "disponibilidad_leida_en": ((prediccion.get("disponibilidad") or {}).get("generado_en")),
         "boleto": {"signos": signos, "columnas": columnas, "coste_eur": round(columnas * rb.PRECIO_APUESTA, 2),
                    "p14": round(_p14(signos, vara), 6), "pleno15": pleno},
-        "elige8": {"partidos": sorted(elige8), "nota": "se evalua aparte; no entra en la comparacion de la Quiniela"} if elige8 else None,
+        "elige8": ({**ficha_elige8(signos, elige8, vara), "nota": "se evalua aparte; no entra en la comparacion de la Quiniela"}
+                   if elige8 and len(elige8) == 8 and all(v is not None for v in vara) else None),
         "criterio": CRITERIO,
         "dejados_fuera": dejados,
+        "solo_cuotas": ({"signos": solo_cuotas, "p14": round(_p14(solo_cuotas, vara), 6),
+                         "que_es": "el boleto que la web hace SOLA: el que mas sube el 14 con la misma estructura y solo las cuotas",
+                         "pleno15": (prediccion.get("pleno15") or {}).get("pronostico_marcador"),
+                         "elige8": (elige8_de_la_web(solo_cuotas, vara, ficha_elige8(signos, elige8, vara)["apuestas"])
+                                    if elige8 and len(elige8) == 8 else None)} if solo_cuotas else None),
+        "diferencias_con_solo_cuotas": diferencias,
+        "criterio_informacion": CRITERIO_INFORMACION,
     }
 
 
@@ -188,7 +258,50 @@ def evaluar(registro, oficiales):
         "vistas_y_no_pagadas": sum(1 for f in nombrados if f["salio"]),
         "salieron_sin_nombrar": [f"P{f['num']} {f['dejado_fuera']}" for f in filas if f["salio"] and not f["nombrado"]],
         "cambios": filas,
+        "frente_a_solo_cuotas": _frente_a_solo_cuotas(registro, oficiales, aciertos),
     }
+
+
+def _frente_a_solo_cuotas(registro, oficiales, aciertos):
+    ref = (registro.get("solo_cuotas") or {}).get("signos")
+    if not ref:
+        return None
+    de_ref = sum(1 for s, o in zip(ref, oficiales) if o in s)
+    filas = [{**{k: d[k] for k in ("num", "partido", "signo", "sentido", "cuota", "tipo")}, "salio": oficiales[d["num"] - 1] == d["signo"]}
+             for d in registro.get("diferencias_con_solo_cuotas") or []]
+    def e8(signos, ficha):
+        if not ficha:
+            return None
+        k = sum(1 for n in ficha["partidos"] if oficiales[n - 1] in signos[n - 1])
+        return {"partidos": ficha["partidos"], "coste_eur": ficha.get("coste_eur"), "aciertos": k, "ocho_de_ocho": k == 8}
+    return {"aciertos_real": aciertos, "aciertos_solo_cuotas": de_ref, "saldo": aciertos - de_ref,
+            "catorce_real": aciertos == 14, "catorce_solo_cuotas": de_ref == 14, "signos": filas,
+            "elige8_real": e8(registro["boleto"]["signos"], registro.get("elige8")),
+            "elige8_web": e8(ref, (registro.get("solo_cuotas") or {}).get("elige8"))}
+
+
+def resumen_informacion(evaluaciones):
+    """Por tipo de motivo: cuantos signos entraron, cuantos salieron y cuantos se esperaban
+    por sus cuotas. Y el saldo de aciertos del boleto real frente al de solo cuotas."""
+    validas = [e for e in evaluaciones if e.get("antes_del_cierre") and e.get("frente_a_solo_cuotas")]
+    por_tipo = {}
+    for e in validas:
+        for s in e["frente_a_solo_cuotas"]["signos"]:
+            t = por_tipo.setdefault(f"{s['sentido']}:{s['tipo']}", {"signos": 0, "salieron": 0, "esperados": 0.0})
+            t["signos"] += 1
+            t["salieron"] += int(s["salio"])
+            t["esperados"] = round(t["esperados"] + s["cuota"] / 100, 2)
+    entran = [s for e in validas for s in e["frente_a_solo_cuotas"]["signos"] if s["sentido"] == "entra" and s["tipo"] != "sin_motivo_anotado"]
+    n, k, esp = len(entran), sum(int(s["salio"]) for s in entran), sum(s["cuota"] / 100 for s in entran)
+    var = sum((s["cuota"] / 100) * (1 - s["cuota"] / 100) for s in entran)
+    z = round((k - esp) / var ** 0.5, 2) if var > 0 else None
+    return {"jornadas": len(validas),
+            "aciertos_real": sum(e["frente_a_solo_cuotas"]["aciertos_real"] for e in validas),
+            "aciertos_solo_cuotas": sum(e["frente_a_solo_cuotas"]["aciertos_solo_cuotas"] for e in validas),
+            "entrados_por_informacion": {"signos": n, "salieron": k, "esperados": round(esp, 2), "z": z},
+            "por_tipo": por_tipo, "criterio": CRITERIO_INFORMACION,
+            "estado": ("midiendo: %d de 40 signos entrados por informacion" % n) if n < 40
+                      else ("candidata" if z is not None and z >= 1.64 else "cerrar_como_ruido")}
 
 
 def resumen(evaluaciones):
@@ -206,6 +319,7 @@ def resumen(evaluaciones):
         "vistas_y_no_pagadas": sum(e["vistas_y_no_pagadas"] for e in validas),
         "cambios_nombrados": nombrados,
         "cambios_sin_nombrar": cuenta(lambda c: not c["nombrado"]),
+        "informacion_frente_a_cuotas": resumen_informacion(evaluaciones),
         "criterio": CRITERIO,
         "estado": ("midiendo: %d de 30 cambios nombrados que mueven aciertos" % decisivos) if decisivos < 30
                   else ("proponerlo_a_marc" if nombrados["ganan"] >= 20 else "seguir_por_probabilidad"),
@@ -240,8 +354,8 @@ def construir_marcador():
 
 def _parsear_nota(texto):
     num, signo, resto = texto.split(":", 2)
-    motivo, _, fuente = resto.partition("|")
-    return (int(num), signo.strip().upper()), {"motivo": motivo.strip(), "fuente": fuente.strip() or None}
+    trozos = [x.strip() for x in resto.split("|")] + ["", ""]
+    return (int(num), signo.strip().upper()), {"motivo": trozos[0], "fuente": trozos[1] or None, "tipo": trozos[2] or "lectura_de_futbol"}
 
 
 def main(argv=None):
@@ -250,7 +364,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="orden")
     r = sub.add_parser("registrar")
     r.add_argument("signos")
-    r.add_argument("--nota", action="append", default=[], help='lo nombrado a mano: 6:X:"motivo|fuente"')
+    r.add_argument("--nota", action="append", default=[],
+                   help='lo nombrado a mano, dentro o fuera del boleto: 6:X:"motivo|fuente|tipo" (tipo: baja, rotacion, corazonada, lectura_de_futbol...)')
     r.add_argument("--elige8", default="")
     r.add_argument("--pleno", default=None)
     r.add_argument("--origen", default="acordado_en_chat")
@@ -273,6 +388,12 @@ def main(argv=None):
         ruta.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Registro J{n} guardado ({reg['guardado_en']}, corte {reg['corte_utc']}): {len(reg['dejados_fuera'])} signos dejados fuera, "
               f"{sum(1 for d in reg['dejados_fuera'] if d['nombrado'])} nombrados. Vara: {reg['fuente_probabilidad']}.")
+        if reg.get("solo_cuotas"):
+            print(f"  Frente al de solo cuotas ({' '.join(reg['solo_cuotas']['signos'])}; 14: {reg['solo_cuotas']['p14'] * 100:.3f} % vs {reg['boleto']['p14'] * 100:.3f} %):")
+            if reg["solo_cuotas"].get("elige8"):
+                print(f"    Elige 8 de la web: {reg['solo_cuotas']['elige8']['partidos']} ({reg['solo_cuotas']['elige8']['p_8de8'] * 100:.1f} %) | el nuestro: {reg['elige8']['partidos']} ({reg['elige8']['p_8de8'] * 100:.1f} %) | pleno web {reg['solo_cuotas'].get('pleno15')} / nuestro {reg['boleto'].get('pleno15')}")
+            for d in reg["diferencias_con_solo_cuotas"]:
+                print(f"    {d['sentido'].upper():5} P{d['num']} {d['signo']} ({d['cuota']} %) [{d['tipo']}]" + (f" {d['motivo']}" if d.get("motivo") else ""))
         for d in reg["dejados_fuera"]:
             c = d.get("cambio_mismo_precio")
             print(f"  P{d['num']} {d['partido']}: fuera {d['dejado_fuera']} ({d['cuotas'][d['dejado_fuera']]} %)"

@@ -236,7 +236,9 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
 
 11. **Cuando Marc elige boleto, se registra ANTES del cierre lo que deja fuera:**
     `python decisiones_boleto.py registrar "<14 signos>" --pleno M-0 --elige8 1,3,...
-    --nota '6:X:motivo de fútbol|fuente'` (una `--nota` por sorpresa nombrada a mano).
+    --nota '6:X:motivo de fútbol|fuente|tipo'` (una `--nota` por signo nombrado a mano, esté
+    dentro o fuera del boleto; tipo: baja, rotacion, corazonada, lectura_de_futbol). También
+    guarda el boleto de solo cuotas con la misma estructura y en qué se aparta el real.
     Guarda cuotas, lo nombrado con su motivo y fuente, y el cambio al mismo precio que
     lo habría cubierto. Tras el cierre se niega: un registro posterior no mide nada. Si
     Marc cambia el boleto antes de sellar, se vuelve a lanzar.
