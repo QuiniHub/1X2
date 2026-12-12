@@ -72,7 +72,19 @@ def extraer_sancionados(html):
     return equipos, jornada
 
 
-def construir(anterior=None, pedir=None, ahora=None):
+def jornada_con_partidos_pendientes(division, numero):
+    """True si esa jornada de liga aun tiene partidos sin jugar segun el calendario del repo."""
+    try:
+        calendario = json.loads((ROOT / "data" / f"calendario_{division}.json").read_text(encoding="utf-8"))
+        for j in calendario.get("jornadas") or []:
+            if j.get("jornada") == numero:
+                return any(p.get("estado") != "Jugado" for p in j.get("partidos") or [])
+    except Exception:
+        pass
+    return False
+
+
+def construir(anterior=None, pedir=None, ahora=None, pendiente=jornada_con_partidos_pendientes):
     ahora = ahora or datetime.now(timezone.utc)
     anterior = anterior or {}
     salida = {
@@ -90,6 +102,19 @@ def construir(anterior=None, pedir=None, ahora=None):
         try:
             html = pedir(url) if pedir else requests.get(url, headers=CABECERAS, timeout=TIMEOUT).text
             equipos, jornada = extraer_sancionados(html)
+            # 12/12/2026: la fuente pasa a la jornada siguiente en cuanto se juega el primer
+            # partido (viernes). Mientras la jornada guardada tenga partidos pendientes, sus
+            # sancionados siguen valiendo: no se pisan con la lista (casi vacia) de la siguiente.
+            previa = (anterior.get("divisiones") or {}).get(division) or {}
+            guardada = previa.get("jornada_liga")
+            if isinstance(guardada, int) and isinstance(jornada, int) and jornada > guardada and pendiente(division, guardada):
+                salida["divisiones"][division] = {**previa, "estado": "ok", "fuente_ya_en_jornada": jornada,
+                                                  "nota": f"se conserva la jornada {guardada}: aun tiene partidos pendientes"}
+                for nombre, filas in (anterior.get("equipos") or {}).items():
+                    propias = [f for f in filas if f.get("division") == division]
+                    if propias:
+                        salida["equipos"][nombre] = propias
+                continue
             salida["divisiones"][division] = {"estado": "ok", "jornada_liga": jornada, "leido_en": salida["actualizado_en"],
                                               "equipos_con_sancionados": len(equipos)}
             for nombre, filas in equipos.items():

@@ -53,6 +53,24 @@ class SancionadosTests(unittest.TestCase):
         self.assertIn("se conserva lo anterior", datos["divisiones"]["segunda"]["estado"])
         self.assertEqual(len(datos["avisos"]), 1)
 
+    def test_no_pisa_la_jornada_en_juego_con_la_siguiente(self):
+        """12/12/2026: con la J16 empezada el viernes, la fuente ya mostraba la J17 (un solo
+        sancionado) y habria borrado los de la jornada que se esta jugando."""
+        anterior = {"divisiones": {"primera": {"estado": "ok", "jornada_liga": 15, "leido_en": "antes"}},
+                    "equipos": {"Athletic": [{"jugador": "Gerenabarrena", "motivo": "amarillas", "division": "primera"}]}}
+        ahora = datetime(2026, 12, 12, 9, 0, tzinfo=timezone.utc)
+        datos = san.construir(anterior, lambda url: PAGINA, ahora, pendiente=lambda d, n: True)   # PAGINA es la jornada 16
+        self.assertEqual(datos["divisiones"]["primera"]["jornada_liga"], 15)
+        self.assertEqual(datos["divisiones"]["primera"]["fuente_ya_en_jornada"], 16)
+        self.assertIn("Athletic", datos["equipos"])
+        # la misma pagina sirve para segunda (sin dato previo): Getafe solo entra por ahi
+        self.assertEqual({f["division"] for f in datos["equipos"]["Getafe"]}, {"segunda"})
+        # terminada la jornada guardada, entra la nueva
+        datos = san.construir(anterior, lambda url: PAGINA, ahora, pendiente=lambda d, n: False)
+        self.assertEqual(datos["divisiones"]["primera"]["jornada_liga"], 16)
+        self.assertEqual(sorted(datos["equipos"]), ["Getafe"])
+        self.assertNotIn("fuente_ya_en_jornada", datos["divisiones"]["primera"])
+
     def test_cliente_identificado(self):
         self.assertEqual(san.CABECERAS["User-Agent"], "quiniela-ia-pipeline/1.0 (python-requests)")
 
