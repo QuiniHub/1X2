@@ -1,11 +1,11 @@
 {
   "estado": "ok",
-  "muestras_backtesting": 985,
+  "muestras_backtesting": 988,
   "metricas": {
-    "muestras": 985,
-    "accuracy_top1": 44.162,
-    "brier_score": 0.646471,
-    "log_loss": 1.070596,
+    "muestras": 988,
+    "accuracy_top1": 44.13,
+    "brier_score": 0.64669,
+    "log_loss": 1.070971,
     "calibration_curve": [
       {
         "bin": "0.3-0.4",
@@ -15,9 +15,9 @@
       },
       {
         "bin": "0.4-0.5",
-        "muestras": 818,
+        "muestras": 821,
         "confianza_media": 45.551,
-        "acierto_top1": 42.543
+        "acierto_top1": 42.509
       },
       {
         "bin": "0.5-0.6",
@@ -33,17 +33,17 @@
       },
       {
         "bin": "0.9-1.0",
-        "muestras": 985,
-        "confianza_media": 46.297,
-        "acierto_top1": 44.162
+        "muestras": 988,
+        "confianza_media": 46.295,
+        "acierto_top1": 44.13
       }
     ],
     "por_competicion": {
       "desconocida": {
-        "muestras": 52,
-        "accuracy_top1": 50.0,
-        "brier_score": 0.610191,
-        "log_loss": 1.020124
+        "muestras": 53,
+        "accuracy_top1": 50.943,
+        "brier_score": 0.606366,
+        "log_loss": 1.014624
       },
       "liga_extranjera": {
         "muestras": 581,
@@ -52,16 +52,16 @@
         "log_loss": 1.082943
       },
       "primera_division": {
-        "muestras": 176,
-        "accuracy_top1": 46.023,
-        "brier_score": 0.630577,
-        "log_loss": 1.046754
+        "muestras": 177,
+        "accuracy_top1": 45.763,
+        "brier_score": 0.631935,
+        "log_loss": 1.048899
       },
       "segunda_division": {
-        "muestras": 138,
-        "accuracy_top1": 47.101,
-        "brier_score": 0.64701,
-        "log_loss": 1.070642
+        "muestras": 139,
+        "accuracy_top1": 46.763,
+        "brier_score": 0.648671,
+        "log_loss": 1.073207
       },
       "selecciones": {
         "muestras": 38,
@@ -72,10 +72,10 @@
     },
     "por_signo_real": {
       "1": {
-        "muestras": 441,
-        "accuracy_top1": 97.732,
-        "brier_score": 0.438156,
-        "log_loss": 0.773612
+        "muestras": 442,
+        "accuracy_top1": 97.738,
+        "brier_score": 0.438087,
+        "log_loss": 0.773511
       },
       "2": {
         "muestras": 319,
@@ -84,53 +84,14 @@
         "log_loss": 1.199173
       },
       "X": {
-        "muestras": 225,
+        "muestras": 227,
         "accuracy_top1": 0.0,
-        "brier_score": 0.902244,
-        "log_loss": 1.470391
+        "brier_score": 0.901999,
+        "log_loss": 1.470008
       }
     }
   },
   "ultimas_predicciones": [
-    {
-      "jornada": 21,
-      "num": 1,
-      "competicion": "segunda_division",
-      "y": "2",
-      "probs": {
-        "1": 0.38157535,
-        "X": 0.23311947,
-        "2": 0.38530518
-      },
-      "top": "2",
-      "acierto_top1": true
-    },
-    {
-      "jornada": 21,
-      "num": 2,
-      "competicion": "segunda_division",
-      "y": "X",
-      "probs": {
-        "1": 0.44085337,
-        "X": 0.23352541,
-        "2": 0.32562121
-      },
-      "top": "1",
-      "acierto_top1": false
-    },
-    {
-      "jornada": 21,
-      "num": 3,
-      "competicion": "segunda_division",
-      "y": "1",
-      "probs": {
-        "1": 0.48273239,
-        "X": 0.23632192,
-        "2": 0.28094569
-      },
-      "top": "1",
-      "acierto_top1": true
-    },
     {
       "jornada": 21,
       "num": 4,
@@ -1641,6 +1602,32 @@
     },
     {
       "jornada": 29,
+      "num": 6,
+      "competicion": "primera_division",
+      "y": "X",
+      "probs": {
+        "1": 0.42944071,
+        "X": 0.24012887,
+        "2": 0.33043042
+      },
+      "top": "1",
+      "acierto_top1": false
+    },
+    {
+      "jornada": 29,
+      "num": 8,
+      "competicion": "segunda_division",
+      "y": "X",
+      "probs": {
+        "1": 0.45545809,
+        "X": 0.23998903,
+        "2": 0.30455288
+      },
+      "top": "1",
+      "acierto_top1": false
+    },
+    {
+      "jornada": 29,
       "num": 13,
       "competicion": "desconocida",
       "y": "X",
@@ -1651,6 +1638,19 @@
       },
       "top": "1",
       "acierto_top1": false
+    },
+    {
+      "jornada": 29,
+      "num": 14,
+      "competicion": "desconocida",
+      "y": "1",
+      "probs": {
+        "1": 0.48256975,
+        "X": 0.20459277,
+        "2": 0.31283748
+      },
+      "top": "1",
+      "acierto_top1": true
     }
   ]
 }
