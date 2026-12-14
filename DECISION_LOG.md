@@ -2116,3 +2116,24 @@ Nota externa pegada por Marc. Reproducido con la versión anterior: con 40 signo
 - **El registro tiene que ser el boleto sellado.** Si hay resguardo en `quinielas_jugadas.json` y sus signos no coinciden con el registro, esa jornada no cuenta (`coincide_con_el_sellado`).
 
 Criterio revisado el mismo día en que se escribió y con 0 jornadas evaluadas. J29 registrada de nuevo a las 08:27 UTC.
+
+## 2026-12-14 — Copa del Rey: la X de la quiniela vale menos de la mitad de lo que marcan las cuotas
+
+Qué se vio (análisis de la J30, once partidos de dieciseisavos de Copa a partido único): el signo de la quiniela
+incluye la prórroga y no los penaltis (norma 40ª de SELAE, ya comprobada en octubre). Las cuotas de Losilla y las
+del motor son de 90 minutos.
+
+Medido con el marcador público de ESPN, 418 partidos de Copa de 2023/24 a 2026/27: 24 % acaban empatados a los 90
+minutos, pero el signo X (empate tras la prórroga) sale el 9 %; la prórroga resuelve el 61 % de esos empates y más
+de dos de cada tres veces a favor del visitante (el de mayor categoría). En dieciseisavos (48 partidos, tres
+temporadas): 1 = 23 %, X = 6 %, 2 = 71 %.
+
+Consecuencia: la X en Copa vale alrededor de 0,39 veces la de 90 minutos; el resto se reparte entre el 1 y el 2.
+La web no lo aplica todavía: en la J30 nombra «si cae: X» en favoritos de Copa, pone dobles X2 y 1X en Copa y
+su sorpresa nombrada es una X de Copa. Con las cuotas corregidas, el mejor boleto de 24 columnas da 4,6 % de 14
+frente a 3,1 % del boleto de la web con la misma estructura (cálculo de la sesión, no versionado).
+
+Estado: hallazgo aplicado a mano en el boleto de la J30. PENDIENTE convertirlo en código (detectar Copa a partido
+único y corregir la vara de referencia, el optimizador y el revisor) con su prueba y su backtest. El estudio se
+hizo en la sesión; al programarlo hay que versionar la descarga de ESPN.
+

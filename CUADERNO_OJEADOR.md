@@ -697,3 +697,27 @@ Combinación oficial: X 1 2 X X X 1 X 2 1 2 2 X 1, pleno Madrid 5-0 Osasuna (M-0
 - **Pleno:** 5-0. El 2-1 de Marc no salió; el M-0 de la tabla, sí. Sin 14 no cambia nada.
 - **Frente a la web:** con nuestra misma estructura y solo cuotas, 9 (nosotros 10). Su boleto base de 13,50 € hizo 11: llevaba triple en Levante y X2 en Riazor.
 - **Lectura:** con Betis, Atlético y Atlético F empatando, el techo de todos los boletos que manejamos era 11. La lección que sí es nuestra: los dos partidos sin dueño con X nombrada (Levante y Riazor) pedían cobertura de la X en los dos, y solo pagamos una.
+
+## J30 — ojeo (14/12/2026): Copa a partido único y última jornada de Conference
+
+Cierra el martes 15/12 a las 20:00 peninsular. Sin bote (Losilla: un único acertante, unos 258.500 €; recaudación
+estimada 1,1 M€). P1 a P11 son dieciseisavos de Copa a partido único; P12 a P14 y el pleno, sexta y última jornada
+de la fase de liga de la Conference.
+
+- La clave de la jornada: en Copa la prórroga cuenta para el signo. La X vale menos de la mitad de lo que marca la
+  web (ver DECISION_LOG del 14/12). Los dobles en Copa se ponen 12, nunca con X.
+- Cartagena–Sevilla: García Plaza anuncia «vamos a rotar completamente», Kike Salas y Agoumé no viajan, Isaac
+  Romero baja (futbolfantasy, 14/12). El Cartagena lleva siete victorias seguidas y eliminó al Elche 4-3 en la
+  prórroga tras ir 0-3 (ESPN).
+- Rayo Majadahonda–Osasuna: Osasuna, un punto en sus cinco últimas salidas de Liga y 5-0 en el Bernabéu el domingo;
+  juega Liga el sábado. El Majadahonda es penúltimo de su grupo pero eliminó al Mallorca por penaltis (X de quiniela).
+- Mirandés–Deportivo: el Dépor recibe al Madrid el domingo; el Mirandés perdió el sábado en casa con el Fabril y
+  eliminó al Leganés 5-4 en la prórroga.
+- Cádiz–Sporting: dos equipos de Segunda en crisis que rotan; el Cádiz, 1 punto de 9 y penúltimo; el Sporting, seis
+  jornadas sin ganar y 393 minutos sin marcar en Liga.
+- Granada–Athletic: el Athletic no juega Europa y tiene Liga el lunes; el Granada lleva tres partidos de Liga sin
+  marcar y visita al líder el domingo.
+- Europa: el Mjällby llega con la temporada sueca acabada y el entrenador despedido (último partido); al Atalanta
+  ganar le da los octavos. Getafe, obligado a ganar en Ámsterdam, con Terrats y Mangala lesionados y bronca entre
+  Bordalás y el secretario técnico tras Anoeta; el Ajax, con ocho o nueve bajas.
+
