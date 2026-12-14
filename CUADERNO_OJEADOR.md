@@ -687,3 +687,13 @@ Sustituye a lo anterior de esta jornada (el Elige 8 con dos triples ya no vale).
 - **Triple en Riazor (idea de Marc):** ve ganar al Dépor tras el anuncio de la compra del club por la familia Escotet (08/12). Lo paga el triple que iba en Levante–Alavés, que baja a 12.
 - **Empates que quedan fuera, dichos antes:** Levante–Alavés, Mallorca–Burgos, Córdoba–Castellón, Espanyol F–Sevilla F, Villarreal–Rayo y Real Sociedad–Getafe.
 - **Pleno 2-1 (de Marc):** «Osasuna con Arrasate ha mejorado y el Madrid con Vinicius sufre». Lo que dice el calendario del repo: con Arrasate (desde el 12/10) Osasuna lleva 3 victorias, 2 empates y 2 derrotas, cuatro partidos seguidos sin perder y ha marcado en 2 de sus 3 salidas; el Madrid, en sus cuatro últimos, 2-1 al Celta, 1-2 con el Alavés (los dos en casa), 0-4 en Anoeta y 1-1 en San Mamés. La tabla de goles de Losilla prefiere M-0; la web sola se queda con M-0 y queda guardado para comparar.
+
+### J29 — cierre (14/12/2026): 10 de 14, sin premio
+
+Combinación oficial: X 1 2 X X X 1 X 2 1 2 2 X 1, pleno Madrid 5-0 Osasuna (M-0). Seis empates. El 10 no pagó (0,00 €, 303.875 acertantes); el 11 pagó 3,11 €.
+
+- **Lo que falló:** Levante–Alavés 3-3 (la X que nombré y que dejamos fuera al mover el triple a Riazor: vista y no pagada), Betis–Racing 1-1 y Atlético–Valencia 2-2 (dos fijos de casa al 64 % y 71 % que nadie cubría), Real Sociedad F–Atlético F 0-0.
+- **Riazor:** 1-1. El triple entró por la X, no por la victoria del Dépor. Mover el triple de Levante a Riazor ni ganó ni perdió: un empate por otro.
+- **Pleno:** 5-0. El 2-1 de Marc no salió; el M-0 de la tabla, sí. Sin 14 no cambia nada.
+- **Frente a la web:** con nuestra misma estructura y solo cuotas, 9 (nosotros 10). Su boleto base de 13,50 € hizo 11: llevaba triple en Levante y X2 en Riazor.
+- **Lectura:** con Betis, Atlético y Atlético F empatando, el techo de todos los boletos que manejamos era 11. La lección que sí es nuestra: los dos partidos sin dueño con X nombrada (Levante y Riazor) pedían cobertura de la X en los dos, y solo pagamos una.
