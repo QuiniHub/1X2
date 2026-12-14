@@ -1,25 +1,12 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-13T23:40:29.071442+00:00",
+  "generado_en": "2026-12-14T00:06:07.665103+00:00",
   "estado": "operativo_con_avisos",
-  "score_salud": 82,
+  "score_salud": 79,
   "lectura": "Sistema util para prediccion probabilistica y aprendizaje, pero no perfecto: debe controlar azar, fuentes incompletas y memoria propia persistente.",
   "jornadas": {
     "total_jornadas": 76,
     "jornada_actual": {
-      "jornada": 29,
-      "fecha": "Domingo, 13 de diciembre de 2026",
-      "fecha_orden": "2026-12-13",
-      "estado": "cerrada",
-      "partidos": 14,
-      "cerrados": 14,
-      "pendientes": 0,
-      "pendientes_totales_con_pleno15": 0,
-      "pleno15_cerrado": true,
-      "ultima_actualizacion_partido": "2026-12-13T19:34:23Z",
-      "path": "data/jornadas/jornada_29.json"
-    },
-    "proxima_jornada": {
       "jornada": 30,
       "fecha": "Miércoles, 16 de diciembre de 2026",
       "fecha_orden": "2026-12-17",
@@ -31,6 +18,19 @@
       "pleno15_cerrado": false,
       "ultima_actualizacion_partido": "",
       "path": "data/jornadas/jornada_30.json"
+    },
+    "proxima_jornada": {
+      "jornada": 31,
+      "fecha": "Domingo, 20 de diciembre de 2026",
+      "fecha_orden": "2026-12-20",
+      "estado": "abierta",
+      "partidos": 14,
+      "cerrados": 0,
+      "pendientes": 14,
+      "pendientes_totales_con_pleno15": 15,
+      "pleno15_cerrado": false,
+      "ultima_actualizacion_partido": "",
+      "path": "data/jornadas/jornada_31.json"
     },
     "ultimas": [
       {
@@ -115,25 +115,22 @@
     "nota": "Las validaciones guardadas solo en localStorage del navegador no son visibles para GitHub Actions hasta pasarlas a Quinielas o Historial persistente."
   },
   "prediccion": {
-    "jornada": 29,
-    "generado_en": "2026-12-13T23:39:48.281908+00:00",
+    "jornada": 30,
+    "generado_en": "2026-12-14T00:05:44.120556+00:00",
     "partidos": 14,
     "resumen": {
-      "fijos": 9,
+      "fijos": 8,
       "dobles": 4,
-      "triples": 1,
-      "elige8_seleccionados": 8,
-      "favoritos_atacables": 4,
+      "triples": 2,
+      "elige8_seleccionados": 0,
+      "favoritos_atacables": 5,
       "indice_sorpresa_max": 100.0,
       "calidad_datos": {
-        "alta": 10,
+        "alta": 3,
         "media": 0,
-        "media_baja": 4,
-        "baja": 0
-      },
-      "elige8_seguro_recomendado": true,
-      "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-      "elige8_aviso": "Modo economico: 6.6% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P13 Real Sociedad (F) - At. Madrid (F) al 49.8%). Modo maxima seguridad: 16.7% pagando +5.50€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+3.31€ por +5.50€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+        "media_baja": 8,
+        "baja": 3
+      }
     },
     "retenida_por_compuerta": false,
     "motivo_bloqueo": null
@@ -187,9 +184,9 @@
     }
   },
   "fuentes": {
-    "memoria_horas": 0.02,
+    "memoria_horas": 0.01,
     "estado_vivo_horas": 0.01,
-    "contexto_equipos_horas": 4.09,
+    "contexto_equipos_horas": 4.51,
     "modulos": {
       "resultados_directo": {
         "estado": "conectado_fragil",
@@ -263,14 +260,20 @@
     "partidos_cerrados": 546,
     "aciertos": 365,
     "precision": 66.85,
-    "generado_en": "2026-12-13T23:14:04.742652+00:00",
+    "generado_en": "2026-12-13T23:40:30.552086+00:00",
     "nota": "Solo cuenta predicciones congeladas antes de existir resultados oficiales."
   },
   "alertas": [
     {
       "nivel": "media",
+      "titulo": "Jornada actual incompleta",
+      "detalle": "La jornada 30 tiene 0 partidos cerrados, 14 partidos normales pendientes y el Pleno al 15 pendiente.",
+      "accion": "Mantener lectura provisional y no cerrar aprendizaje fuerte hasta completar todos los resultados."
+    },
+    {
+      "nivel": "media",
       "titulo": "Jornada con azar alto",
-      "detalle": "Hay 7 partidos con riesgo de sorpresa, empate o margen corto.",
+      "detalle": "Hay 13 partidos con riesgo de sorpresa, empate o margen corto.",
       "accion": "Marcar trampas y no usar esos partidos como Elige 8 salvo que cambie el contexto."
     },
     {
@@ -289,7 +292,7 @@
   ],
   "control_calidad": {
     "version": "1.0",
-    "generado_en": "2026-12-13T23:40:29.071442+00:00",
+    "generado_en": "2026-12-14T00:06:07.665103+00:00",
     "estado": "operativo",
     "score": 100,
     "alertas": [],
@@ -399,28 +402,25 @@
       }
     },
     "contexto_competitivo": {
-      "generado_en": "2026-12-13T23:39:32.187385+00:00"
+      "generado_en": "2026-12-14T00:05:21.128904+00:00"
     },
     "prediccion": {
-      "jornada": 29,
-      "generado_en": "2026-12-13T23:39:48.281908+00:00",
+      "jornada": 30,
+      "generado_en": "2026-12-14T00:05:44.120556+00:00",
       "partidos": 14,
       "resumen": {
-        "fijos": 9,
+        "fijos": 8,
         "dobles": 4,
-        "triples": 1,
-        "elige8_seleccionados": 8,
-        "favoritos_atacables": 4,
+        "triples": 2,
+        "elige8_seleccionados": 0,
+        "favoritos_atacables": 5,
         "indice_sorpresa_max": 100.0,
         "calidad_datos": {
-          "alta": 10,
+          "alta": 3,
           "media": 0,
-          "media_baja": 4,
-          "baja": 0
-        },
-        "elige8_seguro_recomendado": true,
-        "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-        "elige8_aviso": "Modo economico: 6.6% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P13 Real Sociedad (F) - At. Madrid (F) al 49.8%). Modo maxima seguridad: 16.7% pagando +5.50€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+3.31€ por +5.50€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+          "media_baja": 8,
+          "baja": 3
+        }
       },
       "retenida_por_compuerta": false,
       "motivo_bloqueo": null
@@ -533,6 +533,6 @@
     }
   },
   "contexto_competitivo_control": {
-    "generado_en": "2026-12-13T23:39:32.187385+00:00"
+    "generado_en": "2026-12-14T00:05:21.128904+00:00"
   }
 }
