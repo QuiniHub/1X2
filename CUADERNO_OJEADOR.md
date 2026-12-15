@@ -717,6 +717,11 @@ de la fase de liga de la Conference.
   jornadas sin ganar y 393 minutos sin marcar en Liga.
 - Granada–Athletic: el Athletic no juega Europa y tiene Liga el lunes; el Granada lleva tres partidos de Liga sin
   marcar y visita al líder el domingo.
+- **Nombrada por Marc el 15/12, antes del cierre, y fuera del boleto: el 2 del Albacete en Castellón** («mentalidad
+  Copa del Rey»). A favor: en la Copa 25/26 eliminó a Leganés, Celta y Real Madrid (3-2) y cayó 1-2 con el Barcelona;
+  esta Copa, 2 de 2; jugó el viernes 11 y el Castellón el domingo 13. En contra: el Castellón lleva once partidos sin
+  perder y 10-0 en sus cuatro últimos de Liga en casa (ESPN). El registro de decisiones no la guarda porque el 2 está
+  en el 17 %, por debajo de su umbral del 20 %: mirarla a mano al cierre.
 - Europa: el Mjällby llega con la temporada sueca acabada y el entrenador despedido (último partido); al Atalanta
   ganar le da los octavos. Getafe, obligado a ganar en Ámsterdam, con Terrats y Mangala lesionados y bronca entre
   Bordalás y el secretario técnico tras Anoeta; el Ajax, con ocho o nueve bajas.
