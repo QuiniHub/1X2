@@ -1,12 +1,12 @@
 {
   "version": "1.1",
-  "generado_en": "2026-12-15T21:51:40.202973+00:00",
+  "generado_en": "2026-12-15T22:18:49.047092+00:00",
   "descripcion": "Backtesting solo con snapshots guardados antes de que hubiera resultados oficiales.",
   "resumen": {
     "jornadas_snapshot": 40,
-    "partidos_cerrados": 546,
-    "aciertos": 365,
-    "precision": 66.85
+    "partidos_cerrados": 548,
+    "aciertos": 367,
+    "precision": 66.97
   },
   "resumen_por_temporada": {
     "2025_2026": {
@@ -17,9 +17,9 @@
     },
     "2026_2027": {
       "jornadas_snapshot": 29,
-      "partidos_cerrados": 392,
-      "aciertos": 280,
-      "precision": 71.43
+      "partidos_cerrados": 394,
+      "aciertos": 282,
+      "precision": 71.57
     }
   },
   "jornadas": [
@@ -9998,10 +9998,10 @@
       "snapshot": "data/backtesting/pre_cierre/jornada_30.json",
       "creado_en": "2026-12-14T00:06:09.356668+00:00",
       "prediccion_generada_en": "2026-12-15T18:40:17.704374+00:00",
-      "estado": "pendiente_resultados",
-      "partidos_cerrados": 0,
-      "aciertos": 0,
-      "precision": null,
+      "estado": "cerrada_o_parcial",
+      "partidos_cerrados": 2,
+      "aciertos": 2,
+      "precision": 100.0,
       "configuracion": {
         "dobles": 3,
         "triples": 1,
@@ -10024,8 +10024,8 @@
       },
       "por_tipo": {
         "FIJO": {
-          "total": 0,
-          "aciertos": 0
+          "total": 2,
+          "aciertos": 2
         },
         "DOBLE": {
           "total": 0,
@@ -10036,7 +10036,38 @@
           "aciertos": 0
         }
       },
-      "partidos": []
+      "partidos": [
+        {
+          "num": 1,
+          "partido": "Antequera Cf - Villarreal CF",
+          "jugado": "2",
+          "tipo": "FIJO",
+          "oficial": "2",
+          "acierto": true,
+          "probabilidades": {
+            "1": 15.8,
+            "X": 14.7,
+            "2": 69.5
+          },
+          "incertidumbre": 91.63,
+          "probabilidad_sorpresa": 30.9
+        },
+        {
+          "num": 2,
+          "partido": "R. Zaragoza - FC Barcelona",
+          "jugado": "2",
+          "tipo": "FIJO",
+          "oficial": "2",
+          "acierto": true,
+          "probabilidades": {
+            "1": 13.9,
+            "X": 11.0,
+            "2": 75.1
+          },
+          "incertidumbre": 70.61,
+          "probabilidad_sorpresa": 24.9
+        }
+      ]
     }
   ]
 }

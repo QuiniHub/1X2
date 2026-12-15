@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 66.26,
-  "jornadas_revisadas": 47,
-  "partidos_revisados": 658,
-  "aciertos": 436,
+  "precision": 66.36,
+  "jornadas_revisadas": 48,
+  "partidos_revisados": 660,
+  "aciertos": 438,
   "fallos": 222,
   "fallos_por_tipo": {
     "Doble insuficiente": 41,
@@ -28,10 +28,10 @@
       "precision": 74.43
     },
     "FIJO": {
-      "total": 393,
-      "aciertos": 216,
+      "total": 395,
+      "aciertos": 218,
       "fallos": 177,
-      "precision": 54.96
+      "precision": 55.19
     },
     "TRIPLE": {
       "total": 89,
@@ -48,10 +48,10 @@
       "precision": 77.66
     },
     "2": {
-      "total": 227,
-      "aciertos": 137,
+      "total": 229,
+      "aciertos": 139,
       "fallos": 90,
-      "precision": 60.35
+      "precision": 60.7
     },
     "X": {
       "total": 149,
@@ -61,241 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 12,
-      "partido": "FC Barcelona - Getafe CF",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "3-0",
-      "resultado_final": "3-0",
-      "signo_real": "1",
-      "signos_cubiertos": "1",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_12.json",
-      "probabilidades_usadas": {
-        "1": 63.0,
-        "X": 22.9,
-        "2": 14.1
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "contexto_equipos",
-        "estadistica_equipos+modelo_entrenado+dixon_coles"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "FC Barcelona",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "Getafe CF",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (63.0%).",
-        "hipotesis_alternativa": "X como alternativa (22.9%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "riesgo_controlado",
-          "probabilidad": 37.0,
-          "favorito_atacable": false
-        },
-        "justificacion_final": "Decision FIJO 1: margen 40.1 puntos, indice sorpresa 17.8."
-      },
-      "ajuste_aprendizaje": {
-        "activo": false,
-        "riesgo_extra": 0.0,
-        "lecturas": []
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.96,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local FC Barcelona: ppp=2.49; perfil visitante Getafe CF: ppp=1.76."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "FC Barcelona",
-        "partidos_total": 39,
-        "puntos_por_partido": 2.484,
-        "empates_pct": 7.56,
-        "surprise_score_medio": 31.86,
-        "forma_5_ppp": 2.0,
-        "forma_10_ppp": 2.0,
-        "racha_actual": {
-          "tipo": "E",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Getafe CF",
-        "partidos_total": 30,
-        "puntos_por_partido": 1.421,
-        "empates_pct": 4.88,
-        "surprise_score_medio": 43.75,
-        "forma_5_ppp": 2.4,
-        "forma_10_ppp": 1.8,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 2
-        }
-      }
-    },
-    {
-      "jornada": 12,
-      "partido": "Elche CF - RC Celta de Vigo",
-      "pronostico": "1X2",
-      "tipo_pronostico": "TRIPLE",
-      "resultado": "0-0",
-      "resultado_final": "0-0",
-      "signo_real": "X",
-      "signos_cubiertos": "1X2",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_12.json",
-      "probabilidades_usadas": {
-        "1": 36.9,
-        "X": 34.6,
-        "2": 28.5
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado+dixon_coles"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Elche CF",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "RC Celta de Vigo",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (36.9%).",
-        "hipotesis_alternativa": "X como alternativa (34.6%).",
-        "motivo_fijo_doble_triple": "Triple porque los tres signos siguen vivos o la sorpresa exige cobertura total.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 70.0,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision TRIPLE 1X2: margen 2.3 puntos, indice sorpresa 100.0."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 13.52,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 54%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 1.17,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Elche CF: ppp=1.30; perfil visitante RC Celta de Vigo: ppp=0.82.",
-          "Memoria autonoma: tendencia de empate conjunta alta (31.9%).",
-          "Memoria autonoma: historial de sorpresa medio elevado (51.5)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Elche CF",
-        "partidos_total": 28,
-        "puntos_por_partido": 1.055,
-        "empates_pct": 24.47,
-        "surprise_score_medio": 47.38,
-        "forma_5_ppp": 1.2,
-        "forma_10_ppp": 1.0,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "RC Celta de Vigo",
-        "partidos_total": 5,
-        "puntos_por_partido": 0.96,
-        "empates_pct": 39.4,
-        "surprise_score_medio": 55.61,
-        "forma_5_ppp": 1.0,
-        "forma_10_ppp": 1.0,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 2
-        }
-      }
-    },
     {
       "jornada": 12,
       "partido": "Real Sociedad de Futbol - RC Deportivo de La Coruna",
@@ -28133,6 +27898,225 @@
           "partidos": 2
         }
       }
+    },
+    {
+      "jornada": 30,
+      "partido": "Antequera Cf - Villarreal CF",
+      "pronostico": "2",
+      "tipo_pronostico": "FIJO",
+      "resultado": "0-3",
+      "resultado_final": "0-3",
+      "signo_real": "2",
+      "signos_cubiertos": "2",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_30.json",
+      "probabilidades_usadas": {
+        "1": 15.8,
+        "X": 14.7,
+        "2": 69.5
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "fallback_posicion_con_contexto+modelo_entrenado"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Antequera Cf",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Villarreal CF",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "2 como signo dominante (69.5%).",
+        "hipotesis_alternativa": "1 como alternativa (15.8%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 30.9,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 2: margen 53.7 puntos, indice sorpresa 3.0."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.23,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": false,
+        "riesgo_extra": 0.0,
+        "lecturas": []
+      },
+      "perfil_autonomo_local": {},
+      "perfil_autonomo_visitante": {
+        "equipo": "Villarreal",
+        "partidos_total": 39,
+        "puntos_por_partido": 1.719,
+        "empates_pct": 11.72,
+        "surprise_score_medio": 34.31,
+        "forma_5_ppp": 3.0,
+        "forma_10_ppp": 2.4,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 6
+        }
+      }
+    },
+    {
+      "jornada": 30,
+      "partido": "R. Zaragoza - FC Barcelona",
+      "pronostico": "2",
+      "tipo_pronostico": "FIJO",
+      "resultado": "0-3",
+      "resultado_final": "0-3",
+      "signo_real": "2",
+      "signos_cubiertos": "2",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_30.json",
+      "probabilidades_usadas": {
+        "1": 13.9,
+        "X": 11.0,
+        "2": 75.1
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "fallback_posicion_con_contexto+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "R. Zaragoza",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "FC Barcelona",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "2 como signo dominante (75.1%).",
+        "hipotesis_alternativa": "1 como alternativa (13.9%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 24.9,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 2: margen 61.2 puntos, indice sorpresa 0.0."
+      },
+      "ajuste_aprendizaje": {
+        "activo": false,
+        "riesgo_extra": 0.0,
+        "lecturas": []
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.0,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local R. Zaragoza: ppp=1.46; perfil visitante Barcelona: ppp=2.72."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "R. Zaragoza",
+        "partidos_total": 11,
+        "puntos_por_partido": 1.331,
+        "empates_pct": 17.66,
+        "surprise_score_medio": 29.88,
+        "forma_5_ppp": 1.4,
+        "forma_10_ppp": 1.4,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 2
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Barcelona",
+        "partidos_total": 39,
+        "puntos_por_partido": 2.702,
+        "empates_pct": 1.93,
+        "surprise_score_medio": 26.26,
+        "forma_5_ppp": 3.0,
+        "forma_10_ppp": 3.0,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 16
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28154,19 +28138,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 658,
+    "partidos_base": 660,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.74,
+      "fallos_total_pct": 33.64,
       "no_cubrio_empate_sobre_fallos_pct": 31.08,
-      "no_cubrio_empate_sobre_total_pct": 10.49,
+      "no_cubrio_empate_sobre_total_pct": 10.45,
       "fijo_fallado_sobre_fallos_pct": 50.45,
-      "fijo_fallado_sobre_total_pct": 17.02,
-      "doble_insuficiente_sobre_total_pct": 6.23
+      "fijo_fallado_sobre_total_pct": 16.97,
+      "doble_insuficiente_sobre_total_pct": 6.21
     },
-    "boost_empate_zona_riesgo": 5.09,
-    "riesgo_extra_fijo_fragil": 7.11,
-    "riesgo_extra_triple_insuficiente": 2.01,
+    "boost_empate_zona_riesgo": 5.07,
+    "riesgo_extra_fijo_fragil": 7.07,
+    "riesgo_extra_triple_insuficiente": 1.99,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,

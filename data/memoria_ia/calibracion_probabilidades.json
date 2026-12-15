@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-15T21:51:37.701617+00:00",
+  "generado_en": "2026-12-15T22:18:47.080621+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 546,
-    "precision_top": 50.0,
-    "brier_medio": 0.5969,
-    "logloss_medio": 1.0011,
+    "partidos": 548,
+    "precision_top": 50.18,
+    "brier_medio": 0.5951,
+    "logloss_medio": 0.9986,
     "muestra": "suficiente"
   },
   "por_bucket_top": {
@@ -33,17 +33,17 @@
       "muestra_suficiente": true
     },
     "60-70": {
-      "total": 54,
-      "prob_top_media": 64.15,
-      "precision_real": 75.93,
-      "desviacion_calibracion": 11.78,
+      "total": 55,
+      "prob_top_media": 64.24,
+      "precision_real": 76.36,
+      "desviacion_calibracion": 12.12,
       "muestra_suficiente": true
     },
     "70-80": {
-      "total": 16,
-      "prob_top_media": 73.44,
-      "precision_real": 75.0,
-      "desviacion_calibracion": 1.56,
+      "total": 17,
+      "prob_top_media": 73.53,
+      "precision_real": 76.47,
+      "desviacion_calibracion": 2.94,
       "muestra_suficiente": false
     },
     "80-90": {
@@ -56,45 +56,15 @@
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 546,
-      "precision_top": 50.0,
-      "brier_medio": 0.5969,
-      "logloss_medio": 1.0011,
+      "partidos": 548,
+      "precision_top": 50.18,
+      "brier_medio": 0.5951,
+      "logloss_medio": 0.9986,
       "muestra": "suficiente",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 11,
-      "num": 3,
-      "partido": "Cadiz CF - CD Leganes",
-      "fuente": "data/backtesting/pre_cierre/jornada_11.json",
-      "real": "1",
-      "top": "2",
-      "acierto_top": false,
-      "prob_top": 44.1,
-      "prob_real": 23.1,
-      "bucket_top": "40-50",
-      "brier": 0.893426,
-      "logloss": 1.4653375684603434,
-      "competicion": "desconocida"
-    },
-    {
-      "jornada": 11,
-      "num": 4,
-      "partido": "Sabadell - FC Andorra",
-      "fuente": "data/backtesting/pre_cierre/jornada_11.json",
-      "real": "X",
-      "top": "1",
-      "acierto_top": false,
-      "prob_top": 49.9,
-      "prob_real": 30.9,
-      "bucket_top": "40-50",
-      "brier": 0.7633460000000001,
-      "logloss": 1.1744140020843916,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 11,
       "num": 5,
@@ -3813,6 +3783,36 @@
       "bucket_top": "40-50",
       "brier": 0.407274,
       "logloss": 0.7360546815712219,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 30,
+      "num": 1,
+      "partido": "Antequera Cf - Villarreal CF",
+      "fuente": "data/backtesting/pre_cierre/jornada_30.json",
+      "real": "2",
+      "top": "2",
+      "acierto_top": true,
+      "prob_top": 69.5,
+      "prob_real": 69.5,
+      "bucket_top": "60-70",
+      "brier": 0.13959800000000003,
+      "logloss": 0.363843433417345,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 30,
+      "num": 2,
+      "partido": "R. Zaragoza - FC Barcelona",
+      "fuente": "data/backtesting/pre_cierre/jornada_30.json",
+      "real": "2",
+      "top": "2",
+      "acierto_top": true,
+      "prob_top": 75.1,
+      "prob_real": 75.1,
+      "bucket_top": "70-80",
+      "brier": 0.09342200000000006,
+      "logloss": 0.28634962721800244,
       "competicion": "desconocida"
     }
   ],
