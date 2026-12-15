@@ -1,24 +1,24 @@
 {
   "version": "1.2",
-  "precision": 66.36,
+  "precision": 66.11,
   "jornadas_revisadas": 48,
-  "partidos_revisados": 660,
-  "aciertos": 438,
-  "fallos": 222,
+  "partidos_revisados": 661,
+  "aciertos": 437,
+  "fallos": 224,
   "fallos_por_tipo": {
     "Doble insuficiente": 41,
     "Fijo fallado": 112,
-    "No cubrio empate": 69
+    "No cubrio empate": 71
   },
   "fallos_por_signo_real": {
     "1": 63,
     "2": 90,
-    "X": 69
+    "X": 71
   },
   "signos_omitidos_en_fallo": {
     "1": 63,
     "2": 90,
-    "X": 69
+    "X": 71
   },
   "precision_por_tipo": {
     "DOBLE": {
@@ -28,10 +28,10 @@
       "precision": 74.43
     },
     "FIJO": {
-      "total": 395,
-      "aciertos": 218,
-      "fallos": 177,
-      "precision": 55.19
+      "total": 396,
+      "aciertos": 217,
+      "fallos": 179,
+      "precision": 54.8
     },
     "TRIPLE": {
       "total": 89,
@@ -48,138 +48,19 @@
       "precision": 77.66
     },
     "2": {
-      "total": 229,
-      "aciertos": 139,
+      "total": 228,
+      "aciertos": 138,
       "fallos": 90,
-      "precision": 60.7
+      "precision": 60.53
     },
     "X": {
-      "total": 149,
+      "total": 151,
       "aciertos": 80,
-      "fallos": 69,
-      "precision": 53.69
+      "fallos": 71,
+      "precision": 52.98
     }
   },
   "detalle": [
-    {
-      "jornada": 12,
-      "partido": "Real Sociedad de Futbol - RC Deportivo de La Coruna",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "3-2",
-      "resultado_final": "3-2",
-      "signo_real": "1",
-      "signos_cubiertos": "1",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_12.json",
-      "probabilidades_usadas": {
-        "1": 46.5,
-        "X": 32.2,
-        "2": 21.3
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado+dixon_coles"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Real Sociedad de Futbol",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "RC Deportivo de La Coruna",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (46.5%).",
-        "hipotesis_alternativa": "X como alternativa (32.2%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 63.9,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision FIJO 1: margen 14.3 puntos, indice sorpresa 76.8."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 13.52,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 54%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local R. Sociedad: ppp=0.33; perfil visitante RC Deportivo de La Coruna: ppp=1.66.",
-          "Memoria autonoma: tendencia de empate conjunta alta (41.6%)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "R. Sociedad",
-        "partidos_total": 2,
-        "puntos_por_partido": 0.493,
-        "empates_pct": 49.28,
-        "surprise_score_medio": 0.0,
-        "forma_5_ppp": 0.5,
-        "forma_10_ppp": 0.5,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "RC Deportivo de La Coruna",
-        "partidos_total": 6,
-        "puntos_por_partido": 1.337,
-        "empates_pct": 33.83,
-        "surprise_score_medio": 50.05,
-        "forma_5_ppp": 1.6,
-        "forma_10_ppp": 1.333,
-        "racha_actual": {
-          "tipo": "E",
-          "partidos": 1
-        }
-      }
-    },
     {
       "jornada": 12,
       "partido": "Real Betis Balompie - CA Osasuna",
@@ -27904,13 +27785,13 @@
       "partido": "Antequera Cf - Villarreal CF",
       "pronostico": "2",
       "tipo_pronostico": "FIJO",
-      "resultado": "0-3",
-      "resultado_final": "0-3",
-      "signo_real": "2",
+      "resultado": "1-1",
+      "resultado_final": "1-1",
+      "signo_real": "X",
       "signos_cubiertos": "2",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
+      "signo_omitido": "X",
+      "acierto": false,
+      "motivo_error": "No cubrio empate",
       "origen": "data/backtesting/pre_cierre/jornada_30.json",
       "probabilidades_usadas": {
         "1": 15.8,
@@ -28117,6 +27998,124 @@
           "partidos": 16
         }
       }
+    },
+    {
+      "jornada": 30,
+      "partido": "Fc Cartagena - Sevilla FC",
+      "pronostico": "2",
+      "tipo_pronostico": "FIJO",
+      "resultado": "1-1",
+      "resultado_final": "1-1",
+      "signo_real": "X",
+      "signos_cubiertos": "2",
+      "signo_omitido": "X",
+      "acierto": false,
+      "motivo_error": "No cubrio empate",
+      "origen": "data/backtesting/pre_cierre/jornada_30.json",
+      "probabilidades_usadas": {
+        "1": 17.5,
+        "X": 17.0,
+        "2": 65.5
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "fallback_posicion_con_contexto+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Fc Cartagena",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Sevilla FC",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "2 como signo dominante (65.5%).",
+        "hipotesis_alternativa": "1 como alternativa (17.5%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 34.5,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 2: margen 48.0 puntos, indice sorpresa 6.4."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 9.12,
+        "lecturas": [
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.92,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.0,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Cartagena: ppp=3.00; perfil visitante Sevilla: ppp=1.53."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Cartagena",
+        "partidos_total": 1,
+        "puntos_por_partido": 3.0,
+        "empates_pct": 0.0,
+        "surprise_score_medio": 0.0,
+        "forma_5_ppp": 3.0,
+        "forma_10_ppp": 3.0,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Sevilla",
+        "partidos_total": 31,
+        "puntos_por_partido": 1.446,
+        "empates_pct": 17.31,
+        "surprise_score_medio": 45.53,
+        "forma_5_ppp": 1.8,
+        "forma_10_ppp": 1.7,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 2
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28138,19 +28137,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 660,
+    "partidos_base": 661,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.64,
-      "no_cubrio_empate_sobre_fallos_pct": 31.08,
-      "no_cubrio_empate_sobre_total_pct": 10.45,
-      "fijo_fallado_sobre_fallos_pct": 50.45,
-      "fijo_fallado_sobre_total_pct": 16.97,
-      "doble_insuficiente_sobre_total_pct": 6.21
+      "fallos_total_pct": 33.89,
+      "no_cubrio_empate_sobre_fallos_pct": 31.7,
+      "no_cubrio_empate_sobre_total_pct": 10.74,
+      "fijo_fallado_sobre_fallos_pct": 50.0,
+      "fijo_fallado_sobre_total_pct": 16.94,
+      "doble_insuficiente_sobre_total_pct": 6.2
     },
-    "boost_empate_zona_riesgo": 5.07,
-    "riesgo_extra_fijo_fragil": 7.07,
-    "riesgo_extra_triple_insuficiente": 1.99,
+    "boost_empate_zona_riesgo": 5.3,
+    "riesgo_extra_fijo_fragil": 6.95,
+    "riesgo_extra_triple_insuficiente": 1.98,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,
