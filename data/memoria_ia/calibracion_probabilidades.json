@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-16T21:23:08.198452+00:00",
+  "generado_en": "2026-12-16T21:51:15.825258+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 550,
-    "precision_top": 50.0,
-    "brier_medio": 0.5973,
-    "logloss_medio": 1.0017,
+    "partidos": 551,
+    "precision_top": 50.09,
+    "brier_medio": 0.5964,
+    "logloss_medio": 1.0004,
     "muestra": "suficiente"
   },
   "por_bucket_top": {
@@ -40,10 +40,10 @@
       "muestra_suficiente": true
     },
     "70-80": {
-      "total": 17,
-      "prob_top_media": 73.53,
-      "precision_real": 76.47,
-      "desviacion_calibracion": 2.94,
+      "total": 18,
+      "prob_top_media": 73.59,
+      "precision_real": 77.78,
+      "desviacion_calibracion": 4.19,
       "muestra_suficiente": false
     },
     "80-90": {
@@ -56,30 +56,15 @@
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 550,
-      "precision_top": 50.0,
-      "brier_medio": 0.5973,
-      "logloss_medio": 1.0017,
+      "partidos": 551,
+      "precision_top": 50.09,
+      "brier_medio": 0.5964,
+      "logloss_medio": 1.0004,
       "muestra": "suficiente",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 11,
-      "num": 7,
-      "partido": "CD Castellon - AD Ceuta FC",
-      "fuente": "data/backtesting/pre_cierre/jornada_11.json",
-      "real": "X",
-      "top": "1",
-      "acierto_top": false,
-      "prob_top": 55.74,
-      "prob_real": 29.57,
-      "bucket_top": "50-60",
-      "brier": 0.8283404906781529,
-      "logloss": 1.2183953249911603,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 11,
       "num": 8,
@@ -3813,6 +3798,21 @@
       "bucket_top": "60-70",
       "brier": 0.144186,
       "logloss": 0.3667252797922339,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 30,
+      "num": 5,
+      "partido": "Arosa Sc - Club Atletico de Madrid",
+      "fuente": "data/backtesting/pre_cierre/jornada_30.json",
+      "real": "2",
+      "top": "2",
+      "acierto_top": true,
+      "prob_top": 74.5,
+      "prob_real": 74.5,
+      "bucket_top": "70-80",
+      "brier": 0.097622,
+      "logloss": 0.29437106060257756,
       "competicion": "desconocida"
     }
   ],
