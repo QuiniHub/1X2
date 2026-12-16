@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 66.11,
+  "precision": 66.16,
   "jornadas_revisadas": 48,
-  "partidos_revisados": 661,
-  "aciertos": 437,
+  "partidos_revisados": 662,
+  "aciertos": 438,
   "fallos": 224,
   "fallos_por_tipo": {
     "Doble insuficiente": 41,
@@ -28,10 +28,10 @@
       "precision": 74.43
     },
     "FIJO": {
-      "total": 396,
-      "aciertos": 217,
+      "total": 397,
+      "aciertos": 218,
       "fallos": 179,
-      "precision": 54.8
+      "precision": 54.91
     },
     "TRIPLE": {
       "total": 89,
@@ -42,10 +42,10 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 282,
-      "aciertos": 219,
+      "total": 283,
+      "aciertos": 220,
       "fallos": 63,
-      "precision": 77.66
+      "precision": 77.74
     },
     "2": {
       "total": 228,
@@ -61,123 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 12,
-      "partido": "Real Betis Balompie - CA Osasuna",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "5-2",
-      "resultado_final": "5-2",
-      "signo_real": "1",
-      "signos_cubiertos": "1",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_12.json",
-      "probabilidades_usadas": {
-        "1": 58.0,
-        "X": 29.6,
-        "2": 12.4
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado+dixon_coles"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Real Betis Balompie",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "CA Osasuna",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (58.0%).",
-        "hipotesis_alternativa": "X como alternativa (29.6%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "riesgo_controlado",
-          "probabilidad": 45.5,
-          "favorito_atacable": false
-        },
-        "justificacion_final": "Decision FIJO 1: margen 28.4 puntos, indice sorpresa 27.7."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 7.2,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.06,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local BÃ©lgica: ppp=3.00; perfil visitante CA Osasuna: ppp=0.59.",
-          "Memoria autonoma: historial de sorpresa medio elevado (45.3)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "BÃ©lgica",
-        "partidos_total": 1,
-        "puntos_por_partido": 3.0,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 40.3,
-        "forma_5_ppp": 3.0,
-        "forma_10_ppp": 3.0,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "CA Osasuna",
-        "partidos_total": 8,
-        "puntos_por_partido": 0.742,
-        "empates_pct": 37.35,
-        "surprise_score_medio": 50.34,
-        "forma_5_ppp": 0.8,
-        "forma_10_ppp": 0.75,
-        "racha_actual": {
-          "tipo": "E",
-          "partidos": 1
-        }
-      }
-    },
     {
       "jornada": 12,
       "partido": "R. Santander - Valencia CF",
@@ -28116,6 +27999,125 @@
           "partidos": 2
         }
       }
+    },
+    {
+      "jornada": 30,
+      "partido": "CD Castellon - Albacete Balompie",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "3-1",
+      "resultado_final": "3-1",
+      "signo_real": "1",
+      "signos_cubiertos": "1",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_30.json",
+      "probabilidades_usadas": {
+        "1": 69.3,
+        "X": 19.1,
+        "2": 11.6
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "CD Castellon",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Albacete Balompie",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (69.3%).",
+        "hipotesis_alternativa": "X como alternativa (19.1%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 30.7,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 1: margen 50.2 puntos, indice sorpresa 17.3."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 6.11,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.62,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Castellón: ppp=2.01; perfil visitante Albacete: ppp=1.15.",
+          "Memoria autonoma: tendencia de empate conjunta alta (31.9%).",
+          "Memoria autonoma: historial de sorpresa medio elevado (48.5)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Castellón",
+        "partidos_total": 31,
+        "puntos_por_partido": 1.897,
+        "empates_pct": 37.52,
+        "surprise_score_medio": 44.05,
+        "forma_5_ppp": 2.2,
+        "forma_10_ppp": 2.1,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 2
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Albacete",
+        "partidos_total": 19,
+        "puntos_por_partido": 1.334,
+        "empates_pct": 26.25,
+        "surprise_score_medio": 52.86,
+        "forma_5_ppp": 1.4,
+        "forma_10_ppp": 1.1,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28137,19 +28139,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 661,
+    "partidos_base": 662,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.89,
+      "fallos_total_pct": 33.84,
       "no_cubrio_empate_sobre_fallos_pct": 31.7,
-      "no_cubrio_empate_sobre_total_pct": 10.74,
+      "no_cubrio_empate_sobre_total_pct": 10.73,
       "fijo_fallado_sobre_fallos_pct": 50.0,
-      "fijo_fallado_sobre_total_pct": 16.94,
-      "doble_insuficiente_sobre_total_pct": 6.2
+      "fijo_fallado_sobre_total_pct": 16.92,
+      "doble_insuficiente_sobre_total_pct": 6.19
     },
     "boost_empate_zona_riesgo": 5.3,
-    "riesgo_extra_fijo_fragil": 6.95,
-    "riesgo_extra_triple_insuficiente": 1.98,
+    "riesgo_extra_fijo_fragil": 6.94,
+    "riesgo_extra_triple_insuficiente": 1.97,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,
