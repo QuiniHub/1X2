@@ -16,6 +16,11 @@ Que hace `evaluar` cuando hay resultados: dice si el signo dejado fuera salio y 
 habria hecho ese cambio con el boleto real: aciertos ganados, aciertos perdidos y si
 habria dado los 14.
 
+Que guarda `observar` (16/12/2026): lo que se ve de un partido -una rotacion, una baja- con su
+fuente, su hora y los signos que sugiere, aunque el signo este al 5 %, ya cubierto o sin cuotas.
+Va a su propio fichero (observaciones_partido.py) y `registrar` lo copia junto al boleto. El
+20 % solo decide que alternativas se listan, no que se guarda.
+
 SOLO ARCHIVO Y MEDIDA. No toca probabilidades ni signos.
 
 PREGUNTA ESCRITA ANTES DE TENER DATOS (11/12/2026): los cambios al mismo precio para
@@ -30,6 +35,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import observaciones_partido as op
 import revisar_boleto as rb
 
 ROOT = Path(__file__).resolve().parent
@@ -146,10 +152,11 @@ def _bajas(prediccion, num, lado):
 
 
 def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, corte=None, ahora=None,
-                       cuotas=None, origen="acordado_en_chat", solo_cuotas=None):
+                       cuotas=None, origen="acordado_en_chat", solo_cuotas=None, observaciones=None):
     """notas: {(num, signo): {"motivo", "fuente", "tipo"}} para lo nombrado a mano, este
     dentro o fuera del boleto. solo_cuotas: 14 signos del boleto de referencia con la misma
-    estructura (por defecto, el de la tabla publicada)."""
+    estructura (por defecto, el de la tabla publicada). observaciones: las de
+    observaciones_partido; se copian todas, pase lo que pase con sus signos."""
     ahora = ahora or datetime.now(timezone.utc)
     signos = rb.normalizar_signos(signos)
     notas = notas or {}
@@ -159,6 +166,10 @@ def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, 
     else:
         fuente = "cuotas (dadas por quien llama)"
     vara = cuotas or consenso
+    # Sin cuotas de un partido el revisor usa un tercio por signo: aqui eso es 'no hay cuota'.
+    con_cuota = [vara[n - 1] if cuotas or (n in partidos and rb.probs_mercado(partidos[n])[1] != "uniforme") else None
+                 for n in range(1, 15)]
+    vistas = op.relacionar(observaciones or [], signos, con_cuota, UMBRAL_ALTERNATIVA)
     nombrada_web = prediccion.get("sorpresa_nombrada") or {}
     dejados = []
     for n in range(1, 15):
@@ -177,6 +188,8 @@ def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, 
                 "nombrado": bool(nota) or de_la_web,
                 "nombrado_por": ("claude" if nota else "") + ("+web" if nota and de_la_web else "web" if de_la_web else ""),
                 "bajas_seguras": {"local": _bajas(prediccion, n, "local"), "visitante": _bajas(prediccion, n, "visitante")},
+                # Enlace, no nombramiento: 'nombrado' alimenta un criterio escrito el 11/12 y no cambia de significado.
+                "observaciones": [o["id"] for o in vistas if o["num"] == n and s in o["signos_sugeridos"]],
             }
             if nota:
                 fila["motivo"] = nota.get("motivo")
@@ -225,6 +238,10 @@ def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, 
         "elige8": ({**ficha_elige8(signos, elige8, vara), "nota": "se evalua aparte; no entra en la comparacion de la Quiniela"}
                    if elige8 and len(elige8) == 8 and all(v is not None for v in vara) else None),
         "criterio": CRITERIO,
+        "observaciones": vistas,
+        # Todas las notas a mano, tambien las de signos que no llegan al umbral de la lista.
+        "notas": [{"num": n, "signo": s, "cuota": round(con_cuota[n - 1][s] * 100, 1) if con_cuota[n - 1] else None,
+                   "cubierto": s in signos[n - 1], **nota} for (n, s), nota in sorted(notas.items())],
         "dejados_fuera": dejados,
         "solo_cuotas": ({"signos": solo_cuotas, "p14": round(_p14(solo_cuotas, vara), 6),
                          "que_es": "el boleto que la web hace SOLA: el que mas sube el 14 con la misma estructura y solo las cuotas",
@@ -412,6 +429,60 @@ def _parsear_nota(texto):
     return (int(num), signo.strip().upper()), {"motivo": trozos[0], "fuente": trozos[1] or None, "tipo": trozos[2] or "lectura_de_futbol"}
 
 
+def _parsear_notas(textos):
+    """Una misma nota puede ir a varios signos del partido: '3:1X:motivo|fuente|rotacion'."""
+    notas = {}
+    for texto in textos:
+        (num, signos), nota = _parsear_nota(texto)
+        if not 1 <= num <= 14 or not signos or any(s not in S for s in signos):
+            raise ValueError(f"nota mal escrita (partido 1-14 y signos 1, X o 2): {texto[:60]}")
+        notas.update({(num, s): dict(nota) for s in signos})
+    return notas
+
+
+def _observar(args):
+    import guardar_snapshot_prediccion as gs
+    import marcador_meta_14 as mm
+    prediccion = _json(PREDICCION, {}) or {}
+    n = prediccion.get("jornada")
+    snap = _json(FOTOS / f"jornada_{n}.json", {}) or {}
+    jornada = _json(DATA / "jornadas" / f"jornada_{n}.json", {}) or {}
+    temporada = snap.get("temporada") or prediccion.get("temporada")
+    if snap.get("jornada") != n or not temporada:
+        print("NO SE GUARDA: no hay foto de esta jornada y no se sabe a que temporada pertenece.")
+        return 1
+    partidos = {p.get("num"): p for p in jornada.get("partidos") or []}
+    partido = partidos.get(args.partido)
+    if not partido or not 1 <= args.partido <= 14:
+        print(f"NO SE GUARDA: la J{n} no tiene el partido {args.partido}.")
+        return 1
+    corte, inicio = mm.corte_de(snap, jornada), gs.primer_inicio_jornada({"partidos": [partido]})
+    cuotas, fuente = cuotas_reales(prediccion)
+    terna = cuotas[args.partido - 1] if cuotas else None
+    if terna is None:
+        propio = partidos_y_consenso(prediccion)[0].get(args.partido) or {}
+        terna, origen = rb.probs_mercado(propio)
+        terna, fuente = (None, None) if origen == "uniforme" else (terna, f"consenso ({origen})")
+    if args.historica:
+        terna, fuente = None, None          # las cuotas de ahora no son las de entonces
+    visto = _hora(args.hora) if args.hora else None
+    if args.hora and visto is None:
+        print("NO SE GUARDA: la hora va en formato 2026-12-20T18:30:00+00:00.")
+        return 1
+    try:
+        obs = op.construir(partido, args.que_se_vio, args.fuente, datetime.now(timezone.utc), corte, inicio, equipo=args.equipo,
+                           tipo=args.tipo, rotacion=args.rotacion, signos=args.signos, observado_en=visto, cuotas=terna,
+                           fuente_cuotas=fuente, historica=args.historica, evidencia=args.evidencia)
+    except ValueError as exc:
+        print(f"NO SE GUARDA: {exc}.")
+        return 1
+    nueva = op.guardar(obs, temporada, n, corte)
+    print(f"J{n} {obs['id']} [{obs['momento']}] {obs['partido']}: {obs['que_se_vio']}"
+          + (f" | rotacion {obs['rotacion']} ({obs['nombre_equipo'] or obs['equipo']})" if obs["rotacion"] else "")
+          + f" | sugiere {' y '.join(obs['signos_sugeridos']) or 'nada'}" + ("" if nueva else " | YA ESTABA: no se repite"))
+    return 0
+
+
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Registro de lo que el boleto deja fuera (antes del cierre) y su medida")
@@ -423,8 +494,21 @@ def main(argv=None):
     r.add_argument("--elige8", default="")
     r.add_argument("--pleno", default=None)
     r.add_argument("--origen", default="acordado_en_chat")
+    o = sub.add_parser("observar", help="guarda lo que se ve de un partido, llegue o no al boleto")
+    o.add_argument("partido", type=int)
+    o.add_argument("que_se_vio")
+    o.add_argument("--fuente", required=True)
+    o.add_argument("--equipo", choices=op.EQUIPOS, default=None, help="a que equipo afecta")
+    o.add_argument("--tipo", default="lectura_de_futbol", help="rotacion, baja, descanso, corazonada, lectura_de_futbol...")
+    o.add_argument("--rotacion", choices=op.ROTACIONES, default=None)
+    o.add_argument("--signos", default="", help="los que sugiere: 1, X, 2 o varios juntos (1X)")
+    o.add_argument("--hora", default=None, help="cuando se publico o se vio, con zona horaria (por defecto, ahora)")
+    o.add_argument("--historica", action="store_true", help="reconstruida despues; no mide")
+    o.add_argument("--evidencia", default=None, help="obligatoria con --historica")
     sub.add_parser("marcador")
     args = ap.parse_args(argv)
+    if args.orden == "observar":
+        return _observar(args)
     if args.orden == "registrar":
         import marcador_meta_14 as mm
         prediccion = _json(PREDICCION, {}) or {}
@@ -435,13 +519,21 @@ def main(argv=None):
         if not corte or ahora >= corte or snap.get("jornada") != n:
             print("NO SE REGISTRA: la jornada ya ha cerrado o no hay foto de esta jornada. Un registro posterior no mide nada.")
             return 1
-        reg = construir_registro(args.signos, prediccion, dict(_parsear_nota(x) for x in args.nota),
-                                 [int(x) for x in args.elige8.split(",") if x.strip()], args.pleno, corte, ahora, origen=args.origen)
+        notas = _parsear_notas(args.nota)
+        vistas = [x for x in op.cargar(snap.get("temporada"), n) if x["momento"] != "historica"]
+        reg = construir_registro(args.signos, prediccion, notas, [int(x) for x in args.elige8.split(",") if x.strip()],
+                                 args.pleno, corte, ahora, origen=args.origen, observaciones=vistas)
         ruta = ruta_registro(snap.get("temporada"), n)
         ruta.parent.mkdir(parents=True, exist_ok=True)
         ruta.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Registro J{n} guardado ({reg['guardado_en']}, corte {reg['corte_utc']}): {len(reg['dejados_fuera'])} signos dejados fuera, "
               f"{sum(1 for d in reg['dejados_fuera'] if d['nombrado'])} nombrados. Vara: {reg['fuente_probabilidad']}.")
+        print(f"  Observaciones guardadas con el boleto: {len(vistas)}. Notas: {len(reg['notas'])}.")
+        for tipo in ("rotacion", "baja"):
+            sueltas = sorted({num for (num, _), x in notas.items() if x["tipo"] == tipo} - {x["num"] for x in vistas if x["tipo"] == tipo})
+            if sueltas:
+                print(f"  AVISO: nota de {tipo} sin observacion en " + ", ".join(f"P{x}" for x in sueltas)
+                      + ": guardala con 'observar' (equipo, estado y hora) para poder medirla.")
         if reg.get("solo_cuotas"):
             print(f"  Frente al de solo cuotas ({' '.join(reg['solo_cuotas']['signos'])}; 14: {reg['solo_cuotas']['p14'] * 100:.3f} % vs {reg['boleto']['p14'] * 100:.3f} %):")
             if reg["solo_cuotas"].get("elige8"):

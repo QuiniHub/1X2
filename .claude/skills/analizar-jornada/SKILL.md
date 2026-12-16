@@ -243,6 +243,15 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
     lo habría cubierto. Tras el cierre se niega: un registro posterior no mide nada. Si
     Marc cambia el boleto antes de sellar, se vuelve a lanzar.
 
+    **Antes, cada hecho que se ve en el ojeo se guarda como observación, vaya o no al boleto**
+    (16/12/2026): `python decisiones_boleto.py observar 3 "qué se vio" --fuente "..."
+    --equipo visitante --tipo rotacion --rotacion anunciada --signos 1X --hora <ISO con zona>`.
+    Estados: `anunciada`, `confirmada_en_el_once`, `continuidad_confirmada`, `desconocida`.
+    Guardar también la continuidad y lo que no sugiere ningún signo: sin esos casos no hay
+    con qué comparar. `registrar` copia las observaciones junto al boleto. El once oficial sale
+    tras el cierre en casi todos los partidos: se puede guardar hasta que empiece cada uno
+    (queda como `antes_del_partido`). Después, solo `--historica --evidencia "..."`, que no mide.
+
 12. **Al entregar un boleto se dicen TODOS los empates que deja fuera, no solo los
     nombrados.** Cada doble 12 deja fuera una X: se lista con su porcentaje, junto a
     cuántas X cubre el boleto en total, y se relaya el aviso R09 del revisor tal cual.

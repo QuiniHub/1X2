@@ -2137,3 +2137,23 @@ Estado: hallazgo aplicado a mano en el boleto de la J30. PENDIENTE convertirlo e
 único y corregir la vara de referencia, el optimizador y el revisor) con su prueba y su backtest. El estudio se
 hizo en la sesión; al programarlo hay que versionar la descarga de ESPN.
 
+## 2026-12-16 — Lo que se ve de un partido se guarda siempre, llegue o no al boleto
+
+Qué pasó (J30, Cartagena–Sevilla, 1-1 y penaltis = X): la rotación del Sevilla se anotó antes del cierre y el
+registro la perdió. `construir_registro` descartaba los signos por debajo del 20 % antes de mirar si tenían nota
+(el 1 estaba al 19 %) y la X, al 22 %, quedó en la lista sin la rotación. Lo confirmó una revisión externa.
+
+- **Módulo nuevo `observaciones_partido.py`** y orden `decisiones_boleto.py observar`. Una observación es un hecho
+  del partido (qué, a qué equipo, fuente, hora) y aparte los signos que sugiere: ninguno, uno o varios. Se guarda
+  aunque el signo esté al 5 %, ya cubierto o sin cuotas, en `data/memoria_ia/observaciones/<temporada>/`. Solo añade.
+- **Rotación con cuatro estados**: anunciada, confirmada en el once, continuidad confirmada y desconocida. La
+  continuidad da los partidos con que comparar.
+- **El momento lo pone el reloj**: `antes_del_cierre`, `antes_del_partido` (onces que salen con el boleto ya
+  cerrado) o `historica`. Con el partido empezado se niega, salvo como histórica y con evidencia escrita.
+- **El registro del boleto** copia las observaciones con cada signo sugerido (cuota, cubierto, en la lista) y todas
+  las notas a mano. El 20 % queda solo para la lista de alternativas. `nombrado` no cambia de significado: alimenta
+  el criterio escrito el 11/12.
+- **J30 reconstruida solo como histórica** (Cartagena y Castellón). El registro sellado no se toca.
+
+No cambia probabilidades, signos, boletos ni marcadores. Siguiente fase, sin hacer: prórroga en la base de Copa y
+boleto en sombra con la rotación; objetivo principal el 14, y 13 o más como secundaria. Suite: 1.564 tests OK.
