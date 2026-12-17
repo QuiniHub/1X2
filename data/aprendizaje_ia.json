@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 66.22,
+  "precision": 66.27,
   "jornadas_revisadas": 48,
-  "partidos_revisados": 666,
-  "aciertos": 441,
+  "partidos_revisados": 667,
+  "aciertos": 442,
   "fallos": 225,
   "fallos_por_tipo": {
     "Doble insuficiente": 41,
@@ -34,8 +34,8 @@
       "precision": 55.0
     },
     "TRIPLE": {
-      "total": 89,
-      "aciertos": 89,
+      "total": 90,
+      "aciertos": 90,
       "fallos": 0,
       "precision": 100.0
     }
@@ -48,10 +48,10 @@
       "precision": 77.46
     },
     "2": {
-      "total": 231,
-      "aciertos": 141,
+      "total": 232,
+      "aciertos": 142,
       "fallos": 90,
-      "precision": 61.04
+      "precision": 61.21
     },
     "X": {
       "total": 151,
@@ -61,124 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 12,
-      "partido": "UD Almeria - CD Leganes",
-      "pronostico": "1X",
-      "tipo_pronostico": "DOBLE",
-      "resultado": "3-0",
-      "resultado_final": "3-0",
-      "signo_real": "1",
-      "signos_cubiertos": "1X",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_12.json",
-      "probabilidades_usadas": {
-        "1": 50.8,
-        "X": 30.5,
-        "2": 18.7
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "estadistica_equipos+modelo_entrenado+dixon_coles"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "UD Almeria",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "CD Leganes",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (50.8%).",
-        "hipotesis_alternativa": "X como alternativa (30.5%).",
-        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_atacable",
-          "probabilidad": 54.5,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision DOBLE 1X: margen 20.3 puntos, indice sorpresa 62.3."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 9.38,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.34,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local UD Almeria: ppp=1.95; perfil visitante CD Leganes: ppp=0.57.",
-          "Memoria autonoma: historial de sorpresa medio elevado (46.9)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "UD Almeria",
-        "partidos_total": 30,
-        "puntos_por_partido": 1.652,
-        "empates_pct": 14.75,
-        "surprise_score_medio": 49.14,
-        "forma_5_ppp": 2.0,
-        "forma_10_ppp": 2.2,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "CD Leganes",
-        "partidos_total": 22,
-        "puntos_por_partido": 0.882,
-        "empates_pct": 26.77,
-        "surprise_score_medio": 44.59,
-        "forma_5_ppp": 0.2,
-        "forma_10_ppp": 0.5,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 2
-        }
-      }
-    },
     {
       "jornada": 12,
       "partido": "RCD Mallorca - UD Las Palmas",
@@ -28090,6 +27972,126 @@
           "partidos": 1
         }
       }
+    },
+    {
+      "jornada": 30,
+      "partido": "Cadiz CF - Real Sporting de Gijon",
+      "pronostico": "1X2",
+      "tipo_pronostico": "TRIPLE",
+      "resultado": "2-4",
+      "resultado_final": "2-4",
+      "signo_real": "2",
+      "signos_cubiertos": "1X2",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_30.json",
+      "probabilidades_usadas": {
+        "1": 46.3,
+        "X": 27.2,
+        "2": 26.5
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Cadiz CF",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Real Sporting de Gijon",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (46.3%).",
+        "hipotesis_alternativa": "X como alternativa (27.2%).",
+        "motivo_fijo_doble_triple": "Triple porque los tres signos siguen vivos o la sorpresa exige cobertura total.",
+        "riesgo_de_sorpresa": {
+          "categoria": "favorito_muy_atacable",
+          "probabilidad": 63.4,
+          "favorito_atacable": true
+        },
+        "justificacion_final": "Decision TRIPLE 1X2: margen 19.1 puntos, indice sorpresa 75.4."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.23,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.92,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.29,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Cádiz: ppp=1.00; perfil visitante Sporting de Gijón: ppp=0.92.",
+          "Memoria autonoma: tendencia de empate conjunta alta (29.2%).",
+          "Memoria autonoma: historial de sorpresa medio elevado (46.6)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Cádiz",
+        "partidos_total": 26,
+        "puntos_por_partido": 0.729,
+        "empates_pct": 35.54,
+        "surprise_score_medio": 48.01,
+        "forma_5_ppp": 1.4,
+        "forma_10_ppp": 1.0,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Sporting de Gijón",
+        "partidos_total": 14,
+        "puntos_por_partido": 1.227,
+        "empates_pct": 22.82,
+        "surprise_score_medio": 45.26,
+        "forma_5_ppp": 0.4,
+        "forma_10_ppp": 1.1,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28111,18 +28113,18 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 666,
+    "partidos_base": 667,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.78,
+      "fallos_total_pct": 33.73,
       "no_cubrio_empate_sobre_fallos_pct": 31.56,
-      "no_cubrio_empate_sobre_total_pct": 10.66,
+      "no_cubrio_empate_sobre_total_pct": 10.64,
       "fijo_fallado_sobre_fallos_pct": 50.22,
-      "fijo_fallado_sobre_total_pct": 16.97,
-      "doble_insuficiente_sobre_total_pct": 6.16
+      "fijo_fallado_sobre_total_pct": 16.94,
+      "doble_insuficiente_sobre_total_pct": 6.15
     },
     "boost_empate_zona_riesgo": 5.24,
-    "riesgo_extra_fijo_fragil": 7.02,
+    "riesgo_extra_fijo_fragil": 7.0,
     "riesgo_extra_triple_insuficiente": 1.94,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
