@@ -1,6 +1,6 @@
 {
   "version": "1.4",
-  "generado_en": "2026-12-17T05:59:39.818329+00:00",
+  "generado_en": "2026-12-17T06:26:46.068948+00:00",
   "jornada": 30,
   "temporada_base": "2026/2027",
   "estado": "lista_para_publicar",
@@ -20,7 +20,7 @@
     "en_espera": false,
     "resultados_completos_anterior": true,
     "aprendizaje_aplicado_anterior": true,
-    "actualizado_en": "2026-12-17T05:59:39.145709+00:00",
+    "actualizado_en": "2026-12-17T06:26:45.308061+00:00",
     "detalle_cierre_anterior": {
       "ok": true,
       "total": 14,
@@ -6242,7 +6242,7 @@
     ]
   },
   "contexto_competitivo": {
-    "generado_en": "2026-12-17T05:59:24.296805+00:00",
+    "generado_en": "2026-12-17T06:26:28.813355+00:00",
     "reglas": {
       "primera": {
         "nombre": "LALIGA EA SPORTS",
@@ -6297,7 +6297,7 @@
       ]
     },
     "pesos_dinamicos": {
-      "generado_en": "2026-12-17T05:59:23.209878+00:00",
+      "generado_en": "2026-12-17T06:26:27.775095+00:00",
       "pesos": {
         "forma_reciente": 0.1055,
         "casa_fuera": 0.0915,
@@ -6416,12 +6416,27 @@
   "cobertura_capas": {
     "mercado": {
       "partidos": 14,
-      "partidos_con_mercado": 14,
-      "partidos_sin_mercado": [],
+      "partidos_con_mercado": 0,
+      "partidos_sin_mercado": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
       "emparejados_solo_por_numero": [],
-      "jornada_fuente": 30,
+      "jornada_fuente": 31,
       "jornada_prediccion": 30,
-      "completa": true,
+      "completa": false,
       "peso_mercado": 0.85
     },
     "dixon_coles": {
@@ -6430,28 +6445,51 @@
       "error_entrenamiento": null,
       "peso": 0.7
     },
-    "alertas": []
+    "alertas": [
+      {
+        "nivel": "alta",
+        "titulo": "Falta la capa de mercado",
+        "detalle": "14 de 14 partidos sin mercado Losilla (partidos [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]); fuente de la jornada 31, prediccion de la jornada 30. En esos partidos la probabilidad publicada es 100% del motor, no 'el mercado manda'."
+      }
+    ]
   },
   "cobertura_mercado": {
     "partidos": 14,
-    "partidos_con_mercado": 14,
-    "partidos_sin_mercado": [],
+    "partidos_con_mercado": 0,
+    "partidos_sin_mercado": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
     "emparejados_solo_por_numero": [],
-    "jornada_fuente": 30,
+    "jornada_fuente": 31,
     "jornada_prediccion": 30,
-    "completa": true,
+    "completa": false,
     "peso_mercado": 0.85
   },
   "reparto_motor": {
     "origen": "motor_prediccion_quiniela.predecir",
     "nota": "Reparto original del motor; los pasos posteriores no deben reescribir este bloque.",
     "triples": [
-      9
+      10,
+      11
     ],
     "dobles": {
-      "8": "12",
-      "10": "12",
-      "12": "X2"
+      "3": "X2",
+      "5": "X2",
+      "6": "X2",
+      "8": "X2"
     },
     "x_de_autor": [],
     "cobertura_autor_cubierta": [],
@@ -6460,8 +6498,8 @@
       {
         "num": 1,
         "tipo": "FIJO",
-        "signo_final": "2",
-        "signo_base": "2",
+        "signo_final": "X",
+        "signo_base": "X",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
         "x_de_autor": false
@@ -6477,8 +6515,8 @@
       },
       {
         "num": 3,
-        "tipo": "FIJO",
-        "signo_final": "2",
+        "tipo": "DOBLE",
+        "signo_final": "X2",
         "signo_base": "2",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
@@ -6495,8 +6533,8 @@
       },
       {
         "num": 5,
-        "tipo": "FIJO",
-        "signo_final": "2",
+        "tipo": "DOBLE",
+        "signo_final": "X2",
         "signo_base": "2",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
@@ -6504,8 +6542,8 @@
       },
       {
         "num": 6,
-        "tipo": "FIJO",
-        "signo_final": "2",
+        "tipo": "DOBLE",
+        "signo_final": "X2",
         "signo_base": "2",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
@@ -6523,25 +6561,25 @@
       {
         "num": 8,
         "tipo": "DOBLE",
-        "signo_final": "12",
-        "signo_base": "2",
+        "signo_final": "X2",
+        "signo_base": "X",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
         "x_de_autor": false
       },
       {
         "num": 9,
-        "tipo": "TRIPLE",
-        "signo_final": "1X2",
-        "signo_base": "1",
+        "tipo": "FIJO",
+        "signo_final": "X",
+        "signo_base": "X",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
         "x_de_autor": false
       },
       {
         "num": 10,
-        "tipo": "DOBLE",
-        "signo_final": "12",
+        "tipo": "TRIPLE",
+        "signo_final": "1X2",
         "signo_base": "2",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
@@ -6549,8 +6587,8 @@
       },
       {
         "num": 11,
-        "tipo": "FIJO",
-        "signo_final": "2",
+        "tipo": "TRIPLE",
+        "signo_final": "1X2",
         "signo_base": "2",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
@@ -6558,9 +6596,9 @@
       },
       {
         "num": 12,
-        "tipo": "DOBLE",
-        "signo_final": "X2",
-        "signo_base": "2",
+        "tipo": "FIJO",
+        "signo_final": "X",
+        "signo_base": "X",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
         "x_de_autor": false
@@ -6568,8 +6606,8 @@
       {
         "num": 13,
         "tipo": "FIJO",
-        "signo_final": "1",
-        "signo_base": "1",
+        "signo_final": "X",
+        "signo_base": "X",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
         "x_de_autor": false
@@ -6577,8 +6615,8 @@
       {
         "num": 14,
         "tipo": "FIJO",
-        "signo_final": "1",
-        "signo_base": "1",
+        "signo_final": "X",
+        "signo_base": "X",
         "cobertura_autor_pedida": false,
         "cobertura_autor_cubierta": false,
         "x_de_autor": false
@@ -6721,7 +6759,7 @@
       76
     ],
     "jornadas_intermedias_faltantes": [],
-    "generado_en": "2026-12-17T05:59:39.015163+00:00",
+    "generado_en": "2026-12-17T06:26:45.180458+00:00",
     "jornada_anterior": 29,
     "prediccion_permitida": true,
     "motivo": "",
@@ -6732,7 +6770,7 @@
     "en_espera": false,
     "resultados_completos_anterior": true,
     "aprendizaje_aplicado_anterior": true,
-    "actualizado_en": "2026-12-17T05:59:39.035622+00:00",
+    "actualizado_en": "2026-12-17T06:26:45.199878+00:00",
     "detalle_cierre_anterior": {
       "ok": true,
       "total": 14,
@@ -12878,13 +12916,13 @@
     "activa": true,
     "foto_del_cierre": "2026-12-15T18:40:53.353547+00:00",
     "primer_partido_utc": "2026-12-15T20:00:00+00:00",
-    "congelado_en": "2026-12-17T06:00:16.088857+00:00",
+    "congelado_en": "2026-12-17T06:27:22.680841+00:00",
     "lectura": "Prediccion congelada al cierre (decision 26/11/2026): pronosticos, coberturas y bloques son los de la foto del cierre; solo los resultados se actualizan en vivo."
   },
   "bloques_sombra_congelados": {
     "desde_snapshot": "2026-12-15T18:40:53.353547+00:00",
     "primer_partido_utc": "2026-12-15T20:00:00+00:00",
-    "congelado_en": "2026-12-17T06:00:16.088857+00:00",
+    "congelado_en": "2026-12-17T06:27:22.680841+00:00",
     "motivo": "jornada en juego: los bloques en sombra se miden tal y como se dijeron antes del cierre"
   }
 }
