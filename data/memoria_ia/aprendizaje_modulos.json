@@ -2,7 +2,7 @@
   "version": 1,
   "descripcion": "Cuaderno de meta-aprendizaje por modulo (15/10/2026): que prometio cada modulo y que entrego, jornada a jornada, con datos pre-cierre (snapshots inmutables + % LAE versionados). Los semaforos y auto-correcciones llevan sus frenos prerregistrados.",
   "temporada": "2026_2027",
-  "actualizado_en": "2026-12-17T21:51:00.944383+00:00",
+  "actualizado_en": "2026-12-17T22:18:59.346785+00:00",
   "jornadas_cerradas": [
     1,
     2,
@@ -32,7 +32,8 @@
     26,
     27,
     28,
-    29
+    29,
+    30
   ],
   "jornadas": {
     "1": {
@@ -3840,17 +3841,163 @@
         ],
         "fijos_sin_probabilidad": 0
       }
+    },
+    "30": {
+      "dixon_coles": {
+        "estado": "ok",
+        "partidos": 6,
+        "sin_cobertura": 8,
+        "rps_dc": 0.16386,
+        "rps_motor": 0.16442,
+        "rps_mercado": 0.1603,
+        "partidos_con_mercado": 6,
+        "aciertos_dc": 4,
+        "aciertos_motor": 4,
+        "aciertos_mercado": 4,
+        "sesgo_dc_por_signo": {
+          "1": {
+            "prob_media": 28.8,
+            "frecuencia_real_pct": 16.7,
+            "sesgo_puntos": 12.1
+          },
+          "X": {
+            "prob_media": 22.3,
+            "frecuencia_real_pct": 16.7,
+            "sesgo_puntos": 5.6
+          },
+          "2": {
+            "prob_media": 48.9,
+            "frecuencia_real_pct": 66.7,
+            "sesgo_puntos": -17.7
+          }
+        },
+        "version_calculo": 1
+      },
+      "boleto_ev": {
+        "estado": "ok",
+        "fuente_boleto_ev": "snapshot_pre_cierre",
+        "signos_ev": [
+          "X",
+          "2",
+          "2",
+          "1",
+          "2",
+          "X",
+          "X",
+          "12",
+          "1X2",
+          "1X",
+          "2",
+          "X2",
+          "1",
+          "1"
+        ],
+        "apuestas_ev": 24,
+        "aciertos_ev": 10,
+        "aciertos_conservador": 11,
+        "aciertos_jugado": 11,
+        "nota": "Premios hipoteticos de quiniela (categorias 10-14) con la tabla REAL del escrutinio; sin Elige 8 ni Pleno al 15, igual para los tres boletos.",
+        "premios_tabla_real_eur": null,
+        "motivo_sin_premios": "Sin escrutinio real capturado todavia para esta jornada."
+      },
+      "valiente": {
+        "estado": "sin_dato",
+        "fuente": null
+      },
+      "revulsivo": {
+        "estado": "ok",
+        "casos": [],
+        "fuente": "snapshot_pre_cierre"
+      },
+      "fijos_banda": {
+        "estado": "ok",
+        "fijos": [
+          {
+            "num": 1,
+            "partido": "Antequera Cf - Villarreal CF",
+            "signo": "2",
+            "probabilidad": 69.5,
+            "banda": "60-70",
+            "acierto": false
+          },
+          {
+            "num": 2,
+            "partido": "R. Zaragoza - FC Barcelona",
+            "signo": "2",
+            "probabilidad": 75.1,
+            "banda": "70-80",
+            "acierto": true
+          },
+          {
+            "num": 3,
+            "partido": "Fc Cartagena - Sevilla FC",
+            "signo": "2",
+            "probabilidad": 65.5,
+            "banda": "60-70",
+            "acierto": false
+          },
+          {
+            "num": 4,
+            "partido": "CD Castellon - Albacete Balompie",
+            "signo": "1",
+            "probabilidad": 69.3,
+            "banda": "60-70",
+            "acierto": true
+          },
+          {
+            "num": 5,
+            "partido": "Arosa Sc - Club Atletico de Madrid",
+            "signo": "2",
+            "probabilidad": 74.5,
+            "banda": "70-80",
+            "acierto": true
+          },
+          {
+            "num": 6,
+            "partido": "Cf Rayo Majadahonda - CA Osasuna",
+            "signo": "2",
+            "probabilidad": 61.3,
+            "banda": "60-70",
+            "acierto": false
+          },
+          {
+            "num": 7,
+            "partido": "Sant Andreu - Valencia CF",
+            "signo": "2",
+            "probabilidad": 57.6,
+            "banda": "50-60",
+            "acierto": true
+          },
+          {
+            "num": 11,
+            "partido": "R. Avila - Real Madrid CF",
+            "signo": "2",
+            "probabilidad": 74.2,
+            "banda": "70-80",
+            "acierto": true
+          },
+          {
+            "num": 13,
+            "partido": "Atalanta - Mjallby",
+            "signo": "1",
+            "probabilidad": 73.0,
+            "banda": "70-80",
+            "acierto": true
+          }
+        ],
+        "fijos_sin_probabilidad": 0
+      }
     }
   },
   "resumen": {
     "dixon_coles": {
       "semaforo": "verde",
       "texto_semaforo": "cumple su promesa: iguala o bate al mercado",
-      "titular": "RPS 0,195 vs mercado 0,196",
-      "valor": 0.19478,
-      "comparacion": 0.19567,
-      "rps_motor": 0.20141,
-      "partidos": 205,
+      "titular": "RPS 0,194 vs mercado 0,195",
+      "valor": 0.1939,
+      "comparacion": 0.19466,
+      "rps_motor": 0.20036,
+      "partidos": 211,
       "promesa": "Igualar o batir al mercado en RPS (menor = mejor; referencia mundial 0,19-0,21).",
       "ultimo_ajuste": null
     },
@@ -3870,7 +4017,7 @@
         "escrutinios": 29,
         "celdas": 128,
         "freno": "Solo con >=10 escrutinios reales; mediana real/modelo sobre celdas con >=10 acertantes; acotado a [0.5x - 2.0x].",
-        "actualizado_en": "2026-12-17T21:51:00.944383+00:00",
+        "actualizado_en": "2026-12-17T22:18:59.346785+00:00",
         "historial": [
           {
             "fecha": "2026-10-15T06:46:27.417986+00:00",
@@ -4011,7 +4158,7 @@
         "estado": "sin_ajuste",
         "senales_suspendidas": [],
         "freno": "Una señal con >=8 valientes propias y aciertos < 50% de esperados se suspende sola (senal_valiente.py) y se anuncia. Ningun umbral estructural se auto-cambia.",
-        "actualizado_en": "2026-12-17T21:51:00.944383+00:00",
+        "actualizado_en": "2026-12-17T22:18:59.346785+00:00",
         "motivo": "Ninguna señal cumple el freno de suspension (>=8 propias y <50% de esperados)."
       }
     },
@@ -4032,16 +4179,16 @@
         },
         "estado": "sin_ajuste",
         "motivo": "Freno: hacen falta >=10 casos nuevos 26/27 por lado (hay fuera=2, casa=3).",
-        "actualizado_en": "2026-12-17T21:51:00.944383+00:00"
+        "actualizado_en": "2026-12-17T22:18:59.346785+00:00"
       }
     },
     "fijos_banda": {
       "semaforo": "verde",
       "texto_semaforo": "cumple su promesa: tus fijos rinden lo que promete su banda real",
-      "titular": "138 de 233 fijos vs 132,1 esperados",
-      "valor": 138,
-      "comparacion": 132.13,
-      "fijos_evaluados": 233,
+      "titular": "144 de 242 fijos vs 138,1 esperados",
+      "valor": 144,
+      "comparacion": 138.07,
+      "fijos_evaluados": 242,
       "por_banda": {
         "10-20": {
           "jugados": 3,
@@ -4058,32 +4205,32 @@
         "30-40": {
           "jugados": 25,
           "aciertos": 13,
-          "promesa_pct": 32.7,
+          "promesa_pct": 33.3,
           "acierto_pct": 52.0
         },
         "40-50": {
           "jugados": 62,
           "aciertos": 32,
-          "promesa_pct": 53.8,
+          "promesa_pct": 52.4,
           "acierto_pct": 51.6
         },
         "50-60": {
-          "jugados": 60,
-          "aciertos": 39,
-          "promesa_pct": 69.1,
-          "acierto_pct": 65.0
+          "jugados": 61,
+          "aciertos": 40,
+          "promesa_pct": 69.6,
+          "acierto_pct": 65.6
         },
         "60-70": {
-          "jugados": 44,
-          "aciertos": 34,
+          "jugados": 48,
+          "aciertos": 35,
           "promesa_pct": 67.5,
-          "acierto_pct": 77.3
+          "acierto_pct": 72.9
         },
         "70-80": {
-          "jugados": 15,
-          "aciertos": 11,
+          "jugados": 19,
+          "aciertos": 15,
           "promesa_pct": null,
-          "acierto_pct": 73.3
+          "acierto_pct": 78.9
         },
         "80-90": {
           "jugados": 3,

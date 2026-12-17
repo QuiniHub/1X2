@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-17T21:51:06.437914+00:00",
+  "generado_en": "2026-12-17T22:19:04.565281+00:00",
   "jornadas": {
     "33": {
       "jornada": 33,
@@ -7192,21 +7192,21 @@
       "jornada": 30,
       "fecha_iso": "2026-12-15",
       "temporada": "2026_2027",
-      "partidos_cerrados": 9,
-      "partidos_con_prediccion": 9,
-      "precision_boleto": 66.67,
-      "precision_top1": 55.56,
-      "brier_medio": 0.5866,
-      "logloss_medio": 0.9919,
+      "partidos_cerrados": 14,
+      "partidos_con_prediccion": 14,
+      "precision_boleto": 78.57,
+      "precision_top1": 64.29,
+      "brier_medio": 0.495,
+      "logloss_medio": 0.8612,
       "por_tipo": {
         "FIJO": {
-          "total": 7,
-          "aciertos": 4,
-          "precision": 57.14
+          "total": 10,
+          "aciertos": 7,
+          "precision": 70.0
         },
         "DOBLE": {
-          "total": 1,
-          "aciertos": 1,
+          "total": 3,
+          "aciertos": 3,
           "precision": 100.0
         },
         "TRIPLE": {
@@ -7216,18 +7216,39 @@
         }
       },
       "elige8": {
-        "selecciones": 6,
-        "aciertos": 3,
-        "precision": 50.0
+        "selecciones": 8,
+        "aciertos": 5,
+        "precision": 62.5
       },
-      "surprise_score_medio": 45.42,
+      "surprise_score_medio": 39.71,
       "ranking_incertidumbre": [
+        {
+          "num": 12,
+          "partido": "Panathinaikos - Brighton",
+          "incertidumbre": 134.19,
+          "surprise_score": 58.1,
+          "margen_probabilidad": 19.5
+        },
         {
           "num": 9,
           "partido": "Cadiz CF - Real Sporting de Gijon",
           "incertidumbre": 128.86,
           "surprise_score": 58.61,
           "margen_probabilidad": 19.1
+        },
+        {
+          "num": 10,
+          "partido": "Granada CF - Athletic Club",
+          "incertidumbre": 119.38,
+          "surprise_score": 28.27,
+          "margen_probabilidad": 31.0
+        },
+        {
+          "num": 14,
+          "partido": "Gent - Brann",
+          "incertidumbre": 118.41,
+          "surprise_score": 28.15,
+          "margen_probabilidad": 29.5
         },
         {
           "num": 8,
@@ -7256,27 +7277,6 @@
           "incertidumbre": 91.63,
           "surprise_score": 83.73,
           "margen_probabilidad": 53.7
-        },
-        {
-          "num": 4,
-          "partido": "CD Castellon - Albacete Balompie",
-          "incertidumbre": 87.18,
-          "surprise_score": 19.03,
-          "margen_probabilidad": 50.2
-        },
-        {
-          "num": 3,
-          "partido": "Fc Cartagena - Sevilla FC",
-          "incertidumbre": 85.99,
-          "surprise_score": 80.54,
-          "margen_probabilidad": 48.0
-        },
-        {
-          "num": 5,
-          "partido": "Arosa Sc - Club Atletico de Madrid",
-          "incertidumbre": 73.74,
-          "surprise_score": 15.81,
-          "margen_probabilidad": 61.1
         }
       ],
       "ranking_elige8_confianza_real": [
@@ -7305,27 +7305,27 @@
           "elige8": true
         },
         {
+          "num": 11,
+          "partido": "R. Avila - Real Madrid CF",
+          "confianza_real_elige8": 48.98,
+          "elige8": true
+        },
+        {
+          "num": 10,
+          "partido": "Granada CF - Athletic Club",
+          "confianza_real_elige8": 47.37,
+          "elige8": false
+        },
+        {
           "num": 1,
           "partido": "Antequera Cf - Villarreal CF",
           "confianza_real_elige8": 41.82,
           "elige8": true
         },
         {
-          "num": 3,
-          "partido": "Fc Cartagena - Sevilla FC",
-          "confianza_real_elige8": 37.77,
-          "elige8": true
-        },
-        {
-          "num": 8,
-          "partido": "CD Mirandes - RC Deportivo de La Coruna",
-          "confianza_real_elige8": 35.75,
-          "elige8": false
-        },
-        {
-          "num": 6,
-          "partido": "Cf Rayo Majadahonda - CA Osasuna",
-          "confianza_real_elige8": 31.15,
+          "num": 13,
+          "partido": "Atalanta - Mjallby",
+          "confianza_real_elige8": 37.83,
           "elige8": true
         }
       ]
@@ -7404,18 +7404,18 @@
     }
   },
   "resumen": {
-    "jornadas_evaluadas": 43,
+    "jornadas_evaluadas": 44,
     "ultimas_8_jornadas": [
-      21,
       22,
       23,
       24,
       25,
       27,
       28,
-      29
+      29,
+      30
     ],
-    "precision_media_ultimas_8": 73.22,
+    "precision_media_ultimas_8": 75.0,
     "criterio_aprendizaje": "tras cada jornada cerrada se compara prediccion vs resultado y se reentrena la memoria"
   }
 }
