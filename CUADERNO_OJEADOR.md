@@ -741,7 +741,7 @@ El 11 pagó 2,64 € (21.321 acertantes), el 10 nada; el 14, 29.983,56 € a cua
 - **Frente a los otros boletos:** web de 5 dobles, 10; híbrido de 54 €, 11 (2,64 €); boleto de 36 € que pegó Marc, 11 con dos columnas (5,28 €). El techo de todos era 13.
 - **Lectura:** las dos X salieron en partidos de un Primera que rota en campo pequeño, no en los cruces igualados. Queda como pregunta para medir con las observaciones, no como regla: son dos casos.
 
-## J31 — ojeo (18/12/2026, 10:10 UTC): Liga tras la semana de Copa
+## J31 — ojeo (18/12/2026, 09:55 UTC): Liga tras la semana de Copa
 
 Catorce partidos de Liga (ocho de Primera, seis de Segunda) y pleno Athletic–Betis el lunes. Cierra el sábado 19/12 a las 12:00 UTC.
 Fuentes: clasificación y calendarios del repo (18/12 08:24 UTC), bajas de FutbolFantasy vía `disponibilidad`, onces de Copa y de Liga en ESPN,
