@@ -726,3 +726,17 @@ de la fase de liga de la Conference.
   ganar le da los octavos. Getafe, obligado a ganar en Ámsterdam, con Terrats y Mangala lesionados y bronca entre
   Bordalás y el secretario técnico tras Anoeta; el Ajax, con ocho o nueve bajas.
 
+### J30 — cierre (18/12/2026): 11 de 14, 2,64 €
+
+Combinación oficial: X 2 X 1 2 1 2 2 2 2 2 X 1 1, pleno Ajax 1-2 Getafe. Sellado: 5 dobles al directo + Elige 8, 24,50 €.
+El 11 pagó 2,64 € (21.321 acertantes), el 10 nada; el 14, 29.983,56 € a cuatro acertantes (escrutinio en Losilla y El Periódico de Ceuta).
+
+- **Lo que falló, tres fijos al 2 en Copa:** Antequera–Villarreal 1-1 y Cartagena–Sevilla 1-1, los dos a penaltis (X), y Majadahonda–Osasuna 2-1.
+- **Cartagena:** la rotación del Sevilla estaba escrita arriba. Un texto externo proponía X2; yo lo descarté por 12 con la regla de la prórroga. Salió la X: su doble acertaba y el mío no.
+- **Osasuna:** su mala racha fuera estaba escrita arriba y el 1 quedó fuera por dinero. Vista y no pagada.
+- **Villarreal:** no lo cubría ningún boleto de los que manejamos.
+- **Lo nombrado por Marc:** el 2 del Albacete no salió (Castellón 3-1). Su pleno 1-2 sí; la tabla daba M-0. Sin 14 no cobra.
+- **El último cambio** (Sant Andreu de 12 a 2, Gent de 1 a 1X) no movió nada: 11 con las dos versiones.
+- **La prórroga en los once de Copa:** tres empates a los 90 minutos; dos siguieron en X y uno lo resolvió la prórroga (Cádiz 2-4 Sporting). El 12 de Cádiz acertó donde el 1X de la web falló. Dos X en once partidos, cuando yo esperaba una.
+- **Frente a los otros boletos:** web de 5 dobles, 10; híbrido de 54 €, 11 (2,64 €); boleto de 36 € que pegó Marc, 11 con dos columnas (5,28 €). El techo de todos era 13.
+- **Lectura:** las dos X salieron en partidos de un Primera que rota en campo pequeño, no en los cruces igualados. Queda como pregunta para medir con las observaciones, no como regla: son dos casos.
