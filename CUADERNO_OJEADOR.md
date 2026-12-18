@@ -740,3 +740,44 @@ El 11 pagó 2,64 € (21.321 acertantes), el 10 nada; el 14, 29.983,56 € a cua
 - **La prórroga en los once de Copa:** tres empates a los 90 minutos; dos siguieron en X y uno lo resolvió la prórroga (Cádiz 2-4 Sporting). El 12 de Cádiz acertó donde el 1X de la web falló. Dos X en once partidos, cuando yo esperaba una.
 - **Frente a los otros boletos:** web de 5 dobles, 10; híbrido de 54 €, 11 (2,64 €); boleto de 36 € que pegó Marc, 11 con dos columnas (5,28 €). El techo de todos era 13.
 - **Lectura:** las dos X salieron en partidos de un Primera que rota en campo pequeño, no en los cruces igualados. Queda como pregunta para medir con las observaciones, no como regla: son dos casos.
+
+## J31 — ojeo (18/12/2026, 10:10 UTC): Liga tras la semana de Copa
+
+Catorce partidos de Liga (ocho de Primera, seis de Segunda) y pleno Athletic–Betis el lunes. Cierra el sábado 19/12 a las 12:00 UTC.
+Fuentes: clasificación y calendarios del repo (18/12 08:24 UTC), bajas de FutbolFantasy vía `disponibilidad`, onces de Copa y de Liga en ESPN,
+resúmenes RSS de AS y Mundo Deportivo. La búsqueda web no devolvió previas de esta semana: lo que no sale de ahí va como «sin verificar».
+Cada partido tiene su observación guardada en `data/memoria_ia/observaciones/2026_2027/jornada_31.json`.
+
+**Lo que dejó la Copa (ESPN, titulares de Copa frente al último once de Liga):** casi todos rotaron. Sevilla 0 de 11 (120 minutos y penaltis),
+Villarreal 4 (120 y penaltis, eliminado), Osasuna 2 (eliminado), Barcelona 5, Real Sociedad 2, Málaga 0 (eliminado), Atlético 4, Alavés 3,
+Deportivo 1, Real Madrid 2, Valencia 0, Girona 1 (eliminado 0-3 en casa), Castellón 0, Granada 2 (0-6), Sporting 2 (120 minutos),
+Tenerife 3 (120 y penaltis). Nadie llega con el once de Liga cargado de minutos.
+
+- **P1 Sevilla – Racing (sáb 14:00).** Sevilla 5º, 8 puntos de 15 en casa, titulares descansados. Racing 10º, no jugó Copa. Sin signo nuevo.
+- **P2 Valencia – Espanyol (sáb 16:15).** Valencia 15º: 2 puntos de 15 en Mestalla, sin ganar. Espanyol 13º: cuatro empates en cinco, seis sin perder, El Hilali sancionado. Sugiere X y 2.
+- **P3 Osasuna – Villarreal (sáb 18:30).** Osasuna 11 de 15 en casa. Villarreal 8º, tres victorias seguidas en Liga, 120 minutos el martes. Sugiere el 1.
+- **P4 Barcelona – Real Sociedad (sáb 21:00).** Siete victorias seguidas del Barça; la Real perdió sus tres últimas salidas, Zubeldia sancionado. Sin signo nuevo.
+- **P5 Rayo – Málaga (dom 14:00).** Málaga colista, 16 jornadas sin ganar, eliminado por el CE Europa. Técnico interino según el fichero de ceses; sin verificar si ya hay nuevo. Sin signo nuevo.
+- **P6 Celta – Atlético (dom 16:15).** Atlético tres jornadas sin ganar, Hjulmand baja, Julián y Sorloth dudas. Celta siete sin ganar, sin Aspas, recupera a Borja Iglesias. Sugiere la X.
+- **P7 Alavés – Elche (dom 18:30).** Alavés 5 de 15 en casa; Elche 8 de 15 fuera. Boyé duda, Buonanotte sancionado. Sugiere la X.
+- **P8 Deportivo – Real Madrid (dom 21:00).** Madrid con 2 de 11 titulares el jueves; Tchouaméni sancionado. Dépor, tres empates en cinco en casa. Sin signo nuevo.
+- **P9 Burgos – Girona (sáb 18:30).** Burgos 13 de 15 en casa; Girona 5 de 15 fuera. Sugiere el 1.
+- **P10 Castellón – Granada (dom 21:00).** Líder, 13 de 15 en casa, 6 goles encajados en 18. Granada reservó a nueve en Copa pensando en este partido. Sin signo nuevo.
+- **P11 Ceuta – Eibar (sáb 16:15).** Eibar: una victoria en diez jornadas y 1 punto de 15 fuera. Ceuta colista, dos empates seguidos con Lobera. Sugiere 1 y X.
+- **P12 Sabadell – Las Palmas (sáb 14:00).** Cinco empates seguidos del Sabadell en casa. Las Palmas sin Recoba ni Pezzolesi. Sugiere la X.
+- **P13 Sporting – Leganés (dom 18:30).** Sporting seis sin ganar en Liga y el presidente hablando de «más que un partido». Leganés 3 de 15 fuera, sin Morata. Sugiere la X.
+- **P14 Tenerife – Oviedo (dom 16:15).** Tenerife cuatro empates en cinco en casa, 120 minutos el jueves en Andorra, Gallego sancionado. Oviedo con la defensa en cuadro. Sugiere la X.
+- **Pleno Athletic – Betis (lun 21:00).** La tabla real de Losilla da 1-1 como marcador más probable. El Betis tiene dos días más de descanso.
+
+**Dos boletos al mismo precio, guardados antes del cierre (18 €, un triple y tres dobles):**
+
+| | Solo cuotas (optimizador) | Ojeo |
+|---|---|---|
+| Signos | 1 1 X2 1 1 2 1 2 1X2 1 2 1X 1 1X | 1 1 X2 1 1 2 1 2 1X2 1 X2 1X 1 1 |
+| Diferencia | X en Tenerife–Oviedo | X en Ceuta–Eibar |
+| 14 (consenso / cuotas Losilla) | 0,38 % / 0,16 % | 0,32 % / 0,15 % |
+
+El ojeo cambia una sola cosa: entra la X de Ceuta–Eibar y sale la X de Tenerife–Oviedo. Las cuotas dicen que el cambio resta. Queda para medir al cierre;
+no es todavía el boleto de Marc.
+
+**Fuera por dinero, dicho ahora:** la X de Valencia–Espanyol, el 1 de Osasuna, el 1 del Ceuta, y las X de Celta–Atlético, Alavés–Elche y Sporting–Leganés.
