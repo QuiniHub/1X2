@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 66.52,
-  "jornadas_revisadas": 48,
-  "partidos_revisados": 672,
-  "aciertos": 447,
+  "precision": 66.62,
+  "jornadas_revisadas": 49,
+  "partidos_revisados": 674,
+  "aciertos": 449,
   "fallos": 225,
   "fallos_por_tipo": {
     "Doble insuficiente": 41,
@@ -28,10 +28,10 @@
       "precision": 74.86
     },
     "FIJO": {
-      "total": 403,
-      "aciertos": 223,
+      "total": 405,
+      "aciertos": 225,
       "fallos": 180,
-      "precision": 55.33
+      "precision": 55.56
     },
     "TRIPLE": {
       "total": 90,
@@ -42,10 +42,10 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 286,
-      "aciertos": 222,
+      "total": 288,
+      "aciertos": 224,
       "fallos": 64,
-      "precision": 77.62
+      "precision": 77.78
     },
     "2": {
       "total": 234,
@@ -61,242 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 13,
-      "partido": "Arsenal - Lille",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "3-0",
-      "resultado_final": "3-0",
-      "signo_real": "1",
-      "signos_cubiertos": "1",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_13.json",
-      "probabilidades_usadas": {
-        "1": 66.3,
-        "X": 19.9,
-        "2": 13.8
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Arsenal",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "Lille",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (66.3%).",
-        "hipotesis_alternativa": "X como alternativa (19.9%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "riesgo_controlado",
-          "probabilidad": 34.1,
-          "favorito_atacable": false
-        },
-        "justificacion_final": "Decision FIJO 1: margen 46.4 puntos, indice sorpresa 2.9."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 12.02,
-        "lecturas": [
-          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 54%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Arsenal: ppp=2.41; perfil visitante Lille: ppp=0.00."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Arsenal",
-        "partidos_total": 10,
-        "puntos_por_partido": 2.14,
-        "empates_pct": 29.48,
-        "surprise_score_medio": 32.98,
-        "forma_5_ppp": 2.6,
-        "forma_10_ppp": 2.1,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 4
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Lille",
-        "partidos_total": 5,
-        "puntos_por_partido": 0.0,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 37.82,
-        "forma_5_ppp": 0.0,
-        "forma_10_ppp": 0.0,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 5
-        }
-      }
-    },
-    {
-      "jornada": 13,
-      "partido": "Galatasaray - FC Barcelona",
-      "pronostico": "2",
-      "tipo_pronostico": "FIJO",
-      "resultado": "1-4",
-      "resultado_final": "1-4",
-      "signo_real": "2",
-      "signos_cubiertos": "2",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_13.json",
-      "probabilidades_usadas": {
-        "1": 18.9,
-        "X": 24.0,
-        "2": 57.1
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "contexto_equipos",
-        "fallback_posicion_con_contexto+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Galatasaray",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "FC Barcelona",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (57.1%).",
-        "hipotesis_alternativa": "X como alternativa (24.0%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "riesgo_controlado",
-          "probabilidad": 47.3,
-          "favorito_atacable": false
-        },
-        "justificacion_final": "Decision FIJO 2: margen 33.1 puntos, indice sorpresa 24.9."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 13.22,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 54%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Galatasaray: ppp=0.84; perfil visitante FC Barcelona: ppp=2.19."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Galatasaray",
-        "partidos_total": 6,
-        "puntos_por_partido": 0.706,
-        "empates_pct": 16.89,
-        "surprise_score_medio": 31.62,
-        "forma_5_ppp": 0.8,
-        "forma_10_ppp": 0.667,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "FC Barcelona",
-        "partidos_total": 40,
-        "puntos_por_partido": 2.493,
-        "empates_pct": 7.45,
-        "surprise_score_medio": 30.5,
-        "forma_5_ppp": 2.0,
-        "forma_10_ppp": 2.0,
-        "racha_actual": {
-          "tipo": "E",
-          "partidos": 1
-        }
-      }
-    },
     {
       "jornada": 13,
       "partido": "Inter Milan - Brujas",
@@ -28061,6 +27825,242 @@
           "partidos": 1
         }
       }
+    },
+    {
+      "jornada": 31,
+      "partido": "Sevilla FC - Real Racing Club de Santander",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "4-0",
+      "resultado_final": "4-0",
+      "signo_real": "1",
+      "signos_cubiertos": "1",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_31.json",
+      "probabilidades_usadas": {
+        "1": 70.7,
+        "X": 18.9,
+        "2": 10.4
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Sevilla FC",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Real Racing Club de Santander",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (70.7%).",
+        "hipotesis_alternativa": "X como alternativa (18.9%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 29.3,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 1: margen 51.8 puntos, indice sorpresa 11.0."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 8.79,
+        "lecturas": [
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.92,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 1.18,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Sevilla: ppp=1.71; perfil visitante Racing Santander: ppp=1.44.",
+          "Memoria autonoma: historial de sorpresa medio elevado (51.6)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Sevilla",
+        "partidos_total": 31,
+        "puntos_por_partido": 1.453,
+        "empates_pct": 21.63,
+        "surprise_score_medio": 48.44,
+        "forma_5_ppp": 2.0,
+        "forma_10_ppp": 1.7,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Racing Santander",
+        "partidos_total": 17,
+        "puntos_por_partido": 1.71,
+        "empates_pct": 14.07,
+        "surprise_score_medio": 54.69,
+        "forma_5_ppp": 1.6,
+        "forma_10_ppp": 1.7,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      }
+    },
+    {
+      "jornada": 31,
+      "partido": "Sabadell - UD Las Palmas",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "2-1",
+      "resultado_final": "2-1",
+      "signo_real": "1",
+      "signos_cubiertos": "1",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_31.json",
+      "probabilidades_usadas": {
+        "1": 47.6,
+        "X": 30.1,
+        "2": 22.3
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Sabadell",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "UD Las Palmas",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (47.6%).",
+        "hipotesis_alternativa": "X como alternativa (30.1%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "favorito_muy_atacable",
+          "probabilidad": 64.3,
+          "favorito_atacable": true
+        },
+        "justificacion_final": "Decision FIJO 1: margen 17.5 puntos, indice sorpresa 100.0."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.04,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 7.39,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.0,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Sabadell: ppp=0.78; perfil visitante Las Palmas: ppp=1.29.",
+          "Memoria autonoma: tendencia de empate conjunta alta (42.3%)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Sabadell",
+        "partidos_total": 8,
+        "puntos_por_partido": 0.739,
+        "empates_pct": 73.94,
+        "surprise_score_medio": 46.99,
+        "forma_5_ppp": 0.6,
+        "forma_10_ppp": 0.75,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Las Palmas",
+        "partidos_total": 30,
+        "puntos_por_partido": 1.435,
+        "empates_pct": 10.73,
+        "surprise_score_medio": 42.18,
+        "forma_5_ppp": 1.2,
+        "forma_10_ppp": 1.0,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 2
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28083,19 +28083,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 672,
+    "partidos_base": 674,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.48,
+      "fallos_total_pct": 33.38,
       "no_cubrio_empate_sobre_fallos_pct": 31.56,
-      "no_cubrio_empate_sobre_total_pct": 10.57,
+      "no_cubrio_empate_sobre_total_pct": 10.53,
       "fijo_fallado_sobre_fallos_pct": 50.22,
-      "fijo_fallado_sobre_total_pct": 16.82,
-      "doble_insuficiente_sobre_total_pct": 6.1
+      "fijo_fallado_sobre_total_pct": 16.77,
+      "doble_insuficiente_sobre_total_pct": 6.08
     },
-    "boost_empate_zona_riesgo": 5.21,
-    "riesgo_extra_fijo_fragil": 6.9,
-    "riesgo_extra_triple_insuficiente": 1.89,
+    "boost_empate_zona_riesgo": 5.19,
+    "riesgo_extra_fijo_fragil": 6.86,
+    "riesgo_extra_triple_insuficiente": 1.87,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,

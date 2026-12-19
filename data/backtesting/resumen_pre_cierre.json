@@ -1,12 +1,12 @@
 {
   "version": "1.1",
-  "generado_en": "2026-12-19T14:46:30.682357+00:00",
+  "generado_en": "2026-12-19T15:14:08.184909+00:00",
   "descripcion": "Backtesting solo con snapshots guardados antes de que hubiera resultados oficiales.",
   "resumen": {
     "jornadas_snapshot": 41,
-    "partidos_cerrados": 560,
-    "aciertos": 376,
-    "precision": 67.14
+    "partidos_cerrados": 562,
+    "aciertos": 378,
+    "precision": 67.26
   },
   "resumen_por_temporada": {
     "2025_2026": {
@@ -17,9 +17,9 @@
     },
     "2026_2027": {
       "jornadas_snapshot": 30,
-      "partidos_cerrados": 406,
-      "aciertos": 291,
-      "precision": 71.67
+      "partidos_cerrados": 408,
+      "aciertos": 293,
+      "precision": 71.81
     }
   },
   "jornadas": [
@@ -10256,10 +10256,10 @@
       "snapshot": "data/backtesting/pre_cierre/jornada_31.json",
       "creado_en": "2026-12-18T00:09:05.153911+00:00",
       "prediccion_generada_en": "2026-12-19T11:57:19.648523+00:00",
-      "estado": "pendiente_resultados",
-      "partidos_cerrados": 0,
-      "aciertos": 0,
-      "precision": null,
+      "estado": "cerrada_o_parcial",
+      "partidos_cerrados": 2,
+      "aciertos": 2,
+      "precision": 100.0,
       "configuracion": {
         "dobles": 4,
         "triples": 2,
@@ -10282,8 +10282,8 @@
       },
       "por_tipo": {
         "FIJO": {
-          "total": 0,
-          "aciertos": 0
+          "total": 2,
+          "aciertos": 2
         },
         "DOBLE": {
           "total": 0,
@@ -10294,7 +10294,38 @@
           "aciertos": 0
         }
       },
-      "partidos": []
+      "partidos": [
+        {
+          "num": 1,
+          "partido": "Sevilla FC - Real Racing Club de Santander",
+          "jugado": "1",
+          "tipo": "FIJO",
+          "oficial": "1",
+          "acierto": true,
+          "probabilidades": {
+            "1": 70.7,
+            "X": 18.9,
+            "2": 10.4
+          },
+          "incertidumbre": 79.7,
+          "probabilidad_sorpresa": 29.3
+        },
+        {
+          "num": 12,
+          "partido": "Sabadell - UD Las Palmas",
+          "jugado": "1",
+          "tipo": "FIJO",
+          "oficial": "1",
+          "acierto": true,
+          "probabilidades": {
+            "1": 47.6,
+            "X": 30.1,
+            "2": 22.3
+          },
+          "incertidumbre": 137.47,
+          "probabilidad_sorpresa": 64.3
+        }
+      ]
     }
   ]
 }
