@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 66.52,
+  "precision": 66.57,
   "jornadas_revisadas": 49,
-  "partidos_revisados": 675,
-  "aciertos": 449,
+  "partidos_revisados": 676,
+  "aciertos": 450,
   "fallos": 226,
   "fallos_por_tipo": {
     "Doble insuficiente": 42,
@@ -11,21 +11,21 @@
     "No cubrio empate": 71
   },
   "fallos_por_signo_real": {
-    "1": 65,
-    "2": 90,
+    "1": 64,
+    "2": 91,
     "X": 71
   },
   "signos_omitidos_en_fallo": {
-    "1": 65,
-    "2": 90,
+    "1": 64,
+    "2": 91,
     "X": 71
   },
   "precision_por_tipo": {
     "DOBLE": {
-      "total": 180,
-      "aciertos": 134,
+      "total": 181,
+      "aciertos": 135,
       "fallos": 46,
-      "precision": 74.44
+      "precision": 74.59
     },
     "FIJO": {
       "total": 405,
@@ -42,16 +42,16 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 289,
+      "total": 288,
       "aciertos": 224,
-      "fallos": 65,
-      "precision": 77.51
+      "fallos": 64,
+      "precision": 77.78
     },
     "2": {
-      "total": 234,
-      "aciertos": 144,
-      "fallos": 90,
-      "precision": 61.54
+      "total": 236,
+      "aciertos": 145,
+      "fallos": 91,
+      "precision": 61.44
     },
     "X": {
       "total": 152,
@@ -61,123 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 13,
-      "partido": "Viking FK - B. Munich",
-      "pronostico": "2",
-      "tipo_pronostico": "FIJO",
-      "resultado": "3-3",
-      "resultado_final": "3-3",
-      "signo_real": "X",
-      "signos_cubiertos": "2",
-      "signo_omitido": "X",
-      "acierto": false,
-      "motivo_error": "No cubrio empate",
-      "origen": "data/backtesting/pre_cierre/jornada_13.json",
-      "probabilidades_usadas": {
-        "1": 16.3,
-        "X": 18.9,
-        "2": 64.8
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Viking FK",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "B. Munich",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (64.8%).",
-        "hipotesis_alternativa": "X como alternativa (18.9%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "riesgo_controlado",
-          "probabilidad": 37.1,
-          "favorito_atacable": false
-        },
-        "justificacion_final": "Decision FIJO 2: margen 45.9 puntos, indice sorpresa 6.9."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 12.02,
-        "lecturas": [
-          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 54%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Viking: ppp=2.67; perfil visitante Bayern de Múnich: ppp=2.43."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Viking",
-        "partidos_total": 4,
-        "puntos_por_partido": 2.507,
-        "empates_pct": 24.63,
-        "surprise_score_medio": 38.83,
-        "forma_5_ppp": 2.5,
-        "forma_10_ppp": 2.5,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 2
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Bayern de Múnich",
-        "partidos_total": 6,
-        "puntos_por_partido": 2.493,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 0.0,
-        "forma_5_ppp": 2.4,
-        "forma_10_ppp": 2.5,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 2
-        }
-      }
-    },
     {
       "jornada": 13,
       "partido": "Feyenoord - Como 1907",
@@ -27829,16 +27712,136 @@
     },
     {
       "jornada": 31,
+      "partido": "Valencia CF - RCD Espanyol de Barcelona",
+      "pronostico": "1X",
+      "tipo_pronostico": "DOBLE",
+      "resultado": "0-2",
+      "resultado_final": "0-2",
+      "signo_real": "2",
+      "signos_cubiertos": "1X",
+      "signo_omitido": "2",
+      "acierto": false,
+      "motivo_error": "Doble insuficiente",
+      "origen": "data/backtesting/pre_cierre/jornada_31.json",
+      "probabilidades_usadas": {
+        "1": 48.1,
+        "X": 29.6,
+        "2": 22.3
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Valencia CF",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "RCD Espanyol de Barcelona",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (48.1%).",
+        "hipotesis_alternativa": "X como alternativa (29.6%).",
+        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
+        "riesgo_de_sorpresa": {
+          "categoria": "favorito_atacable",
+          "probabilidad": 63.0,
+          "favorito_atacable": true
+        },
+        "justificacion_final": "Decision DOBLE 1X: margen 18.5 puntos, indice sorpresa 74.6."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.04,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 1.51,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Valencia: ppp=1.62; perfil visitante RCD Espanyol de Barcelona: ppp=0.93.",
+          "Memoria autonoma: historial de sorpresa medio elevado (53.4)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Valencia",
+        "partidos_total": 37,
+        "puntos_por_partido": 1.594,
+        "empates_pct": 23.67,
+        "surprise_score_medio": 53.9,
+        "forma_5_ppp": 2.2,
+        "forma_10_ppp": 1.8,
+        "racha_actual": {
+          "tipo": "G",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "RCD Espanyol de Barcelona",
+        "partidos_total": 7,
+        "puntos_por_partido": 0.975,
+        "empates_pct": 14.26,
+        "surprise_score_medio": 52.86,
+        "forma_5_ppp": 0.8,
+        "forma_10_ppp": 1.0,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 2
+        }
+      }
+    },
+    {
+      "jornada": 31,
       "partido": "AD Ceuta FC - SD Eibar",
       "pronostico": "X2",
       "tipo_pronostico": "DOBLE",
-      "resultado": "2-1",
-      "resultado_final": "2-1",
-      "signo_real": "1",
+      "resultado": "0-2",
+      "resultado_final": "0-2",
+      "signo_real": "2",
       "signos_cubiertos": "X2",
-      "signo_omitido": "1",
-      "acierto": false,
-      "motivo_error": "Doble insuficiente",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
       "origen": "data/backtesting/pre_cierre/jornada_31.json",
       "probabilidades_usadas": {
         "1": 23.0,
@@ -28085,19 +28088,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 675,
+    "partidos_base": 676,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.48,
+      "fallos_total_pct": 33.43,
       "no_cubrio_empate_sobre_fallos_pct": 31.42,
-      "no_cubrio_empate_sobre_total_pct": 10.52,
+      "no_cubrio_empate_sobre_total_pct": 10.5,
       "fijo_fallado_sobre_fallos_pct": 50.0,
-      "fijo_fallado_sobre_total_pct": 16.74,
-      "doble_insuficiente_sobre_total_pct": 6.22
+      "fijo_fallado_sobre_total_pct": 16.72,
+      "doble_insuficiente_sobre_total_pct": 6.21
     },
     "boost_empate_zona_riesgo": 5.16,
-    "riesgo_extra_fijo_fragil": 6.79,
-    "riesgo_extra_triple_insuficiente": 2.0,
+    "riesgo_extra_fijo_fragil": 6.78,
+    "riesgo_extra_triple_insuficiente": 1.99,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,
