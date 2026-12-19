@@ -1,31 +1,31 @@
 {
   "version": "1.2",
-  "precision": 66.62,
+  "precision": 66.52,
   "jornadas_revisadas": 49,
-  "partidos_revisados": 674,
+  "partidos_revisados": 675,
   "aciertos": 449,
-  "fallos": 225,
+  "fallos": 226,
   "fallos_por_tipo": {
-    "Doble insuficiente": 41,
+    "Doble insuficiente": 42,
     "Fijo fallado": 113,
     "No cubrio empate": 71
   },
   "fallos_por_signo_real": {
-    "1": 64,
+    "1": 65,
     "2": 90,
     "X": 71
   },
   "signos_omitidos_en_fallo": {
-    "1": 64,
+    "1": 65,
     "2": 90,
     "X": 71
   },
   "precision_por_tipo": {
     "DOBLE": {
-      "total": 179,
+      "total": 180,
       "aciertos": 134,
-      "fallos": 45,
-      "precision": 74.86
+      "fallos": 46,
+      "precision": 74.44
     },
     "FIJO": {
       "total": 405,
@@ -42,10 +42,10 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 288,
+      "total": 289,
       "aciertos": 224,
-      "fallos": 64,
-      "precision": 77.78
+      "fallos": 65,
+      "precision": 77.51
     },
     "2": {
       "total": 234,
@@ -61,124 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 13,
-      "partido": "Inter Milan - Brujas",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "3-4",
-      "resultado_final": "3-4",
-      "signo_real": "2",
-      "signos_cubiertos": "1",
-      "signo_omitido": "2",
-      "acierto": false,
-      "motivo_error": "Fijo fallado",
-      "origen": "data/backtesting/pre_cierre/jornada_13.json",
-      "probabilidades_usadas": {
-        "1": 62.4,
-        "X": 21.3,
-        "2": 16.3
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Inter Milan",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "Brujas",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (62.4%).",
-        "hipotesis_alternativa": "X como alternativa (21.3%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "riesgo_controlado",
-          "probabilidad": 40.9,
-          "favorito_atacable": false
-        },
-        "justificacion_final": "Decision FIJO 1: margen 41.1 puntos, indice sorpresa 11.5."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 12.02,
-        "lecturas": [
-          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 54%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Inter Milan: ppp=0.41; perfil visitante Brujas: ppp=0.44.",
-          "Memoria autonoma: tendencia de empate conjunta alta (33.3%)."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Inter Milan",
-        "partidos_total": 5,
-        "puntos_por_partido": 0.635,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 31.81,
-        "forma_5_ppp": 0.6,
-        "forma_10_ppp": 0.6,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Brujas",
-        "partidos_total": 3,
-        "puntos_por_partido": 0.667,
-        "empates_pct": 66.68,
-        "surprise_score_medio": 0.0,
-        "forma_5_ppp": 0.667,
-        "forma_10_ppp": 0.667,
-        "racha_actual": {
-          "tipo": "E",
-          "partidos": 1
-        }
-      }
-    },
     {
       "jornada": 13,
       "partido": "Viking FK - B. Munich",
@@ -27947,6 +27829,126 @@
     },
     {
       "jornada": 31,
+      "partido": "AD Ceuta FC - SD Eibar",
+      "pronostico": "X2",
+      "tipo_pronostico": "DOBLE",
+      "resultado": "2-1",
+      "resultado_final": "2-1",
+      "signo_real": "1",
+      "signos_cubiertos": "X2",
+      "signo_omitido": "1",
+      "acierto": false,
+      "motivo_error": "Doble insuficiente",
+      "origen": "data/backtesting/pre_cierre/jornada_31.json",
+      "probabilidades_usadas": {
+        "1": 23.0,
+        "X": 25.2,
+        "2": 51.8
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "AD Ceuta FC",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "SD Eibar",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "2 como signo dominante (51.8%).",
+        "hipotesis_alternativa": "X como alternativa (25.2%).",
+        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
+        "riesgo_de_sorpresa": {
+          "categoria": "favorito_muy_atacable",
+          "probabilidad": 54.3,
+          "favorito_atacable": true
+        },
+        "justificacion_final": "Decision DOBLE X2: margen 26.6 puntos, indice sorpresa 78.9."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.04,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.92,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.2,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local AD Ceuta FC: ppp=1.30; perfil visitante Eibar: ppp=1.48.",
+          "Memoria autonoma: historial de sorpresa medio elevado (46.1)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "AD Ceuta FC",
+        "partidos_total": 9,
+        "puntos_por_partido": 1.172,
+        "empates_pct": 23.84,
+        "surprise_score_medio": 45.32,
+        "forma_5_ppp": 1.0,
+        "forma_10_ppp": 1.222,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Eibar",
+        "partidos_total": 25,
+        "puntos_por_partido": 1.816,
+        "empates_pct": 26.4,
+        "surprise_score_medio": 46.89,
+        "forma_5_ppp": 1.2,
+        "forma_10_ppp": 1.6,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      }
+    },
+    {
+      "jornada": 31,
       "partido": "Sabadell - UD Las Palmas",
       "pronostico": "1",
       "tipo_pronostico": "FIJO",
@@ -28083,19 +28085,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 674,
+    "partidos_base": 675,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.38,
-      "no_cubrio_empate_sobre_fallos_pct": 31.56,
-      "no_cubrio_empate_sobre_total_pct": 10.53,
-      "fijo_fallado_sobre_fallos_pct": 50.22,
-      "fijo_fallado_sobre_total_pct": 16.77,
-      "doble_insuficiente_sobre_total_pct": 6.08
+      "fallos_total_pct": 33.48,
+      "no_cubrio_empate_sobre_fallos_pct": 31.42,
+      "no_cubrio_empate_sobre_total_pct": 10.52,
+      "fijo_fallado_sobre_fallos_pct": 50.0,
+      "fijo_fallado_sobre_total_pct": 16.74,
+      "doble_insuficiente_sobre_total_pct": 6.22
     },
-    "boost_empate_zona_riesgo": 5.19,
-    "riesgo_extra_fijo_fragil": 6.86,
-    "riesgo_extra_triple_insuficiente": 1.87,
+    "boost_empate_zona_riesgo": 5.16,
+    "riesgo_extra_fijo_fragil": 6.79,
+    "riesgo_extra_triple_insuficiente": 2.0,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,
