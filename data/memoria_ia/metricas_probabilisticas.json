@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-19T22:01:46.355339+00:00",
+  "generado_en": "2026-12-19T22:28:44.402966+00:00",
   "fuente": "data/aprendizaje_ia.json",
-  "partidos_evaluados": 678,
+  "partidos_evaluados": 679,
   "jornadas_evaluadas": 49,
-  "precision": 66.67,
-  "aciertos": 452,
+  "precision": 66.72,
+  "aciertos": 453,
   "fallos": 226,
   "fallos_por_tipo": {
     "Doble insuficiente": 42,
@@ -25,10 +25,10 @@
       "precision": 74.59
     },
     "FIJO": {
-      "total": 405,
-      "aciertos": 225,
+      "total": 406,
+      "aciertos": 226,
       "fallos": 180,
-      "precision": 55.56
+      "precision": 55.67
     },
     "TRIPLE": {
       "total": 92,
@@ -39,10 +39,10 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 289,
-      "aciertos": 225,
+      "total": 290,
+      "aciertos": 226,
       "fallos": 64,
-      "precision": 77.85
+      "precision": 77.93
     },
     "2": {
       "total": 237,
@@ -59,10 +59,10 @@
   },
   "por_jornada": {
     "13": {
-      "partidos_evaluados": 6,
-      "aciertos": 5,
+      "partidos_evaluados": 5,
+      "aciertos": 4,
       "fallos": 1,
-      "precision": 83.33,
+      "precision": 80.0,
       "completa_para_compuerta": false
     },
     "14": {
@@ -185,10 +185,10 @@
       "completa_para_compuerta": true
     },
     "31": {
-      "partidos_evaluados": 6,
-      "aciertos": 5,
+      "partidos_evaluados": 7,
+      "aciertos": 6,
       "fallos": 1,
-      "precision": 83.33,
+      "precision": 85.71,
       "completa_para_compuerta": false
     }
   },
@@ -196,9 +196,9 @@
     "nota": "RPS: menor = mejor; referencia mundial ~0,19-0,21 (mercado/estado del arte).",
     "partidos_con_probabilidades": 236,
     "sin_probabilidades": 14,
-    "rps_medio_global": 0.18696,
+    "rps_medio_global": 0.18648,
     "rps_por_jornada": {
-      "13": 0.20804,
+      "13": 0.22254,
       "14": 0.17137,
       "15": 0.27971,
       "16": 0.16507,
@@ -215,21 +215,21 @@
       "28": 0.19198,
       "29": 0.12425,
       "30": 0.162,
-      "31": 0.2075
+      "31": 0.18112
     },
     "calibracion_por_signo": {
       "1": {
-        "prob_media_pronosticada": 40.3,
+        "prob_media_pronosticada": 40.4,
         "frecuencia_real_pct": 38.1,
-        "sesgo_puntos": 2.1
+        "sesgo_puntos": 2.3
       },
       "X": {
         "prob_media_pronosticada": 26.1,
         "frecuencia_real_pct": 22.9,
-        "sesgo_puntos": 3.3
+        "sesgo_puntos": 3.2
       },
       "2": {
-        "prob_media_pronosticada": 33.6,
+        "prob_media_pronosticada": 33.5,
         "frecuencia_real_pct": 39.0,
         "sesgo_puntos": -5.4
       }
@@ -246,9 +246,9 @@
         "acierto_real_pct": 53.1
       },
       "50-60": {
-        "n": 56,
+        "n": 55,
         "prob_media": 54.9,
-        "acierto_real_pct": 69.6
+        "acierto_real_pct": 69.1
       },
       "60-70": {
         "n": 36,
@@ -261,9 +261,9 @@
         "acierto_real_pct": 81.0
       },
       "80-90": {
-        "n": 3,
-        "prob_media": 83.8,
-        "acierto_real_pct": 66.7
+        "n": 4,
+        "prob_media": 82.9,
+        "acierto_real_pct": 75.0
       }
     }
   },
@@ -272,20 +272,20 @@
     "sin_datos": 14,
     "global": {
       "n": 236,
-      "log_score": 0.93423,
+      "log_score": 0.93238,
       "ic95_bootstrap_jornada": [
-        0.87973,
-        0.98961
+        0.87651,
+        0.98708
       ],
       "jornadas": 18
     },
     "por_clase": {
       "1": {
         "n": 90,
-        "log_score": 0.72134,
+        "log_score": 0.71647,
         "ic95_bootstrap_jornada": [
-          0.64456,
-          0.80849
+          0.63791,
+          0.80994
         ],
         "jornadas": 18
       },
@@ -316,34 +316,34 @@
     }
   },
   "regla_de_potencia": {
-    "sd_diferencia_rps_emparejada": 0.08044,
+    "sd_diferencia_rps_emparejada": 0.08035,
     "fuente_sd": "snapshots pre-cierre (motor publicado vs mercado Losilla)",
     "potencia": 0.8,
     "alfa": 0.05,
-    "partidos_esta_temporada": 426,
+    "partidos_esta_temporada": 427,
     "por_delta": {
       "0.002": {
-        "partidos_necesarios": 12697,
+        "partidos_necesarios": 12669,
         "partidos_necesarios_rango": null,
         "temporadas_de_700": 18.1,
-        "frase": "para demostrar un delta de RPS de 0.002 hacen falta 12697 partidos; esta temporada lleva 426"
+        "frase": "para demostrar un delta de RPS de 0.002 hacen falta 12669 partidos; esta temporada lleva 427"
       },
       "0.005": {
-        "partidos_necesarios": 2032,
+        "partidos_necesarios": 2028,
         "partidos_necesarios_rango": null,
         "temporadas_de_700": 2.9,
-        "frase": "para demostrar un delta de RPS de 0.005 hacen falta 2032 partidos; esta temporada lleva 426"
+        "frase": "para demostrar un delta de RPS de 0.005 hacen falta 2028 partidos; esta temporada lleva 427"
       },
       "0.01": {
-        "partidos_necesarios": 508,
+        "partidos_necesarios": 507,
         "partidos_necesarios_rango": null,
         "temporadas_de_700": 0.7,
-        "frase": "para demostrar un delta de RPS de 0.01 hacen falta 508 partidos; esta temporada lleva 426"
+        "frase": "para demostrar un delta de RPS de 0.01 hacen falta 507 partidos; esta temporada lleva 427"
       }
     },
     "lectura": "Ninguna mejora de RPS < 0,005 es demostrable en una temporada; una 'mejora' observada en 1-2 jornadas es ruido (regla: tras jornada loca no tocar nada).",
     "temporada": "2026_2027",
     "fuente_partidos_temporada": "data/jornadas (partidos CERRADOS, con signo, de la temporada en curso por fecha real; incluye los que no tienen prediccion evaluable)",
-    "partidos_temporada_con_prediccion_del_cierre": 412
+    "partidos_temporada_con_prediccion_del_cierre": 413
   }
 }
