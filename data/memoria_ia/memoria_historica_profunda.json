@@ -1,22 +1,22 @@
 {
   "version": "1.0",
   "descripcion": "Memoria historica profunda de la IA — conocimiento acumulado sobre futbol y quinielas",
-  "generado_en": "2026-12-20T21:45:46.824814+00:00",
+  "generado_en": "2026-12-20T22:08:05.499620+00:00",
   "temporadas_analizadas": [
     "2025_2026",
     "2026_2027"
   ],
   "estadisticas_globales": {
-    "total_partidos_analizados": 1048,
+    "total_partidos_analizados": 1050,
     "total_jornadas": 75,
     "frecuencia_1": 44.7,
     "frecuencia_X": 22.9,
-    "frecuencia_2": 32.4,
-    "pct_sorpresa_global": 32.4,
+    "frecuencia_2": 32.5,
+    "pct_sorpresa_global": 32.5,
     "por_competicion": {
-      "liga": 1048
+      "liga": 1050
     },
-    "conclusion": "En 1048 partidos analizados, gana el local el 44.7% de las veces, hay empate el 22.9% y gana el visitante el 32.4%.",
+    "conclusion": "En 1050 partidos analizados, gana el local el 44.7% de las veces, hay empate el 22.9% y gana el visitante el 32.5%.",
     "nota_pct_sorpresa_global": "pct_sorpresa_global es el % de victorias visitantes (no mide sorpresas contra un favorito real); en patrones_jornada, pct_sorpresa es el % de partidos en los que NO gana el local."
   },
   "patrones_jornada": {
@@ -165,10 +165,10 @@
       },
       {
         "equipo": "Real Madrid Cf",
-        "partidos": 17,
-        "partidos_visitante": 9,
-        "sorpresas_causadas": 8,
-        "pct_sorpresa": 88.9
+        "partidos": 18,
+        "partidos_visitante": 10,
+        "sorpresas_causadas": 9,
+        "pct_sorpresa": 90.0
       },
       {
         "equipo": "Eibar",
@@ -214,7 +214,7 @@
       },
       {
         "equipo": "Cd Castellon",
-        "partidos": 16,
+        "partidos": 17,
         "partidos_visitante": 9,
         "sorpresas_causadas": 6,
         "pct_sorpresa": 66.7
@@ -236,20 +236,14 @@
       {
         "equipo": "Real Madrid Cf",
         "partidos_local": 8,
-        "victorias": 15,
-        "pct_victoria_local": 187.5
+        "victorias": 16,
+        "pct_victoria_local": 200.0
       },
       {
         "equipo": "Barcelona",
         "partidos_local": 11,
         "victorias": 17,
         "pct_victoria_local": 154.5
-      },
-      {
-        "equipo": "Cd Castellon",
-        "partidos_local": 7,
-        "victorias": 10,
-        "pct_victoria_local": 142.9
       },
       {
         "equipo": "Liverpool",
@@ -262,6 +256,12 @@
         "partidos_local": 5,
         "victorias": 7,
         "pct_victoria_local": 140.0
+      },
+      {
+        "equipo": "Cd Castellon",
+        "partidos_local": 8,
+        "victorias": 11,
+        "pct_victoria_local": 137.5
       },
       {
         "equipo": "Sevilla Fc",
@@ -286,9 +286,9 @@
   },
   "aprendizaje_quiniela": {
     "jornadas_jugadas": 48,
-    "jornadas_con_resultado": 47,
+    "jornadas_con_resultado": 48,
     "mejor_jornada": {
-      "jornada": 18,
+      "jornada": 31,
       "temporada": "2026_2027",
       "aciertos": 13
     },
@@ -302,10 +302,10 @@
       "2025_2026": 97.34,
       "2026_2027": 378.72
     },
-    "precision_media": 69.5,
+    "precision_media": 69.9,
     "temporada_actual": "2026_2027",
-    "precision_media_temporada_actual": 70.7,
-    "jornadas_temporada_actual": 29,
+    "precision_media_temporada_actual": 71.4,
+    "jornadas_temporada_actual": 30,
     "fallos_mas_comunes": [
       "Fijo fallado cuando había alerta de motivación activa",
       "No cubrir empate en partidos con alta incertidumbre",
@@ -313,10 +313,10 @@
       "No detectar el factor 'último partido' en equipos eliminados"
     ],
     "estadisticas_fallos": {
-      "fijos_fallados": 170,
-      "empates_no_cubiertos": 75,
+      "fijos_fallados": 171,
+      "empates_no_cubiertos": 76,
       "precision_por_tipo": {
-        "FIJO": 55.1,
+        "FIJO": 55.8,
         "DOBLE": 76.8,
         "TRIPLE": 100.0
       }
@@ -435,5 +435,5 @@
       "conclusion": "El visitante con objetivo vivo puntua o gana ante local con objetivo cerrado."
     }
   },
-  "resumen_para_chat": "SOY LA IA DE QUINIHUB. ESTO ES LO QUE SÉ Y HE APRENDIDO:\n\nSOBRE EL FÚTBOL (basado en 1048 partidos analizados):\n- Gana el local el 44.7% de las veces. Hay empate el 22.9%. Gana el visitante el 32.4%.\n- De media, en una jornada de La Quiniela el local NO gana en el 55.3% de los partidos.\n\nSOBRE LO QUE HE APRENDIDO DE LOS PESOS:\n- el EMPATE pesa más de lo esperado — ha subido un 75% sobre mi referencia base.\n- la SORPRESA pesa más de lo esperado — ha subido un 73% sobre mi referencia base.\n- la FORMA RECIENTE la he reducido un 50% — engañaba más de lo que ayudaba.\n- la CLASIFICACIÓN la he reducido un 50% — engañaba más de lo que ayudaba.\n- la FATIGA y las BAJAS son los factores que menos he tenido que tocar — los más fiables desde el inicio.\n\nPATRONES COMPETITIVOS MEDIDOS (cifras de patrones_competitivos.json):\n- Equipo necesitado vs equipo sin objetivo: 69.0% de sorpresa (87 casos; muestra media).\n- Local necesitado vs visitante con objetivo cerrado: 77.3% de sorpresa (44 casos; muestra pequeña, orientativo).\n- Visitante necesitado vs local con objetivo cerrado: 60.5% de sorpresa (43 casos; muestra pequeña, orientativo).\n\nMIS FALLOS MÁS HABITUALES:\n- Fijo fallado (170 veces): confío demasiado en el favorito sin cobertura.\n- No cubro empate (75 veces): el X me cuesta más de lo que debería.\n- Precisión en FIJOS: 55.1%. En DOBLES: 76.8%. En TRIPLES: 100.0%.\n\nSOBRE NUESTRAS QUINIELAS:\n- Llevamos 48 jornadas jugadas con IA.\n- Mejor resultado: J18 de la 26/27 con 13 aciertos.\n- Total cobrado: 476.06€ (25/26: 97.34€, 26/27: 378.72€)\n- Precisión media: 69.5% (temporada 26/27: 70.7% en 29 jornadas)\n\nEQUIPOS QUE MÁS GANAN FUERA DE CASA (victorias como visitante):\n- Inglaterra: gana el 100.0% de sus 3 partidos fuera\n- Fc Barcelona: gana el 90.9% de sus 11 partidos fuera\n- Real Madrid Cf: gana el 88.9% de sus 9 partidos fuera\n- Eibar: gana el 75.0% de sus 4 partidos fuera\n- Psg: gana el 75.0% de sus 4 partidos fuera\n\nESTADO ACTUAL: J31 en estado: lista para publicar."
+  "resumen_para_chat": "SOY LA IA DE QUINIHUB. ESTO ES LO QUE SÉ Y HE APRENDIDO:\n\nSOBRE EL FÚTBOL (basado en 1050 partidos analizados):\n- Gana el local el 44.7% de las veces. Hay empate el 22.9%. Gana el visitante el 32.5%.\n- De media, en una jornada de La Quiniela el local NO gana en el 55.3% de los partidos.\n\nSOBRE LO QUE HE APRENDIDO DE LOS PESOS:\n- el EMPATE pesa más de lo esperado — ha subido un 75% sobre mi referencia base.\n- la SORPRESA pesa más de lo esperado — ha subido un 73% sobre mi referencia base.\n- la FORMA RECIENTE la he reducido un 50% — engañaba más de lo que ayudaba.\n- la CLASIFICACIÓN la he reducido un 50% — engañaba más de lo que ayudaba.\n- la FATIGA y las BAJAS son los factores que menos he tenido que tocar — los más fiables desde el inicio.\n\nPATRONES COMPETITIVOS MEDIDOS (cifras de patrones_competitivos.json):\n- Equipo necesitado vs equipo sin objetivo: 69.0% de sorpresa (87 casos; muestra media).\n- Local necesitado vs visitante con objetivo cerrado: 77.3% de sorpresa (44 casos; muestra pequeña, orientativo).\n- Visitante necesitado vs local con objetivo cerrado: 60.5% de sorpresa (43 casos; muestra pequeña, orientativo).\n\nMIS FALLOS MÁS HABITUALES:\n- Fijo fallado (171 veces): confío demasiado en el favorito sin cobertura.\n- No cubro empate (76 veces): el X me cuesta más de lo que debería.\n- Precisión en FIJOS: 55.8%. En DOBLES: 76.8%. En TRIPLES: 100.0%.\n\nSOBRE NUESTRAS QUINIELAS:\n- Llevamos 48 jornadas jugadas con IA.\n- Mejor resultado: J31 de la 26/27 con 13 aciertos.\n- Total cobrado: 476.06€ (25/26: 97.34€, 26/27: 378.72€)\n- Precisión media: 69.9% (temporada 26/27: 71.4% en 30 jornadas)\n\nEQUIPOS QUE MÁS GANAN FUERA DE CASA (victorias como visitante):\n- Inglaterra: gana el 100.0% de sus 3 partidos fuera\n- Fc Barcelona: gana el 90.9% de sus 11 partidos fuera\n- Real Madrid Cf: gana el 90.0% de sus 10 partidos fuera\n- Eibar: gana el 75.0% de sus 4 partidos fuera\n- Psg: gana el 75.0% de sus 4 partidos fuera\n\nESTADO ACTUAL: J31 en estado: lista para publicar."
 }

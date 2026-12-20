@@ -1,19 +1,19 @@
 {
   "version": 1,
   "descripcion": "Auto-auditoria con puerta del meta-aprendizaje (15/10/2026): cada 5 jornadas cerradas re-corre los barridos prerregistrados y SOLO reporta. Nada se aplica sin decision explicita de Marc.",
-  "generado_en": "2026-12-04T08:11:39.036819+00:00",
-  "jornadas_cerradas_al_auditar": 26,
-  "proxima_auditoria_con_jornadas": 31,
+  "generado_en": "2026-12-20T22:06:35.106142+00:00",
+  "jornadas_cerradas_al_auditar": 31,
+  "proxima_auditoria_con_jornadas": 36,
   "frenos": "Cada 5 jornadas cerradas; peso D-C: candidato solo con mejora RPS > 0.002 y >=60 partidos era-D-C; vetos Valiente por separado: candidato solo con >=25 jornadas, veredicto VERDE y ratio >= al del criterio vivo. NUNCA aplica nada: decide Marc.",
   "resultados": [
     {
       "modulo": "dixon_coles",
       "titulo": "Peso Dixon-Coles (barrido era-D-C acumulada)",
-      "estado": "candidato_a_cambio",
-      "detalle": "CANDIDATO A CAMBIO: subir el peso extra de Dixon-Coles a 0.8 mejoraria el RPS en 0.0034 sobre 87 partidos era-D-C (umbral 0.002). Exige backtest prerregistrado y entrada en DECISION_LOG antes de tocar PESO_DIXON_COLES. Decides tu.",
+      "estado": "sin_cambios",
+      "detalle": "Sin cambios: mejor peso extra 0.1 con mejora 8e-05 sobre 131 partidos (umbral 0.002 con >=60 partidos).",
       "numeros": {
         "estado": "ok",
-        "partidos": 87,
+        "partidos": 131,
         "jornadas": [
           12,
           13,
@@ -28,46 +28,51 @@
           22,
           23,
           24,
-          25
+          25,
+          27,
+          28,
+          29,
+          30,
+          31
         ],
         "rps_por_peso_extra": {
-          "0.0": 0.19316,
-          "0.1": 0.19233,
-          "0.2": 0.19161,
-          "0.3": 0.191,
-          "0.4": 0.19052,
-          "0.5": 0.19015,
-          "0.6": 0.18991,
-          "0.7": 0.18978,
-          "0.8": 0.18976,
-          "0.9": 0.18987,
-          "1.0": 0.19009
+          "0.0": 0.18064,
+          "0.1": 0.18056,
+          "0.2": 0.18061,
+          "0.3": 0.18079,
+          "0.4": 0.1811,
+          "0.5": 0.18153,
+          "0.6": 0.1821,
+          "0.7": 0.18279,
+          "0.8": 0.18361,
+          "0.9": 0.18456,
+          "1.0": 0.18563
         },
-        "mejor_peso_extra": 0.8,
-        "mejora_rps_vs_actual": 0.0034,
+        "mejor_peso_extra": 0.1,
+        "mejora_rps_vs_actual": 8e-05,
         "umbral_mejora": 0.002,
         "minimo_partidos": 60,
-        "candidato": true
+        "candidato": false
       }
     },
     {
       "modulo": "veto_grandes",
       "titulo": "La Valiente: veto grandes (por separado)",
       "estado": "sin_cambios",
-      "detalle": "Sin cambios: 12 valientes, ratio 0.29 vs 0.25 del vivo en 27 jornadas (hacen falta >=25, VERDE y ratio >= vivo).",
+      "detalle": "Sin cambios: 11 valientes, ratio 0.0 vs 0.0 del vivo en 31 jornadas (hacen falta >=25, VERDE y ratio >= vivo).",
       "numeros": {
-        "ratio": 0.29,
-        "ratio_vivo": 0.25,
+        "ratio": 0.0,
+        "ratio_vivo": 0.0,
         "candidato": false,
         "minimo_jornadas": 25
       },
       "resumen_backtest": {
-        "jornadas_evaluadas": 27,
-        "valientes": 12,
-        "aciertos": 1,
-        "esperados": 3.42,
-        "apostado_hipotetico_eur": 12.0,
-        "cobrado_hipotetico_eur": 7.14,
+        "jornadas_evaluadas": 31,
+        "valientes": 11,
+        "aciertos": 0,
+        "esperados": 3.12,
+        "apostado_hipotetico_eur": 11.0,
+        "cobrado_hipotetico_eur": 0.0,
         "veredicto": "ROJO segun el prerregistro (aciertos < 60% de lo esperado): se despliega en sombra igualmente, con esta advertencia visible."
       }
     },
@@ -75,28 +80,23 @@
       "modulo": "veto_favorito_55",
       "titulo": "La Valiente: veto favorito >=55% (por separado)",
       "estado": "sin_cambios",
-      "detalle": "Sin cambios: 11 valientes, ratio 0.31 vs 0.25 del vivo en 27 jornadas (hacen falta >=25, VERDE y ratio >= vivo).",
+      "detalle": "Sin cambios: 11 valientes, ratio 0.0 vs 0.0 del vivo en 31 jornadas (hacen falta >=25, VERDE y ratio >= vivo).",
       "numeros": {
-        "ratio": 0.31,
-        "ratio_vivo": 0.25,
+        "ratio": 0.0,
+        "ratio_vivo": 0.0,
         "candidato": false,
         "minimo_jornadas": 25
       },
       "resumen_backtest": {
-        "jornadas_evaluadas": 27,
+        "jornadas_evaluadas": 31,
         "valientes": 11,
-        "aciertos": 1,
-        "esperados": 3.2,
+        "aciertos": 0,
+        "esperados": 3.19,
         "apostado_hipotetico_eur": 11.0,
-        "cobrado_hipotetico_eur": 7.14,
+        "cobrado_hipotetico_eur": 0.0,
         "veredicto": "ROJO segun el prerregistro (aciertos < 60% de lo esperado): se despliega en sombra igualmente, con esta advertencia visible."
       }
     }
   ],
-  "candidatos": [
-    {
-      "modulo": "dixon_coles",
-      "mensaje": "CANDIDATO A CAMBIO: subir el peso extra de Dixon-Coles a 0.8 mejoraria el RPS en 0.0034 sobre 87 partidos era-D-C (umbral 0.002). Exige backtest prerregistrado y entrada en DECISION_LOG antes de tocar PESO_DIXON_COLES. Decides tu."
-    }
-  ]
+  "candidatos": []
 }
