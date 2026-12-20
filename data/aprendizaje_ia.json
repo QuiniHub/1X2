@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 66.72,
+  "precision": 66.76,
   "jornadas_revisadas": 49,
-  "partidos_revisados": 679,
-  "aciertos": 453,
+  "partidos_revisados": 680,
+  "aciertos": 454,
   "fallos": 226,
   "fallos_por_tipo": {
     "Doble insuficiente": 42,
@@ -28,10 +28,10 @@
       "precision": 74.59
     },
     "FIJO": {
-      "total": 406,
-      "aciertos": 226,
+      "total": 407,
+      "aciertos": 227,
       "fallos": 180,
-      "precision": 55.67
+      "precision": 55.77
     },
     "TRIPLE": {
       "total": 92,
@@ -42,10 +42,10 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 290,
-      "aciertos": 226,
+      "total": 291,
+      "aciertos": 227,
       "fallos": 64,
-      "precision": 77.93
+      "precision": 78.01
     },
     "2": {
       "total": 237,
@@ -61,123 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 13,
-      "partido": "Bodo-Glimt - B. Dortmund",
-      "pronostico": "2",
-      "tipo_pronostico": "FIJO",
-      "resultado": "1-0",
-      "resultado_final": "1-0",
-      "signo_real": "1",
-      "signos_cubiertos": "2",
-      "signo_omitido": "1",
-      "acierto": false,
-      "motivo_error": "Fijo fallado",
-      "origen": "data/backtesting/pre_cierre/jornada_13.json",
-      "probabilidades_usadas": {
-        "1": 28.2,
-        "X": 25.5,
-        "2": 46.3
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Bodo-Glimt",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "B. Dortmund",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (46.3%).",
-        "hipotesis_alternativa": "1 como alternativa (28.2%).",
-        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
-        "riesgo_de_sorpresa": {
-          "categoria": "sorpresa_vigilada",
-          "probabilidad": 63.1,
-          "favorito_atacable": false
-        },
-        "justificacion_final": "Decision FIJO 2: margen 18.1 puntos, indice sorpresa 58.7."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 12.02,
-        "lecturas": [
-          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 54%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Bodo-Glimt: ppp=1.82; perfil visitante Borussia Dortmund: ppp=0.86."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Bodo-Glimt",
-        "partidos_total": 11,
-        "puntos_por_partido": 1.945,
-        "empates_pct": 9.05,
-        "surprise_score_medio": 31.71,
-        "forma_5_ppp": 1.8,
-        "forma_10_ppp": 1.9,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Borussia Dortmund",
-        "partidos_total": 7,
-        "puntos_por_partido": 1.391,
-        "empates_pct": 13.08,
-        "surprise_score_medio": 0.0,
-        "forma_5_ppp": 1.2,
-        "forma_10_ppp": 1.429,
-        "racha_actual": {
-          "tipo": "P",
-          "partidos": 2
-        }
-      }
-    },
     {
       "jornada": 13,
       "partido": "Man. City - Paris Saint-Germain",
@@ -27716,6 +27599,125 @@
     },
     {
       "jornada": 31,
+      "partido": "Rayo Vallecano de Madrid - Malaga CF",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "3-2",
+      "resultado_final": "3-2",
+      "signo_real": "1",
+      "signos_cubiertos": "1",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_31.json",
+      "probabilidades_usadas": {
+        "1": 66.6,
+        "X": 18.3,
+        "2": 15.1
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Rayo Vallecano de Madrid",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Malaga CF",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (66.6%).",
+        "hipotesis_alternativa": "X como alternativa (18.3%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 34.2,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 1: margen 48.3 puntos, indice sorpresa 7.2."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.04,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.96,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.0,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Rayo Vallecano de Madrid: ppp=1.45; perfil visitante Málaga: ppp=1.16."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Rayo Vallecano de Madrid",
+        "partidos_total": 13,
+        "puntos_por_partido": 1.314,
+        "empates_pct": 14.65,
+        "surprise_score_medio": 48.89,
+        "forma_5_ppp": 1.2,
+        "forma_10_ppp": 1.4,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Málaga",
+        "partidos_total": 32,
+        "puntos_por_partido": 1.318,
+        "empates_pct": 23.2,
+        "surprise_score_medio": 33.72,
+        "forma_5_ppp": 0.6,
+        "forma_10_ppp": 0.4,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 1
+        }
+      }
+    },
+    {
+      "jornada": 31,
       "partido": "Burgos CF - Girona FC",
       "pronostico": "1X2",
       "tipo_pronostico": "TRIPLE",
@@ -28093,19 +28095,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 679,
+    "partidos_base": 680,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.28,
+      "fallos_total_pct": 33.24,
       "no_cubrio_empate_sobre_fallos_pct": 31.42,
-      "no_cubrio_empate_sobre_total_pct": 10.46,
+      "no_cubrio_empate_sobre_total_pct": 10.44,
       "fijo_fallado_sobre_fallos_pct": 50.0,
-      "fijo_fallado_sobre_total_pct": 16.64,
-      "doble_insuficiente_sobre_total_pct": 6.19
+      "fijo_fallado_sobre_total_pct": 16.62,
+      "doble_insuficiente_sobre_total_pct": 6.18
     },
-    "boost_empate_zona_riesgo": 5.14,
-    "riesgo_extra_fijo_fragil": 6.71,
-    "riesgo_extra_triple_insuficiente": 1.97,
+    "boost_empate_zona_riesgo": 5.13,
+    "riesgo_extra_fijo_fragil": 6.7,
+    "riesgo_extra_triple_insuficiente": 1.96,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,
