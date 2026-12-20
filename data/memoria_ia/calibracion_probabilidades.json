@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-20T17:07:25.511779+00:00",
+  "generado_en": "2026-12-20T17:13:23.890414+00:00",
   "objetivo": "probabilidades calibradas con predicciones pre-cierre y resultados oficiales",
   "estado": "calibracion_operativa",
   "global": {
-    "partidos": 569,
-    "precision_top": 50.97,
-    "brier_medio": 0.5913,
-    "logloss_medio": 0.9934,
+    "partidos": 570,
+    "precision_top": 50.88,
+    "brier_medio": 0.5912,
+    "logloss_medio": 0.9933,
     "muestra": "suficiente"
   },
   "por_bucket_top": {
@@ -21,15 +21,15 @@
     "40-50": {
       "total": 177,
       "prob_top_media": 45.55,
-      "precision_real": 50.28,
-      "desviacion_calibracion": 4.73,
+      "precision_real": 49.72,
+      "desviacion_calibracion": 4.17,
       "muestra_suficiente": true
     },
     "50-60": {
-      "total": 106,
-      "prob_top_media": 54.47,
-      "precision_real": 64.15,
-      "desviacion_calibracion": 9.68,
+      "total": 107,
+      "prob_top_media": 54.52,
+      "precision_real": 64.49,
+      "desviacion_calibracion": 9.97,
       "muestra_suficiente": true
     },
     "60-70": {
@@ -56,30 +56,15 @@
   },
   "por_competicion": {
     "desconocida": {
-      "partidos": 569,
-      "precision_top": 50.97,
-      "brier_medio": 0.5913,
-      "logloss_medio": 0.9934,
+      "partidos": 570,
+      "precision_top": 50.88,
+      "brier_medio": 0.5912,
+      "logloss_medio": 0.9933,
       "muestra": "suficiente",
       "muestra_suficiente": true
     }
   },
   "detalle_reciente": [
-    {
-      "jornada": 12,
-      "num": 12,
-      "partido": "RCD Mallorca - UD Las Palmas",
-      "fuente": "data/backtesting/pre_cierre/jornada_12.json",
-      "real": "1",
-      "top": "1",
-      "acierto_top": true,
-      "prob_top": 47.15,
-      "prob_real": 47.15,
-      "bucket_top": "40-50",
-      "brier": 0.4238139482894728,
-      "logloss": 0.7517757937296651,
-      "competicion": "desconocida"
-    },
     {
       "jornada": 12,
       "num": 13,
@@ -3757,6 +3742,21 @@
     },
     {
       "jornada": 31,
+      "num": 6,
+      "partido": "RC Celta de Vigo - Club Atletico de Madrid",
+      "fuente": "data/backtesting/pre_cierre/jornada_31.json",
+      "real": "2",
+      "top": "2",
+      "acierto_top": true,
+      "prob_top": 59.5,
+      "prob_real": 59.5,
+      "bucket_top": "50-60",
+      "brier": 0.24755000000000005,
+      "logloss": 0.5191938734365074,
+      "competicion": "desconocida"
+    },
+    {
+      "jornada": 31,
       "num": 9,
       "partido": "Burgos CF - Girona FC",
       "fuente": "data/backtesting/pre_cierre/jornada_31.json",
@@ -3805,14 +3805,14 @@
       "num": 14,
       "partido": "Tenerife - Real Oviedo",
       "fuente": "data/backtesting/pre_cierre/jornada_31.json",
-      "real": "1",
+      "real": "X",
       "top": "1",
-      "acierto_top": true,
+      "acierto_top": false,
       "prob_top": 45.9,
-      "prob_real": 45.9,
+      "prob_real": 30.3,
       "bucket_top": "40-50",
-      "brier": 0.441134,
-      "logloss": 0.778705068921592,
+      "brier": 0.7531340000000001,
+      "logloss": 1.194022473472768,
       "competicion": "desconocida"
     }
   ],
