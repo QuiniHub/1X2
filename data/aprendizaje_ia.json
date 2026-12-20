@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 66.76,
+  "precision": 66.81,
   "jornadas_revisadas": 49,
-  "partidos_revisados": 680,
-  "aciertos": 454,
+  "partidos_revisados": 681,
+  "aciertos": 455,
   "fallos": 226,
   "fallos_por_tipo": {
     "Doble insuficiente": 42,
@@ -28,10 +28,10 @@
       "precision": 74.59
     },
     "FIJO": {
-      "total": 407,
-      "aciertos": 227,
+      "total": 408,
+      "aciertos": 228,
       "fallos": 180,
-      "precision": 55.77
+      "precision": 55.88
     },
     "TRIPLE": {
       "total": 92,
@@ -42,10 +42,10 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 291,
-      "aciertos": 227,
+      "total": 292,
+      "aciertos": 228,
       "fallos": 64,
-      "precision": 78.01
+      "precision": 78.08
     },
     "2": {
       "total": 237,
@@ -61,123 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 13,
-      "partido": "Man. City - Paris Saint-Germain",
-      "pronostico": "12",
-      "tipo_pronostico": "DOBLE",
-      "resultado": "2-4",
-      "resultado_final": "2-4",
-      "signo_real": "2",
-      "signos_cubiertos": "12",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_13.json",
-      "probabilidades_usadas": {
-        "1": 37.5,
-        "X": 28.0,
-        "2": 34.5
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Man. City",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "Paris Saint-Germain",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "1 como signo dominante (37.5%).",
-        "hipotesis_alternativa": "2 como alternativa (34.5%).",
-        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 70.0,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision DOBLE 12: margen 3.0 puntos, indice sorpresa 95.7."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 12.02,
-        "lecturas": [
-          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 54%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.92,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local Man. City: ppp=2.00; perfil visitante Paris Saint-Germain: ppp=2.00."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "Man. City",
-        "partidos_total": 1,
-        "puntos_por_partido": 3.0,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 32.98,
-        "forma_5_ppp": 3.0,
-        "forma_10_ppp": 3.0,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "Paris Saint-Germain",
-        "partidos_total": 1,
-        "puntos_por_partido": 3.0,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 20.96,
-        "forma_5_ppp": 3.0,
-        "forma_10_ppp": 3.0,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      }
-    },
     {
       "jornada": 13,
       "partido": "Union St. Gilloise - Real Sociedad de Futbol",
@@ -28073,6 +27956,124 @@
           "partidos": 2
         }
       }
+    },
+    {
+      "jornada": 31,
+      "partido": "Tenerife - Real Oviedo",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "2-1",
+      "resultado_final": "2-1",
+      "signo_real": "1",
+      "signos_cubiertos": "1",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_31.json",
+      "probabilidades_usadas": {
+        "1": 45.9,
+        "X": 30.3,
+        "2": 23.8
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_competitivo",
+        "contexto_equipos",
+        "estadistica_equipos+modelo_entrenado+dixon_coles"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Tenerife",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Real Oviedo",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (45.9%).",
+        "hipotesis_alternativa": "X como alternativa (30.3%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "favorito_muy_atacable",
+          "probabilidad": 66.1,
+          "favorito_atacable": true
+        },
+        "justificacion_final": "Decision FIJO 1: margen 15.6 puntos, indice sorpresa 86.0."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 15.04,
+        "lecturas": [
+          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 7.36,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.73,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Tenerife: ppp=1.77; perfil visitante Oviedo: ppp=1.65.",
+          "Memoria autonoma: tendencia de empate conjunta alta (32.1%).",
+          "Memoria autonoma: historial de sorpresa medio elevado (49.0)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Tenerife",
+        "partidos_total": 12,
+        "puntos_por_partido": 1.542,
+        "empates_pct": 33.77,
+        "surprise_score_medio": 44.06,
+        "forma_5_ppp": 1.6,
+        "forma_10_ppp": 1.3,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Oviedo",
+        "partidos_total": 13,
+        "puntos_por_partido": 1.5,
+        "empates_pct": 30.37,
+        "surprise_score_medio": 54.04,
+        "forma_5_ppp": 1.6,
+        "forma_10_ppp": 1.8,
+        "racha_actual": {
+          "tipo": "P",
+          "partidos": 1
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28095,19 +28096,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 680,
+    "partidos_base": 681,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.24,
+      "fallos_total_pct": 33.19,
       "no_cubrio_empate_sobre_fallos_pct": 31.42,
-      "no_cubrio_empate_sobre_total_pct": 10.44,
+      "no_cubrio_empate_sobre_total_pct": 10.43,
       "fijo_fallado_sobre_fallos_pct": 50.0,
-      "fijo_fallado_sobre_total_pct": 16.62,
-      "doble_insuficiente_sobre_total_pct": 6.18
+      "fijo_fallado_sobre_total_pct": 16.59,
+      "doble_insuficiente_sobre_total_pct": 6.17
     },
     "boost_empate_zona_riesgo": 5.13,
-    "riesgo_extra_fijo_fragil": 6.7,
-    "riesgo_extra_triple_insuficiente": 1.96,
+    "riesgo_extra_fijo_fragil": 6.67,
+    "riesgo_extra_triple_insuficiente": 1.95,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,
