@@ -1,25 +1,12 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-20T23:58:05.300998+00:00",
+  "generado_en": "2026-12-21T00:20:45.147115+00:00",
   "estado": "operativo_con_avisos",
-  "score_salud": 82,
+  "score_salud": 79,
   "lectura": "Sistema util para prediccion probabilistica y aprendizaje, pero no perfecto: debe controlar azar, fuentes incompletas y memoria propia persistente.",
   "jornadas": {
     "total_jornadas": 76,
     "jornada_actual": {
-      "jornada": 31,
-      "fecha": "Domingo, 20 de diciembre de 2026",
-      "fecha_orden": "2026-12-20",
-      "estado": "cerrada",
-      "partidos": 14,
-      "cerrados": 14,
-      "pendientes": 0,
-      "pendientes_totales_con_pleno15": 1,
-      "pleno15_cerrado": false,
-      "ultima_actualizacion_partido": "2026-12-20T22:04:25Z",
-      "path": "data/jornadas/jornada_31.json"
-    },
-    "proxima_jornada": {
       "jornada": 32,
       "fecha": "Domingo, 27 de diciembre de 2026",
       "fecha_orden": "2026-12-27",
@@ -32,6 +19,7 @@
       "ultima_actualizacion_partido": "",
       "path": "data/jornadas/jornada_32.json"
     },
+    "proxima_jornada": null,
     "ultimas": [
       {
         "jornada": 28,
@@ -115,25 +103,22 @@
     "nota": "Las validaciones guardadas solo en localStorage del navegador no son visibles para GitHub Actions hasta pasarlas a Quinielas o Historial persistente."
   },
   "prediccion": {
-    "jornada": 31,
-    "generado_en": "2026-12-20T23:57:17.233019+00:00",
+    "jornada": 32,
+    "generado_en": "2026-12-21T00:20:13.340971+00:00",
     "partidos": 14,
     "resumen": {
       "fijos": 8,
       "dobles": 4,
       "triples": 2,
-      "elige8_seleccionados": 8,
-      "favoritos_atacables": 8,
+      "elige8_seleccionados": 0,
+      "favoritos_atacables": 1,
       "indice_sorpresa_max": 100.0,
       "calidad_datos": {
-        "alta": 14,
+        "alta": 0,
         "media": 0,
-        "media_baja": 0,
-        "baja": 0
-      },
-      "elige8_seguro_recomendado": true,
-      "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-      "elige8_aviso": "Modo economico: 2.6% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P14 Tenerife - Real Oviedo al 45.9%). Modo maxima seguridad: 22.5% pagando +71.50€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+6.48€ por +71.50€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+        "media_baja": 9,
+        "baja": 5
+      }
     },
     "retenida_por_compuerta": false,
     "motivo_bloqueo": null
@@ -189,7 +174,7 @@
   "fuentes": {
     "memoria_horas": 0.02,
     "estado_vivo_horas": 0.01,
-    "contexto_equipos_horas": 1.87,
+    "contexto_equipos_horas": 2.25,
     "modulos": {
       "resultados_directo": {
         "estado": "conectado_fragil",
@@ -263,14 +248,20 @@
     "partidos_cerrados": 574,
     "aciertos": 388,
     "precision": 67.6,
-    "generado_en": "2026-12-20T23:28:36.933964+00:00",
+    "generado_en": "2026-12-20T23:58:06.982510+00:00",
     "nota": "Solo cuenta predicciones congeladas antes de existir resultados oficiales."
   },
   "alertas": [
     {
       "nivel": "media",
+      "titulo": "Jornada actual incompleta",
+      "detalle": "La jornada 32 tiene 0 partidos cerrados, 14 partidos normales pendientes y el Pleno al 15 pendiente.",
+      "accion": "Mantener lectura provisional y no cerrar aprendizaje fuerte hasta completar todos los resultados."
+    },
+    {
+      "nivel": "media",
       "titulo": "Jornada con azar alto",
-      "detalle": "Hay 8 partidos con riesgo de sorpresa, empate o margen corto.",
+      "detalle": "Hay 14 partidos con riesgo de sorpresa, empate o margen corto.",
       "accion": "Marcar trampas y no usar esos partidos como Elige 8 salvo que cambie el contexto."
     },
     {
@@ -289,7 +280,7 @@
   ],
   "control_calidad": {
     "version": "1.0",
-    "generado_en": "2026-12-20T23:58:05.300998+00:00",
+    "generado_en": "2026-12-21T00:20:45.147115+00:00",
     "estado": "operativo",
     "score": 100,
     "alertas": [],
@@ -399,28 +390,25 @@
       }
     },
     "contexto_competitivo": {
-      "generado_en": "2026-12-20T23:56:59.072627+00:00"
+      "generado_en": "2026-12-21T00:19:50.880970+00:00"
     },
     "prediccion": {
-      "jornada": 31,
-      "generado_en": "2026-12-20T23:57:17.233019+00:00",
+      "jornada": 32,
+      "generado_en": "2026-12-21T00:20:13.340971+00:00",
       "partidos": 14,
       "resumen": {
         "fijos": 8,
         "dobles": 4,
         "triples": 2,
-        "elige8_seleccionados": 8,
-        "favoritos_atacables": 8,
+        "elige8_seleccionados": 0,
+        "favoritos_atacables": 1,
         "indice_sorpresa_max": 100.0,
         "calidad_datos": {
-          "alta": 14,
+          "alta": 0,
           "media": 0,
-          "media_baja": 0,
-          "baja": 0
-        },
-        "elige8_seguro_recomendado": true,
-        "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-        "elige8_aviso": "Modo economico: 2.6% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P14 Tenerife - Real Oviedo al 45.9%). Modo maxima seguridad: 22.5% pagando +71.50€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+6.48€ por +71.50€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+          "media_baja": 9,
+          "baja": 5
+        }
       },
       "retenida_por_compuerta": false,
       "motivo_bloqueo": null
@@ -533,6 +521,6 @@
     }
   },
   "contexto_competitivo_control": {
-    "generado_en": "2026-12-20T23:56:59.072627+00:00"
+    "generado_en": "2026-12-21T00:19:50.880970+00:00"
   }
 }
