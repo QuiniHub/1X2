@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -136,7 +137,8 @@ class LigasExtranjerasTest(unittest.TestCase):
         self.assertEqual(len(copa), 2)                                  # el aplazado no es un partido jugado
         villa = le.ficha_equipo("Aston Villa", "visitante", datos, hasta="2026-08-20")
         self.assertEqual(villa["ultimo_partido"], {"fecha": "2026-08-18", "casa": False, "rival": "Leeds United", "gf": 1, "gc": 1, "r": "E",
-                                                   "competicion": "English Carabao Cup", "prorroga": True, "penaltis": True, "pasa": True})
+                                                   "competicion": "English Carabao Cup", "prorroga": True, "penaltis": True, "pasa": True,
+                                                   "codigo": "eng.league_cup", "equipo_fuente": "Aston Villa"})   # para buscar su alineacion
         self.assertEqual(villa["descanso_dias"], 2)
         self.assertEqual(len(villa["otros_recientes"]), 1)
         self.assertEqual(len(villa["ultimos"]), 2)                      # la copa no entra en los ultimos de LIGA
@@ -182,6 +184,7 @@ class LigasExtranjerasTest(unittest.TestCase):
         self.assertEqual((f["pos"], f["pts"], f["liga"], f["fuente"], f["cuadra_con_clasificacion"]),
                          (1, 4, "Primera División", le.FUENTE_ESPANA, True))
         self.assertEqual([x["r"] for x in f["ultimos"]], ["E", "V"])
+        self.assertIsNone(f["nombre_espn"])                 # sin la tabla de ESPN no se sabe como lo llama: no se inventa
         self.assertEqual((f["descanso_dias"], f["en_su_campo"]["balance"]["pj"]), (4, 1))
         # un filial que juega en Segunda es un equipo de Segunda; sin decir la liga, no se busca
         self.assertEqual(le.buscar_equipo("R. Sociedad B", datos, "esp.2"), ("esp.2", "Real Sociedad B"))
@@ -225,6 +228,43 @@ class LigasExtranjerasTest(unittest.TestCase):
         self.assertEqual([(x["rival"], x["gf"], x["gc"], x["competicion"]) for x in alaves["otros_recientes"]], [("Girona", 3, 0, "Spanish Copa del Rey")])
         self.assertEqual([(x["rival"], x["gf"], x["gc"]) for x in depor["otros_recientes"]], [("Mirandés", 2, 1)])
         self.assertEqual((alaves["descanso_dias"], depor["descanso_dias"]), (3, 3))
+        self.assertEqual((alaves["nombre_espn"], depor["nombre_espn"]), ("Alavés", "Deportivo"))
+        self.assertEqual((alaves["otros_recientes"][0]["codigo"], alaves["otros_recientes"][0]["equipo_fuente"]), ("esp.copa_del_rey", "Alavés"))
+
+    def test_la_foto_de_las_fichas_se_guarda_antes_del_cierre_y_luego_no_se_toca(self):
+        """Codex 22/12/2026: guardar la informacion antes del cierre para medir despues si ayuda."""
+        jornada = {"partidos": [{"num": 1, "fecha": "2026-12-26", "hora": "13:30"}, {"num": 2, "fecha": "2026-12-27", "hora": "16:00"}]}
+        forma = {"jornada": 32, "partidos": {"1": {"local": {"estado": "ok"}}}}
+        with tempfile.TemporaryDirectory() as d:
+            cierres = Path(d) / "cierres.json"
+            cierres.write_text(json.dumps({"2026_2027": {"32": {"particulares": "2026-12-26T11:30:00+00:00"}}}), encoding="utf-8")
+            antes = datetime(2026, 12, 26, 11, 0, tzinfo=timezone.utc)
+            linea = le.guardar_foto(forma, jornada, antes, d, cierres)
+            destino = Path(d) / "2026_2027" / "jornada_32.json"
+            foto = json.loads(destino.read_text(encoding="utf-8"))
+            self.assertIn("guardada", linea)
+            self.assertEqual((foto["foto_tomada_en"], foto["cierre"], foto["cierre_es"], foto["partidos"]),
+                             ("2026-12-26T11:00:00+00:00", "2026-12-26T11:30+00:00", "cierre de ventas", forma["partidos"]))
+            # entre el cierre de ventas y el primer partido (12:30 UTC) ya no se toca
+            despues = le.guardar_foto({**forma, "partidos": {}}, jornada, datetime(2026, 12, 26, 11, 45, tzinfo=timezone.utc), d, cierres)
+            self.assertIn("no se toca", despues)
+            self.assertEqual(json.loads(destino.read_text(encoding="utf-8"))["partidos"], forma["partidos"])
+            # sin cierre conocido, el corte es el primer partido
+            sin = Path(d) / "sin"
+            le.guardar_foto(forma, jornada, datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc), sin, Path(d) / "no_existe.json")
+            self.assertEqual(json.loads((sin / "2026_2027" / "jornada_32.json").read_text(encoding="utf-8"))["cierre_es"], "primer partido")
+            self.assertIn("no se guarda", le.guardar_foto(forma, {}, antes, d, cierres))
+
+    def test_las_rotaciones_y_el_contraste_no_tumban_la_ficha_si_fallan(self):
+        import alineaciones_equipos as al
+        import contraste_resultados as cr
+        forma = {"jornada": 32, "partidos": {}}
+        with mock.patch.object(al, "actualizar", side_effect=RuntimeError("sin red")), \
+             mock.patch.object(cr, "enriquecer", return_value="Contraste: hecho"):
+            lineas = le.completar(forma, {})
+        self.assertEqual(len(lineas), 2)
+        self.assertIn("no se han podido completar (sin red)", lineas[0])
+        self.assertEqual(lineas[1], "Contraste: hecho")
 
     def test_la_forma_lleva_los_catorce_y_el_pleno(self):
         with tempfile.TemporaryDirectory() as d:
@@ -240,7 +280,7 @@ class LigasExtranjerasTest(unittest.TestCase):
         self.assertEqual(forma["partidos"]["15"]["visitante"]["estado"], "sin_fuente")
         self.assertEqual(forma["partidos"]["1"]["local"]["descanso_dias"], 2)
         self.assertIn("no pesa en ninguna probabilidad", forma["nota"])
-        self.assertIn("No hay alineaciones", forma["nota"])
+        self.assertEqual(forma["partidos"]["1"]["local"]["nombre_espn"], "Aston Villa")
         json.dumps(forma)
 
     def test_solo_cuentan_los_partidos_marcados_como_liga_extranjera(self):

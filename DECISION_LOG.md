@@ -2411,3 +2411,51 @@ y 1920 × 900): pleno Crystal Palace–Arsenal con tabla 42/36/16/6 y 13/26/27/3
 mucho en casa: 5 de 8»; Manchester United «Favorito de las cuotas (45 %) y 20.º de 20». J31 intacta
 (39,00 €, 0,203 %). 1.631 pruebas, 6 omitidas (las de Node: su guion se ejecutó a mano en el navegador
 y dio los valores que afirman).
+
+## 2026-12-22 — Alineaciones, rotaciones y desgaste real; segunda fuente de resultados; foto antes del cierre
+
+**Origen:** Codex (22/12/2026) comprobó que ESPN da gratis la alineación de cada partido ya jugado
+(`.../soccer/<competicion>/summary?event=<id>`) y pidió llevar a la ficha las rotaciones reales, los
+minutos y el descanso de los jugadores, contrastar los resultados con una segunda fuente y guardarlo
+todo antes del cierre. Condición: «No modificar todavía las probabilidades del motor».
+
+**Qué se ha hecho**
+
+- **`alineaciones_equipos.py`** (nuevo). Busca el identificador de cada partido reciente (marcador del
+  día, con un día de margen porque el calendario español va en hora local y ESPN en UTC), descarga su
+  alineación una sola vez y la guarda en `data/memoria_ia/alineaciones/<temporada>.json`. Por equipo
+  calcula `rotacion`: habituales (titulares en el 60 % o más de sus últimos partidos de liga con
+  alineación: 3 de 5), cuántos salieron de inicio en cada partido de copa o Europa de las dos últimas
+  semanas, cambios respecto a la liga anterior, minutos por habitual en 7 y 14 días y días que llevan
+  sin jugar los habituales. Con menos de tres partidos de liga con alineación: `datos_insuficientes`.
+- **Minutos:** ESPN no da los minutos jugados; sí el minuto de cada cambio y de cada expulsión. Se
+  estiman con eso (90, o 120 con prórroga) y no cuentan el descuento. Dicho en la página.
+- **`contraste_resultados.py`** (nuevo). Compara partido a partido los resultados de liga con los CSV
+  públicos de football-data.co.uk (gratis, sin clave; comprobado que publica la 26/27 de Inglaterra,
+  Escocia y España). Los equipos se casan por lo que han jugado, no por el nombre («Man United»,
+  «Nott'm Forest»). Estados: coincide, fecha_distinta, difiere, sin_datos. Lo jugado después del
+  último partido publicado allí no cuenta como diferencia.
+- **Foto antes del cierre:** `data/memoria_ia/fichas_pre_cierre/<temporada>/jornada_N.json`, copia de
+  las fichas en cada pasada hasta el cierre de ventas (o el primer partido si no se conoce). Después
+  no se toca. Es el material para medir luego si estas señales ayudan frente a las cuotas.
+- **Portada:** línea «Rotación» por equipo (los nombres de los habituales, al pasar el ratón) y, en la
+  leyenda, el resultado del contraste. Si los resultados no coinciden, aviso ámbar.
+- Todo cuelga de `actualizar_ligas_extranjeras.py` (`completar`): si las alineaciones o la segunda
+  fuente fallan, la ficha sale sin esa parte.
+
+**Comprobado con datos reales (22/12/2026)**
+
+- J32: 87 partidos con alineación, rotaciones de los 30 equipos, 30 de 30 coinciden con la segunda
+  fuente. Segunda pasada: 0 descargas.
+- Los casos de Codex salen igual: Liverpool 7 cambios en la Carabao Cup, Everton 3, Bournemouth 5;
+  titulares en los tres últimos partidos: Everton 8, Liverpool 2, Bournemouth 5.
+- España (J31, en una carpeta temporal): 119 partidos con alineación, 30 de 30 equipos con rotación,
+  Copa del Rey y Europa incluidas. Escocia: los 6 equipos de la J32.
+- El contraste encontró un caso real: Rayo 0-5 Athletic, que el calendario del repo fecha el 09/12
+  (reanudación del partido suspendido en octubre, corrección ya documentada) y la segunda fuente en
+  octubre. Sale como `fecha_distinta`, no como marcador distinto.
+- 1.655 pruebas, 6 omitidas (las de Node; su guion se ejecutó en el navegador con los mismos valores).
+
+**Lo que NO es:** no pesa en ninguna probabilidad ni mueve ningún signo. «Habitual» es una definición
+mía (3 de 5), sin medir. No hay bajas ni sanciones británicas automáticas. Queda por demostrar, con
+jornadas futuras y la foto pre-cierre, que algo de esto mejora a las cuotas.

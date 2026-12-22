@@ -1,12 +1,14 @@
 {
  "jornada": 32,
- "generado_en": "2026-12-22T12:34:34+00:00",
+ "generado_en": "2026-12-22T12:47:51+00:00",
  "fuentes": {
   "ligas_extranjeras_y_copas": "marcador publico de ESPN (site.api.espn.com), sin clave",
   "primera_y_segunda": "clasificacion oficial y calendario del repositorio",
-  "europa": "data/memoria_ia/europa (actualizar_europa.py)"
+  "europa": "data/memoria_ia/europa (actualizar_europa.py)",
+  "alineaciones": "resumen de partido de ESPN (site.api.espn.com, summary?event=), sin clave",
+  "contraste": "football-data.co.uk (CSV publicos por liga y temporada)"
  },
- "nota": "Puesto, puntos y ultimos partidos de LIGA de cada equipo, con lo jugado antes de su partido; ultimo partido en cualquier competicion, dias de descanso y copas o Europa de las dos ultimas semanas. No hay alineaciones: no se sabe si entre semana jugaron los titulares. 'sin_fuente' significa que no se ha encontrado el equipo, no que no haya jugado. SOLO INFORMA: no pesa en ninguna probabilidad.",
+ "nota": "Puesto, puntos y ultimos partidos de LIGA de cada equipo, con lo jugado antes de su partido; ultimo partido en cualquier competicion, dias de descanso y copas o Europa de las dos ultimas semanas. 'rotacion' (alineaciones_equipos.py) y 'contraste' (contraste_resultados.py) se anaden despues si hay datos. 'sin_fuente' significa que no se ha encontrado el equipo, no que no haya jugado. SOLO INFORMA: no pesa en ninguna probabilidad.",
  "partidos": {
   "1": {
    "fecha": "2026-12-26",
@@ -14,6 +16,7 @@
     "equipo": "Aston Villa",
     "estado": "ok",
     "nombre_fuente": "Aston Villa",
+    "nombre_espn": "Aston Villa",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -26,7 +29,7 @@
     "p": 3,
     "gf": 29,
     "gc": 23,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -142,12 +145,74 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 5,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "John McGinn",
+      "Zion Suzuki",
+      "Ian Maatsen",
+      "Johan Manzambi",
+      "Nicolas Jackson",
+      "Taylor Harwood-Bellis",
+      "Pau Torres",
+      "Boubacar Kamara",
+      "João Gomes",
+      "Victor Lindelöf",
+      "Matty Cash",
+      "Alysson"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-21",
+      "competicion": "Premier League",
+      "rival": "Chelsea",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 4
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-21",
+      "competicion": "Premier League",
+      "rival": "Chelsea",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 4
+     },
+     "titulares_en_los_3_ultimos": 6,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 76
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 142
+      }
+     },
+     "descanso_habituales_dias": 5.7
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Aston Villa",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Leeds",
     "estado": "ok",
     "nombre_fuente": "Leeds United",
+    "nombre_espn": "Leeds United",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -160,7 +225,7 @@
     "p": 3,
     "gf": 22,
     "gc": 12,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -276,7 +341,67 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "James Trafford",
+      "Tarik Muharemovic",
+      "Nico Elvedi",
+      "Dominic Calvert-Lewin",
+      "Sean Longstaff",
+      "Ethan Ampadu",
+      "Ao Tanaka",
+      "James Justin",
+      "Jayden Bogle",
+      "Gabriel Gudmundsson",
+      "Noah Okafor"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Fulham",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 0
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Fulham",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 0
+     },
+     "titulares_en_los_3_ultimos": 10,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 74
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 155
+      }
+     },
+     "descanso_habituales_dias": 8.3
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Leeds",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   },
   "2": {
@@ -285,6 +410,7 @@
     "equipo": "Everton",
     "estado": "ok",
     "nombre_fuente": "Everton",
+    "nombre_espn": "Everton",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -297,7 +423,7 @@
     "p": 6,
     "gf": 18,
     "gc": 23,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -421,14 +547,85 @@
       "gf": 4,
       "gc": 0,
       "r": "V",
-      "competicion": "English Carabao Cup"
+      "competicion": "English Carabao Cup",
+      "codigo": "eng.league_cup",
+      "equipo_fuente": "Everton"
      }
-    ]
+    ],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 10,
+     "habituales_nombres": [
+      "Jarrad Branthwaite",
+      "Jordan Pickford",
+      "Vitaliy Mykolenko",
+      "Thierno Barry",
+      "James Garner",
+      "Hayden Hackney",
+      "Kiernan Dewsbury-Hall",
+      "Merlin Röhl",
+      "Tyler Dibling",
+      "Jack Grealish"
+     ],
+     "entre_semana": [
+      {
+       "fecha": "2026-12-17",
+       "competicion": "English Carabao Cup",
+       "rival": "Fleetwood Town",
+       "estado": "ok",
+       "habituales_de_inicio": 7,
+       "cambios": 3
+      }
+     ],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Nottingham Forest",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 1
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Nottingham Forest",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 1
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 71
+      },
+      "14": {
+       "partidos": 3,
+       "sin_alineacion": 0,
+       "media_por_habitual": 212
+      }
+     },
+     "descanso_habituales_dias": 6.0
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Everton",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Sunderland",
     "estado": "ok",
     "nombre_fuente": "Sunderland",
+    "nombre_espn": "Sunderland",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -441,7 +638,7 @@
     "p": 8,
     "gf": 14,
     "gc": 25,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -565,9 +762,80 @@
       "gf": 0,
       "gc": 1,
       "r": "D",
-      "competicion": "English Carabao Cup"
+      "competicion": "English Carabao Cup",
+      "codigo": "eng.league_cup",
+      "equipo_fuente": "Sunderland"
      }
-    ]
+    ],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Nordi Mukiele",
+      "Luke O'Nien",
+      "Robin Roefs",
+      "Trai Hume",
+      "Reinildo Mandava",
+      "Jules Ahoka",
+      "Kevin Danso",
+      "Wilson Isidor",
+      "Chemsdine Talbi",
+      "Chris Rigg",
+      "Noah Sadiki"
+     ],
+     "entre_semana": [
+      {
+       "fecha": "2026-12-16",
+       "competicion": "English Carabao Cup",
+       "rival": "Crystal Palace",
+       "estado": "ok",
+       "habituales_de_inicio": 5,
+       "cambios": 6
+      }
+     ],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Crystal Palace",
+      "estado": "ok",
+      "habituales_de_inicio": 7,
+      "cambios": 3
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Crystal Palace",
+      "estado": "ok",
+      "habituales_de_inicio": 7,
+      "cambios": 3
+     },
+     "titulares_en_los_3_ultimos": 4,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 60
+      },
+      "14": {
+       "partidos": 3,
+       "sin_alineacion": 0,
+       "media_por_habitual": 172
+      }
+     },
+     "descanso_habituales_dias": 7.6
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Sunderland",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   },
   "3": {
@@ -576,6 +844,7 @@
     "equipo": "Fulham",
     "estado": "ok",
     "nombre_fuente": "Fulham",
+    "nombre_espn": "Fulham",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -588,7 +857,7 @@
     "p": 7,
     "gf": 15,
     "gc": 23,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -704,12 +973,72 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 10,
+     "habituales_nombres": [
+      "Sander Berge",
+      "David Affengruber",
+      "Bernd Leno",
+      "Shea Charles",
+      "Rodrigo Muniz",
+      "Antonee Robinson",
+      "Calvin Bassey",
+      "Alex Iwobi",
+      "Kenny Tete",
+      "Ryan Sessegnon"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Leeds United",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 3
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Leeds United",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 3
+     },
+     "titulares_en_los_3_ultimos": 6,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 71
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 138
+      }
+     },
+     "descanso_habituales_dias": 8.3
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Fulham",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Brighton",
     "estado": "ok",
     "nombre_fuente": "Brighton & Hove Albion",
+    "nombre_espn": "Brighton & Hove Albion",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -722,7 +1051,7 @@
     "p": 4,
     "gf": 32,
     "gc": 11,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -846,9 +1175,80 @@
       "gf": 1,
       "gc": 1,
       "r": "E",
-      "competicion": "Conference"
+      "competicion": "Conference",
+      "codigo": "uefa.europa.conf",
+      "equipo_fuente": "Brighton & Hove Albion"
      }
-    ]
+    ],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Luka Vuskovic",
+      "Ferdi Kadioglu",
+      "Maxim De Cuyper",
+      "Bart Verbruggen",
+      "Diego Gómez",
+      "Pascal Gross",
+      "Chema Andrés",
+      "Pascal Struijk",
+      "Charalambos Kostoulas",
+      "Olivier Boscagli",
+      "Jack Hinshelwood"
+     ],
+     "entre_semana": [
+      {
+       "fecha": "2026-12-17",
+       "competicion": "Conference",
+       "rival": "Panathinaikos",
+       "estado": "ok",
+       "habituales_de_inicio": 6,
+       "cambios": 6
+      }
+     ],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Ipswich Town",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 1
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Ipswich Town",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 1
+     },
+     "titulares_en_los_3_ultimos": 5,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 86
+      },
+      "14": {
+       "partidos": 3,
+       "sin_alineacion": 0,
+       "media_por_habitual": 215
+      }
+     },
+     "descanso_habituales_dias": 6.0
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Brighton",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   },
   "4": {
@@ -857,6 +1257,7 @@
     "equipo": "Ipswich Town",
     "estado": "ok",
     "nombre_fuente": "Ipswich Town",
+    "nombre_espn": "Ipswich Town",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -869,7 +1270,7 @@
     "p": 10,
     "gf": 18,
     "gc": 35,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -985,12 +1386,73 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 6,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Christian Walton",
+      "Julio Enciso",
+      "Abdoul Ouattara",
+      "Leif Davis",
+      "Dara O'Shea",
+      "Issa Diop",
+      "Emersonn",
+      "Fatawu Issahaku",
+      "Sasa Lukic",
+      "Jacob Greaves",
+      "Florentino"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Brighton & Hove Albion",
+      "estado": "ok",
+      "habituales_de_inicio": 8,
+      "cambios": 3
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Brighton & Hove Albion",
+      "estado": "ok",
+      "habituales_de_inicio": 8,
+      "cambios": 3
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 64
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 140
+      }
+     },
+     "descanso_habituales_dias": 7.5
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Ipswich",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Brentford",
     "estado": "ok",
     "nombre_fuente": "Brentford",
+    "nombre_espn": "Brentford",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -1003,7 +1465,7 @@
     "p": 3,
     "gf": 29,
     "gc": 17,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -1119,7 +1581,67 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Vitaly Janelt",
+      "Mamadou Sangare",
+      "Caoimhín Kelleher",
+      "Mikkel Damsgaard",
+      "Jaidon Anthony",
+      "Sepp van den Berg",
+      "Michael Kayode",
+      "Dango Ouattara",
+      "Keane Lewis-Potter",
+      "Kristoffer Ajer",
+      "Igor Thiago"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Newcastle United",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 1
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Newcastle United",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 1
+     },
+     "titulares_en_los_3_ultimos": 10,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 71
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 149
+      }
+     },
+     "descanso_habituales_dias": 7.0
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Brentford",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   },
   "5": {
@@ -1128,6 +1650,7 @@
     "equipo": "Tottenham",
     "estado": "ok",
     "nombre_fuente": "Tottenham Hotspur",
+    "nombre_espn": "Tottenham Hotspur",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -1140,7 +1663,7 @@
     "p": 6,
     "gf": 17,
     "gc": 17,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -1256,12 +1779,74 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "Antonín Kinsky",
+      "Micky van de Ven",
+      "Mohammed Kudus",
+      "Pedro Porro",
+      "Jan Paul van Hecke",
+      "James Maddison",
+      "Sandro Tonali",
+      "Andy Robertson",
+      "Dominic Solanke",
+      "Luca Williams-Barnett",
+      "Archie Gray",
+      "Rodrigo Bentancur"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Liverpool",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 4
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Liverpool",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 4
+     },
+     "titulares_en_los_3_ultimos": 7,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 66
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 136
+      }
+     },
+     "descanso_habituales_dias": 8.2
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Tottenham",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Bournemouth",
     "estado": "ok",
     "nombre_fuente": "AFC Bournemouth",
+    "nombre_espn": "AFC Bournemouth",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -1274,7 +1859,7 @@
     "p": 5,
     "gf": 22,
     "gc": 22,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -1398,9 +1983,80 @@
       "gf": 2,
       "gc": 4,
       "r": "D",
-      "competicion": "English Carabao Cup"
+      "competicion": "English Carabao Cup",
+      "codigo": "eng.league_cup",
+      "equipo_fuente": "AFC Bournemouth"
      }
-    ]
+    ],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Evanilson",
+      "Adrien Truffert",
+      "Djordje Petrovic",
+      "António Silva",
+      "Adam Smith",
+      "James Hill",
+      "Tyler Adams",
+      "Alex Scott",
+      "Marcus Tavernier",
+      "Rayan",
+      "Justin Kluivert"
+     ],
+     "entre_semana": [
+      {
+       "fecha": "2026-12-16",
+       "competicion": "English Carabao Cup",
+       "rival": "Liverpool",
+       "estado": "ok",
+       "habituales_de_inicio": 6,
+       "cambios": 5
+      }
+     ],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Coventry City",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 1
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Coventry City",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 1
+     },
+     "titulares_en_los_3_ultimos": 5,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 76
+      },
+      "14": {
+       "partidos": 3,
+       "sin_alineacion": 0,
+       "media_por_habitual": 202
+      }
+     },
+     "descanso_habituales_dias": 7.0
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Bournemouth",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   },
   "6": {
@@ -1409,6 +2065,7 @@
     "equipo": "Hull City",
     "estado": "ok",
     "nombre_fuente": "Hull City",
+    "nombre_espn": "Hull City",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -1421,7 +2078,7 @@
     "p": 4,
     "gf": 22,
     "gc": 16,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -1537,12 +2194,74 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "Sorba Thomas",
+      "Nobel Mendy",
+      "Semi Ajayi",
+      "Konstantinos Tzolakis",
+      "Regan Slater",
+      "John Egan",
+      "Lucas Gourna-Douath",
+      "Matt Crooks",
+      "Mohamed Belloumi",
+      "Brooke Norton-Cuffy",
+      "Lewie Coyle",
+      "Oliver McBurnie"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Manchester City",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 2
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Manchester City",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 2
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 72
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 144
+      }
+     },
+     "descanso_habituales_dias": 7.4
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Hull",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Liverpool",
     "estado": "ok",
     "nombre_fuente": "Liverpool",
+    "nombre_espn": "Liverpool",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -1555,7 +2274,7 @@
     "p": 3,
     "gf": 23,
     "gc": 16,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -1679,9 +2398,81 @@
       "gf": 4,
       "gc": 2,
       "r": "V",
-      "competicion": "English Carabao Cup"
+      "competicion": "English Carabao Cup",
+      "codigo": "eng.league_cup",
+      "equipo_fuente": "Liverpool"
      }
-    ]
+    ],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "Dominik Szoboszlai",
+      "Jérémy Jacquet",
+      "Alexander Isak",
+      "Florian Wirtz",
+      "Alisson Becker",
+      "Milos Kerkez",
+      "Ronald Araujo",
+      "Trey Nyoni",
+      "Bradley Barcola",
+      "Alexis Mac Allister",
+      "Víctor Muñoz",
+      "Virgil van Dijk"
+     ],
+     "entre_semana": [
+      {
+       "fecha": "2026-12-16",
+       "competicion": "English Carabao Cup",
+       "rival": "AFC Bournemouth",
+       "estado": "ok",
+       "habituales_de_inicio": 5,
+       "cambios": 7
+      }
+     ],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Tottenham Hotspur",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Tottenham Hotspur",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "titulares_en_los_3_ultimos": 2,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 74
+      },
+      "14": {
+       "partidos": 3,
+       "sin_alineacion": 0,
+       "media_por_habitual": 175
+      }
+     },
+     "descanso_habituales_dias": 8.2
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Liverpool",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   },
   "7": {
@@ -1690,6 +2481,7 @@
     "equipo": "Newcastle",
     "estado": "ok",
     "nombre_fuente": "Newcastle United",
+    "nombre_espn": "Newcastle United",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -1702,7 +2494,7 @@
     "p": 5,
     "gf": 25,
     "gc": 21,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -1818,12 +2610,72 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 10,
+     "habituales_nombres": [
+      "Malick Thiaw",
+      "Jacob Ramsey",
+      "Dan Burn",
+      "Lewis Hall",
+      "Lewis Miley",
+      "Harvey Barnes",
+      "Lukás Hornícek",
+      "Anthony Elanga",
+      "Joe Willock",
+      "William Osula"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Brentford",
+      "estado": "ok",
+      "habituales_de_inicio": 7,
+      "cambios": 0
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Brentford",
+      "estado": "ok",
+      "habituales_de_inicio": 7,
+      "cambios": 0
+     },
+     "titulares_en_los_3_ultimos": 7,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 64
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 126
+      }
+     },
+     "descanso_habituales_dias": 7.7
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Newcastle",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Manchester City",
     "estado": "ok",
     "nombre_fuente": "Manchester City",
+    "nombre_espn": "Manchester City",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -1836,7 +2688,7 @@
     "p": 3,
     "gf": 32,
     "gc": 21,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -1960,9 +2812,81 @@
       "gf": 5,
       "gc": 0,
       "r": "V",
-      "competicion": "English Carabao Cup"
+      "competicion": "English Carabao Cup",
+      "codigo": "eng.league_cup",
+      "equipo_fuente": "Manchester City"
      }
-    ]
+    ],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "Enzo Fernández",
+      "Erling Haaland",
+      "Marc Guéhi",
+      "Gianluigi Donnarumma",
+      "Elliot Anderson",
+      "Josko Gvardiol",
+      "Jérémy Doku",
+      "Abdukodir Khusanov",
+      "Iliman Ndiaye",
+      "Rúben Dias",
+      "Ayyoub Bouaddi",
+      "Matheus Nunes"
+     ],
+     "entre_semana": [
+      {
+       "fecha": "2026-12-15",
+       "competicion": "English Carabao Cup",
+       "rival": "Bradford City",
+       "estado": "ok",
+       "habituales_de_inicio": 3,
+       "cambios": 8
+      }
+     ],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Hull City",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "Hull City",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "titulares_en_los_3_ultimos": 1,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 73
+      },
+      "14": {
+       "partidos": 3,
+       "sin_alineacion": 0,
+       "media_por_habitual": 170
+      }
+     },
+     "descanso_habituales_dias": 7.0
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Man City",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   },
   "8": {
@@ -1971,6 +2895,7 @@
     "equipo": "Coventry",
     "estado": "ok",
     "nombre_fuente": "Coventry City",
+    "nombre_espn": "Coventry City",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -1983,7 +2908,7 @@
     "p": 10,
     "gf": 17,
     "gc": 34,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -2099,12 +3024,72 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 8,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 10,
+     "habituales_nombres": [
+      "Bobby Thomas",
+      "Stephen Mfuni",
+      "Jack Rudoni",
+      "Carl Rushworth",
+      "Ethan Pinnock",
+      "Milan van Ewijk",
+      "Brandon Thomas-Asante",
+      "Victor Torp",
+      "Tatsuhiro Sakamoto",
+      "Gustavo Hamer"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "AFC Bournemouth",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 2
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premier League",
+      "rival": "AFC Bournemouth",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 2
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 0,
+       "sin_alineacion": 0,
+       "media_por_habitual": 0
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 165
+      }
+     },
+     "descanso_habituales_dias": 8.0
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Coventry",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Chelsea",
     "estado": "ok",
     "nombre_fuente": "Chelsea",
+    "nombre_espn": "Chelsea",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -2117,7 +3102,7 @@
     "p": 7,
     "gf": 30,
     "gc": 29,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -2233,7 +3218,66 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 6,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 10,
+     "habituales_nombres": [
+      "Pep Chavarría",
+      "Emiliano Martínez",
+      "Romeo Lavia",
+      "Pedro Neto",
+      "Moisés Caicedo",
+      "Morgan Rogers",
+      "Levi Colwill",
+      "Josh Acheampong",
+      "Cole Palmer",
+      "Danny Welbeck"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-21",
+      "competicion": "Premier League",
+      "rival": "Aston Villa",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 3
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-21",
+      "competicion": "Premier League",
+      "rival": "Aston Villa",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 3
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 80
+      },
+      "14": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 80
+      }
+     },
+     "descanso_habituales_dias": 6.0
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Chelsea",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   },
   "9": {
@@ -2242,6 +3286,7 @@
     "equipo": "Manchester United",
     "estado": "ok",
     "nombre_fuente": "Manchester United",
+    "nombre_espn": "Manchester United",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -2254,7 +3299,7 @@
     "p": 9,
     "gf": 21,
     "gc": 35,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -2370,12 +3415,74 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "Bruno Fernandes",
+      "Senne Lammens",
+      "Luke Shaw",
+      "Harry Maguire",
+      "Diogo Dalot",
+      "Youri Tielemans",
+      "Bryan Mbeumo",
+      "Mason Mount",
+      "Andrey Santos",
+      "Kobbie Mainoo",
+      "Joshua Zirkzee",
+      "Leny Yoro"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Arsenal",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 3
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Arsenal",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 3
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 62
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 131
+      }
+     },
+     "descanso_habituales_dias": 8.2
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Man United",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Nottingham Forest",
     "estado": "ok",
     "nombre_fuente": "Nottingham Forest",
+    "nombre_espn": "Nottingham Forest",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -2388,7 +3495,7 @@
     "p": 6,
     "gf": 17,
     "gc": 21,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -2504,7 +3611,68 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "Morgan Gibbs-White",
+      "Jair Cunha",
+      "Daniel Muñoz",
+      "Matz Sels",
+      "Xaver Schlager",
+      "Liam Delap",
+      "Ousmane Diomande",
+      "Murillo",
+      "Neco Williams",
+      "Dan Ndoye",
+      "Ryan Yates",
+      "Igor Jesus"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Everton",
+      "estado": "ok",
+      "habituales_de_inicio": 8,
+      "cambios": 3
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Everton",
+      "estado": "ok",
+      "habituales_de_inicio": 8,
+      "cambios": 3
+     },
+     "titulares_en_los_3_ultimos": 7,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 59
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 137
+      }
+     },
+     "descanso_habituales_dias": 7.6
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Nott'm Forest",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   },
   "10": {
@@ -2513,6 +3681,7 @@
     "equipo": "Celtic",
     "estado": "ok",
     "nombre_fuente": "Celtic",
+    "nombre_espn": "Celtic",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -2525,7 +3694,7 @@
     "p": 3,
     "gf": 44,
     "gc": 16,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 18,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -2641,12 +3810,73 @@
      "competicion": "Premiership de Escocia"
     },
     "descanso_dias": 6,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Liam Scales",
+      "Sam Johnstone",
+      "Kieran Tierney",
+      "Yang Hyun-Jun",
+      "Camilo Durán",
+      "Cameron Carter-Vickers",
+      "Luke McCowan",
+      "Callum McGregor",
+      "Colby Donovan",
+      "Alex Oxlade-Chamberlain",
+      "Joel Van Den Berg"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premiership de Escocia",
+      "rival": "Aberdeen",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 4
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premiership de Escocia",
+      "rival": "Aberdeen",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 4
+     },
+     "titulares_en_los_3_ultimos": 6,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 71
+      },
+      "14": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 71
+      }
+     },
+     "descanso_habituales_dias": 7.4
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Celtic",
+     "comparados": 18,
+     "coinciden": 18,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Motherwell",
     "estado": "ok",
     "nombre_fuente": "Motherwell",
+    "nombre_espn": "Motherwell",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -2659,7 +3889,7 @@
     "p": 9,
     "gf": 22,
     "gc": 28,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -2775,7 +4005,67 @@
      "competicion": "Premiership de Escocia"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Emmanuel Longelo",
+      "Oscar Priestman",
+      "Lukas Fadinger",
+      "Jake Girdwood-Reich",
+      "Joseph Hodge",
+      "Regan Charles-Cook",
+      "Tom Sparrow",
+      "Martin Moormann",
+      "Seb Palmer-Houlden",
+      "Alex Paulsen",
+      "Tawanda Maswanhise"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Dundee",
+      "estado": "ok",
+      "habituales_de_inicio": 7,
+      "cambios": 3
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Dundee",
+      "estado": "ok",
+      "habituales_de_inicio": 7,
+      "cambios": 3
+     },
+     "titulares_en_los_3_ultimos": 5,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 56
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 114
+      }
+     },
+     "descanso_habituales_dias": 8.8
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Motherwell",
+     "comparados": 19,
+     "coinciden": 19,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    }
   },
   "11": {
@@ -2784,6 +4074,7 @@
     "equipo": "Dundee",
     "estado": "ok",
     "nombre_fuente": "Dundee",
+    "nombre_espn": "Dundee",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -2796,7 +4087,7 @@
     "p": 11,
     "gf": 22,
     "gc": 35,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -2912,12 +4203,74 @@
      "competicion": "Premiership de Escocia"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "Owen Goodman",
+      "Ethan Hamilton",
+      "Ryan Astley",
+      "Ryan Finnigan",
+      "Imari Samuels",
+      "Joe Wright",
+      "Drey Wright",
+      "Charlie Reilly",
+      "Ashley Hay",
+      "Joe Westley",
+      "Bradley Fink",
+      "Idris Odutayo"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Motherwell",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Motherwell",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "titulares_en_los_3_ultimos": 9,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 72
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 150
+      }
+     },
+     "descanso_habituales_dias": 7.6
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Dundee",
+     "comparados": 19,
+     "coinciden": 19,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "St. Mirren",
     "estado": "ok",
     "nombre_fuente": "St Mirren",
+    "nombre_espn": "St Mirren",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -2930,7 +4283,7 @@
     "p": 10,
     "gf": 22,
     "gc": 38,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -3046,7 +4399,67 @@
      "competicion": "Premiership de Escocia"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Calvin Ramsay",
+      "Jacob Chapman",
+      "Declan John",
+      "Ismeal Kabia",
+      "Killian Phillips",
+      "Richard King",
+      "Marcus Fraser",
+      "Henry Fieldson",
+      "Alexander Gogic",
+      "Eseosa Sule",
+      "Ryan Carr"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Falkirk",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 0
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Falkirk",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 0
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 76
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 153
+      }
+     },
+     "descanso_habituales_dias": 7.0
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "St Mirren",
+     "comparados": 19,
+     "coinciden": 19,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    }
   },
   "12": {
@@ -3055,6 +4468,7 @@
     "equipo": "Falkirk",
     "estado": "ok",
     "nombre_fuente": "Falkirk",
+    "nombre_espn": "Falkirk",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -3067,7 +4481,7 @@
     "p": 6,
     "gf": 26,
     "gc": 21,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -3183,12 +4597,73 @@
      "competicion": "Premiership de Escocia"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Jack Mcmillan",
+      "Deniss Melniks",
+      "Lewis Neilson",
+      "Ethan Ross",
+      "Scott Bain",
+      "Owen Eames",
+      "Finn Yeats",
+      "Craig Sibbald",
+      "Ben Krauhaus",
+      "Scott Tanser",
+      "Ben Parkinson"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "St Mirren",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 2
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "St Mirren",
+      "estado": "ok",
+      "habituales_de_inicio": 9,
+      "cambios": 2
+     },
+     "titulares_en_los_3_ultimos": 7,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 70
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 148
+      }
+     },
+     "descanso_habituales_dias": 7.6
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Falkirk",
+     "comparados": 19,
+     "coinciden": 19,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Dundee United",
     "estado": "ok",
     "nombre_fuente": "Dundee United",
+    "nombre_espn": "Dundee United",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -3201,7 +4676,7 @@
     "p": 6,
     "gf": 26,
     "gc": 30,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 18,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -3317,7 +4792,67 @@
      "competicion": "Premiership de Escocia"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Zachary Sapsford",
+      "Bert Esselink",
+      "Michael Forbes",
+      "Zidane Iqbal",
+      "Jack Walton",
+      "Kevin Ciubotaru",
+      "Jesse Randall",
+      "Joshua Rawlins",
+      "Dylan Tait",
+      "Daniel Bennie",
+      "Lyall Cameron"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Kilmarnock",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 3
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Kilmarnock",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 3
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 80
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 155
+      }
+     },
+     "descanso_habituales_dias": 7.6
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Dundee United",
+     "comparados": 18,
+     "coinciden": 18,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    }
   },
   "13": {
@@ -3326,6 +4861,7 @@
     "equipo": "St. Johnstone",
     "estado": "ok",
     "nombre_fuente": "St Johnstone",
+    "nombre_espn": "St Johnstone",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -3338,7 +4874,7 @@
     "p": 7,
     "gf": 29,
     "gc": 35,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 18,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -3454,12 +4990,72 @@
      "competicion": "Premiership de Escocia"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 10,
+     "habituales_nombres": [
+      "Jason Holt",
+      "Daniel Finlayson",
+      "Liam Smith",
+      "Toby Steward",
+      "Enes Alic",
+      "Kai Fotheringham",
+      "Joel Cotterill",
+      "Josh Campbell",
+      "Cheick Diabaté",
+      "Samuel Stanton"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Hibernian",
+      "estado": "ok",
+      "habituales_de_inicio": 8,
+      "cambios": 4
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Hibernian",
+      "estado": "ok",
+      "habituales_de_inicio": 8,
+      "cambios": 4
+     },
+     "titulares_en_los_3_ultimos": 6,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 68
+      },
+      "14": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 68
+      }
+     },
+     "descanso_habituales_dias": 8.4
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "St Johnstone",
+     "comparados": 18,
+     "coinciden": 18,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Aberdeen",
     "estado": "ok",
     "nombre_fuente": "Aberdeen",
+    "nombre_espn": "Aberdeen",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -3472,7 +5068,7 @@
     "p": 11,
     "gf": 22,
     "gc": 32,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -3588,7 +5184,67 @@
      "competicion": "Premiership de Escocia"
     },
     "descanso_dias": 6,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Hicham Mahou",
+      "Findlay Marshall",
+      "Jack Milne",
+      "Alexander Briedl",
+      "Gavin Molloy",
+      "Marius Müller",
+      "Nesta Guinness-Walker",
+      "Nicky Devlin",
+      "Christopher Cadden",
+      "Ante Palaversa",
+      "Kevin Nisbet"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premiership de Escocia",
+      "rival": "Celtic",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premiership de Escocia",
+      "rival": "Celtic",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 73
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 148
+      }
+     },
+     "descanso_habituales_dias": 6.0
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Aberdeen",
+     "comparados": 19,
+     "coinciden": 19,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    }
   },
   "14": {
@@ -3597,6 +5253,7 @@
     "equipo": "Kilmarnock",
     "estado": "ok",
     "nombre_fuente": "Kilmarnock",
+    "nombre_espn": "Kilmarnock",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -3609,7 +5266,7 @@
     "p": 11,
     "gf": 24,
     "gc": 38,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -3725,12 +5382,72 @@
      "competicion": "Premiership de Escocia"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 10,
+     "habituales_nombres": [
+      "Cathal McCarthy",
+      "Tom Lowery",
+      "Robbie Deas",
+      "Nico Mantl",
+      "Jamie Brandon",
+      "George Stanger",
+      "Greg Kiltie",
+      "Aaron Tshibola",
+      "Joe Hugill",
+      "Tyreece John-Jules"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Dundee United",
+      "estado": "ok",
+      "habituales_de_inicio": 8,
+      "cambios": 1
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-19",
+      "competicion": "Premiership de Escocia",
+      "rival": "Dundee United",
+      "estado": "ok",
+      "habituales_de_inicio": 8,
+      "cambios": 1
+     },
+     "titulares_en_los_3_ultimos": 8,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 68
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 149
+      }
+     },
+     "descanso_habituales_dias": 7.7
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Kilmarnock",
+     "comparados": 19,
+     "coinciden": 19,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Rangers",
     "estado": "ok",
     "nombre_fuente": "Rangers",
+    "nombre_espn": "Rangers",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -3743,7 +5460,7 @@
     "p": 1,
     "gf": 37,
     "gc": 15,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:32+00:00",
     "partidos_en_fuente": 18,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -3867,9 +5584,81 @@
       "gf": 3,
       "gc": 1,
       "r": "V",
-      "competicion": "Scottish League Cup"
+      "competicion": "Scottish League Cup",
+      "codigo": "sco.cis",
+      "equipo_fuente": "Rangers"
      }
-    ]
+    ],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "Nicolas Raskin",
+      "Olwethu Makhanya",
+      "Djeidi Gassama",
+      "Emmanuel Fernandez",
+      "Ryan Naderi",
+      "Ivor Pandur",
+      "Kim Min-Su",
+      "Tuur Rommens",
+      "Badredine Bouanani",
+      "Dujon Sterling",
+      "James Penrice",
+      "Daniel Neil"
+     ],
+     "entre_semana": [
+      {
+       "fecha": "2026-12-13",
+       "competicion": "Scottish League Cup",
+       "rival": "Hibernian",
+       "estado": "ok",
+       "habituales_de_inicio": 11,
+       "cambios": 0
+      }
+     ],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premiership de Escocia",
+      "rival": "Heart of Midlothian",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premiership de Escocia",
+      "rival": "Heart of Midlothian",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "titulares_en_los_3_ultimos": 9,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 72
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 154
+      }
+     },
+     "descanso_habituales_dias": 7.2
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Rangers",
+     "comparados": 18,
+     "coinciden": 18,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-20",
+     "diferencias": []
+    }
    }
   },
   "15": {
@@ -3878,6 +5667,7 @@
     "equipo": "Crystal Palace",
     "estado": "ok",
     "nombre_fuente": "Crystal Palace",
+    "nombre_espn": "Crystal Palace",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -3890,7 +5680,7 @@
     "p": 10,
     "gf": 22,
     "gc": 38,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -4014,14 +5804,87 @@
       "gf": 1,
       "gc": 0,
       "r": "V",
-      "competicion": "English Carabao Cup"
+      "competicion": "English Carabao Cup",
+      "codigo": "eng.league_cup",
+      "equipo_fuente": "Crystal Palace"
      }
-    ]
+    ],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 12,
+     "habituales_nombres": [
+      "Dean Henderson",
+      "Chris Richards",
+      "Adam Wharton",
+      "Daichi Kamada",
+      "Yéremy Pino",
+      "Axel Disasi",
+      "Jean-Philippe Mateta",
+      "Óscar Mingueza",
+      "Darío Osorio",
+      "Ben Chilwell",
+      "Jefferson Lerma",
+      "Jaydee Canvot"
+     ],
+     "entre_semana": [
+      {
+       "fecha": "2026-12-16",
+       "competicion": "English Carabao Cup",
+       "rival": "Sunderland",
+       "estado": "ok",
+       "habituales_de_inicio": 3,
+       "cambios": 9
+      }
+     ],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Sunderland",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 1
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Sunderland",
+      "estado": "ok",
+      "habituales_de_inicio": 11,
+      "cambios": 1
+     },
+     "titulares_en_los_3_ultimos": 2,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 77
+      },
+      "14": {
+       "partidos": 3,
+       "sin_alineacion": 0,
+       "media_por_habitual": 186
+      }
+     },
+     "descanso_habituales_dias": 7.6
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Crystal Palace",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    },
    "visitante": {
     "equipo": "Arsenal",
     "estado": "ok",
     "nombre_fuente": "Arsenal",
+    "nombre_espn": "Arsenal",
     "liga": "Premier League",
     "codigo": "eng.1",
     "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
@@ -4034,7 +5897,7 @@
     "p": 1,
     "gf": 28,
     "gc": 14,
-    "clasificacion_capturada_en": "2026-12-22T12:34:26+00:00",
+    "clasificacion_capturada_en": "2026-12-22T12:47:30+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
     "balance": {
@@ -4150,7 +6013,67 @@
      "competicion": "Premier League"
     },
     "descanso_dias": 7,
-    "otros_recientes": []
+    "otros_recientes": [],
+    "rotacion": {
+     "estado": "ok",
+     "partidos_de_liga": 5,
+     "umbral": 3,
+     "habituales": 11,
+     "habituales_nombres": [
+      "Bruno Guimarães",
+      "Martin Ødegaard",
+      "Noni Madueke",
+      "David Raya",
+      "Gabriel Magalhães",
+      "Kai Havertz",
+      "Ezri Konsa",
+      "Christos Tzolis",
+      "Declan Rice",
+      "Ben White",
+      "Riccardo Calafiori"
+     ],
+     "entre_semana": [],
+     "ultimo": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Manchester United",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "ultima_liga": {
+      "fecha": "2026-12-20",
+      "competicion": "Premier League",
+      "rival": "Manchester United",
+      "estado": "ok",
+      "habituales_de_inicio": 10,
+      "cambios": 2
+     },
+     "titulares_en_los_3_ultimos": 7,
+     "minutos": {
+      "7": {
+       "partidos": 1,
+       "sin_alineacion": 0,
+       "media_por_habitual": 78
+      },
+      "14": {
+       "partidos": 2,
+       "sin_alineacion": 0,
+       "media_por_habitual": 155
+      }
+     },
+     "descanso_habituales_dias": 7.6
+    },
+    "contraste": {
+     "fuente": "football-data.co.uk",
+     "estado": "coincide",
+     "nombre_en_fuente": "Arsenal",
+     "comparados": 16,
+     "coinciden": 16,
+     "sin_publicar": 0,
+     "publicado_hasta": "2026-12-21",
+     "diferencias": []
+    }
    }
   }
  }

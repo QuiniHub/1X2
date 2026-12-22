@@ -21,9 +21,15 @@ De donde sale:
 - Primera y Segunda: clasificacion oficial y calendario que ya estan en el repo.
 - Europa: data/memoria_ia/europa/ (actualizar_europa.py).
 
-Que no es: no sabe quien jugo cada partido (no hay alineaciones), asi que no distingue
-si entre semana salieron los titulares. Y SOLO INFORMA: no pesa en ninguna probabilidad
-ni mueve ningun signo.
+Ademas (22/12/2026, a propuesta de Codex), al terminar:
+- alineaciones_equipos.py anade a cada ficha 'rotacion': habituales, titulares entre semana,
+  minutos en 7 y 14 dias y descanso de los jugadores.
+- contraste_resultados.py anade 'contraste': los mismos resultados de liga vistos en una
+  segunda fuente independiente (football-data.co.uk).
+- data/memoria_ia/fichas_pre_cierre/<temporada>/jornada_N.json: la foto de las fichas
+  antes del cierre, que ya no se toca despues.
+
+SOLO INFORMA: no pesa en ninguna probabilidad ni mueve ningun signo.
 """
 import json
 import re
@@ -42,6 +48,7 @@ DIRECTORIO = DATA / "memoria_ia" / "ligas_extranjeras"
 PREDICCION = DATA / "predicciones" / "ultima_prediccion.json"
 JORNADAS = DATA / "jornadas"
 SALIDA = DATA / "memoria_ia" / "forma_equipos.json"
+FOTOS = DATA / "memoria_ia" / "fichas_pre_cierre"
 LIGAS = {
     "eng.1": "Premier League", "eng.2": "Championship", "sco.1": "Premiership de Escocia",
     "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "por.1": "Liga de Portugal",
@@ -323,13 +330,13 @@ def _balance(filas):
 def otros_partidos(nombre, en_fuente, datos, europa, hasta=None):
     """Partidos de copa y de Europa del equipo, del mas reciente al mas antiguo.
     'en_fuente' es su nombre en ESPN si se conoce."""
-    torneos = list(((datos or {}).get("copas") or {}).values()) + list(((europa or {}).get("competiciones") or {}).values())
+    torneos = list(((datos or {}).get("copas") or {}).items()) + list(((europa or {}).get("competiciones") or {}).items())
     filas = []
-    for t in torneos:
+    for codigo, t in torneos:
         nombres = {p[lado] for p in t.get("partidos") or [] for lado in ("local", "visitante")}
         suyo = en_fuente if en_fuente in nombres else nombre_en_espn(nombre, nombres)
-        if suyo:
-            filas.extend(_fila(p, suyo, t.get("nombre")) for p in t.get("partidos") or []
+        if suyo:  # 'codigo' y 'equipo_fuente' sirven para buscar despues la alineacion de ese partido
+            filas.extend({**_fila(p, suyo, t.get("nombre")), "codigo": codigo, "equipo_fuente": suyo} for p in t.get("partidos") or []
                          if suyo in (p["local"], p["visitante"]) and (not hasta or p["fecha"] < hasta))
     return sorted(filas, key=lambda f: f["fecha"], reverse=True)
 
@@ -354,11 +361,13 @@ def ficha_equipo(nombre, lado, datos, hasta=None, liga=None, europa=None):
                       and (not hasta or p["fecha"] < hasta)), key=lambda p: p["fecha"], reverse=True)
     filas = [_fila(p, en_fuente) for p in jugados]
     suyas = [f for f in filas if f["casa"] == (lado == "local")]
-    otros = otros_partidos(nombre, (c.get("nombres_espn") or {}).get(en_fuente) or en_fuente, datos, europa, hasta)
+    # Primera y Segunda salen del repo: su nombre en ESPN solo se sabe si las dos tablas casan.
+    en_espn = (c.get("nombres_espn") or {}).get(en_fuente) if codigo in ESPANA else en_fuente
+    otros = otros_partidos(nombre, en_espn or en_fuente, datos, europa, hasta)
     ultimo = max([{**f, "competicion": c.get("nombre")} for f in filas[:1]] + otros[:1], key=lambda f: f["fecha"], default=None)
     desde = (date.fromisoformat(hasta) - timedelta(days=DIAS_RECIENTES)).isoformat() if hasta else None
     return {
-        "equipo": nombre, "estado": "ok", "nombre_fuente": en_fuente, "liga": c.get("nombre"), "codigo": codigo,
+        "equipo": nombre, "estado": "ok", "nombre_fuente": en_fuente, "nombre_espn": en_espn, "liga": c.get("nombre"), "codigo": codigo,
         "fuente": c.get("fuente") or FUENTE,
         "pos": puesto.get("pos"), "de": len(tabla), **{k: puesto.get(k) for k in ("pts", "pj", "g", "e", "p", "gf", "gc")},
         "clasificacion_capturada_en": c.get("clasificacion_capturada_en"),
@@ -412,11 +421,53 @@ def construir_forma(prediccion, datos, competiciones=None, fechas=None, europa=N
         "fuentes": {"ligas_extranjeras_y_copas": FUENTE, "primera_y_segunda": FUENTE_ESPANA,
                     "europa": "data/memoria_ia/europa (actualizar_europa.py)"},
         "nota": ("Puesto, puntos y ultimos partidos de LIGA de cada equipo, con lo jugado antes de su partido; ultimo "
-                 "partido en cualquier competicion, dias de descanso y copas o Europa de las dos ultimas semanas. No hay "
-                 "alineaciones: no se sabe si entre semana jugaron los titulares. 'sin_fuente' significa que no se ha "
-                 "encontrado el equipo, no que no haya jugado. SOLO INFORMA: no pesa en ninguna probabilidad."),
+                 "partido en cualquier competicion, dias de descanso y copas o Europa de las dos ultimas semanas. 'rotacion' "
+                 "(alineaciones_equipos.py) y 'contraste' (contraste_resultados.py) se anaden despues si hay datos. "
+                 "'sin_fuente' significa que no se ha encontrado el equipo, no que no haya jugado. "
+                 "SOLO INFORMA: no pesa en ninguna probabilidad."),
         "partidos": filas,
     }
+
+
+def completar(forma, datos):
+    """Anade a las fichas las rotaciones (alineaciones de ESPN) y el contraste de resultados con
+    una segunda fuente. Cada parte es independiente: si una falla, la ficha sale sin ella."""
+    lineas = []
+    try:
+        import alineaciones_equipos as al
+        guardadas, r = al.actualizar(forma)
+        bien, mal = al.enriquecer(forma, guardadas)
+        lineas.append(f"Alineaciones: {r['partidos']} partidos, {r['resumenes_pedidos']} descargados ahora, "
+                      f"{r['sin_identificador']} sin localizar; rotaciones de {bien} equipos, {mal} con datos insuficientes.")
+    except Exception as e:
+        lineas.append(f"Alineaciones: no se han podido completar ({e}).")
+    try:
+        import contraste_resultados as cr
+        lineas.append(cr.enriquecer(forma, datos))
+    except Exception as e:
+        lineas.append(f"Contraste de resultados: no se ha podido hacer ({e}).")
+    return lineas
+
+
+def guardar_foto(forma, jornada, ahora=None, directorio=None, ruta_cierres=None):
+    """Copia de las fichas tal como estaban ANTES del cierre, para medir despues si rotaciones,
+    descanso y senales ayudan frente a las cuotas. Pasado el cierre no se toca: una ficha
+    rehecha con lo que se supo despues no mide nada."""
+    import cierre_ventas
+    import guardar_snapshot_prediccion as gs
+    ahora = ahora or datetime.now(timezone.utc)
+    inicio = gs.primer_inicio_jornada(jornada or {})
+    if not inicio:
+        return "Foto de las fichas: no se guarda (no se sabe cuando empieza la jornada)."
+    limite = cierre_ventas.corte(forma.get("jornada"), inicio, ruta_cierres)
+    if ahora >= limite:
+        return f"Foto de las fichas: no se toca, la J{forma.get('jornada')} cerro el {limite.isoformat(timespec='minutes')}."
+    destino = Path(directorio or FOTOS) / ae.temporada_de(inicio.date()) / f"jornada_{forma.get('jornada')}.json"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    foto = {**forma, "foto_tomada_en": ahora.replace(microsecond=0).isoformat(), "cierre": limite.isoformat(timespec="minutes"),
+            "cierre_es": "cierre de ventas" if limite < inicio else "primer partido"}
+    destino.write_text(json.dumps(foto, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return f"Foto de las fichas guardada antes del cierre ({foto['cierre_es']}, {foto['cierre']})."
 
 
 def equipos_extranjeros(prediccion, competiciones):
@@ -437,7 +488,10 @@ def main():
     datos, resumen = actualizar(equipos, paises)
     datos = con_espana(datos)
     forma = construir_forma(prediccion, datos, comp, fechas, cargar_europa())
+    for linea in completar(forma, datos):
+        print(linea)
     SALIDA.write_text(json.dumps(forma, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(guardar_foto(forma, jornada if fechas else {}))
     fichas = [f[lado] for f in forma["partidos"].values() for lado in ("local", "visitante")]
     for nombre, (n, t, fallos) in resumen.items():
         print(f"{nombre}: {n} partidos" + (f", clasificacion de {t} equipos" if t else "") + (f", {fallos} consultas fallidas" if fallos else ""))

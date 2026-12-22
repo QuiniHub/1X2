@@ -148,6 +148,11 @@ const FICHA = {estado: 'ok', nombre_fuente: 'Aston Villa', liga: 'Premier League
   ultimo_partido: {fecha: '2026-12-21', casa: false, rival: 'Chelsea', gf: 2, gc: 0, r: 'V', competicion: 'Premier League'},
   otros_recientes: [{fecha: '2026-12-17', casa: false, rival: 'Cádiz', gf: 1, gc: 1, r: 'E', competicion: 'Copa', prorroga: true, penaltis: true, pasa: true},
                     {fecha: '2026-12-10', casa: true, rival: 'Lille', gf: 2, gc: 1, r: 'V', competicion: 'Europa League', prorroga: true}]};
+const ROT = {estado: 'ok', habituales: 12, habituales_nombres: ['Uno', 'Dos'], descanso_habituales_dias: 8.2,
+  entre_semana: [{fecha: '2026-12-16', competicion: 'Carabao Cup', estado: 'ok', habituales_de_inicio: 5, cambios: 7},
+                 {fecha: '2026-12-09', competicion: 'Champions', estado: 'ok', habituales_de_inicio: 11, cambios: 1},
+                 {fecha: '2026-12-02', competicion: 'Copa', estado: 'sin_alineacion'}],
+  minutos: {7: {partidos: 1, sin_alineacion: 0, media_por_habitual: 74}, 14: {partidos: 3, sin_alineacion: 1, media_por_habitual: 175}}};
 const eq = (g, e, p, extra) => Object.assign({estado: 'ok', pos: 9, de: 20, balance: {pj: 16, g: 6, e: 6, p: 4},
   en_su_campo: {balance: {pj: g + e + p, g, e, p}}, ultimos: []}, extra || {});
 const cinco = r => [1, 2, 3, 4, 5].map(() => ({r}));
@@ -176,6 +181,15 @@ Object.assign(salida, {
   pleno: (p => ({mejor: p.mejor, pMejor: p.pMejor, pTuyo: p.pTuyo, suma: Object.values(p.local).reduce((a, x) => a + x, 0)}))(plenoDe(REAL, ['1', 'M'])),
   pleno_sin_marcador: plenoDe(REAL, null).pTuyo,
   pleno_roto: [plenoDe(null, ['1', '1']), plenoDe({porc_15L_0: 1}, ['1', '1'])],
+  rot: rotacionDe(ROT),
+  rot_insuficiente: rotacionDe({estado: 'datos_insuficientes', motivo: 'hay alineacion de 1'}),
+  rot_minima: rotacionDe({estado: 'ok', habituales: 10}),
+  rot_nada: [rotacionDe(null), rotacionDe(undefined)],
+  rot_en_ficha: [formaDe(Object.assign({}, FICHA, {rotacion: ROT})).rotacion.frases[0], formaDe(FICHA).rotacion, formaDe(FICHA).contraste],
+  con: [contrasteDe({estado: 'coincide', coinciden: 16, comparados: 16}),
+        contrasteDe({estado: 'fecha_distinta', coinciden: 15, comparados: 16, diferencias: ['contra Rayo (5-0): 2026-12-09 aqui, 2026-10-10 en la segunda fuente']}),
+        contrasteDe({estado: 'difiere', coinciden: 15, comparados: 16, diferencias: ['2026-08-22 contra X: 1-2 aqui, 1-1 en la segunda fuente']}),
+        contrasteDe({estado: 'sin_datos'}), contrasteDe(null)],
 });
 """
 
@@ -222,7 +236,8 @@ class PortadaCuentasTextoTest(unittest.TestCase):
 
     def test_la_forma_y_los_titulares_salen_de_funciones_puras(self):
         puros = bloques_puros()
-        for funcion in ("function titularesDe(", "function etiquetasDeTitular(", "function formaDe(", "function senalesDe(", "function plenoDe("):
+        for funcion in ("function titularesDe(", "function etiquetasDeTitular(", "function formaDe(", "function senalesDe(", "function plenoDe(",
+                        "function rotacionDe(", "function contrasteDe("):
             self.assertIn(funcion, puros)
         self.assertIn("leer('data/memoria_ia/forma_equipos.json')", PORTADA)
         self.assertIn("forma.jornada === E.jornada && !E.historica", PORTADA)   # nunca la forma de otra jornada
@@ -332,6 +347,26 @@ class PortadaCuentasNodeTest(unittest.TestCase):
         self.assertEqual(s["sen_descansado"], [])
         self.assertEqual(s["sen_liga"], [["Empata mucho: 8 de 16 en liga"], []])
         self.assertEqual(s["sen_nada"], [[], []])
+
+    def test_las_rotaciones_se_cuentan_en_frases_cortas(self):
+        """Codex 22/12/2026: titulares entre semana, minutos y descanso de los jugadores, no solo del equipo."""
+        r = self.s["rot"]
+        self.assertEqual(r["frases"], ["12 habituales", "16/12 Carabao Cup: 5 de 12 de inicio, 7 cambios",
+                                       "09/12 Champions: 11 de 12 de inicio, 1 cambio", "02/12 Copa: sin alineación",
+                                       "74 min por habitual en 7 días, 175 en 14 (falta la alineación de 1)",
+                                       "los habituales llevan 8,2 días sin jugar de media"])
+        self.assertEqual((r["insuficiente"], r["nombres"]), (False, "Uno, Dos"))
+        self.assertEqual(self.s["rot_insuficiente"], {"insuficiente": True, "frases": ["datos insuficientes"], "nombres": "hay alineacion de 1"})
+        self.assertEqual(self.s["rot_minima"]["frases"], ["10 habituales"])
+        self.assertEqual(self.s["rot_nada"], [None, None])
+        self.assertEqual(self.s["rot_en_ficha"], ["12 habituales", None, None])     # una ficha de antes, sin rotacion, no rompe
+
+    def test_el_contraste_con_la_segunda_fuente_distingue_fecha_de_marcador(self):
+        c = self.s["con"]
+        self.assertEqual(c[0], {"ok": True, "texto": "16 de 16 coinciden"})
+        self.assertEqual((c[1]["ok"], c[1]["texto"].startswith("15 de 16 coinciden y uno cambia de fecha (contra Rayo")), (True, True))
+        self.assertEqual(c[2], {"ok": False, "texto": "no coinciden: 2026-08-22 contra X: 1-2 aqui, 1-1 en la segunda fuente"})
+        self.assertEqual(c[3:], [{"ok": None, "texto": "sin segunda fuente"}, None])
 
     def test_el_pleno_sale_de_la_tabla_de_goles(self):
         """Regla del 11/12/2026: el pleno al 15 sale de la tabla de Losilla (columna real)."""
