@@ -19,6 +19,10 @@ Tambien guarda, EN SOMBRA, dos boletos con la misma estructura: el de solo cuota
 experimental (cuotas movidas un poco por las senales, con reglas escritas de antemano). El
 sellado lo pone Marc. aprendizaje_contexto.py los compara cuando la jornada cierra.
 
+Dos cautelas (Codex, 22/12/2026): una ausencia en el ultimo partido no es una baja confirmada
+para el proximo (se guardan con nombre distinto, campo 'certeza'), y varias senales que salen
+del mismo hecho cuentan como UNA causa (campo 'causa', pesos_de).
+
 LO QUE NO ES: no toca las probabilidades del motor, no cambia el boleto que propone la web y
 no impone ninguna regla. Las hipotesis (HIPOTESIS, PASO, TOPE) estan escritas el 22/12/2026,
 antes de ver un solo resultado, y no se cambian sin dejar constancia de la fecha.
@@ -41,7 +45,12 @@ SALIDA = DATA / "memoria_ia" / "contexto_partidos.json"
 FOTOS = DATA / "memoria_ia" / "contexto_pre_cierre"
 S = ("1", "X", "2")
 
-VERSION_HIPOTESIS = "2026-12-22"
+VERSION_HIPOTESIS = "2026-12-22.2"
+HISTORIAL = [
+    ("2026-12-22", "18 senales; en el boleto experimental cada senal movia 3 puntos."),
+    ("2026-12-22.2", "Antes de ningun resultado (la J32 se juega el 26/12): cada CAUSA de cada equipo mueve 3 puntos en total, "
+                     "repartidos entre sus senales; una baja confirmada por la fuente sustituye a la ausencia vista en el ultimo partido."),
+]
 ESTRUCTURA_DE_REFERENCIA = "1T+3D"      # 24 columnas, 18 EUR: la de la meta
 PASO = 0.03                             # lo que mueve cada senal en el boleto experimental
 TOPE = 0.08                             # lo maximo que se mueve un signo en un partido
@@ -70,6 +79,26 @@ HIPOTESIS = {
     "motor_y_cuotas_discrepan": ("sin_direccion", "El motor y las cuotas no dan el mismo favorito"),
 }
 
+# Varias senales pueden salir del mismo hecho (Hull: 'invicto en su campo' y 'empata mucho en su
+# campo' son el mismo 3-5-0 en casa). Para que una causa no cuente dos veces, en el boleto
+# experimental cada causa de cada equipo mueve UN paso en total, repartido entre sus senales.
+CAUSAS = {
+    "resultados": ("favorito_en_los_tres_ultimos", "invicto_en_su_campo", "sin_ganar_en_su_campo", "empata_mucho_en_su_campo",
+                   "empata_mucho_en_liga", "cinco_victorias_seguidas", "cinco_sin_ganar"),
+    "desgaste": ("poco_descanso", "prorroga_reciente", "desgaste_entre_semana", "roto_entre_semana"),
+    "ausencias": ("ausencias_de_peso", "ausencias_en_una_linea", "expulsado_probable_sancion", "bajas_conocidas", "baja_conocida_de_un_habitual"),
+    "banquillo": ("banquillo_nuevo",),
+    "motor": ("motor_y_cuotas_discrepan",),
+}
+CAUSA_DE = {ident: causa for causa, idents in CAUSAS.items() for ident in idents}
+# Que un jugador no jugara el ULTIMO partido no quiere decir que sea baja para ESTE: solo es baja
+# confirmada lo que dice la fuente de bajas. Las dos cosas se guardan con nombre distinto.
+VISTA = "vista_en_el_ultimo_partido_sin_confirmar_para_este"
+CONFIRMADA = "baja_confirmada_por_la_fuente"
+HECHO = "hecho_comprobado"
+CERTEZA_DE = {"ausencias_de_peso": VISTA, "ausencias_en_una_linea": VISTA, "expulsado_probable_sancion": VISTA,
+              "bajas_conocidas": CONFIRMADA, "baja_conocida_de_un_habitual": CONFIRMADA}
+
 
 def _json(ruta, defecto=None):
     try:
@@ -87,7 +116,37 @@ def _signos(efecto, lado):
 def _senal(ident, lado, equipo, texto):
     efecto = HIPOTESIS[ident][0]
     a_favor, en_contra = _signos(efecto, lado if lado != "partido" else "local") if efecto != "sin_direccion" else ([], [])
-    return {"id": ident, "lado": lado, "equipo": equipo, "efecto": efecto, "a_favor_de": a_favor, "en_contra_de": en_contra, "texto": texto}
+    return {"id": ident, "lado": lado, "equipo": equipo, "causa": CAUSA_DE[ident], "certeza": CERTEZA_DE.get(ident, HECHO),
+            "efecto": efecto, "a_favor_de": a_favor, "en_contra_de": en_contra, "texto": texto}
+
+
+def pesos_de(senales):
+    """Cuanto cuenta cada senal en el boleto experimental: cada causa de cada equipo vale 1 en
+    total, a partes iguales entre sus senales con direccion. Si de las ausencias hay alguna baja
+    confirmada por la fuente, cuentan solo las confirmadas (la ausencia vista en el ultimo
+    partido es la misma noticia, peor sabida)."""
+    grupos = {}
+    for i, s in enumerate(senales):
+        if s["a_favor_de"] and s["en_contra_de"]:
+            grupos.setdefault((s["lado"], s.get("causa") or s["id"]), []).append(i)
+    pesos = [0.0] * len(senales)
+    for indices in grupos.values():
+        cuentan = [i for i in indices if senales[i].get("certeza") == CONFIRMADA] or indices
+        for i in cuentan:
+            pesos[i] = 1.0 / len(cuentan)
+    return pesos
+
+
+def causas_de(senales):
+    """Las senales agrupadas por equipo y causa: lo que de verdad son avisos distintos."""
+    grupos = {}
+    for s in senales:
+        g = grupos.setdefault((s["lado"], s.get("causa") or s["id"]), {"lado": s["lado"], "equipo": s.get("equipo"), "causa": s.get("causa") or s["id"],
+                                                                         "senales": [], "con_direccion": False, "confirmada": False})
+        g["senales"].append(s["id"])
+        g["con_direccion"] = g["con_direccion"] or bool(s["a_favor_de"])
+        g["confirmada"] = g["confirmada"] or s.get("certeza") != VISTA
+    return list(grupos.values())
 
 
 def favorito_de(q):
@@ -138,9 +197,9 @@ def senales_de_equipo(ficha, lado, q=None):
                 salida.append(s("roto_entre_semana", f"Hace {descanso} días jugó {entre.get('competicion')} con solo {k} de sus {n} habituales de inicio"))
         au = ro.get("ausencias") or {}
         if (au.get("titulares_equivalentes") or 0) >= 2:
-            salida.append(s("ausencias_de_peso", "No jugaron la última de liga (motivo sin confirmar): " + ", ".join(h["n"] for h in au.get("habituales") or [])))
+            salida.append(s("ausencias_de_peso", "No jugaron la última de liga (no se sabe si faltarán ahora): " + ", ".join(h["n"] for h in au.get("habituales") or [])))
         if au.get("acumulacion"):
-            salida.append(s("ausencias_en_una_linea", "Ausencias juntas en: " + ", ".join(au["acumulacion"])))
+            salida.append(s("ausencias_en_una_linea", "En la última de liga faltaron juntos en: " + ", ".join(au["acumulacion"]) + " (no se sabe si faltarán ahora)"))
         if au.get("expulsados"):
             salida.append(s("expulsado_probable_sancion", "Expulsado en la última de liga (sanción probable, sin confirmar): " + ", ".join(au["expulsados"])))
     return salida
@@ -260,16 +319,16 @@ def _terna(valores):
 
 
 def probabilidades_con_contexto(q, senales):
-    """Las cuotas movidas PASO por cada senal con direccion, con TOPE por signo. Solo para el
-    boleto experimental en sombra: no son las probabilidades de nadie mas."""
+    """Las cuotas movidas PASO por cada CAUSA de cada equipo (pesos_de), con TOPE por signo. Solo
+    para el boleto experimental en sombra: no son las probabilidades de nadie mas."""
     delta = dict.fromkeys(S, 0.0)
-    for s in senales:
-        if not s["a_favor_de"] or not s["en_contra_de"]:
+    for s, peso in zip(senales, pesos_de(senales)):
+        if not peso:
             continue
         for g in s["a_favor_de"]:
-            delta[g] += PASO / len(s["a_favor_de"])
+            delta[g] += peso * PASO / len(s["a_favor_de"])
         for g in s["en_contra_de"]:
-            delta[g] -= PASO / len(s["en_contra_de"])
+            delta[g] -= peso * PASO / len(s["en_contra_de"])
     p = {g: max(SUELO, q[g] + max(-TOPE, min(TOPE, delta[g]))) for g in S}
     total = sum(p.values())
     return {g: p[g] / total for g in S}
@@ -329,11 +388,14 @@ def construir(prediccion, forma, ceses=None, observaciones=None, registro=None, 
             desconocido.append("cuotas de referencia" if num <= 14 else "cuotas 1X2 del pleno (la referencia no las trae)")
         if not fecha:
             desconocido.append("día del partido")
+        for s, peso in zip(senales, pesos_de(senales)):
+            s["peso_en_el_experimental"] = round(peso, 4)
+        causas = causas_de(senales)
         partidos[str(num)] = {
             "partido": f"{p.get('local')} - {p.get('visitante')}", "local": p.get("local"), "visitante": p.get("visitante"), "fecha": fecha,
             "cuotas": q, "consenso_losilla": mercado, "motor": motor, "favorito": favorito_de(q),
             "equipos": {lado: _resumen_ficha(f.get(lado)) for lado in ("local", "visitante")},
-            "bajas": bajas, "banquillo": banquillos, "senales": senales,
+            "bajas": bajas, "banquillo": banquillos, "senales": senales, "causas": causas,
             "balance": {g: {"a_favor": sum(g in s["a_favor_de"] for s in senales), "en_contra": sum(g in s["en_contra_de"] for s in senales)} for g in S},
             "sin_senales": not any(s["a_favor_de"] for s in senales),
             "desconocido": desconocido, "observaciones_del_ojeo": sum(1 for o in obs if o.get("num") == num),
@@ -346,12 +408,20 @@ def construir(prediccion, forma, ceses=None, observaciones=None, registro=None, 
                    "se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web."),
         "fuente_cuotas": fuente_cuotas, "hipotesis_version": VERSION_HIPOTESIS,
         "hipotesis": {k: {"efecto": v[0], "que": v[1]} for k, v in HIPOTESIS.items()},
-        "experimental": {"paso": PASO, "tope": TOPE, "regla": "cada senal con direccion mueve PASO de probabilidad desde los signos a los "
-                         "que perjudica hacia los que favorece, con TOPE por signo; despues se coloca la misma estructura a por 14"},
+        "hipotesis_historial": [{"version": v, "que": q} for v, q in HISTORIAL],
+        "causas": {c: list(ids) for c, ids in CAUSAS.items()},
+        "certezas": {"ausencia": VISTA, "baja": CONFIRMADA,
+                     "nota": "No haber jugado el ultimo partido no es ser baja para este: solo es baja confirmada lo que dice la fuente de bajas."},
+        "experimental": {"paso": PASO, "tope": TOPE, "regla": "cada CAUSA de cada equipo mueve PASO de probabilidad en total (repartido entre sus "
+                         "senales con direccion) desde los signos a los que perjudica hacia los que favorece, con TOPE por signo; una baja "
+                         "confirmada sustituye a la ausencia vista en el ultimo partido; despues se coloca la misma estructura a por 14"},
         "partidos": partidos,
         "resumen": {"partidos": len(partidos), "con_senales": sum(not p["sin_senales"] for p in partidos.values()),
                     "sin_senales": sum(p["sin_senales"] for p in partidos.values()),
                     "senales": sum(len(p["senales"]) for p in partidos.values()),
+                    "causas_distintas": sum(len(p["causas"]) for p in partidos.values()),
+                    "senales_de_ausencias_sin_confirmar": sum(s["certeza"] == VISTA for p in partidos.values() for s in p["senales"]),
+                    "senales_de_bajas_confirmadas": sum(s["certeza"] == CONFIRMADA for p in partidos.values() for s in p["senales"]),
                     "con_algo_desconocido": sum(bool(p["desconocido"]) for p in partidos.values())},
     }
     if cuotas and len(movidas) == 14:
@@ -388,7 +458,7 @@ def main():
                          _json(REGISTROS / temporada / f"jornada_{prediccion.get('jornada')}.json", {}), cuotas, fuente, fechas)
     SALIDA.write_text(json.dumps(contexto, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     r = contexto["resumen"]
-    print(f"Contexto J{contexto['jornada']}: {r['partidos']} partidos, {r['senales']} senales en {r['con_senales']} de ellos, "
+    print(f"Contexto J{contexto['jornada']}: {r['partidos']} partidos, {r['senales']} senales ({r['causas_distintas']} causas distintas) en {r['con_senales']} de ellos, "
           f"{r['sin_senales']} sin ninguna, {r['con_algo_desconocido']} con algo desconocido.")
     print(le.guardar_foto(contexto, jornada if fechas else {}, directorio=FOTOS, que="Contexto pre-cierre"))
     return 0

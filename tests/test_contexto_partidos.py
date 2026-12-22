@@ -77,7 +77,42 @@ class SenalesTest(unittest.TestCase):
         for ident, (efecto, que) in cp.HIPOTESIS.items():
             self.assertIn(efecto, ("contra", "a_favor", "no_pierde", "empate", "sin_direccion"), ident)
             self.assertTrue(que)
-        self.assertEqual(cp.VERSION_HIPOTESIS, "2026-12-22")
+        self.assertEqual(cp.VERSION_HIPOTESIS, "2026-12-22.2")
+        self.assertEqual(cp.HISTORIAL[-1][0], cp.VERSION_HIPOTESIS)                   # cada cambio de regla deja su fecha
+        self.assertEqual(sorted(cp.CAUSA_DE), sorted(cp.HIPOTESIS))                   # toda senal tiene una causa, y solo una
+        self.assertEqual(sum(len(v) for v in cp.CAUSAS.values()), len(cp.HIPOTESIS))
+
+    def test_una_ausencia_en_el_ultimo_partido_no_es_una_baja_confirmada(self):
+        """Codex 22/12/2026: que no jugara el ultimo no quiere decir que falte en este."""
+        ro = {"estado": "ok", "habituales": 12, "ultimo": {"fecha": "2026-12-20"},
+              "ausencias": {"habituales": [{"n": "Uno"}, {"n": "Dos"}], "titulares_equivalentes": 2.1, "acumulacion": ["medio"], "expulsados": ["Rojo"]}}
+        vistas = cp.senales_de_equipo(ficha(rotacion=ro), "local", Q)
+        self.assertEqual({s["certeza"] for s in vistas}, {cp.VISTA})
+        self.assertTrue(all("no se sabe si faltarán ahora" in s["texto"] or "sin confirmar" in s["texto"] for s in vistas))
+        bajas = {"fuente": "futbolfantasy", "bajas_seguras": 3, "jugadores": [{"jugador": "Uno", "tipo": "lesionado", "habitual": True, "linea": "medio", "titular": 4, "de": 5}]}
+        confirmadas = cp.senales_de_bajas(bajas, "local", "Equipo")
+        self.assertEqual({s["certeza"] for s in confirmadas}, {cp.CONFIRMADA})
+        self.assertEqual(cp.senales_de_equipo(ficha(casa=(3, 5, 0)), "local", Q)[0]["certeza"], cp.HECHO)
+        # Juntas: es la misma noticia. En el experimental cuentan solo las confirmadas, y UNA vez.
+        todas = vistas + confirmadas
+        self.assertEqual(cp.pesos_de(todas), [0.0, 0.0, 0.0, 0.5, 0.5])
+        self.assertEqual(cp.pesos_de(vistas), [0.5, 0.5, 0.0])                         # el expulsado no apunta a ningun signo
+        self.assertEqual([(g["causa"], g["confirmada"], len(g["senales"])) for g in cp.causas_de(todas)], [("ausencias", True, 5)])
+        self.assertEqual([(g["causa"], g["confirmada"]) for g in cp.causas_de(vistas)], [("ausencias", False)])
+
+    def test_varias_senales_del_mismo_hecho_cuentan_como_una_causa(self):
+        """Codex 22/12/2026: el 3-5-0 del Hull da dos senales, pero es un solo motivo."""
+        hull = cp.senales_de_equipo(ficha(casa=(3, 5, 0)), "local", Q)
+        self.assertEqual((ids(hull), [s["causa"] for s in hull]), (["invicto_en_su_campo", "empata_mucho_en_su_campo"], ["resultados", "resultados"]))
+        self.assertEqual(cp.pesos_de(hull), [0.5, 0.5])
+        p = cp.probabilidades_con_contexto(Q, hull)
+        movido = sum(abs(p[g] - Q[g]) for g in cp.S) / 2
+        self.assertLessEqual(movido, cp.PASO + 1e-9)                                  # entre las dos, un paso como mucho
+        una = cp.probabilidades_con_contexto(Q, hull[:1])
+        self.assertAlmostEqual(sum(abs(una[g] - Q[g]) for g in cp.S) / 2, cp.PASO)
+        rival = cp.senales_de_equipo(ficha(ultimos="VVVVV"), "visitante", Q)          # otro equipo: otra causa, cuenta aparte
+        self.assertEqual(cp.pesos_de(hull + rival), [0.5, 0.5, 1.0])
+        self.assertEqual(len(cp.causas_de(hull + rival)), 2)
 
 
 class BajasYBanquilloTest(unittest.TestCase):
@@ -126,9 +161,12 @@ class ExperimentalTest(unittest.TestCase):
         self.assertAlmostEqual(p["1"], 0.45 - cp.PASO)
         self.assertAlmostEqual(p["X"], 0.26 + cp.PASO / 2)
         self.assertAlmostEqual(p["2"], 0.29 + cp.PASO / 2)
-        muchas = cp.probabilidades_con_contexto(Q, [contra_local] * 10)
-        self.assertGreaterEqual(muchas["1"], (0.45 - cp.TOPE) / (1 + cp.TOPE) - 1e-9)
-        self.assertLess(muchas["1"], 0.45)
+        repetida = cp.probabilidades_con_contexto(Q, [contra_local] * 10)             # la misma causa diez veces sigue siendo una
+        self.assertAlmostEqual(repetida["1"], 0.45 - cp.PASO)
+        tres = [cp._senal(i, "local", "A", "x") for i in ("cinco_sin_ganar", "poco_descanso", "ausencias_de_peso")]
+        tope = cp.probabilidades_con_contexto(Q, tres + [cp._senal("cinco_victorias_seguidas", "visitante", "B", "x")])
+        self.assertGreaterEqual(tope["1"], (0.45 - cp.TOPE) / (1 + cp.TOPE) - 1e-9)   # cuatro causas contra el 1: 12 puntos, se queda en 8
+        self.assertLess(tope["1"], 0.45 - 2 * cp.PASO)
         sin = cp.probabilidades_con_contexto(Q, [cp._senal("banquillo_nuevo", "local", "A", "x")])
         self.assertEqual({k: round(v, 6) for k, v in sin.items()}, Q)              # sin direccion no mueve nada
 
@@ -167,6 +205,10 @@ class ConstruirTest(unittest.TestCase):
         self.assertTrue(self.c["partidos"]["5"]["sin_senales"])
         self.assertEqual(self.c["partidos"]["5"]["senales"], [])
         self.assertEqual(ids(self.c["partidos"]["1"]["senales"]), ["favorito_en_los_tres_ultimos", "cinco_sin_ganar"])
+        self.assertEqual([s["peso_en_el_experimental"] for s in self.c["partidos"]["1"]["senales"]], [0.5, 0.5])
+        self.assertEqual([(g["causa"], g["senales"]) for g in self.c["partidos"]["1"]["causas"]],
+                         [("resultados", ["favorito_en_los_tres_ultimos", "cinco_sin_ganar"])])
+        self.assertEqual((r["senales"], r["causas_distintas"], r["senales_de_ausencias_sin_confirmar"], r["senales_de_bajas_confirmadas"]), (3, 2, 0, 0))
         self.assertEqual(self.c["partidos"]["1"]["balance"], {"1": {"a_favor": 0, "en_contra": 2}, "X": {"a_favor": 2, "en_contra": 0}, "2": {"a_favor": 2, "en_contra": 0}})
 
     def test_guarda_cuotas_consenso_y_motor_por_separado_sin_tocar_la_prediccion(self):
@@ -211,6 +253,27 @@ class ConstruirTest(unittest.TestCase):
         self.assertEqual(c["partidos"]["1"]["senales"], [])
         self.assertIn("cuotas de referencia", c["partidos"]["1"]["desconocido"])
         self.assertIn("día del partido", c["partidos"]["1"]["desconocido"])
+
+    def test_lo_guardado_antes_del_cierre_no_se_reescribe_despues(self):
+        """Codex 22/12/2026: conservar siempre lo original, con los partidos sin senales y las falsas alarmas."""
+        import json
+        import tempfile
+        import actualizar_ligas_extranjeras as le
+        jornada = {"partidos": [{"num": 1, "fecha": "2026-12-26", "hora": "13:30"}]}
+        with tempfile.TemporaryDirectory() as d:
+            cierres = Path(d) / "cierres.json"
+            cierres.write_text(json.dumps({"2026_2027": {"32": {"particulares": "2026-12-26T11:30:00+00:00"}}}), encoding="utf-8")
+            le.guardar_foto(self.c, jornada, datetime(2026, 12, 26, 11, 0, tzinfo=timezone.utc), d, cierres, que="Contexto pre-cierre")
+            destino = Path(d) / "2026_2027" / "jornada_32.json"
+            original = destino.read_bytes()
+            foto = json.loads(original)
+            self.assertEqual(sum(p["sin_senales"] for p in foto["partidos"].values()), 14)      # los que no avisaban de nada tambien estan
+            self.assertEqual((foto["hipotesis_version"], foto["foto_tomada_en"]), (cp.VERSION_HIPOTESIS, "2026-12-26T11:00:00+00:00"))
+            # Despues del cierre llega otro contexto (otra version de las reglas, otras senales): no entra.
+            otro = cp.construir(self.pred, {"jornada": 32, "partidos": {}}, cuotas=self.CUOTAS, ahora=self.AHORA)
+            linea = le.guardar_foto(otro, jornada, datetime(2026, 12, 26, 18, 0, tzinfo=timezone.utc), d, cierres, que="Contexto pre-cierre")
+            self.assertIn("no se toca", linea)
+            self.assertEqual(destino.read_bytes(), original)
 
 
 if __name__ == "__main__":

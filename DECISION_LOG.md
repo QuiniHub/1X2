@@ -2515,3 +2515,41 @@ registradas antes del cierre; el experimental se compara con el de solo cuotas a
 **Lo que NO es:** no cambia ninguna probabilidad del motor, ni el boleto que propone la web, ni
 ninguna regla. Los umbrales y los 3 puntos por señal son míos, sin medir. Aunque una señal pase de 30
 apariciones, este fichero solo informa: decide Marc.
+
+## 2026-12-22 — Cautelas de Codex sobre el aprendizaje: ausencia no es baja, una causa cuenta una vez, comparaciones múltiples
+
+**Petición (Codex, pegada por Marc):** mantener lo hecho y no añadir módulos; distinguir la ausencia
+en el último partido de la baja confirmada; que varias señales de la misma causa no multipliquen su
+influencia; evaluar las hipótesis teniendo en cuenta las comparaciones múltiples (30 apariciones son
+el mínimo para empezar a mirar, nunca una aprobación); conservar lo guardado antes del cierre; no
+tocar el motor hasta demostrar mejoras fuera de muestra frente a las cuotas.
+
+**Qué se hace** (sin módulos nuevos; todo dentro de `contexto_partidos.py` y `aprendizaje_contexto.py`)
+
+- Cada señal lleva `certeza`: `vista_en_el_ultimo_partido_sin_confirmar_para_este` (las ausencias
+  sacadas de las alineaciones y el expulsado), `baja_confirmada_por_la_fuente` (solo lo que dice la
+  fuente de bajas) o `hecho_comprobado`. El texto de las ausencias dice «no se sabe si faltarán ahora».
+- Cada señal lleva `causa` (resultados, desgaste, ausencias, banquillo, motor). En el boleto
+  experimental cada causa de cada equipo mueve 3 puntos EN TOTAL, repartidos entre sus señales
+  (antes, 3 por señal). Si hay baja confirmada, la ausencia vista no suma: es la misma noticia.
+  Reglas versión `2026-12-22.2`, cambiadas antes de ningún resultado, con el historial guardado.
+- `aprendizaje_contexto.py`: tabla por causa (una vez por equipo y partido); por hipótesis, cuenta
+  exacta frente a lo que daban las cuotas y Holm-Bonferroni sobre las 14 hipótesis con dirección,
+  tengan datos o no. Estados: `pocos_datos`, `sin_indicio`, `indicio_pendiente_de_confirmar`,
+  `no_confirmado`, `confirmado_fuera_de_muestra`. Un indicio se confirma solo con apariciones de
+  jornadas POSTERIORES a la que lo detectó (otras 30). `se_puede_valorar` pasa a llamarse
+  `llega_al_minimo_para_mirarla`.
+- Prueba nueva: lo guardado antes del cierre no se reescribe después, tampoco con otras reglas.
+
+**Comprobado (22/12/2026)**
+
+- Cifras de Codex contrastadas con la foto de la J32: 14 al 0,0926 % (solo cuotas) frente a 0,0883 %
+  (experimental), los dos medidos con las cuotas; Tottenham sin Gray, Williams-Barnett y Bentancur.
+- J32 con las reglas nuevas: 16 señales que son 14 causas (Hull y Rangers tenían dos señales de los
+  mismos resultados); 5 señales de ausencias sin confirmar y 0 bajas confirmadas (no hay fuente
+  británica). El boleto experimental no cambia.
+- 1.696 pruebas, 6 omitidas (Node). La portada no se ha tocado.
+
+**Lo que NO es:** ningún estado cambia nada por sí solo; el motor no se toca. Límite conocido: las
+apariciones de una misma jornada no son del todo independientes. No se comprueba todavía, después del
+partido, si el ausente jugó o no.

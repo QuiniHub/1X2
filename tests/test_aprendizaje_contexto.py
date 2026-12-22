@@ -47,10 +47,21 @@ class PartidoTest(unittest.TestCase):
         self.assertEqual((empato["favorito_gano"], empato["fallo_por"]), (False, "empate"))
         self.assertEqual((perdio["favorito_gano"], perdio["fallo_por"]), (False, "derrota"))
         self.assertEqual(gano["avisos_contra_el_favorito"], 1)
-        self.assertEqual(gano["senales"][0], {"id": "cinco_sin_ganar", "lado": "local", "papel": "contra_el_favorito",
-                                              "salio_lo_que_apuntaba": False, "esperado": 0.4})
-        self.assertEqual(gano["senales"][1], {"id": "banquillo_nuevo", "lado": "local", "papel": "sin_direccion"})
+        self.assertEqual(gano["senales"][0], {"id": "cinco_sin_ganar", "lado": "local", "causa": "resultados", "certeza": "hecho_comprobado",
+                                              "papel": "contra_el_favorito", "salio_lo_que_apuntaba": False, "esperado": 0.4})
+        self.assertEqual(gano["senales"][1], {"id": "banquillo_nuevo", "lado": "local", "causa": "banquillo", "certeza": "hecho_comprobado",
+                                              "papel": "sin_direccion"})
         self.assertTrue(empato["senales"][0]["salio_lo_que_apuntaba"])
+        ausencia = ac.evaluar_partido(1, partido(1, [dict(CONTRA, id="ausencias_de_peso")]), "1")["senales"][0]
+        self.assertEqual((ausencia["causa"], ausencia["certeza"]), ("ausencias", "vista_en_el_ultimo_partido_sin_confirmar_para_este"))
+
+    def test_dos_senales_del_mismo_hecho_son_un_solo_aviso(self):
+        """Codex 22/12/2026: sin ganar en su campo y cinco sin ganar salen de los mismos resultados."""
+        f = ac.evaluar_partido(1, partido(1, [CONTRA, dict(CONTRA, id="sin_ganar_en_su_campo"), dict(CONTRA, id="poco_descanso")]), "X")
+        self.assertEqual((f["avisos_contra_el_favorito"], f["causas_contra_el_favorito"]), (3, 2))
+        j = {"partidos": [f], "boletos": {}}
+        causas = ac.acumular([j])["causas"]
+        self.assertEqual({k: v["apariciones"] for k, v in causas.items()}, {"resultados|contra_el_favorito": 1, "desgaste|contra_el_favorito": 1})
 
     def test_sin_cuotas_o_sin_resultado_no_hay_fila(self):
         self.assertIsNone(ac.evaluar_partido(1, {"partido": "A - B"}, "1"))
@@ -87,7 +98,7 @@ class JornadaTest(unittest.TestCase):
         fila = a["senales"]["cinco_sin_ganar|contra_el_favorito"]
         self.assertEqual((fila["apariciones"], fila["favorito_gano"], fila["favorito_empato"], fila["favorito_perdio"]), (4, 2, 2, 0))
         self.assertEqual((fila["salio_lo_que_apuntaba"], fila["esperado_que_saliera"], fila["esperado_que_ganara"]), (2, 1.6, 2.4))
-        self.assertFalse(fila["se_puede_valorar"])                        # cuatro apariciones no dicen nada
+        self.assertFalse(fila["llega_al_minimo_para_mirarla"])            # cuatro apariciones no dicen nada
         self.assertEqual(a["senales"]["todos_los_favoritos"]["apariciones"], 28)
         self.assertEqual(a["senales"]["sin_ningun_aviso_contra_el_favorito"]["apariciones"], 24)
         self.assertEqual(a["senales"]["sin_ningun_aviso_contra_el_favorito"]["favorito_perdio"], 2)
@@ -95,10 +106,76 @@ class JornadaTest(unittest.TestCase):
         self.assertEqual((b["jornadas"], b["aciertos_solo_cuotas"], b["aciertos_experimental"], b["aciertos_sellado"], b["jornadas_con_sellado"]), (2, 24, 26, 26, 2))
         self.assertEqual((b["sorpresas"], b["sorpresas_cubiertas_solo_cuotas"], b["sorpresas_cubiertas_experimental"]), (4, 0, 2))
 
-    def test_con_treinta_apariciones_ya_se_puede_valorar(self):
+    def test_treinta_apariciones_solo_permiten_empezar_a_mirar(self):
         a = ac.acumular([self.j] * 15)
-        self.assertTrue(a["senales"]["cinco_sin_ganar|contra_el_favorito"]["se_puede_valorar"])
+        self.assertTrue(a["senales"]["cinco_sin_ganar|contra_el_favorito"]["llega_al_minimo_para_mirarla"])
         self.assertEqual(ac.MINIMO_APARICIONES, 30)
+        self.assertNotIn("se_puede_valorar", a["senales"]["cinco_sin_ganar|contra_el_favorito"])
+
+
+def _jornada(numero, aciertos, apariciones=10, ident="cinco_sin_ganar", esperado=0.4):
+    """Una jornada con 'apariciones' de una senal que apuntaba a algo al 40 % y salio 'aciertos' veces."""
+    senal = lambda salio: {"id": ident, "lado": "local", "causa": "resultados", "certeza": "hecho_comprobado", "papel": "contra_el_favorito",
+                           "salio_lo_que_apuntaba": salio, "esperado": esperado}
+    return {"temporada": "2026_2027", "jornada": numero, "boletos": {},
+            "partidos": [{"favorito_gano": k >= aciertos, "fallo_por": None if k >= aciertos else "empate", "p_favorito": 0.6,
+                          "avisos_contra_el_favorito": 1, "senales": [senal(k < aciertos)]} for k in range(apariciones)]}
+
+
+class ComparacionesMultiplesTest(unittest.TestCase):
+    """Codex 22/12/2026: 18 hipotesis a la vez; 30 apariciones no aprueban nada."""
+    DIRECCIONALES = sorted(i for i, (efecto, _) in __import__("contexto_partidos").HIPOTESIS.items() if efecto != "sin_direccion")
+
+    def _estado(self, jornadas, ident="cinco_sin_ganar"):
+        return ac.evaluar_hipotesis(jornadas, self.DIRECCIONALES)["por_hipotesis"][ident]
+
+    def test_son_catorce_hipotesis_con_direccion_y_todas_tienen_fila(self):
+        h = ac.evaluar_hipotesis([], self.DIRECCIONALES)
+        self.assertEqual((h["hipotesis_con_direccion"], len(h["por_hipotesis"])), (14, 14))
+        self.assertEqual({f["estado"] for f in h["por_hipotesis"].values()}, {"pocos_datos"})
+
+    def test_la_cuenta_exacta_y_el_reparto_de_la_exigencia(self):
+        self.assertAlmostEqual(ac.cola_superior([0.5, 0.5], 2), 0.25)
+        self.assertAlmostEqual(ac.cola_superior([0.5, 0.2], 1), 0.6)
+        self.assertAlmostEqual(ac.cola_superior([0.3] * 5, 0), 1.0)
+        h = ac.holm({"a": 0.001, "b": 0.004, "c": 0.2}, 14)
+        self.assertEqual([h[k][1] for k in "abc"], [True, False, False])        # b pasaria sola al 5 %, no entre catorce
+        self.assertAlmostEqual(h["a"][0], 0.05 / 14)
+        self.assertAlmostEqual(h["b"][0], 0.05 / 13)
+        self.assertEqual(ac.holm({"a": 0.2, "b": 0.0001}, 14)["a"][1], False)
+
+    def test_pocas_apariciones_no_dicen_nada_aunque_acierten_todas(self):
+        f = self._estado([_jornada(1, 10), _jornada(2, 10)])                    # 20 de 20
+        self.assertEqual((f["estado"], f["llega_al_minimo_para_mirarla"], f["contraste"]), ("pocos_datos", False, None))
+
+    def test_treinta_apariciones_que_salen_como_decian_las_cuotas_no_son_indicio(self):
+        f = self._estado([_jornada(k, 4) for k in (1, 2, 3)])                   # 12 de 30, lo esperado
+        self.assertEqual((f["estado"], f["apariciones"], f["esperado_por_cuotas"]), ("sin_indicio", 30, 12.0))
+        self.assertFalse(f["contraste"]["pasa"])
+
+    def test_lo_que_pasaria_mirando_una_sola_no_pasa_mirando_catorce(self):
+        f = self._estado([_jornada(1, 6), _jornada(2, 6), _jornada(3, 6)])      # 18 de 30 al 40 %: p de 0,02, pero hay catorce
+        self.assertLess(f["contraste"]["p_valor"], 0.05)
+        self.assertGreater(f["contraste"]["p_valor"], f["contraste"]["umbral_corregido"])
+        self.assertEqual(f["estado"], "sin_indicio")
+
+    def test_un_indicio_tiene_que_repetirse_despues(self):
+        fuerte = [_jornada(k, 9) for k in (1, 2, 3)]                            # 27 de 30
+        f = self._estado(fuerte)
+        self.assertEqual(f["estado"], "indicio_pendiente_de_confirmar")
+        self.assertEqual((f["fuera_de_muestra"]["detectado_en"]["jornada"], f["fuera_de_muestra"]["apariciones_posteriores"]), (3, 0))
+        f = self._estado(fuerte + [_jornada(4, 9), _jornada(5, 9)])             # 18 de 20 nuevas: aun pocas
+        self.assertEqual((f["estado"], f["fuera_de_muestra"]["apariciones_posteriores"]), ("indicio_pendiente_de_confirmar", 20))
+        f = self._estado(fuerte + [_jornada(k, 4) for k in (4, 5, 6)])          # despues sale como las cuotas: era azar
+        self.assertEqual((f["estado"], f["fuera_de_muestra"]["salio_lo_que_apuntaba"]), ("no_confirmado", 12))
+        f = self._estado(fuerte + [_jornada(k, 9) for k in (4, 5, 6)])
+        self.assertEqual(f["estado"], "confirmado_fuera_de_muestra")
+        self.assertEqual(f["fuera_de_muestra"]["detectado_en"]["jornada"], 3)   # la fecha del indicio no se mueve
+
+    def test_ningun_estado_cambia_nada_por_si_solo(self):
+        h = ac.evaluar_hipotesis([_jornada(k, 9) for k in range(1, 7)], self.DIRECCIONALES)
+        self.assertIn("decide Marc", h["aviso"])
+        self.assertIn("no se toca el motor hasta demostrar mejoras fuera de muestra", ac.CRITERIO)
 
 
 class ConstruirTest(unittest.TestCase):
@@ -126,6 +203,8 @@ class ConstruirTest(unittest.TestCase):
             self.assertEqual((i["probados"], i["habrian_mejorado"], i["habrian_empeorado"], i["sin_efecto"], i["habrian_dado_el_14"]), (3, 1, 1, 1, 1))
             self.assertEqual(s["retrospectivo"]["jornadas"], [])
             self.assertIn("30 apariciones", s["criterio"])
+            self.assertEqual(s["hipotesis"]["hipotesis_con_direccion"], 14)
+            self.assertEqual(s["hipotesis"]["por_hipotesis"]["cinco_sin_ganar"]["estado"], "pocos_datos")
         with tempfile.TemporaryDirectory() as d:                               # sin cerrar: espera
             fotos, jornadas = self._escribir(Path(d), contexto(), estado="abierta")
             s = ac.construir(fotos, jornadas, jugadas, ahora)

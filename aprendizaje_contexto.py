@@ -19,9 +19,19 @@ REGISTRADO frente a RETROSPECTIVO: solo cuenta lo que estaba guardado antes del 
 contexto rehecho despues, sabiendo el resultado, no entra en 'acumulado'; si algun dia se
 reconstruyen jornadas pasadas iran en 'retrospectivo', aparte.
 
-CRITERIO, escrito antes de ver un solo resultado: con menos de MINIMO_APARICIONES apariciones
-de una senal no se dice nada de ella. Y con mas, este fichero SOLO INFORMA: no cambia ninguna
-probabilidad ni ninguna regla. Eso lo decide Marc.
+CRITERIO, escrito antes de ver un solo resultado (22/12/2026, con las cautelas de Codex):
+1. Con menos de MINIMO_APARICIONES apariciones de una senal no se dice nada de ella. Llegar a ese
+   minimo solo permite EMPEZAR a mirarla: nunca es una aprobacion.
+2. Hay 14 hipotesis con direccion mirandose a la vez. Si se mira cada una al 5 %, alguna parecera
+   buena por puro azar. Por eso la exigencia se reparte entre todas (Holm-Bonferroni sobre las 14,
+   se hayan podido mirar o no).
+3. La que pase eso es solo un INDICIO. Tiene que volver a salir en las jornadas POSTERIORES al dia
+   en que se detecto (fuera de muestra), con otras MINIMO_APARICIONES apariciones nuevas.
+4. Varias senales del mismo hecho son una sola causa: la tabla 'causas' cuenta cada causa de cada
+   equipo una vez por partido.
+5. Una ausencia en el ultimo partido y una baja confirmada son senales distintas y se miden aparte.
+6. Aunque algo llegue a 'confirmado fuera de muestra', este fichero SOLO INFORMA: no cambia ninguna
+   probabilidad del motor ni ninguna regla. Eso lo decide Marc.
 """
 import json
 import sys
@@ -36,9 +46,13 @@ JUGADAS = DATA / "quinielas_jugadas.json"
 SALIDA = DATA / "memoria_ia" / "aprendizaje_contexto.json"
 S = ("1", "X", "2")
 MINIMO_APARICIONES = 30
-CRITERIO = (f"Prerregistrado el 22/12/2026: una senal no se valora con menos de {MINIMO_APARICIONES} apariciones registradas antes del "
-            "cierre. Se compara lo que hizo el favorito con lo que decian las cuotas (esperado). El boleto experimental se compara con "
-            "el de solo cuotas a igual estructura: aciertos y sorpresas cubiertas. Nada de esto cambia el motor ni el boleto por si solo.")
+ALFA = 0.05
+CRITERIO = (f"Prerregistrado el 22/12/2026: una senal no se mira con menos de {MINIMO_APARICIONES} apariciones registradas antes del "
+            "cierre, y llegar a ese minimo no aprueba nada. Se compara lo que salio con lo que decian las cuotas (esperado), repartiendo "
+            f"la exigencia del {round(ALFA * 100)} % entre todas las hipotesis con direccion (Holm-Bonferroni). Lo que pase es un indicio "
+            f"que tiene que repetirse en jornadas posteriores, con otras {MINIMO_APARICIONES} apariciones. El boleto experimental se compara "
+            "con el de solo cuotas a igual estructura. Nada de esto cambia el motor ni el boleto: no se toca el motor hasta demostrar "
+            "mejoras fuera de muestra frente a las cuotas, y aun entonces decide Marc.")
 
 
 def _json(ruta, defecto=None):
@@ -62,12 +76,15 @@ def evaluar_partido(num, c, oficial):
     q, fav = c.get("cuotas"), (c.get("favorito") or {}).get("signo")
     if not q or fav not in ("1", "2") or oficial not in S:
         return None
-    senales = [{"id": s["id"], "lado": s.get("lado"), "papel": papel_de(s, fav),
+    import contexto_partidos as cp
+    senales = [{"id": s["id"], "lado": s.get("lado"), "causa": s.get("causa") or cp.CAUSA_DE.get(s["id"], s["id"]),
+                "certeza": s.get("certeza") or cp.CERTEZA_DE.get(s["id"], cp.HECHO), "papel": papel_de(s, fav),
                 **({"salio_lo_que_apuntaba": oficial in s["a_favor_de"], "esperado": round(sum(q[g] for g in s["a_favor_de"]), 4)}
                    if s.get("a_favor_de") else {})} for s in c.get("senales") or []]
     return {"num": num, "partido": c.get("partido"), "favorito": fav, "p_favorito": q[fav], "resultado": oficial,
             "favorito_gano": oficial == fav, "fallo_por": None if oficial == fav else ("empate" if oficial == "X" else "derrota"),
             "senales": senales, "avisos_contra_el_favorito": sum(s["papel"] == "contra_el_favorito" for s in senales),
+            "causas_contra_el_favorito": len({(s["lado"], s["causa"]) for s in senales if s["papel"] == "contra_el_favorito"}),
             "desconocido": len(c.get("desconocido") or [])}
 
 
@@ -138,11 +155,97 @@ def _sumar(fila, f):
     fila["esperado_que_ganara"] = round(fila["esperado_que_ganara"] + f["p_favorito"], 4)
 
 
+def cola_superior(probabilidades, observado):
+    """P(salir 'observado' veces o mas) si cada aparicion saliera con la probabilidad que le daban
+    las cuotas. Cuenta exacta (cada aparicion con su probabilidad), sin aproximaciones."""
+    dist = [1.0]
+    for p in probabilidades:
+        nueva = [0.0] * (len(dist) + 1)
+        for k, v in enumerate(dist):
+            nueva[k] += v * (1 - p)
+            nueva[k + 1] += v * p
+        dist = nueva
+    return min(1.0, sum(dist[observado:]))
+
+
+def holm(p_valores, total, alfa=ALFA):
+    """Holm-Bonferroni: de menor a mayor, el k-esimo pasa si p <= alfa / (total - k) y han pasado
+    todos los anteriores. 'total' son TODAS las hipotesis que se estan mirando, tambien las que
+    aun no tienen datos (cuentan como p = 1). Devuelve {clave: (umbral, pasa)}."""
+    salida, sigue = {}, True
+    for k, (clave, p) in enumerate(sorted(p_valores.items(), key=lambda x: (x[1], x[0]))):
+        umbral = alfa / max(1, total - k)
+        sigue = sigue and p <= umbral
+        salida[clave] = (umbral, sigue)
+    return salida
+
+
+def _muestras(jornadas):
+    """Por senal con direccion: lista de (salio lo que apuntaba, probabilidad que le daban las cuotas)."""
+    m = {}
+    for j in jornadas:
+        for f in j["partidos"]:
+            for s in f["senales"]:
+                if "esperado" in s:
+                    m.setdefault(s["id"], []).append((bool(s["salio_lo_que_apuntaba"]), s["esperado"]))
+    return m
+
+
+def _contraste(muestras, total):
+    """p-valor de cada senal que llega al minimo, y si pasa repartiendo la exigencia entre 'total'."""
+    p = {i: cola_superior([q for _, q in v], sum(o for o, _ in v)) for i, v in muestras.items() if len(v) >= MINIMO_APARICIONES}
+    corte = holm(p, total)
+    return {i: {"p_valor": round(p[i], 5), "umbral_corregido": round(corte[i][0], 5), "pasa": corte[i][1]} for i in p}
+
+
+def evaluar_hipotesis(jornadas, direccionales):
+    """Estado de cada hipotesis con direccion. 'jornadas' en orden cronologico.
+    pocos_datos -> sin_indicio | indicio_pendiente_de_confirmar -> no_confirmado | confirmado_fuera_de_muestra.
+    Ningun estado cambia nada por si solo."""
+    total = len(direccionales)
+    detectado = {}                       # senal -> (indice de la jornada en que paso por primera vez, su contraste)
+    for k in range(len(jornadas)):
+        for ident, c in _contraste(_muestras(jornadas[:k + 1]), total).items():
+            if c["pasa"] and ident not in detectado:
+                detectado[ident] = (k, c)
+    todas, ahora = _muestras(jornadas), _contraste(_muestras(jornadas), total)
+    indicios = len(detectado)
+    salida = {}
+    for ident in direccionales:
+        v = todas.get(ident, [])
+        fila = {"apariciones": len(v), "salio_lo_que_apuntaba": sum(o for o, _ in v), "esperado_por_cuotas": round(sum(q for _, q in v), 2),
+                "llega_al_minimo_para_mirarla": len(v) >= MINIMO_APARICIONES, "contraste": ahora.get(ident)}
+        if len(v) < MINIMO_APARICIONES:
+            fila["estado"] = "pocos_datos"
+        elif ident not in detectado:
+            fila["estado"] = "sin_indicio"
+        else:
+            k, c = detectado[ident]
+            despues = _muestras(jornadas[k + 1:]).get(ident, [])
+            fuera = {"detectado_en": {"temporada": jornadas[k].get("temporada"), "jornada": jornadas[k].get("jornada"), **c},
+                     "apariciones_posteriores": len(despues), "salio_lo_que_apuntaba": sum(o for o, _ in despues),
+                     "esperado_por_cuotas": round(sum(q for _, q in despues), 2)}
+            if len(despues) < MINIMO_APARICIONES:
+                fila["estado"] = "indicio_pendiente_de_confirmar"
+            else:
+                p = cola_superior([q for _, q in despues], fuera["salio_lo_que_apuntaba"])
+                fuera["p_valor"], fuera["umbral"] = round(p, 5), round(ALFA / indicios, 5)
+                fila["estado"] = "confirmado_fuera_de_muestra" if p <= ALFA / indicios else "no_confirmado"
+            fila["fuera_de_muestra"] = fuera
+        salida[ident] = fila
+    return {"hipotesis_con_direccion": total, "alfa": ALFA, "metodo": "Holm-Bonferroni sobre todas las hipotesis con direccion; una cola "
+            "(que salga lo que apunta MAS de lo que dicen las cuotas); cuenta exacta con la probabilidad de cada aparicion",
+            "aviso": "Llegar al minimo no aprueba nada. Un indicio tiene que repetirse en jornadas posteriores. Aun confirmado, decide Marc.",
+            "limite": "Las apariciones de una misma jornada no son del todo independientes y las cuotas ya son muy buenas: lo esperable es 'sin_indicio'.",
+            "por_hipotesis": salida}
+
+
 def acumular(jornadas):
     """Tabla por senal y papel, con dos filas de referencia: todos los favoritos y los que no
-    tenian ningun aviso en contra. Y la cuenta de los boletos por estructura."""
+    tenian ningun aviso en contra. Otra por CAUSA (cada causa de cada equipo, una vez por
+    partido). Y la cuenta de los boletos por estructura."""
     senales = {"todos_los_favoritos": _fila_vacia(), "sin_ningun_aviso_contra_el_favorito": _fila_vacia()}
-    boletos = {}
+    boletos, causas = {}, {}
     for j in jornadas:
         for f in j["partidos"]:
             _sumar(senales["todos_los_favoritos"], f)
@@ -154,6 +257,8 @@ def acumular(jornadas):
                 if "esperado" in s:
                     fila["salio_lo_que_apuntaba"] += s["salio_lo_que_apuntaba"]
                     fila["esperado_que_saliera"] = round(fila["esperado_que_saliera"] + s["esperado"], 4)
+            for causa, _lado, papel in sorted({(s["causa"], s["lado"] or "", s["papel"]) for s in f["senales"]}):
+                _sumar(causas.setdefault(f"{causa}|{papel}", _fila_vacia()), f)      # una vez por equipo y causa
         for estructura, b in j["boletos"].items():
             t = boletos.setdefault(estructura, {"jornadas": 0, "aciertos_solo_cuotas": 0, "aciertos_experimental": 0,
                                                 "sorpresas": 0, "sorpresas_cubiertas_solo_cuotas": 0, "sorpresas_cubiertas_experimental": 0,
@@ -171,9 +276,9 @@ def acumular(jornadas):
                 t[f"sorpresas_cubiertas_{quien}"] += b[quien]["sorpresas_cubiertas"]
                 t[f"catorces_{quien}"] += bool(b[quien]["catorce"])
                 t[f"p14_{quien}"] = round(t[f"p14_{quien}"] + (b[quien]["p14_antes_del_cierre"] or 0.0), 6)
-    for fila in senales.values():
-        fila["se_puede_valorar"] = fila["apariciones"] >= MINIMO_APARICIONES
-    return {"senales": senales, "boletos": boletos}
+    for fila in list(senales.values()) + list(causas.values()):
+        fila["llega_al_minimo_para_mirarla"] = fila["apariciones"] >= MINIMO_APARICIONES
+    return {"senales": senales, "causas": causas, "boletos": boletos}
 
 
 def oficiales_de(jornada, contexto, directorio=None):
@@ -213,12 +318,14 @@ def construir(directorio_fotos=None, directorio_jornadas=None, jugadas=None, aho
         evaluadas.append({"temporada": temporada, **evaluar_jornada(contexto, oficiales, sellado_de(jugadas, temporada, contexto.get("jornada")),
                                                                       intercambios_de(marcador, temporada, contexto.get("jornada")))})
     evaluadas.sort(key=lambda j: (j["temporada"], str(j.get("cierre") or "")))
+    import contexto_partidos as cp
+    direccionales = sorted(i for i, (efecto, _) in cp.HIPOTESIS.items() if efecto != "sin_direccion")
     return {
         "version": 1, "actualizado_en": ahora.replace(microsecond=0).isoformat(),
         "que_es": "Lo aprendido de las jornadas cerradas con el contexto guardado antes del cierre. SOLO INFORMA.",
         "criterio": CRITERIO, "minimo_de_apariciones": MINIMO_APARICIONES,
         "jornadas_evaluadas": len(evaluadas), "jornadas_con_contexto_sin_cerrar": pendientes,
-        "acumulado": acumular(evaluadas), "jornadas": evaluadas,
+        "acumulado": acumular(evaluadas), "hipotesis": evaluar_hipotesis(evaluadas, direccionales), "jornadas": evaluadas,
         "retrospectivo": {"jornadas": [], "nota": "Vacio. Aqui irian, aparte, los analisis hechos con datos reconstruidos despues del cierre."},
         "intercambios": "Los intercambios al mismo precio los mide decisiones_boleto.py (marcador_decisiones.json); aqui se copia su saldo por jornada.",
     }
