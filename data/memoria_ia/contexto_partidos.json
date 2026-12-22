@@ -1,10 +1,10 @@
 {
  "version": 1,
  "jornada": 32,
- "generado_en": "2026-12-22T18:32:27+00:00",
+ "generado_en": "2026-12-22T18:50:13+00:00",
  "que_es": "Lo que se sabia de cada partido antes del cierre, con senales a favor y en contra de cada signo y lo que no se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web.",
  "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada)",
- "hipotesis_version": "2026-12-22",
+ "hipotesis_version": "2026-12-22.2",
  "hipotesis": {
   "favorito_en_los_tres_ultimos": {
    "efecto": "contra",
@@ -79,10 +79,55 @@
    "que": "El motor y las cuotas no dan el mismo favorito"
   }
  },
+ "hipotesis_historial": [
+  {
+   "version": "2026-12-22",
+   "que": "18 senales; en el boleto experimental cada senal movia 3 puntos."
+  },
+  {
+   "version": "2026-12-22.2",
+   "que": "Antes de ningun resultado (la J32 se juega el 26/12): cada CAUSA de cada equipo mueve 3 puntos en total, repartidos entre sus senales; una baja confirmada por la fuente sustituye a la ausencia vista en el ultimo partido."
+  }
+ ],
+ "causas": {
+  "resultados": [
+   "favorito_en_los_tres_ultimos",
+   "invicto_en_su_campo",
+   "sin_ganar_en_su_campo",
+   "empata_mucho_en_su_campo",
+   "empata_mucho_en_liga",
+   "cinco_victorias_seguidas",
+   "cinco_sin_ganar"
+  ],
+  "desgaste": [
+   "poco_descanso",
+   "prorroga_reciente",
+   "desgaste_entre_semana",
+   "roto_entre_semana"
+  ],
+  "ausencias": [
+   "ausencias_de_peso",
+   "ausencias_en_una_linea",
+   "expulsado_probable_sancion",
+   "bajas_conocidas",
+   "baja_conocida_de_un_habitual"
+  ],
+  "banquillo": [
+   "banquillo_nuevo"
+  ],
+  "motor": [
+   "motor_y_cuotas_discrepan"
+  ]
+ },
+ "certezas": {
+  "ausencia": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+  "baja": "baja_confirmada_por_la_fuente",
+  "nota": "No haber jugado el ultimo partido no es ser baja para este: solo es baja confirmada lo que dice la fuente de bajas."
+ },
  "experimental": {
   "paso": 0.03,
   "tope": 0.08,
-  "regla": "cada senal con direccion mueve PASO de probabilidad desde los signos a los que perjudica hacia los que favorece, con TOPE por signo; despues se coloca la misma estructura a por 14"
+  "regla": "cada CAUSA de cada equipo mueve PASO de probabilidad en total (repartido entre sus senales con direccion) desde los signos a los que perjudica hacia los que favorece, con TOPE por signo; una baja confirmada sustituye a la ausencia vista en el ultimo partido; despues se coloca la misma estructura a por 14"
  },
  "partidos": {
   "1": {
@@ -260,10 +305,25 @@
      "id": "expulsado_probable_sancion",
      "lado": "local",
      "equipo": "Aston Villa",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
      "efecto": "sin_direccion",
      "a_favor_de": [],
      "en_contra_de": [],
-     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): João Gomes"
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): João Gomes",
+     "peso_en_el_experimental": 0.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Aston Villa",
+     "causa": "ausencias",
+     "senales": [
+      "expulsado_probable_sancion"
+     ],
+     "con_direccion": false,
+     "confirmada": false
     }
    ],
    "balance": {
@@ -490,6 +550,8 @@
      "id": "cinco_sin_ganar",
      "lado": "local",
      "equipo": "Everton",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "contra",
      "a_favor_de": [
       "X",
@@ -498,12 +560,15 @@
      "en_contra_de": [
       "1"
      ],
-     "texto": "Cinco partidos de liga sin ganar"
+     "texto": "Cinco partidos de liga sin ganar",
+     "peso_en_el_experimental": 1.0
     },
     {
      "id": "ausencias_en_una_linea",
      "lado": "visitante",
      "equipo": "Sunderland",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
      "efecto": "contra",
      "a_favor_de": [
       "X",
@@ -512,7 +577,30 @@
      "en_contra_de": [
       "2"
      ],
-     "texto": "Ausencias juntas en: medio"
+     "texto": "En la última de liga faltaron juntos en: medio (no se sabe si faltarán ahora)",
+     "peso_en_el_experimental": 1.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Everton",
+     "causa": "resultados",
+     "senales": [
+      "cinco_sin_ganar"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Sunderland",
+     "causa": "ausencias",
+     "senales": [
+      "ausencias_en_una_linea"
+     ],
+     "con_direccion": true,
+     "confirmada": false
     }
    ],
    "balance": {
@@ -708,6 +796,8 @@
      "id": "cinco_sin_ganar",
      "lado": "local",
      "equipo": "Fulham",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "contra",
      "a_favor_de": [
       "X",
@@ -716,16 +806,42 @@
      "en_contra_de": [
       "1"
      ],
-     "texto": "Cinco partidos de liga sin ganar"
+     "texto": "Cinco partidos de liga sin ganar",
+     "peso_en_el_experimental": 1.0
     },
     {
      "id": "expulsado_probable_sancion",
      "lado": "local",
      "equipo": "Fulham",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
      "efecto": "sin_direccion",
      "a_favor_de": [],
      "en_contra_de": [],
-     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Antonee Robinson"
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Antonee Robinson",
+     "peso_en_el_experimental": 0.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Fulham",
+     "causa": "resultados",
+     "senales": [
+      "cinco_sin_ganar"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "local",
+     "equipo": "Fulham",
+     "causa": "ausencias",
+     "senales": [
+      "expulsado_probable_sancion"
+     ],
+     "con_direccion": false,
+     "confirmada": false
     }
    ],
    "balance": {
@@ -923,6 +1039,8 @@
      "id": "cinco_sin_ganar",
      "lado": "local",
      "equipo": "Ipswich Town",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "contra",
      "a_favor_de": [
       "X",
@@ -931,12 +1049,15 @@
      "en_contra_de": [
       "1"
      ],
-     "texto": "Cinco partidos de liga sin ganar"
+     "texto": "Cinco partidos de liga sin ganar",
+     "peso_en_el_experimental": 1.0
     },
     {
      "id": "empata_mucho_en_su_campo",
      "lado": "visitante",
      "equipo": "Brentford",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "empate",
      "a_favor_de": [
       "X"
@@ -945,16 +1066,52 @@
       "1",
       "2"
      ],
-     "texto": "Empata mucho fuera: 4 de 7"
+     "texto": "Empata mucho fuera: 4 de 7",
+     "peso_en_el_experimental": 1.0
     },
     {
      "id": "expulsado_probable_sancion",
      "lado": "visitante",
      "equipo": "Brentford",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
      "efecto": "sin_direccion",
      "a_favor_de": [],
      "en_contra_de": [],
-     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Caoimhín Kelleher"
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Caoimhín Kelleher",
+     "peso_en_el_experimental": 0.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Ipswich Town",
+     "causa": "resultados",
+     "senales": [
+      "cinco_sin_ganar"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Brentford",
+     "causa": "resultados",
+     "senales": [
+      "empata_mucho_en_su_campo"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Brentford",
+     "causa": "ausencias",
+     "senales": [
+      "expulsado_probable_sancion"
+     ],
+     "con_direccion": false,
+     "confirmada": false
     }
    ],
    "balance": {
@@ -1171,6 +1328,8 @@
      "id": "ausencias_en_una_linea",
      "lado": "local",
      "equipo": "Tottenham",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
      "efecto": "contra",
      "a_favor_de": [
       "X",
@@ -1179,7 +1338,20 @@
      "en_contra_de": [
       "1"
      ],
-     "texto": "Ausencias juntas en: medio"
+     "texto": "En la última de liga faltaron juntos en: medio (no se sabe si faltarán ahora)",
+     "peso_en_el_experimental": 1.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Tottenham",
+     "causa": "ausencias",
+     "senales": [
+      "ausencias_en_una_linea"
+     ],
+     "con_direccion": true,
+     "confirmada": false
     }
    ],
    "balance": {
@@ -1386,6 +1558,8 @@
      "id": "invicto_en_su_campo",
      "lado": "local",
      "equipo": "Hull City",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "no_pierde",
      "a_favor_de": [
       "1",
@@ -1394,12 +1568,15 @@
      "en_contra_de": [
       "2"
      ],
-     "texto": "Invicto en casa (3-5-0)"
+     "texto": "Invicto en casa (3-5-0)",
+     "peso_en_el_experimental": 0.5
     },
     {
      "id": "empata_mucho_en_su_campo",
      "lado": "local",
      "equipo": "Hull City",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "empate",
      "a_favor_de": [
       "X"
@@ -1408,7 +1585,21 @@
       "1",
       "2"
      ],
-     "texto": "Empata mucho en casa: 5 de 8"
+     "texto": "Empata mucho en casa: 5 de 8",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Hull City",
+     "causa": "resultados",
+     "senales": [
+      "invicto_en_su_campo",
+      "empata_mucho_en_su_campo"
+     ],
+     "con_direccion": true,
+     "confirmada": true
     }
    ],
    "balance": {
@@ -1599,6 +1790,7 @@
     "visitante": null
    },
    "senales": [],
+   "causas": [],
    "balance": {
     "1": {
      "a_favor": 0,
@@ -1764,6 +1956,7 @@
     "visitante": null
    },
    "senales": [],
+   "causas": [],
    "balance": {
     "1": {
      "a_favor": 0,
@@ -1958,6 +2151,8 @@
      "id": "favorito_en_los_tres_ultimos",
      "lado": "local",
      "equipo": "Manchester United",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "contra",
      "a_favor_de": [
       "X",
@@ -1966,7 +2161,20 @@
      "en_contra_de": [
       "1"
      ],
-     "texto": "Favorito de las cuotas (44 %) y 20.º de 20"
+     "texto": "Favorito de las cuotas (44 %) y 20.º de 20",
+     "peso_en_el_experimental": 1.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Manchester United",
+     "causa": "resultados",
+     "senales": [
+      "favorito_en_los_tres_ultimos"
+     ],
+     "con_direccion": true,
+     "confirmada": true
     }
    ],
    "balance": {
@@ -2172,6 +2380,7 @@
     "visitante": null
    },
    "senales": [],
+   "causas": [],
    "balance": {
     "1": {
      "a_favor": 0,
@@ -2351,6 +2560,7 @@
     "visitante": null
    },
    "senales": [],
+   "causas": [],
    "balance": {
     "1": {
      "a_favor": 0,
@@ -2546,6 +2756,8 @@
      "id": "cinco_sin_ganar",
      "lado": "local",
      "equipo": "Falkirk",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "contra",
      "a_favor_de": [
       "X",
@@ -2554,16 +2766,42 @@
      "en_contra_de": [
       "1"
      ],
-     "texto": "Cinco partidos de liga sin ganar"
+     "texto": "Cinco partidos de liga sin ganar",
+     "peso_en_el_experimental": 1.0
     },
     {
      "id": "motor_y_cuotas_discrepan",
      "lado": "partido",
      "equipo": null,
+     "causa": "motor",
+     "certeza": "hecho_comprobado",
      "efecto": "sin_direccion",
      "a_favor_de": [],
      "en_contra_de": [],
-     "texto": "El motor y las cuotas no dan el mismo favorito"
+     "texto": "El motor y las cuotas no dan el mismo favorito",
+     "peso_en_el_experimental": 0.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Falkirk",
+     "causa": "resultados",
+     "senales": [
+      "cinco_sin_ganar"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "partido",
+     "equipo": null,
+     "causa": "motor",
+     "senales": [
+      "motor_y_cuotas_discrepan"
+     ],
+     "con_direccion": false,
+     "confirmada": true
     }
    ],
    "balance": {
@@ -2745,6 +2983,7 @@
     "visitante": null
    },
    "senales": [],
+   "causas": [],
    "balance": {
     "1": {
      "a_favor": 0,
@@ -2960,6 +3199,8 @@
      "id": "invicto_en_su_campo",
      "lado": "visitante",
      "equipo": "Rangers",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "no_pierde",
      "a_favor_de": [
       "2",
@@ -2968,12 +3209,15 @@
      "en_contra_de": [
       "1"
      ],
-     "texto": "Invicto fuera (6-3-0)"
+     "texto": "Invicto fuera (6-3-0)",
+     "peso_en_el_experimental": 0.5
     },
     {
      "id": "cinco_victorias_seguidas",
      "lado": "visitante",
      "equipo": "Rangers",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
      "efecto": "a_favor",
      "a_favor_de": [
       "2"
@@ -2981,7 +3225,21 @@
      "en_contra_de": [
       "1"
      ],
-     "texto": "Cinco victorias seguidas en liga"
+     "texto": "Cinco victorias seguidas en liga",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "visitante",
+     "equipo": "Rangers",
+     "causa": "resultados",
+     "senales": [
+      "invicto_en_su_campo",
+      "cinco_victorias_seguidas"
+     ],
+     "con_direccion": true,
+     "confirmada": true
     }
    ],
    "balance": {
@@ -3170,6 +3428,7 @@
     "visitante": null
    },
    "senales": [],
+   "causas": [],
    "balance": {
     "1": {
      "a_favor": 0,
@@ -3200,6 +3459,9 @@
   "con_senales": 8,
   "sin_senales": 7,
   "senales": 16,
+  "causas_distintas": 14,
+  "senales_de_ausencias_sin_confirmar": 5,
+  "senales_de_bajas_confirmadas": 0,
   "con_algo_desconocido": 15
  },
  "boletos": {

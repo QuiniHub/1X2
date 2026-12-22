@@ -1,8 +1,8 @@
 {
  "version": 1,
- "actualizado_en": "2026-12-22T18:32:27+00:00",
+ "actualizado_en": "2026-12-22T18:50:13+00:00",
  "que_es": "Lo aprendido de las jornadas cerradas con el contexto guardado antes del cierre. SOLO INFORMA.",
- "criterio": "Prerregistrado el 22/12/2026: una senal no se valora con menos de 30 apariciones registradas antes del cierre. Se compara lo que hizo el favorito con lo que decian las cuotas (esperado). El boleto experimental se compara con el de solo cuotas a igual estructura: aciertos y sorpresas cubiertas. Nada de esto cambia el motor ni el boleto por si solo.",
+ "criterio": "Prerregistrado el 22/12/2026: una senal no se mira con menos de 30 apariciones registradas antes del cierre, y llegar a ese minimo no aprueba nada. Se compara lo que salio con lo que decian las cuotas (esperado), repartiendo la exigencia del 5 % entre todas las hipotesis con direccion (Holm-Bonferroni). Lo que pase es un indicio que tiene que repetirse en jornadas posteriores, con otras 30 apariciones. El boleto experimental se compara con el de solo cuotas a igual estructura. Nada de esto cambia el motor ni el boleto: no se toca el motor hasta demostrar mejoras fuera de muestra frente a las cuotas, y aun entonces decide Marc.",
  "minimo_de_apariciones": 30,
  "jornadas_evaluadas": 0,
  "jornadas_con_contexto_sin_cerrar": [
@@ -19,7 +19,7 @@
     "favorito_empato": 0,
     "favorito_perdio": 0,
     "esperado_que_ganara": 0.0,
-    "se_puede_valorar": false
+    "llega_al_minimo_para_mirarla": false
    },
    "sin_ningun_aviso_contra_el_favorito": {
     "apariciones": 0,
@@ -27,10 +27,132 @@
     "favorito_empato": 0,
     "favorito_perdio": 0,
     "esperado_que_ganara": 0.0,
-    "se_puede_valorar": false
+    "llega_al_minimo_para_mirarla": false
    }
   },
+  "causas": {},
   "boletos": {}
+ },
+ "hipotesis": {
+  "hipotesis_con_direccion": 14,
+  "alfa": 0.05,
+  "metodo": "Holm-Bonferroni sobre todas las hipotesis con direccion; una cola (que salga lo que apunta MAS de lo que dicen las cuotas); cuenta exacta con la probabilidad de cada aparicion",
+  "aviso": "Llegar al minimo no aprueba nada. Un indicio tiene que repetirse en jornadas posteriores. Aun confirmado, decide Marc.",
+  "limite": "Las apariciones de una misma jornada no son del todo independientes y las cuotas ya son muy buenas: lo esperable es 'sin_indicio'.",
+  "por_hipotesis": {
+   "ausencias_de_peso": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "ausencias_en_una_linea": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "baja_conocida_de_un_habitual": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "bajas_conocidas": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "cinco_sin_ganar": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "cinco_victorias_seguidas": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "desgaste_entre_semana": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "empata_mucho_en_liga": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "empata_mucho_en_su_campo": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "favorito_en_los_tres_ultimos": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "invicto_en_su_campo": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "poco_descanso": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "prorroga_reciente": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   },
+   "sin_ganar_en_su_campo": {
+    "apariciones": 0,
+    "salio_lo_que_apuntaba": 0,
+    "esperado_por_cuotas": 0,
+    "llega_al_minimo_para_mirarla": false,
+    "contraste": null,
+    "estado": "pocos_datos"
+   }
+  }
  },
  "jornadas": [],
  "retrospectivo": {
