@@ -1,8 +1,8 @@
 {
  "version": 1,
- "actualizado_en": "2026-12-22T18:56:42+00:00",
+ "actualizado_en": "2026-12-22T19:13:35+00:00",
  "que_es": "Lo aprendido de las jornadas cerradas con el contexto guardado antes del cierre. SOLO INFORMA.",
- "criterio": "Prerregistrado el 22/12/2026: una senal no se mira con menos de 30 apariciones registradas antes del cierre, y llegar a ese minimo no aprueba nada. Se compara lo que salio con lo que decian las cuotas (esperado), repartiendo la exigencia del 5 % entre todas las hipotesis con direccion (Holm-Bonferroni). Lo que pase es un indicio que tiene que repetirse en jornadas posteriores, con otras 30 apariciones. El boleto experimental se compara con el de solo cuotas a igual estructura. Nada de esto cambia el motor ni el boleto: no se toca el motor hasta demostrar mejoras fuera de muestra frente a las cuotas, y aun entonces decide Marc.",
+ "criterio": "Prerregistrado el 22/12/2026: una senal no se mira con menos de 30 apariciones registradas antes del cierre, y llegar a ese minimo no aprueba nada. Cada hipotesis se mira solo tres veces, fijadas de antemano (al llegar a 30, 60 y 120 apariciones), repartiendo la exigencia del 5 % entre todas las hipotesis con direccion y las tres miradas. Lo que pase es un indicio que tiene que repetirse en UNA prueba con las apariciones de las jornadas posteriores (hasta llegar a 30); ese veredicto queda fijado y lo que venga despues es solo seguimiento. El boleto experimental se compara con el de solo cuotas a igual estructura. Nada de esto cambia el motor ni el boleto: no se toca el motor hasta demostrar mejoras fuera de muestra frente a las cuotas, y aun entonces decide Marc.",
  "minimo_de_apariciones": 30,
  "jornadas_evaluadas": 0,
  "jornadas_con_contexto_sin_cerrar": [
@@ -36,7 +36,15 @@
  "hipotesis": {
   "hipotesis_con_direccion": 14,
   "alfa": 0.05,
-  "metodo": "Holm-Bonferroni sobre todas las hipotesis con direccion; una cola (que salga lo que apunta MAS de lo que dicen las cuotas); cuenta exacta con la probabilidad de cada aparicion",
+  "miradas_fijadas": [
+   30,
+   60,
+   120
+  ],
+  "umbral_de_cada_mirada": 0.00119,
+  "apariciones_de_confirmacion": 30,
+  "umbral_de_confirmacion": 0.05,
+  "metodo": "miradas fijadas de antemano (al llegar a 30, 60 y 120 apariciones) con la exigencia repartida entre todas las hipotesis y las tres miradas (Bonferroni); una cola (que salga lo que apunta MAS de lo que dicen las cuotas); cuenta exacta con la probabilidad de cada aparicion; confirmacion en una sola prueba con jornadas posteriores",
   "aviso": "Llegar al minimo no aprueba nada. Un indicio tiene que repetirse en jornadas posteriores. Aun confirmado, decide Marc.",
   "limite": "Las apariciones de una misma jornada no son del todo independientes y las cuotas ya son muy buenas: lo esperable es 'sin_indicio'.",
   "por_hipotesis": {
@@ -44,115 +52,157 @@
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "ausencias_en_una_linea": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "baja_conocida_de_un_habitual": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "bajas_conocidas": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "cinco_sin_ganar": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "cinco_victorias_seguidas": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "desgaste_entre_semana": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "empata_mucho_en_liga": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "empata_mucho_en_su_campo": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "favorito_en_los_tres_ultimos": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "invicto_en_su_campo": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "poco_descanso": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "prorroga_reciente": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    },
    "sin_ganar_en_su_campo": {
     "apariciones": 0,
     "salio_lo_que_apuntaba": 0,
     "esperado_por_cuotas": 0,
+    "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
     "llega_al_minimo_para_mirarla": false,
-    "contraste": null,
-    "estado": "pocos_datos"
+    "miradas": [],
+    "estado": "pocos_datos",
+    "proxima_mirada_a": 30
    }
   }
+ },
+ "ausencias_despues": {
+  "que_es": "Lo que hicieron en el partido siguiente los jugadores senalados antes del cierre. Mide cuanto vale 'no jugo el ultimo partido' como aviso de baja.",
+  "categorias": [
+   "titular",
+   "suplente_que_jugo",
+   "suplente_sin_jugar",
+   "fuera_de_la_convocatoria",
+   "no_jugo_sin_dato_de_banquillo",
+   "sin_datos"
+  ],
+  "fiabilidad": "'fuera_de_la_convocatoria' solo se dice cuando la fuente lista el banquillo de ese partido; si no, 'no_jugo_sin_dato_de_banquillo'.",
+  "por_tipo": {},
+  "jornadas": []
  },
  "jornadas": [],
  "retrospectivo": {
