@@ -2157,3 +2157,50 @@ registro la perdió. `construir_registro` descartaba los signos por debajo del 2
 
 No cambia probabilidades, signos, boletos ni marcadores. Siguiente fase, sin hacer: prórroga en la base de Copa y
 boleto en sombra con la rotación; objetivo principal el 14, y 13 o más como secundaria. Suite: 1.564 tests OK.
+
+## 2026-12-22 — Todos los intercambios al mismo precio y todas las propuestas, guardados antes del cierre
+
+Origen: cierre de la J31 (13 de 14) y dos textos de una revisión externa, comprobados contra el repo.
+
+**Qué pasó.** El boleto sellado tenía 156 intercambios posibles sin gastar más. Con las cuotas
+reales de las 11:34 UTC, diez subían el 14; tres de esos diez daban el 14 (los tres metían la X
+de Tenerife–Oviedo, que estaba observada) y el primero de la lista (2 del Girona por el 2 del
+Espanyol) se quedaba en 12. Además, dos de los 18 boletos manejados en el chat daban el 14 y no
+estaban guardados en ningún sitio.
+
+**Fallo corregido.** `revisar_boleto.cambio_mismo_precio` elegía el donante con el mercado de la
+predicción y `decisiones_boleto.construir_registro` valoraba el cambio con las cuotas reales. Con
+una vara donaba Ceuta (0,514 % frente a 0,449 %) y con la otra Sabadell (0,224 % frente a
+0,215 %). Ahora `cambio_mismo_precio` acepta `probs` y el registro elige y valora con la misma
+vara. Sin `probs` se comporta como antes (lo usan el revisor, `marcador_meta_14` y el optimizador).
+Los registros de J29 a J31 conservan el cambio que guardaron; la pregunta del 11/12 sobre los
+cambios nombrados sigue igual, con el donante elegido con la vara nueva desde la J32.
+
+**Qué hay nuevo.**
+- `intercambios_boleto.py`: la lista entera, ordenada por el 14, con el 13 o más, el coste del
+  Elige 8 antes y después, y las observaciones a favor (sugerían el signo que entra) y en contra
+  (sugerían el signo que sale). «Candidato a revisión» = sube el 14 y tiene una observación a
+  favor. `registrar` congela los diez primeros, la lista en corto y el boleto que recomienda cada
+  una de tres estrategias: mejor intercambio matemático, X del ojeador, proteger un fijo con
+  favorito por debajo del 45 %.
+- `alternativas_boleto.py`: cada propuesta con autor, hora, precio, probabilidades, motivo y el
+  boleto de solo cuotas de su misma estructura. Una recomendada por autor; lo guardado tras el
+  cierre es histórico y no mide.
+- `decisiones_boleto.py intercambios` y `alternativa`; el marcador añade `alternativas` y
+  `resumen.estrategias_de_intercambio`. El revisor enseña los cinco intercambios que más suben el 14.
+
+**Por qué así y no de otra forma.**
+- La lista no decide. En una sola jornada el primero perdía un acierto; la pregunta de si alguna
+  estrategia gana al sellado está escrita antes de tener datos (20 jornadas, 75 % de las decisivas).
+- Solo cuenta la recomendada de cada autor, guardada antes del cierre. Quien propone cinco boletos
+  no acierta por tener uno bueno entre los cinco.
+- La J31 está cargada como histórica (19 boletos) para probar que la comparación funciona; no
+  entra en ningún acumulado.
+- Los premios de las alternativas van sin el pleno: no se sabe con qué columna habría ido.
+
+**Lo que NO se ha hecho.** No se tocan probabilidades ni reglas del revisor. El simulador en la
+página (JavaScript y almacenamiento local) es posible, pero una propuesta guardada solo en el
+navegador no tiene hora fiable en el repo: para medir tiene que pasar por `alternativa` antes del
+cierre. Ficha por equipo, buscador de partidos similares, especialista en empates y aprendizaje
+automático quedan sin hacer: lo medido hasta hoy (rachas, pocos goles, 15 hipótesis del 11/12) no
+ganó a las cuotas, y cualquiera de ellos entraría en sombra y con la hipótesis escrita antes.

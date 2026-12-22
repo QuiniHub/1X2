@@ -35,6 +35,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import alternativas_boleto as ab
+import intercambios_boleto as ib
 import observaciones_partido as op
 import revisar_boleto as rb
 
@@ -44,6 +46,8 @@ DIR_REGISTROS = DATA / "memoria_ia" / "decisiones_boleto"
 MARCADOR = DATA / "memoria_ia" / "marcador_decisiones.json"
 PREDICCION = DATA / "predicciones" / "ultima_prediccion.json"
 FOTOS = DATA / "backtesting" / "pre_cierre"
+CAPTURAS = DATA / "memoria_ia" / "capturas_mercado"
+ESCRUTINIOS = DATA / "memoria_ia" / "porcentajes_lae"
 S = ("1", "X", "2")
 UMBRAL_ALTERNATIVA = 0.20
 CRITERIO = {
@@ -146,6 +150,27 @@ def cuotas_reales(prediccion):
         return None, f"consenso (sin cuotas reales: {type(exc).__name__})"
 
 
+def cuotas_de_captura(temporada, jornada, hasta):
+    """(14 ternas, fuente) de la ultima captura fechada de la columna real ANTERIOR a `hasta`,
+    o (None, motivo). Para valorar una jornada ya cerrada con lo que se sabia antes de cerrar."""
+    datos = _json(CAPTURAS / str(temporada) / f"jornada_{jornada}.json", {}) or {}
+    previas = [c for c in datos.get("capturas") or [] if _hora(c.get("capturado_en")) and hasta and _hora(c["capturado_en"]) < hasta]
+    if datos.get("jornada") != jornada or not previas:
+        return None, "sin captura de cuotas anterior al cierre"
+    ultima = max(previas, key=lambda c: _hora(c["capturado_en"]))
+    por_num = {p.get("num"): p.get("real") or {} for p in ultima.get("partidos") or []}
+    ternas = []
+    for n in range(1, 15):
+        try:
+            v = [float(por_num[n][s]) for s in S]
+        except (KeyError, TypeError, ValueError):
+            return None, "captura sin las tres cuotas de algun partido"
+        if sum(v) <= 0 or min(v) < 0:
+            return None, "captura con cuotas no validas"
+        ternas.append({s: x / sum(v) for s, x in zip(S, v)})
+    return ternas, f"cuotas (columna real de Losilla, captura de {ultima['capturado_en']})"
+
+
 def _bajas(prediccion, num, lado):
     ficha = ((((prediccion.get("disponibilidad") or {}).get("partidos") or {}).get(str(num)) or {}).get(lado)) or {}
     return ficha.get("bajas_seguras") if ficha.get("fuente_bajas") not in (None, "sin_fuente") else None
@@ -180,7 +205,8 @@ def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, 
                 continue
             nota = notas.get((n, s)) or {}
             de_la_web = nombrada_web.get("num") == n and nombrada_web.get("signo") == s
-            cambio = rb.cambio_mismo_precio(signos, partidos, n, s)
+            # Misma vara para elegir el donante y para valorar el cambio (22/12/2026).
+            cambio = rb.cambio_mismo_precio(signos, partidos, n, s, probs=vara if all(v is not None for v in vara) else None)
             fila = {
                 "num": n, "partido": f"{partidos[n].get('local')} - {partidos[n].get('visitante')}",
                 "jugado": signos[n - 1], "dejado_fuera": s,
@@ -250,6 +276,10 @@ def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, 
                                     if elige8 and len(elige8) == 8 else None)} if solo_cuotas else None),
         "diferencias_con_solo_cuotas": diferencias,
         "criterio_informacion": CRITERIO_INFORMACION,
+        # 22/12/2026: la lista entera de intercambios al mismo precio, con la misma vara, lo que
+        # se vio de cada partido y el boleto que recomienda cada estrategia. Se congela aqui.
+        "intercambios": (ib.bloque_para_el_registro(signos, vara, elige8 if elige8 and len(elige8) == 8 else None, vistas)
+                         if all(v is not None for v in vara) else None),
     }
 
 
@@ -279,6 +309,7 @@ def evaluar(registro, oficiales):
         "salieron_sin_nombrar": [f"P{f['num']} {f['dejado_fuera']}" for f in filas if f["salio"] and not f["nombrado"]],
         "cambios": filas,
         "frente_a_solo_cuotas": _frente_a_solo_cuotas(registro, oficiales, aciertos),
+        "intercambios": ib.evaluar(registro.get("intercambios"), signos, oficiales),
     }
 
 
@@ -377,6 +408,7 @@ def resumen(evaluaciones):
         "cambios_nombrados": nombrados,
         "cambios_sin_nombrar": cuenta(lambda c: not c["nombrado"]),
         "informacion_frente_a_cuotas": resumen_informacion(evaluaciones),
+        "estrategias_de_intercambio": ib.resumen([e.get("intercambios") for e in validas]),
         "criterio": CRITERIO,
         "estado": ("midiendo: %d de 30 cambios nombrados que mueven aciertos" % decisivos) if decisivos < 30
                   else ("proponerlo_a_marc" if nombrados["ganan"] >= 20 else "seguir_por_probabilidad"),
@@ -418,9 +450,54 @@ def construir_marcador():
             continue
         evaluaciones.append({**evaluar(reg, oficiales), "temporada": ruta.parent.name, "guardado_en": reg.get("guardado_en"),
                              "coincide_con_el_sellado": coincide_con_el_sellado(reg, jugadas.get((ruta.parent.name, reg.get("jornada"))))})
-    return {"version": "1.0", "actualizado_en": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+    return {"version": "1.1", "actualizado_en": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             "aviso": "Solo medida: que habria pasado al cubrir lo que el boleto real dejo fuera, al mismo precio.",
-            "resumen": resumen(evaluaciones), "jornadas": evaluaciones}
+            "resumen": resumen(evaluaciones), "jornadas": evaluaciones,
+            "alternativas": marcador_de_alternativas(jugadas)}
+
+
+def _oficiales_de(jornada, nombres=None):
+    """Los 14 signos oficiales si el fichero de esa jornada esta cerrado y sus equipos son los
+    de `nombres` (el numero no identifica la jornada). None en otro caso."""
+    import cronologia_jornadas as cj
+    jor = _json(DATA / "jornadas" / f"jornada_{jornada}.json", {}) or {}
+    partidos = sorted([p for p in jor.get("partidos") or [] if isinstance(p.get("num"), int) and p["num"] <= 14], key=lambda p: p["num"])
+    oficiales = [p.get("signo_oficial") for p in partidos]
+    if jor.get("estado") != "cerrada" or len(partidos) != 14 or any(o not in S for o in oficiales):
+        return None
+    if nombres is not None:
+        if len(nombres) != 14:
+            return None
+        for propio, p in zip(nombres, partidos):
+            trozos = str(propio).split(" - ")
+            if len(trozos) != 2 or not (cj.mismo_equipo(trozos[0], p.get("local")) and cj.mismo_equipo(trozos[1], p.get("visitante"))):
+                return None
+    return oficiales
+
+
+def _categorias(temporada, jornada):
+    datos = _json(ESCRUTINIOS / str(temporada) / f"jornada_{jornada}.json", {}) or {}
+    if datos.get("jornada") != jornada or str(datos.get("temporada")) != str(temporada):
+        return None
+    return ((datos.get("escrutinio") or {}).get("categorias")) or None
+
+
+def marcador_de_alternativas(jugadas=None, directorio=None):
+    """Todas las propuestas guardadas de jornadas ya cerradas, frente al resultado y al escrutinio."""
+    evaluaciones = []
+    for ruta in sorted(Path(directorio or ab.DIR_ALTERNATIVAS).glob("*/jornada_*.json")):
+        datos = _json(ruta, {}) or {}
+        oficiales = _oficiales_de(datos.get("jornada"), datos.get("partidos"))
+        if not oficiales:
+            continue
+        jugada = (jugadas or {}).get((ruta.parent.name, datos.get("jornada")))
+        try:
+            sellado = rb.normalizar_signos(jugada["signos"][:14]) if jugada else None
+        except Exception:
+            sellado = None
+        evaluaciones.append(ab.evaluar(datos, oficiales, _categorias(ruta.parent.name, datos.get("jornada")), sellado))
+    return {"aviso": "Solo cuenta en el historico la recomendada de cada autor guardada antes del cierre. Premios sin el pleno.",
+            "resumen": ab.resumen(evaluaciones), "jornadas": evaluaciones}
 
 
 def _parsear_nota(texto):
@@ -483,6 +560,100 @@ def _observar(args):
     return 0
 
 
+def _contexto_actual():
+    """(prediccion, jornada, foto, corte, vara, fuente) de la jornada publicada ahora."""
+    import marcador_meta_14 as mm
+    prediccion = _json(PREDICCION, {}) or {}
+    n = prediccion.get("jornada")
+    snap = _json(FOTOS / f"jornada_{n}.json", {}) or {}
+    corte = mm.corte_de(snap, _json(DATA / "jornadas" / f"jornada_{n}.json", {}) or {}) if snap.get("jornada") == n else None
+    cuotas, fuente = cuotas_reales(prediccion)
+    return prediccion, n, snap, corte, cuotas or partidos_y_consenso(prediccion)[1], fuente
+
+
+def _nombres(partidos):
+    return {n: f"{p.get('local')} - {p.get('visitante')}" for n, p in partidos.items()}
+
+
+def _intercambios(args):
+    prediccion, n, snap, _, vara, fuente = _contexto_actual()
+    try:
+        signos = rb.normalizar_signos(args.signos)
+    except ValueError as exc:
+        print(f"NO SE CALCULA: {exc}.")
+        return 1
+    if any(v is None for v in vara):
+        print("NO SE CALCULA: falta la probabilidad de algun partido.")
+        return 1
+    elige8 = [int(x) for x in args.elige8.replace(",", " ").split()] or None
+    vistas = [x for x in op.cargar(snap.get("temporada"), n) if x["momento"] != "historica"] if snap.get("jornada") == n else []
+    lista = ib.todos(signos, vara, elige8, vistas)
+    nombres = _nombres(partidos_y_consenso(prediccion)[0])
+    print(f"Intercambios al mismo precio J{n}: {' '.join(signos)}")
+    print(f"  Vara: {fuente}. 14 del boleto: {lista['p14_del_boleto'] * 100:.4f} % | 13 o mas: {lista['p13_mas_del_boleto'] * 100:.2f} %")
+    print(f"  {lista['total']} posibles; {lista['mejoran_el_14']} suben el 14; {lista['candidatos_a_revision']} de esos tienen una "
+          f"observacion a favor del signo que entra (candidatos a revision). Observaciones leidas: {len(vistas)}.")
+    filas = [x for x in lista["intercambios"] if x["mejora_el_14"] or not args.solo_mejoran][:args.n]
+    for i, fila in enumerate(filas, 1):
+        print(ib.texto(fila, i, nombres))
+    recs = ib.recomendaciones(lista, signos, vara)
+    print("  Lo que recomendaria cada estrategia (se congela al registrar el boleto):")
+    for nombre, r in recs.items():
+        print(f"    {nombre}: " + (f"entra {r['entra']['signo']} en P{r['entra']['num']}, sale {r['sale']['signo']} de P{r['sale']['num']} "
+                                   f"-> {' '.join(r['signos'])}" if r else "nada"))
+    return 0
+
+
+def _alternativa(args):
+    import cronologia_jornadas as cj
+    import marcador_meta_14 as mm
+    ahora = datetime.now(timezone.utc)
+    try:
+        signos = rb.normalizar_signos(args.signos)
+    except ValueError as exc:
+        print(f"NO SE GUARDA: {exc}.")
+        return 1
+    if args.historica:
+        if not args.jornada:
+            print("NO SE GUARDA: una alternativa historica necesita --jornada.")
+            return 1
+        n = args.jornada
+        snap = cj.snapshot_del_cierre(n) or {}
+        prediccion = snap.get("prediccion") or {}
+        corte = mm.corte_de(snap, _json(DATA / "jornadas" / f"jornada_{n}.json", {}) or {}) if snap else None
+        vara, fuente = cuotas_de_captura(snap.get("temporada"), n, corte)
+    else:
+        prediccion, n, snap, corte, vara, fuente = _contexto_actual()
+        if args.jornada and args.jornada != n:
+            print(f"NO SE GUARDA: la jornada publicada es la J{n}, no la J{args.jornada}.")
+            return 1
+    temporada = snap.get("temporada")
+    partidos = partidos_y_consenso(prediccion)[0]
+    if snap.get("jornada") != n or not temporada or len(partidos) != 14:
+        print("NO SE GUARDA: no hay foto de esa jornada con sus 14 partidos.")
+        return 1
+    if vara is None:
+        vara, fuente = partidos_y_consenso(prediccion)[1], "consenso (mercado de la foto)"
+    try:
+        alt = ab.construir(signos, args.autor, vara, ahora, corte, motivo=args.motivo, recomendada=args.recomendada,
+                           estrategia=args.estrategia, referencia=boleto_solo_cuotas(prediccion, signos),
+                           fuente_probabilidad=fuente, pleno=args.pleno, historica=args.historica, evidencia=args.evidencia)
+        datos = ab.anadir(ab.cargar(temporada, n), alt, temporada, n, corte, [_nombres(partidos)[k] for k in range(1, 15)])
+    except ValueError as exc:
+        print(f"NO SE GUARDA: {exc}.")
+        return 1
+    ruta = ab.ruta(temporada, n)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    ref = alt.get("referencia_cuotas") or {}
+    print(f"J{n} {alt['id']} [{alt['momento']}] {alt['autor']}{' (RECOMENDADA)' if alt['recomendada'] else ''}: {' '.join(signos)} | "
+          f"{alt['columnas']} columnas, {alt['coste_eur']:.2f} EUR | 14: "
+          + (f"{alt['p14'] * 100:.4f} %" if alt["p14"] is not None else "sin probabilidad")
+          + (f" | solo cuotas con esa estructura: {ref['p14'] * 100:.4f} %" if ref.get("p14") is not None else " | sin referencia de cuotas para esa estructura")
+          + f" | guardadas en la jornada: {len(datos['alternativas'])}")
+    return 0
+
+
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Registro de lo que el boleto deja fuera (antes del cierre) y su medida")
@@ -505,10 +676,29 @@ def main(argv=None):
     o.add_argument("--hora", default=None, help="cuando se publico o se vio, con zona horaria (por defecto, ahora)")
     o.add_argument("--historica", action="store_true", help="reconstruida despues; no mide")
     o.add_argument("--evidencia", default=None, help="obligatoria con --historica")
+    i = sub.add_parser("intercambios", help="todos los intercambios al mismo precio de un boleto, con lo que se vio de cada partido")
+    i.add_argument("signos")
+    i.add_argument("--elige8", default="", help="los 8 partidos del Elige 8, para avisar si el cambio mueve su coste")
+    i.add_argument("--n", type=int, default=10, help="cuantos se ensenan (por defecto, 10)")
+    i.add_argument("--solo-mejoran", action="store_true", help="solo los que suben el 14")
+    a = sub.add_parser("alternativa", help="guarda una propuesta de boleto antes del cierre, con su autor y su motivo")
+    a.add_argument("signos")
+    a.add_argument("--autor", required=True, help="marc, fable, codex, web, revisor...")
+    a.add_argument("--motivo", default=None)
+    a.add_argument("--estrategia", default=None, help="etiqueta libre: seis_dobles, tres_triples...")
+    a.add_argument("--recomendada", action="store_true", help="la que este autor recomienda; solo esa cuenta en su historico")
+    a.add_argument("--pleno", default=None)
+    a.add_argument("--jornada", type=int, default=None)
+    a.add_argument("--historica", action="store_true", help="reconstruida despues del cierre; no mide")
+    a.add_argument("--evidencia", default=None, help="obligatoria con --historica")
     sub.add_parser("marcador")
     args = ap.parse_args(argv)
     if args.orden == "observar":
         return _observar(args)
+    if args.orden == "intercambios":
+        return _intercambios(args)
+    if args.orden == "alternativa":
+        return _alternativa(args)
     if args.orden == "registrar":
         import marcador_meta_14 as mm
         prediccion = _json(PREDICCION, {}) or {}
@@ -549,6 +739,9 @@ def main(argv=None):
     marcador = construir_marcador()
     MARCADOR.write_text(json.dumps(marcador, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Marcador de decisiones: {marcador['resumen']['jornadas']} jornadas; {marcador['resumen']['estado']}")
+    alt = marcador["alternativas"]
+    print(f"  Alternativas: {alt['resumen']['jornadas_con_alternativas']} jornadas cerradas con propuestas guardadas; "
+          f"autores con recomendada que mide: {', '.join(sorted(alt['resumen']['por_autor'])) or 'ninguno todavia'}")
     return 0
 
 

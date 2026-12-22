@@ -77,14 +77,21 @@ def probs_mercado(partido):
     return {s: 1 / 3 for s in SIGNOS}, "uniforme"
 
 
-def prob_13_o_mas(signos, partidos):
+def prob_13_o_mas(signos, partidos, probs=None):
     """P(13 o mas) y P(14) de un boleto DIRECTO con las probabilidades del mercado
-    (partidos independientes). None si alguna casilla no tiene probabilidad."""
+    (partidos independientes). None si alguna casilla no tiene probabilidad.
+    probs: 14 ternas {1, X, 2} que sustituyen a las del mercado de la prediccion (22/12/2026:
+    quien valora con las cuotas reales tiene que poder elegir con ellas)."""
     c = []
     for k in range(1, 15):
-        p, origen = probs_mercado(partidos.get(k) or {})
-        if origen == "uniforme":
-            return None
+        if probs is not None:
+            p = probs[k - 1]
+            if not p:
+                return None
+        else:
+            p, origen = probs_mercado(partidos.get(k) or {})
+            if origen == "uniforme":
+                return None
         c.append(sum(p[s] for s in signos[k - 1]))
     p14 = 1.0
     for v in c:
@@ -99,14 +106,19 @@ def prob_13_o_mas(signos, partidos):
     return {"p13_mas": p13 + p14, "p14": p14}
 
 
-def cambio_mismo_precio(signos, partidos, k, signo):
+def cambio_mismo_precio(signos, partidos, k, signo, probs=None):
     """Que cuesta cubrir `signo` en el partido k SIN gastar mas: se quita el signo menos
     probable de otra casilla del mismo tamano de cobertura (doble por doble, triple por
-    triple). Devuelve el mejor intercambio por P(13+), o None si no hay ninguno posible.
+    triple). Devuelve el mejor intercambio por P(14), o None si no hay ninguno posible.
     Idea de la revision externa del 09/12/2026: ver una sorpresa solo mejora el boleto
-    si cubrirla compensa lo que se deja fuera."""
+    si cubrirla compensa lo que se deja fuera.
+    probs: 14 ternas con las que ELEGIR el donante y VALORAR el cambio. Sin ellas se usa el
+    mercado de la prediccion. Revision externa del 22/12/2026 (J31, reproducida): el registro
+    elegia el donante con el mercado de la prediccion y lo valoraba con las cuotas reales;
+    con una vara donaba Ceuta y con la otra Sabadell."""
     signos = list(signos)
-    antes = prob_13_o_mas(signos, partidos)
+    vara = (lambda n: probs[n - 1]) if probs is not None else (lambda n: probs_mercado(partidos[n])[0])
+    antes = prob_13_o_mas(signos, partidos, probs)
     if antes is None or signo in signos[k - 1] or len(signos[k - 1]) >= 3:
         return None
     tam_donante = len(signos[k - 1]) + 1
@@ -114,15 +126,15 @@ def cambio_mismo_precio(signos, partidos, k, signo):
     for d in range(1, 15):
         if d == k or len(signos[d - 1]) != tam_donante:
             continue
-        p = probs_mercado(partidos[d])[0]
+        p = vara(d)
         fuera = min(signos[d - 1], key=lambda s: p[s])
         nuevo = list(signos)
         nuevo[k - 1] = "".join(s for s in SIGNOS if s in signos[k - 1] + signo)
         nuevo[d - 1] = signos[d - 1].replace(fuera, "")
-        despues = prob_13_o_mas(nuevo, partidos)
+        despues = prob_13_o_mas(nuevo, partidos, probs)
         if mejor is None or despues["p14"] > mejor["p14_despues"]:  # la meta es el 14 (Marc, 09/12/2026)
             mejor = {"partido": k, "signo": signo, "donante": d, "signo_que_sale": fuera,
-                     "p_signo_que_entra": round(probs_mercado(partidos[k])[0][signo] * 100, 1),
+                     "p_signo_que_entra": round(vara(k)[signo] * 100, 1),
                      "p_signo_que_sale": round(p[fuera] * 100, 1),
                      "p13_mas_antes": antes["p13_mas"], "p13_mas_despues": despues["p13_mas"],
                      "p14_antes": antes["p14"], "p14_despues": despues["p14"],
@@ -521,6 +533,33 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
     }
 
 
+def _imprimir_intercambios(signos, prediccion, cuantos, elige8=None):
+    """Los intercambios al mismo precio que suben el 14, con lo que se vio de cada partido
+    (22/12/2026, J31: el que daba el 14 estaba en la lista y no se miro). Usa las cuotas
+    reales si estan; si no, el mercado de la prediccion. Nunca rompe la revision."""
+    try:
+        import decisiones_boleto as db
+        import intercambios_boleto as ib
+        import observaciones_partido as op
+        cuotas, fuente = db.cuotas_reales(prediccion)
+        partidos, consenso = db.partidos_y_consenso(prediccion)
+        vara = cuotas or consenso
+        if any(v is None for v in vara):
+            return
+        n = prediccion.get("jornada")
+        snap = cargar_json(ROOT / "data" / "backtesting" / "pre_cierre" / f"jornada_{n}.json", {}) or {}
+        vistas = [x for x in op.cargar(snap.get("temporada"), n) if x["momento"] != "historica"] if snap.get("jornada") == n else []
+        lista = ib.todos(signos, vara, elige8, vistas)
+        mejoran = [x for x in lista["intercambios"] if x["mejora_el_14"]]
+        print(f"  Intercambios al mismo precio ({fuente}): {lista['total']} posibles, {len(mejoran)} suben el 14"
+              + (f", {lista['candidatos_a_revision']} con una observacion a favor." if mejoran else "."))
+        nombres = {k: f"{p.get('local')} - {p.get('visitante')}" for k, p in partidos.items()}
+        for i, fila in enumerate(mejoran[:cuantos], 1):
+            print("  " + ib.texto(fila, i, nombres).replace("\n", "\n  "))
+    except Exception as exc:
+        print(f"  (Sin lista de intercambios: {type(exc).__name__})")
+
+
 def boleto_del_motor(prediccion):
     return [str((p.get("signo_final") or "")).upper() for p in sorted(
         [p for p in prediccion.get("partidos", []) if isinstance(p.get("num"), int) and p["num"] <= 14], key=lambda p: p["num"])]
@@ -537,6 +576,7 @@ def main(argv=None):
     ap.add_argument("--elige8-partidos", help="los 8 partidos del Elige 8, formato 1,2,3,4,5,9,13,14 (coste exacto)")
     ap.add_argument("--sorpresa", action="append", default=[], help="sorpresa nombrada a mano, formato 8:2")
     ap.add_argument("--cubrir", action="append", default=[], help="que cuesta cubrir un signo al mismo precio, formato 7:X")
+    ap.add_argument("--intercambios", type=int, default=5, help="cuantos intercambios que suben el 14 se ensenan al revisar a mano (0 = ninguno)")
     args = ap.parse_args(argv)
     prediccion = cargar_json(PREDICCION, {}) or {}
     if not prediccion.get("partidos"):
@@ -573,6 +613,9 @@ def main(argv=None):
     for c in args.cubrir:
         num, sig = c.split(":")
         print("  Intercambio: " + _texto_cambio(cambio_mismo_precio(res["signos"], partidos_cli, int(num), sig.strip().upper())))
+    if not publicar and args.intercambios > 0 and res.get("prob_14") is not None:
+        _imprimir_intercambios(res["signos"], prediccion, args.intercambios,
+                               [int(x) for x in args.elige8_partidos.replace(",", " ").split()] if args.elige8_partidos else None)
     for r in res["recordatorios"]:
         print(f"  Recordatorio: {r}")
     if publicar:

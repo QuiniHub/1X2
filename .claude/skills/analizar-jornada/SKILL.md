@@ -252,6 +252,20 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
     tras el cierre en casi todos los partidos: se puede guardar hasta que empiece cada uno
     (queda como `antes_del_partido`). Después, solo `--historica --evidencia "..."`, que no mide.
 
+    **Cada boleto que se maneje se guarda como alternativa, y antes de sellar se mira la lista
+    entera de intercambios** (22/12/2026, J31: el intercambio que daba el 14 estaba en la lista
+    y dos boletos descartados lo llevaban; nadie los miró):
+    - `python decisiones_boleto.py alternativa "<14 signos>" --autor marc|claude|codex|web|revisor
+      --motivo "..." [--recomendada]`. Una sola recomendada por autor antes del cierre: solo esa
+      cuenta en su histórico. El autor del asistente es siempre `claude`, sea cual sea el modelo.
+    - `python decisiones_boleto.py intercambios "<14 signos>" --elige8 1,2,...` enseña los diez
+      primeros intercambios al mismo precio con las observaciones a favor y en contra y el
+      aviso si mueven el coste del Elige 8. El revisor ya enseña los cinco que más suben el 14.
+      Los marcados CANDIDATO A REVISION (suben el 14 y hay una observación a favor del signo que
+      entra) se le leen a Marc uno a uno antes de sellar, con lo que va en contra.
+    - El primero de la lista no es una orden: en la J31 el primero hacía 12 y el tercero 14.
+    - El boleto FINAL que selle Marc pasa por el revisor y por `registrar` aunque queden minutos.
+
 12. **Al entregar un boleto se dicen TODOS los empates que deja fuera, no solo los
     nombrados.** Cada doble 12 deja fuera una X: se lista con su porcentaje, junto a
     cuántas X cubre el boleto en total, y se relaya el aviso R09 del revisor tal cual.
