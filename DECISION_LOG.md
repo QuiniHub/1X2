@@ -2267,3 +2267,21 @@ el revisor completo sigue siendo el de Python (la página enseña sus avisos pub
 suyos propios, más sencillos); no hay prueba automática de que JavaScript y Python den lo
 mismo (no hay Node en este PC): la comprobación es la de arriba, a mano. La tipografía es la
 Inter que venía en la maqueta, guardada en `fuentes/`.
+
+## 2026-12-22 (noche, después) — La página de tres columnas pasa a ser la portada
+
+Marc vio la página de prueba y dio el OK ("Sí, sustitúyela"). Cambio:
+
+- `index.html` es ahora la página de tres columnas (la que se probó como `nueva.html`).
+- La web anterior está entera y sin cambios en `clasica.html`; la portada la enseña dentro de
+  un marco en Análisis, Resultados y Aprendizaje, y hay un enlace a ella en el pie.
+- `nueva.html` queda como reenvío a la portada, conservando `?jornada=` y la pestaña.
+- Los tests que leían `index.html` como la web clásica (contratos P8, colocación de dobles,
+  datos válidos, compuerta, fijos calibrados, tercero de valor, aprendizaje) y
+  `corregir_emparejamiento_equipos.py` leen ahora `clasica.html`. No cambia qué comprueban.
+- Nuevo `tests/test_portada.py`: la portada depende de `.hero`, `.tabs` y
+  `.tab-btn[data-tab]` de la clásica; si alguien los cambia, falla ahí.
+
+Para volver atrás: `git mv index.html nueva.html` y `git mv clasica.html index.html`, y deshacer
+el cambio de ruta en esos tests. En el móvil la portada se apila en una columna y funciona,
+pero está pensada para 1920 × 1080; la clásica sigue siendo más cómoda en pantalla pequeña.

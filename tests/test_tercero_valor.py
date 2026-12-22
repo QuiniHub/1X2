@@ -464,7 +464,7 @@ class PipelineTests(unittest.TestCase):
 class FrontendTerceroValorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.html = (ROOT / "clasica.html").read_text(encoding="utf-8")
 
     def test_tarjeta_y_render_existen(self):
         self.assertIn('id="terceroValorCard"', self.html)

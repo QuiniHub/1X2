@@ -286,7 +286,7 @@ class FijosBandaCuadernoTests(unittest.TestCase):
 class FrontendFijosCalibradosTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.html = (ROOT / "clasica.html").read_text(encoding="utf-8")
 
     def test_replica_js_de_la_calibracion(self):
         self.assertIn("function probCalibradaFavorito(p)", self.html)

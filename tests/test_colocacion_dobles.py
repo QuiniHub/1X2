@@ -236,9 +236,9 @@ if __name__ == "__main__":
 class AvisoEmpatesWebTests(unittest.TestCase):
     """El aviso de empates de la pagina (JavaScript) tiene que dar lo mismo que R09 del
     revisor. La auditoria externa del 11/12/2026 señalo que ninguna prueba ejecutaba ese
-    codigo: aqui se saca la funcion pura de index.html y se ejecuta con Node (en la
+    codigo: aqui se saca la funcion pura de clasica.html y se ejecuta con Node (en la
     integracion continua lo hay; sin Node la prueba de paridad se omite)."""
-    HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+    HTML = (ROOT / "clasica.html").read_text(encoding="utf-8")
 
     def _funcion(self):
         ini, fin = self.HTML.index("// <calculo-empates>"), self.HTML.index("// </calculo-empates>")
@@ -342,7 +342,7 @@ class SiempreAPor14Tests(unittest.TestCase):
         self.assertEqual(pub.boletos_por_estructura(self.PROBS[:13]), {})
 
     def test_la_pagina_usa_esa_tabla_antes_que_el_reparto_del_motor(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        html = (ROOT / "clasica.html").read_text(encoding="utf-8")
         self.assertIn("function boletoPor14(triples, dobles)", html)
         self.assertIn("meta_14?.por_estructura", html)
         plan = html[html.index("function planAssignments("):html.index("function computeAssignments(")]

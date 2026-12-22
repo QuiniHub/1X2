@@ -2,7 +2,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-INDEX = ROOT / "index.html"
+INDEX = ROOT / "clasica.html"
 
 MARKERS = (
     "function normalizarNombreEquipoCompleto",
@@ -15,7 +15,7 @@ MARKERS = (
 def main():
     texto = INDEX.read_text(encoding="utf-8")
     if all(marker in texto for marker in MARKERS):
-        print("Emparejamiento robusto de equipos ya estaba aplicado en index.html")
+        print("Emparejamiento robusto de equipos ya estaba aplicado en clasica.html")
         return
     print("Emparejamiento robusto de equipos sin cambios: no se encontro una estructura segura para modificar.")
 

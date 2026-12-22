@@ -419,7 +419,7 @@ class CableadoTests(unittest.TestCase):
             self.assertIn(r["estado"], ("sin_cambios", "candidato_a_cambio"))
 
     def test_pestana_laboratorio_en_la_web(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        html = (ROOT / "clasica.html").read_text(encoding="utf-8")
         # pestaña tras Liga 26/27, mismo patron de tabs
         self.assertIn('data-tab="laboratorio"', html)
         self.assertLess(html.index('data-tab="liga"'), html.index('data-tab="laboratorio"'))

@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-# Carpetas cuyos .json carga index.html via getJson() -si un archivo de
+# Carpetas cuyos .json carga clasica.html via getJson() -si un archivo de
 # estas no es JSON estricto, el navegador (JSON.parse) lo rechaza EN
 # SILENCIO (getJson devuelve el fallback) y la funcionalidad que dependa
 # de el desaparece sin error visible. Bug real (01/09/2026):
@@ -23,7 +23,7 @@ CARPETAS_WEB = [
     ROOT / "data" / "premios",
 ]
 DATA = ROOT / "data"
-INDEX = ROOT / "index.html"
+INDEX = ROOT / "clasica.html"
 
 # Auditoria 26/11 (revision): main.yml ejecuta TODA la carpeta tests ANTES del
 # pipeline. Un test que falle ahi deja de publicar la web cada 30 minutos, y el
@@ -57,7 +57,7 @@ def cargar_como_navegador(texto):
 
 
 def rutas_literales_getjson(html):
-    """Rutas fijas que index.html pide con getJson('data/....json')."""
+    """Rutas fijas que clasica.html pide con getJson('data/....json')."""
     return sorted(set(re.findall(r"getJson\(\s*['\"](data/[^'\"`$]+\.json)['\"]", html)))
 
 
@@ -156,7 +156,7 @@ class DatosWebValidosTests(unittest.TestCase):
         # Si la web empieza a cargar un JSON de una carpeta nueva, este test
         # obliga a que quede cubierta por la validacion estricta de arriba.
         rutas = rutas_literales_getjson(INDEX.read_text(encoding="utf-8"))
-        self.assertGreater(len(rutas), 10, "no se encontraron llamadas getJson en index.html")
+        self.assertGreater(len(rutas), 10, "no se encontraron llamadas getJson en clasica.html")
         carpetas = {c.resolve() for c in CARPETAS_WEB}
         fuera = [r for r in rutas if (ROOT / r).parent.resolve() not in carpetas]
         # Rutas en plantilla (`data/jornadas/jornada_${n}.json`): solo la carpeta.

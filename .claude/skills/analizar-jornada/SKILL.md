@@ -181,8 +181,9 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
   (rotación y bajas, rival en racha, favorito que rinde mal en Europa, césped
   artificial). En Champions la X sale bastante menos que en Liga.
 - Abrir la web en vivo con el Browser pane en https://quinihub.github.io/1X2/ y mirar
-  qué está mostrando de verdad (Predicción, Historial, Quinielas Jugadas, Liga 26/27,
-  Laboratorio). No es opcional: ya se han encontrado bugs donde el JSON era correcto
+  qué está mostrando de verdad. Desde el 22/12/2026 la portada es la de tres columnas
+  (Mi boleto, Análisis, Resultados, Aprendizaje); la web anterior, con Predicción,
+  Historial, Quinielas Jugadas, Liga 26/27 y Laboratorio, sigue en `/1X2/clasica.html`. No es opcional: ya se han encontrado bugs donde el JSON era correcto
   y la web no. Usar siempre la URL completa con `/1X2/`, y si parece cacheada, forzar
   recarga con un parámetro nuevo (`?_cb=<numero>`).
 

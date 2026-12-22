@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Contratos estaticos de index.html tras la auditoria del 26/11 (paquete P8_web).
+"""Contratos estaticos de clasica.html tras la auditoria del 26/11 (paquete P8_web).
 
 No hay motor de JavaScript en el repo, asi que estos tests leen el texto de
-index.html y comprueban que los arreglos siguen ahi (y que no vuelven los
+clasica.html y comprueban que los arreglos siguen ahi (y que no vuelven los
 patrones rotos). La comprobacion funcional se hizo en navegador; la lista de
 comprobaciones manuales esta en reports/auditoria_2611/P8_web.md.
 """
@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+HTML = (ROOT / "clasica.html").read_text(encoding="utf-8")
 
 
 def funcion(nombre):
@@ -174,9 +174,9 @@ class PremiosTests(unittest.TestCase):
         self.assertIn("state.elige8Set = elige8Antes", manejador)
 
     def test_los_datos_traen_temporada_en_todas_las_filas(self):
-        # CONTRATO CRUZADO: no prueba index.html sino los JSON que escriben
+        # CONTRATO CRUZADO: no prueba clasica.html sino los JSON que escriben
         # otros paquetes (calcular_premios.py y el registro de jugadas). Si
-        # falla sin que index.html haya cambiado, el arreglo va en el productor
+        # falla sin que clasica.html haya cambiado, el arreglo va en el productor
         # del dato: la web identifica cada jornada por temporada + numero.
         import json
         raiz = ROOT
