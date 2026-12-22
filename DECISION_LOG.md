@@ -2229,3 +2229,41 @@ Corregido antes de tener ningún dato (el acumulado estaba en 0 jornadas):
   «al mismo precio total» y así se dice en pantalla. No se excluye: se marca.
 
 Sin decidir: si las estrategias deben recomendar solo intercambios que no muevan el Elige 8.
+
+## 2026-12-22 (noche) — Rediseño de escritorio: página de prueba `nueva.html`, sin tocar `index.html`
+
+Marc pidió el rediseño visual siguiendo la maqueta de Codex (tres columnas 22 / 49 / 29 a
+1920 × 1080; pestañas Mi boleto, Análisis, Resultados y Aprendizaje) con una condición:
+versión de prueba independiente antes de sustituir nada. Se entrega `nueva.html`; `index.html`
+no cambia.
+
+Qué hace la página de prueba:
+
+- **Mi boleto** es nuevo y lee los datos del pipeline: predicción publicada, última captura
+  de la columna real de Losilla anterior al cierre (si no hay, el mercado de la predicción, y
+  lo dice), observaciones de la jornada, alternativas registradas, boleto sellado y la tabla
+  `meta_14.por_estructura`. No calcula probabilidades nuevas.
+- Las cuentas son las de `intercambios_boleto.py` pasadas a JavaScript: 14 = producto de
+  coberturas, 13 o más, y todos los intercambios al mismo precio de la Quiniela, con lo que hay
+  a favor y en contra y la marca de los que mueven el precio del Elige 8.
+- Deshacer (también Ctrl + Z), Restaurar, teclado (flechas, 1 / X / 2, E para el Elige 8).
+- Variantes: borradores locales (se quedan en el navegador y NO miden), alternativas
+  registradas antes del cierre, históricas y boleto sellado, cada una con su etiqueta, y
+  comparación signo a signo.
+- Análisis, Resultados y Aprendizaje enseñan las herramientas de `index.html` dentro de un
+  marco, tal cual (Liga, IA, Historial, Quinielas Jugadas, Aprendizaje, Laboratorio), más dos
+  vistas nuevas: el ojeo de la jornada y el seguimiento por autor y estrategia.
+- `nueva.html?jornada=31` carga una jornada pasada desde su foto pre-cierre.
+
+Comprobado en el navegador el 22/12: con la J31 (48 columnas, 36 € + 3 €) mover la X del
+Sabadell al Tenerife deja 39 € y el 14 pasa de 0,203 % a 0,224 %, y Deshacer lo recupera;
+156 intercambios, 10 suben el 14 y 5 son candidatos, igual que el test de Python. Con la J32
+el 14 y el 13 o más de la referencia coinciden con los publicados por el optimizador, y la
+lista de intercambios coincide con `decisiones_boleto.py intercambios`. A 1920 × 1080 y a
+1920 × 900 caben los 14 partidos y el Pleno sin desplazar la página.
+
+Lo que NO está hecho: las tres pestañas heredadas no están redibujadas con el estilo nuevo;
+el revisor completo sigue siendo el de Python (la página enseña sus avisos publicados y los
+suyos propios, más sencillos); no hay prueba automática de que JavaScript y Python den lo
+mismo (no hay Node en este PC): la comprobación es la de arriba, a mano. La tipografía es la
+Inter que venía en la maqueta, guardada en `fuentes/`.
