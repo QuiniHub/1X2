@@ -781,3 +781,15 @@ El ojeo cambia una sola cosa: entra la X de Ceuta–Eibar y sale la X de Tenerif
 no es todavía el boleto de Marc.
 
 **Fuera por dinero, dicho ahora:** la X de Valencia–Espanyol, el 1 de Osasuna, el 1 del Ceuta, y las X de Celta–Atlético, Alavés–Elche y Sporting–Leganés.
+
+### J31 — cierre (22/12/2026): 13 de 14 y Elige 8 de 8, 43,62 €
+
+Resultados (ESPN y data/jornadas/jornada_31.json): 1 2 2 1 1 2 1 2 1 1 2 1 1 X; pleno Athletic 2-1 Betis.
+
+Marc selló 48 apuestas (1 triple y 4 dobles) y Elige 8 en los partidos 1-8, 39,00 €: `1 1X2 12 1 1 2 1 2 1X 1 X2 1X 1 1`, pleno 1-1. Una columna de 13, seis de 12. Escrutinio de Losilla: 13 a 14,26 €, 12 a 4,34 €, Elige 8 a 3,32 €. Cobrado 43,62 € (+4,62). Jornada fácil: 929 catorces a 545,82 € y 175 quinces.
+
+- **El único fallo, Tenerife 0-0 Oviedo, estaba nombrado** en los dos ojeos (cuatro empates en cinco en casa, 120 minutos de Copa el jueves) y quedó fuera por dinero: vista y no pagada. El revisor lo marcaba (R16: fijo con el favorito al 42 % mientras se doblaban favoritos más claros). Al mismo precio, cinco cambios daban el 14: quitar la X del Ceuta, del Sabadell o del Burgos, o un signo del triple de Valencia, y poner 1X en Tenerife. Mi propuesta del 19/12 también dejaba a Tenerife fijo, y el boleto de ojeo del 18/12 cambió precisamente la X de Tenerife por la del Ceuta.
+- **Lo que salvó el 13:** el triple de Valencia–Espanyol (0-2). La web y el boleto de solo cuotas lo llevaban en 1X y se quedaron en 13 por ahí.
+- **Los fijos de casa aguantaron todos:** Sevilla 4-0, Barcelona 3-0, Rayo 3-2 con el debut de Paco López, Alavés 2-0, Burgos 3-1, Castellón 1-0, Sporting 3-0.
+- **Corrección del ojeo del 18/12:** Tchouaméni y Enric Gallego no estaban sancionados (el fichero de sanciones del repo seguía en la jornada anterior). Corregido en las observaciones del 19/12.
+- **Lección:** cuando sobra un doble, va al fijo con el favorito por debajo del 45 % antes que a la X de un partido donde ya hay favorito claro de mercado; es lo que pedía R16.
