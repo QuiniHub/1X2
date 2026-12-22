@@ -793,3 +793,25 @@ Marc selló 48 apuestas (1 triple y 4 dobles) y Elige 8 en los partidos 1-8, 39,
 - **Los fijos de casa aguantaron todos:** Sevilla 4-0, Barcelona 3-0, Rayo 3-2 con el debut de Paco López, Alavés 2-0, Burgos 3-1, Castellón 1-0, Sporting 3-0.
 - **Corrección del ojeo del 18/12:** Tchouaméni y Enric Gallego no estaban sancionados (el fichero de sanciones del repo seguía en la jornada anterior). Corregido en las observaciones del 19/12.
 - **Lección:** cuando sobra un doble, va al fijo con el favorito por debajo del 45 % antes que a la X de un partido donde ya hay favorito claro de mercado; es lo que pedía R16.
+
+### J31 — retrospectiva de todos los boletos manejados (22/12/2026)
+
+Dieciocho boletos que salieron en la conversación del 18 y el 19/12, pasados por el resultado. Las cifras de antes son las cuotas de la columna real de Losilla de las 11:34 UTC del 19/12 y el consenso de la foto previa al cierre. El 14 pagó 545,82 €, el 13 14,26 € y el 12 4,34 €.
+
+| Boleto (36 €, 48 columnas) | Aciertos | Cobraría |
+|---|---|---|
+| Sellado (Sabadell 1X, Tenerife fijo) | 13 | 40,30 € |
+| Mi recomendación del 19/12 (Celta X2, Tenerife fijo) | 13 | 40,30 € |
+| Web y solo cuotas (triple en Burgos, Valencia 1X) | 13 | 71,92 € |
+| Cambio del revisor el 18/12 (Celta 2, Tenerife 1X) | **14** | **692,14 €** |
+| Mi consejo del 18/12 por la noche (Sevilla fijo, Tenerife 1X) | **14** | **692,14 €** |
+
+A 48 € los cuatro boletos de seis dobles (web, Marc, mío y el del revisor) hicieron 13. A 18 €, el del optimizador hizo 13 y el del ojeo 12: el ojeo cambió la X del Tenerife por la del Ceuta.
+
+**Lo que se aprende:**
+1. **El revisor señaló el 14 dos veces y no se aplicó.** El 18/12 (versión de 36 € de Marc) y el 19/12 (mi recomendación) su primer intercambio al mismo precio fue el mismo: X en Tenerife, quitando la X del Celta. Las dos veces lo cambiamos por una noticia (bajas del Atlético). El boleto sellado a las 11:50 no pasó por el revisor.
+2. **Las observaciones no ganaron a las cuotas:** 18 con signo sugerido, salieron 7, y las cuotas esperaban 7,4. Las que iban contra el favorito: 15, salieron 5 (5,6 esperadas). Las bajas del favorito no dieron la X (Atlético ganó 0-2 con cinco bajas). El ojeo sirve para decidir dónde va la cobertura entre partidos parejos, no para corregir las cuotas.
+3. **Jornada de pocos empates:** 1 X con 3,4 esperadas. Nombramos X en Celta, Alavés, Sabadell, Sporting y Tenerife y solo salió la del Tenerife. Una jornada no cambia el indicio de las X en partidos sin dueño.
+4. **El triple acertó el sitio:** Valencia–Espanyol (sale el 2, al 28 %). La web lo llevaba en Burgos y también hizo 13.
+5. **Pleno:** salió 2-1, que la tabla de Losilla daba tercero (9,2 % el 19/12, tras 1-1 y 1-0). El 2-M de la captura del viernes era el 14.º.
+6. **Elige 8:** con 16.272 acertantes pagó 3,32 €. En jornada fácil apenas devuelve lo jugado.
