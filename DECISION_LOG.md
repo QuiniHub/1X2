@@ -2285,3 +2285,10 @@ Marc vio la página de prueba y dio el OK ("Sí, sustitúyela"). Cambio:
 Para volver atrás: `git mv index.html nueva.html` y `git mv clasica.html index.html`, y deshacer
 el cambio de ruta en esos tests. En el móvil la portada se apila en una columna y funciona,
 pero está pensada para 1920 × 1080; la clásica sigue siendo más cómoda en pantalla pequeña.
+
+Añadido el mismo día, a petición de Marc ("¿cómo elijo qué partidos quiero comparar?"): en
+«Probar un cambio» se eligen los dos lados del intercambio. El partido pulsado puede recibir
+un signo o cederlo; se elige el signo y, en un desplegable, el otro partido, con el 14 que
+deja cada opción y la marca de las que mueven el Elige 8. Antes el otro partido lo ponía la
+página. Comprobado con la J31: X al Tenerife quitándola del Ceuta 0,215 %, del Sabadell
+0,224 %; el 2 al Tenerife quitando la X del Sabadell 0,221 % (las mismas cifras que Python).

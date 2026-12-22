@@ -105,7 +105,12 @@ footer{display:flex;justify-content:space-between;font-size:14px;color:#63728a;p
 .arg{font-size:13.5px;line-height:1.45;color:#42546e;margin:8px 0}
 .arg b{color:#0f6b4d}.arg.contra b{color:#995000}
 .otras{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.otras button{font-size:13.5px;font-weight:560;text-align:left;padding:8px 10px;background:#f6f8fc}
+.seg{display:flex;gap:6px;margin:12px 0 4px}
+.seg button{flex:1;font-size:14px;padding:8px 10px}
+.seg.peq{margin:0}
+.seg.peq button{flex:none;width:44px;padding:6px 0}
+#cambio select{font:600 14px Inter,Arial,sans-serif;color:var(--tinta);background:#f2f6fd;border:0;border-radius:8px;padding:8px;max-width:78%;min-width:0;cursor:pointer}
+#cambio .stat{margin:10px 0}
 /* Menus y ventanas */
 .menu{position:absolute;right:0;top:50px;z-index:30;width:520px;background:#fff;border:1px solid var(--borde);border-radius:16px;box-shadow:0 18px 50px #0d203d33;padding:20px;max-height:calc(100vh - 190px);overflow:auto}
 .menu h3,.modal h3{margin:0 0 10px;font-size:17px;letter-spacing:-.3px}
@@ -227,13 +232,13 @@ function colorDe(nombre, giro) {
 
 /* ------------------------------------------------------------------ estado */
 const E = {partidos: [], p: [], masa: [], obs: [], disp: {}, avisosWeb: [], repo: [], porEstructura: {}};
-let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, pila = [], base = null, comparar = null, elegido = 0;
+let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, pila = [], base = null, comparar = null, modo = 'recibe', elS = null, elOtro = null;
 const claveBorrador = () => `quinihub:borrador:${E.temporada}:${E.jornada}`;
 const claveVariantes = () => `quinihub:variantes:${E.temporada}:${E.jornada}`;
 const copia = () => ({bet: bet.slice(), e8: e8.slice(), pleno: pleno.slice()});
 function poner(est, guardarEnPila) {
   if (guardarEnPila) pila.push(copia());
-  bet = est.bet.slice(); e8 = (est.e8 || []).slice(); pleno = (est.pleno || pleno).slice(); elegido = 0;
+  bet = est.bet.slice(); e8 = (est.e8 || []).slice(); pleno = (est.pleno || pleno).slice(); elS = null; elOtro = null;
   try { localStorage.setItem(claveBorrador(), JSON.stringify(copia())); } catch (e) {}
   pintar();
 }
@@ -431,10 +436,18 @@ function pintar() {
   const bajas = ['local', 'visitante'].map(l => (d[l] || {}).fuente_bajas && d[l].fuente_bajas !== 'sin_fuente' && d[l].bajas_seguras != null ? `${esc(d[l].equipo || l)}: ${d[l].bajas_seguras} bajas seguras` : '').filter(Boolean);
   const tit = (d.titulares || []).filter(t => /^https?:\/\//.test(t.url || '')).slice(0, 3);
   const masa = E.masa[i];
-  const propios = todos.filter(x => x.k === p.num);
-  const mejores = [...S].map(s => propios.find(x => x.s === s)).filter(Boolean).sort((a, z) => z.p14 - a.p14);
-  const mismoPrecio = mejores.filter(x => !x.cambiaE8), listaSim = (mismoPrecio.length ? mismoPrecio : mejores);
-  const sim = listaSim[Math.min(elegido, Math.max(0, listaSim.length - 1))];
+  // El partido elegido puede RECIBIR un signo (lo cede otro) o CEDERLO (lo recibe otro): se eligen los dos lados.
+  const recibe = todos.filter(x => x.k === p.num), cede = todos.filter(x => x.d === p.num);
+  const modoAct = (modo === 'cede' && cede.length) || !recibe.length ? 'cede' : 'recibe';
+  const lista = modoAct === 'recibe' ? recibe : cede;
+  const suyo = x => modoAct === 'recibe' ? x.s : x.f, otro = x => modoAct === 'recibe' ? x.d + ':' + x.f : x.k + ':' + x.s;
+  let sim = null, signosSim = [], opciones = [];
+  if (lista.length) {
+    signosSim = [...S].filter(s => lista.some(x => suyo(x) === s));
+    const s = signosSim.includes(elS) ? elS : suyo(lista.find(x => !x.cambiaE8) || lista[0]);
+    opciones = lista.filter(x => suyo(x) === s);
+    sim = opciones.find(x => otro(x) === elOtro) || opciones.find(x => !x.cambiaE8) || opciones[0];
+  }
   let h = `<article id="ficha"><div class="line"><label class="et">PARTIDO ${p.num}${competicion(p.num) ? '　·　' + competicion(p.num) : ''}</label><span class="tag${bet[i].includes('X') ? '' : ' amber'}">${bet[i].includes('X') ? 'X cubierta' : 'X sin cubrir'}</span></div>` +
     `<h2 class="nombre">${nombre(p.num)}</h2><div class="line">${[...S].map((s, k) => `<b>${['Local', 'Empate', 'Visitante'][k]}　${fmt(q[s] * 100, 0)} %</b>`).join('')}</div>` +
     `<div class="bar">${[...S].map((s, k) => `<div style="flex:${q[s]};background:${['#235fe5', '#f2ac33', '#637994'][k]}"></div>`).join('')}</div>` +
@@ -448,16 +461,19 @@ function pintar() {
   if (sim) {
     const dif = sim.total - m.total;
     h += `<article id="cambio"><div class="line"><h2>Probar un cambio</h2><span class="tag${sim.cambiaE8 ? ' amber' : ''}">${sim.cambiaE8 ? `Cambia el Elige 8: ${dif > 0 ? '+' : ''}${eur(dif)}` : 'Mismo coste'}</span></div>` +
+      `<div class="seg"><button data-modo="recibe" class="${modoAct === 'recibe' ? 'on' : ''}" ${recibe.length ? '' : 'disabled'} title="Este partido gana un signo y otro partido lo pierde">Añadir un signo aquí</button><button data-modo="cede" class="${modoAct === 'cede' ? 'on' : ''}" ${cede.length ? '' : 'disabled'} title="Este partido pierde un signo y otro partido lo gana">Quitar un signo de aquí</button></div>` +
+      `<div class="line stat"><span>${modoAct === 'recibe' ? 'Signo que entra aquí' : 'Signo que sale de aquí'}</span><span class="seg peq">${signosSim.map(s => `<button data-el-s="${s}" class="${suyo(sim) === s ? 'on' : ''}">${s}</button>`).join('')}</span></div>` +
+      `<div class="line stat"><span style="white-space:nowrap">${modoAct === 'recibe' ? 'Lo cede' : 'Lo recibe'}</span><select id="elOtro" aria-label="El otro partido del intercambio">${opciones.map(x => `<option value="${otro(x)}"${x === sim ? ' selected' : ''}>${modoAct === 'recibe' ? `${x.f} de ${nombre(x.d)}` : `${x.s} en ${nombre(x.k)}`} · 14: ${pct(x.p14, 3)}${x.cambiaE8 ? ' · mueve el Elige 8' : ''}</option>`).join('')}</select></div>` +
       linea(nombre(sim.d), `${bet[sim.d - 1]} → ${sim.signos[sim.d - 1]}`) + linea(nombre(sim.k), `${bet[sim.k - 1]} → ${sim.signos[sim.k - 1]}`) +
-      (sim.aFavor.length ? `<div class="arg"><b>A favor (${sim.aFavor.length}):</b> ${esc(String(sim.aFavor[0].que_se_vio).split(/[.;]/)[0])}.</div>` : `<div class="arg">Ninguna observación sugería el ${sim.s} en este partido.</div>`) +
+      (sim.aFavor.length ? `<div class="arg"><b>A favor (${sim.aFavor.length}):</b> ${esc(String(sim.aFavor[0].que_se_vio).split(/[.;]/)[0])}.</div>` : `<div class="arg">Ninguna observación sugería el ${sim.s} en ${nombre(sim.k)}.</div>`) +
       (sim.enContra.length ? `<div class="arg contra"><b>En contra (${sim.enContra.length}):</b> ${esc(String(sim.enContra[0].que_se_vio).split(/[.;]/)[0])}.</div>` : '') +
       `<div class="box"><div class="line"><span><small>Probabilidad de 14</small><h2 style="margin-top:5px">${pct(m.p14, 3)}　→　<span class="pick">${pct(sim.p14, 3)}</span></h2></span>` +
       `<span style="text-align:right"><small>Coste total</small><div style="margin-top:5px;font-weight:650">${eur(m.total)} → ${eur(sim.total)}</div></span></div></div>` +
       `<button class="blue wide" id="aplicar">Simular intercambio　→</button>` +
-      `<div class="otras">${listaSim.map((x, n) => n === Math.min(elegido, listaSim.length - 1) ? '' : `<button data-opcion="${n}">Otra opción: ${x.s} aquí quitando el ${x.f} de ${nombre(x.d)} · ${pct(x.p14, 3)}</button>`).join('')}` +
+      `<div class="otras">` +
       `<button class="enlace" id="verIntercambios" style="text-align:left;margin-top:4px">Ver los mejores intercambios de todo el boleto (${todos.filter(x => x.mejora).length} suben el 14)</button></div></article>`;
   } else {
-    h += `<article id="cambio"><div class="note" style="margin:0 0 10px">${bet[i].length === 3 ? 'Este partido ya es triple: no puede recibir más cobertura.' : 'No hay otra cobertura del mismo tamaño de la que quitar un signo.'}</div><button class="enlace" id="verIntercambios">Ver los mejores intercambios de todo el boleto (${todos.filter(x => x.mejora).length} suben el 14)</button></article>`;
+    h += `<article id="cambio"><div class="note" style="margin:0 0 10px">Con este boleto no hay ningún intercambio al mismo precio que toque este partido.</div><button class="enlace" id="verIntercambios">Ver los mejores intercambios de todo el boleto (${todos.filter(x => x.mejora).length} suben el 14)</button></article>`;
   }
   $('detalle').innerHTML = h;
   E._sim = sim; E._todos = todos; E._avisos = av;
@@ -472,7 +488,7 @@ function alternarE8(num) {
   const nuevo = e8.includes(num) ? e8.filter(x => x !== num) : (e8.length < 8 ? e8.concat(num).sort((a, z) => a - z) : e8);
   if (nuevo !== e8) poner({bet, e8: nuevo, pleno}, true);
 }
-function enfocar(n) { foco = Math.max(0, Math.min(13, n)); elegido = 0; pintar(); const f = document.querySelector(`.row[data-fila="${foco}"]`); if (f) f.focus({preventScroll: true}); }
+function enfocar(n) { foco = Math.max(0, Math.min(13, n)); elS = null; elOtro = null; pintar(); const f = document.querySelector(`.row[data-fila="${foco}"]`); if (f) f.focus({preventScroll: true}); }
 document.addEventListener('click', ev => {
   const t = ev.target;
   if (!t.closest('.menu') && !t.closest('#btnGenerar') && !t.closest('#btnVariantes')) { $('menuGenerar').hidden = true; $('menuVariantes').hidden = true; }
@@ -485,7 +501,8 @@ document.addEventListener('click', ev => {
   }
   const ir = t.closest('[data-ir]'); if (ir) { cerrarCapa(); return enfocar(+ir.dataset.ir - 1); }
   if (t.id === 'aplicar' && E._sim) return poner({bet: E._sim.signos, e8, pleno}, true);
-  if (t.dataset.opcion) { elegido = +t.dataset.opcion; return pintar(); }
+  if (t.dataset.modo) { modo = t.dataset.modo; elS = null; elOtro = null; return pintar(); }
+  if (t.dataset.elS) { elS = t.dataset.elS; elOtro = null; return pintar(); }
   if (t.id === 'verIntercambios') return ventanaIntercambios();
   if (t.id === 'verAvisos') return ventanaAvisos();
   if (t.id === 'quitarComparar') { comparar = null; return pintar(); }
@@ -493,6 +510,7 @@ document.addEventListener('click', ev => {
   if (t.dataset.cerrar || t.classList.contains('velo')) return cerrarCapa();
 });
 document.addEventListener('change', ev => {
+  if (ev.target.id === 'elOtro') { elOtro = ev.target.value; return pintar(); }
   if (ev.target.id === 'plenoL' || ev.target.id === 'plenoV') poner({bet, e8, pleno: [$('plenoL').value, $('plenoV').value]}, true);
 });
 document.addEventListener('keydown', ev => {
