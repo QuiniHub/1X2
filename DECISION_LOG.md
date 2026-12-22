@@ -2303,3 +2303,37 @@ después. Botones Comparar, Aplicar, Cancelar y Deshacer. **Comparar** abre los 
 lado a lado con todas sus notas y lo que pasaría al añadir o quitar cada signo o al moverlo de
 uno a otro; esa ventana no cambia el boleto (hay un test que lo vigila) y sirve para cualquier
 pareja de partidos. Su frase de resumen es solo de cuotas y así lo dice.
+
+## 2026-12-22 — Auditoría funcional de Codex sobre la portada: tres fallos corregidos
+
+Codex probó la web pública con un navegador y encontró tres fallos. Los tres estaban en el
+código tal como los describía:
+
+1. **Recuperar una variante cambiaba su precio.** Si la variante guardada no tenía Elige 8, se
+   quedaba el del boleto anterior (18 € guardados, 19,50 € recuperados). Ahora
+   `estadoDeVariante` recupera exactamente lo guardado, también un Elige 8 vacío y el pleno.
+   Solo las propuestas que no traen Elige 8 ni pleno (alternativas del repositorio y referencia
+   de la web, marcadas `soloSignos`) dejan los que hay en pantalla.
+2. **La comparación decía «0 diferencias» con el pleno y el Elige 8 cambiados.** Solo contaba
+   los 14 signos. Ahora `diferenciasDe` cuenta signos, Elige 8, pleno y coste, y la columna
+   «Otra» marca los partidos que entran o salen del Elige 8.
+3. **Un presupuesto de 0 € ofrecía boletos de 36 €** (`parseFloat(...) || 36`). Ahora
+   `leerPresupuesto` rechaza vacío, texto, negativo, cero y menos de una columna, y lo dice.
+
+Además, a propuesta de la misma auditoría:
+
+- **Máximo total con Elige 8**, opcional, en el menú Generar (se guarda en el navegador). Filtra
+  las estructuras y avisa en la tarjeta de coste y en «Probar un cambio» cuando se supera.
+- **Pendiente no es error.** Un fichero de la jornada que aún no existe (404: ojeo, boleto
+  registrado, alternativas) sale como «Pendiente en la J32» en el pie. Un fallo de lectura, una
+  predicción con más de 3 horas sin actualizarse (el pipeline pasa cada hora) o la falta de la
+  captura de cuotas salen en una banda ámbar como error de carga o de actualización.
+
+Pruebas: las cuentas de la portada están en bloques `/* PURO */` que `tests/test_portada.py`
+ejecuta con Node (en la integración continua lo hay; en este PC se omiten). Cubren los tres
+fallos y, de paso, la paridad con Python en la J31 (156 intercambios, 10 suben el 14, 0,2033 % →
+0,2240 %), que hasta hoy solo se comprobaba a mano. El mismo guion se ejecutó en el navegador
+antes de subir y dio exactamente los valores que afirman las pruebas.
+
+Sin hacer de lo que apuntó la auditoría: filtrar las noticias por partido (el arreglo va en el
+pipeline, no en la página) y redibujar las pestañas heredadas.

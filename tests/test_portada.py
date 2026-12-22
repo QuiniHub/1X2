@@ -55,8 +55,8 @@ class PortadaTest(unittest.TestCase):
                 json.load(fh)
 
     def test_las_carpetas_de_las_rutas_por_jornada_existen(self):
-        carpetas = set(re.findall(r"leer\(`(data/[^`$]+)/\$\{E\.temporada\}", PORTADA))
-        carpetas |= set(re.findall(r"leer\(`(data/[^`$]+)/jornada_\$\{", PORTADA))
+        carpetas = set(re.findall(r"leer(?:Estado)?\(`(data/[^`$]+)/\$\{E\.temporada\}", PORTADA))
+        carpetas |= set(re.findall(r"leer(?:Estado)?\(`(data/[^`$]+)/jornada_\$\{", PORTADA))
         self.assertGreaterEqual(len(carpetas), 5, carpetas)
         for carpeta in sorted(carpetas):
             self.assertTrue((ROOT / carpeta).is_dir(), carpeta)
@@ -94,6 +94,149 @@ class PortadaTest(unittest.TestCase):
     def test_el_reenvio_de_la_pagina_de_prueba(self):
         viejo = (ROOT / "nueva.html").read_text(encoding="utf-8")
         self.assertIn("location.replace('index.html'", viejo)
+
+
+# --------------------------------------------------------------------------------------
+# Las cuentas de la portada, ejecutadas de verdad. Los bloques marcados /* PURO:inicio */
+# ... /* PURO:fin */ de index.html no tocan la pagina: se sacan y se ejecutan con Node (en
+# la integracion continua lo hay; sin Node estas pruebas se omiten y quedan las de texto).
+# Los datos son los de la J31, los mismos de tests/test_intercambios_boleto.py.
+
+CUOTAS_J31 = [[66, 19, 15], [43, 29, 28], [30, 26, 44], [83, 10, 7], [60, 22, 18], [26, 27, 47],
+              [53, 26, 21], [9, 13, 78], [31, 30, 39], [66, 20, 14], [28, 28, 44], [49, 28, 23],
+              [47, 29, 24], [41, 30, 29]]
+
+ARNES = r"""
+let E = {p: %s.map(c => ({1: c[0] / 100, X: c[1] / 100, 2: c[2] / 100})), obs: []};
+const sellado = '1 1X2 12 1 1 2 1 2 1X 1 X2 1X 1 1'.split(' '), ocho = [1, 2, 3, 4, 5, 6, 7, 8];
+const TABLA = {'1T+4D': {signos: sellado.join(' ')}, '0T+0D': {signos: '1 1 2 1 1 2 1 2 1 1 2 1 1 1'},
+               '3T+1D': {signos: '1 1X2 12 1 1 2 1 2 1X2 1 2 1 1 1X2'}, 'rota': {}};
+const m = medidas(sellado, ocho), t = intercambios(sellado, ocho);
+const actual = {bet: sellado, e8: ocho, pleno: ['1', '1']};
+const rec = estadoDeVariante({nombre: 'sin Elige 8', bet: sellado, e8: [], pleno: ['1', '1']}, actual);
+const salida = {
+  cols: m.cols, quiniela: m.quiniela, elige8: m.elige8, total: m.total, p14: m.p14, p13: m.p13,
+  n: t.length, mejoran: t.filter(x => x.mejora).length, mueven: t.filter(x => x.cambiaE8).length,
+  primero: [t[0].k, t[0].s, t[0].d, t[0].f], tercero: [t[2].k, t[2].s, t[2].d, t[2].f], tercero_p14: t[2].p14,
+  recuperada_e8: rec.e8, recuperada_total: medidas(rec.bet, rec.e8).total,
+  solo_signos_e8: estadoDeVariante({bet: sellado, e8: [], soloSignos: true}, actual).e8,
+  pleno_recuperado: estadoDeVariante({bet: sellado, e8: [], pleno: ['0', 'M']}, actual).pleno,
+  no_comparte_memoria: rec.bet !== sellado && rec.e8 !== actual.e8,
+  dif_iguales: diferenciasDe(actual, {bet: sellado, e8: ocho, pleno: ['1', '1']}).total,
+  dif: diferenciasDe(actual, {bet: sellado, e8: [1, 2, 3, 4, 5, 6, 7, 9], pleno: ['0', 'M']}),
+  dif_sin_e8: diferenciasDe(actual, {bet: sellado, e8: [], pleno: ['1', '1']}),
+  dif_solo: diferenciasDe(actual, {bet: mover(sellado, 14, 'X', 12, 'X'), soloSignos: true}),
+  presupuestos: ['0', '', '   ', '-5', 'abc', '0.5', '0,74', '0.75', '18', '18,5', 'Infinity', 'NaN', null]
+    .map(x => { const r = leerPresupuesto(x); return r.ok ? r.valor : false; }),
+  caben_0: estructurasQueCaben(TABLA, 0, null, ocho).length,
+  caben_nan: estructurasQueCaben(TABLA, NaN, null, ocho).length,
+  caben_negativo: estructurasQueCaben(TABLA, -5, null, ocho).length,
+  caben_36: estructurasQueCaben(TABLA, 36, null, ocho).map(x => [x.k, x.coste, x.total]),
+  caben_36_max_38: estructurasQueCaben(TABLA, 36, 38, ocho).map(x => x.k),
+  caben_48: estructurasQueCaben(TABLA, 48, null, ocho).map(x => x.k),
+};
+"""
+
+
+def bloques_puros():
+    trozos = re.findall(r"/\* PURO:inicio \*/(.*?)/\* PURO:fin \*/", PORTADA, flags=re.S)
+    return "\n".join(trozos)
+
+
+def guion_node():
+    return bloques_puros() + (ARNES % json.dumps(CUOTAS_J31)) + "\nconsole.log(JSON.stringify(salida));\n"
+
+
+class PortadaCuentasTextoTest(unittest.TestCase):
+    """Lo que se puede vigilar sin ejecutar JavaScript."""
+
+    def test_hay_bloques_puros_y_no_tocan_la_pagina(self):
+        puro = bloques_puros()
+        for funcion in ("function medidas(", "function intercambios(", "function mover(",
+                        "function estadoDeVariante(", "function diferenciasDe(",
+                        "function leerPresupuesto(", "function estructurasQueCaben("):
+            self.assertIn(funcion, puro)
+        for prohibido in ("document.", "localStorage", "$(", "fetch(", "window."):
+            self.assertNotIn(prohibido, puro)
+
+    def test_fallo_1_la_variante_se_recupera_con_la_funcion_exacta(self):
+        # Auditoria de Codex 22/12: al recuperar una variante sin Elige 8 se quedaba el anterior.
+        self.assertNotIn("length === 8 ? v.e8 : e8", PORTADA)
+        self.assertIn("poner(estadoDeVariante(E._variantes[t.dataset.varCargar], copia()), true)", PORTADA)
+
+    def test_fallo_2_la_comparacion_usa_todas_las_diferencias(self):
+        self.assertIn("diferenciasDe(copia(), comparar)", PORTADA)
+        self.assertNotIn("comparar.bet.filter((x, n) => x !== bet[n]).length} diferencias", PORTADA)
+
+    def test_fallo_3_el_presupuesto_no_tiene_valor_por_defecto_escondido(self):
+        self.assertNotIn("|| 36", PORTADA)
+        self.assertNotIn("parseFloat(", PORTADA)
+        self.assertIn("const pr = leerPresupuesto(presTxt)", PORTADA)
+
+    def test_pendiente_no_es_error(self):
+        self.assertIn("if (r.status === 404) return {estado: 'ausente', datos: null};", PORTADA)
+        self.assertIn("Pendiente en la J", PORTADA)
+        self.assertIn("Error de carga o de actualización", PORTADA)
+
+    def test_maximo_total_con_elige_8(self):
+        self.assertIn('id="maxTotal"', PORTADA)
+        self.assertIn("Supera tu máximo de", PORTADA)
+
+
+class PortadaCuentasNodeTest(unittest.TestCase):
+    """Las mismas cuentas que intercambios_boleto.py, ejecutadas en JavaScript."""
+
+    @classmethod
+    def setUpClass(cls):
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            raise unittest.SkipTest("sin Node en esta maquina")
+        res = subprocess.run([node, "-e", guion_node()], capture_output=True, text=True,
+                             encoding="utf-8", timeout=60)
+        if res.returncode != 0:
+            raise AssertionError("el JavaScript de la portada no se ejecuta: " + res.stderr[-800:])
+        cls.s = json.loads(res.stdout)
+
+    def test_paridad_con_python_en_la_j31(self):
+        s = self.s
+        self.assertEqual((s["cols"], s["quiniela"], s["elige8"], s["total"]), (48, 36, 3, 39))
+        self.assertAlmostEqual(s["p14"] * 100, 0.2033, places=4)
+        self.assertEqual((s["n"], s["mejoran"]), (156, 10))
+        self.assertEqual(s["primero"], [9, "2", 2, "2"])          # el que hacia 12
+        self.assertEqual(s["tercero"], [14, "X", 12, "X"])        # el que daba el 14
+        self.assertAlmostEqual(s["tercero_p14"] * 100, 0.2240, places=4)
+
+    def test_fallo_1_recuperar_sin_elige_8_no_cambia_el_precio(self):
+        s = self.s
+        self.assertEqual(s["recuperada_e8"], [])
+        self.assertEqual(s["recuperada_total"], 36)               # y no 39
+        self.assertEqual(s["solo_signos_e8"], [1, 2, 3, 4, 5, 6, 7, 8])
+        self.assertEqual(s["pleno_recuperado"], ["0", "M"])
+        self.assertTrue(s["no_comparte_memoria"])
+
+    def test_fallo_2_pleno_y_elige_8_cuentan_como_diferencias(self):
+        s = self.s
+        self.assertEqual(s["dif_iguales"], 0)
+        d = s["dif"]
+        self.assertEqual((d["signos"], d["elige8"], d["pleno"], d["total"]), ([], [8, 9], True, 2))
+        self.assertEqual((d["costeActual"], d["costeOtra"]), (39, 42))
+        self.assertEqual(s["dif_sin_e8"]["total"], 1)
+        self.assertEqual((s["dif_sin_e8"]["costeActual"], s["dif_sin_e8"]["costeOtra"]), (39, 36))
+        self.assertEqual((s["dif_solo"]["signos"], s["dif_solo"]["soloSignos"]), ([12, 14], True))
+
+    def test_fallo_3_presupuestos_no_validos(self):
+        s = self.s
+        self.assertEqual(s["presupuestos"],
+                         [False, False, False, False, False, False, False, 0.75, 18, 18.5, False, False, False])
+        self.assertEqual((s["caben_0"], s["caben_nan"], s["caben_negativo"]), (0, 0, 0))
+
+    def test_presupuesto_de_quiniela_y_maximo_total(self):
+        s = self.s
+        self.assertEqual(s["caben_36"], [["1T+4D", 36, 39], ["0T+0D", 0.75, 1.25]])
+        self.assertEqual(s["caben_36_max_38"], ["0T+0D"])
+        self.assertEqual(s["caben_48"], ["3T+1D", "1T+4D", "0T+0D"])
 
 
 if __name__ == "__main__":
