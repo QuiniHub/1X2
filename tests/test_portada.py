@@ -75,6 +75,22 @@ class PortadaTest(unittest.TestCase):
         self.assertIn("no mide", PORTADA)
         self.assertIn("Borrador local", PORTADA)
 
+    def test_probar_un_cambio_tiene_los_dos_modos_y_sus_botones(self):
+        for trozo in ('data-modo-cambio="auto"', 'data-modo-cambio="manual"', 'id="manA"',
+                      'id="manB"', 'data-man-s', 'data-man-f', 'id="btnComparar"',
+                      'id="aplicar"', 'id="btnCancelar"', 'id="btnDeshacer2"'):
+            self.assertIn(trozo, PORTADA)
+        for fila in ("14 aciertos", "13 o más", "Quiniela", "Elige 8"):
+            self.assertIn("<td>%s</td>" % fila, PORTADA)
+
+    def test_comparar_dos_partidos_no_toca_el_boleto(self):
+        # La ventana solo calcula: no puede llamar a poner() ni a alternar().
+        ini = PORTADA.index("function ventanaComparar()")
+        cuerpo = PORTADA[ini:PORTADA.index("function ventanaAvisos()")]
+        self.assertNotIn("poner(", cuerpo)
+        self.assertNotIn("alternar(", cuerpo)
+        self.assertIn("Esta ventana no cambia el boleto", cuerpo)
+
     def test_el_reenvio_de_la_pagina_de_prueba(self):
         viejo = (ROOT / "nueva.html").read_text(encoding="utf-8")
         self.assertIn("location.replace('index.html'", viejo)

@@ -47,7 +47,7 @@ section.tres>*{min-width:0}
 #detalle{height:calc(100vh - 76px - var(--sub) - 46px);display:flex;flex-direction:column;gap:18px}
 #detalle article{margin:0}
 #detalle #ficha{flex:1 1 0;min-height:150px;overflow:auto}
-#detalle #cambio{flex:0 1 auto;max-height:64%;overflow:auto}
+#detalle #cambio{flex:0 1 auto;max-height:78%;overflow:auto}
 article{background:#fff;border:1px solid var(--borde);border-radius:18px;box-shadow:0 4px 12px #203b6106;padding:25px;margin-bottom:18px}
 hr{border:0;border-top:1px solid #e6ebf2;margin:20px 0}
 .tag,label.et{font-size:13px;font-weight:700;letter-spacing:1px;color:#62718b}
@@ -109,7 +109,23 @@ footer{display:flex;justify-content:space-between;font-size:14px;color:#63728a;p
 .seg button{flex:1;font-size:14px;padding:8px 10px}
 .seg.peq{margin:0}
 .seg.peq button{flex:none;width:44px;padding:6px 0}
-#cambio select{font:600 14px Inter,Arial,sans-serif;color:var(--tinta);background:#f2f6fd;border:0;border-radius:8px;padding:8px;max-width:78%;min-width:0;cursor:pointer}
+#cambio select{font:600 14px Inter,Arial,sans-serif;color:var(--tinta);background:#f2f6fd;border:0;border-radius:8px;padding:8px;min-width:0;flex:1;cursor:pointer}
+.par{display:flex;align-items:center;gap:8px;margin:8px 0}
+.par label{font-size:14px;color:var(--gris);width:48px;flex:none}
+.par label.c{width:auto}
+.pc{display:block;font-size:12.5px;color:#7a889e;margin-top:2px;font-weight:500}
+table.ad{width:100%;border-collapse:collapse;font-size:14.5px}
+table.ad td{padding:4px 0;color:#42546e}
+table.ad td:last-child{text-align:right;font-weight:650;color:var(--tinta);white-space:nowrap}
+.baja{color:#995000}
+.botones{display:flex;gap:8px;margin-top:12px}
+.botones button{flex:1;padding:11px 8px;font-size:14.5px;white-space:nowrap}
+.botones .blue{flex:1.5}
+.botones #btnDeshacer2{flex:0 0 46px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dos .col{border:1px solid var(--borde);border-radius:14px;padding:18px;min-width:0}
+.dos select,.modal select{width:100%;font:600 15px Inter,Arial,sans-serif;padding:9px;border:1px solid #cfd8e6;border-radius:8px;color:var(--tinta);background:#fff}
+.modal h4{margin:18px 0 6px;font-size:14px;color:#62718b;letter-spacing:.3px}
 #cambio .stat{margin:10px 0}
 /* Menus y ventanas */
 .menu{position:absolute;right:0;top:50px;z-index:30;width:520px;background:#fff;border:1px solid var(--borde);border-radius:16px;box-shadow:0 18px 50px #0d203d33;padding:20px;max-height:calc(100vh - 190px);overflow:auto}
@@ -232,13 +248,14 @@ function colorDe(nombre, giro) {
 
 /* ------------------------------------------------------------------ estado */
 const E = {partidos: [], p: [], masa: [], obs: [], disp: {}, avisosWeb: [], repo: [], porEstructura: {}};
-let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, pila = [], base = null, comparar = null, modo = 'recibe', elS = null, elOtro = null;
+let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, pila = [], base = null, comparar = null, elS = null;
+let modoCambio = 'auto', manA = null, manB = null, manS = null, manF = null, cmpA = 1, cmpB = 2;
 const claveBorrador = () => `quinihub:borrador:${E.temporada}:${E.jornada}`;
 const claveVariantes = () => `quinihub:variantes:${E.temporada}:${E.jornada}`;
 const copia = () => ({bet: bet.slice(), e8: e8.slice(), pleno: pleno.slice()});
 function poner(est, guardarEnPila) {
   if (guardarEnPila) pila.push(copia());
-  bet = est.bet.slice(); e8 = (est.e8 || []).slice(); pleno = (est.pleno || pleno).slice(); elS = null; elOtro = null;
+  bet = est.bet.slice(); e8 = (est.e8 || []).slice(); pleno = (est.pleno || pleno).slice(); elS = null; manS = null; manF = null;
   try { localStorage.setItem(claveBorrador(), JSON.stringify(copia())); } catch (e) {}
   pintar();
 }
@@ -277,6 +294,47 @@ function intercambios(b, ocho) {
     }
   }
   filas.sort((a, z) => (z.p14 - a.p14) || (a.k - z.k) || (S.indexOf(a.s) - S.indexOf(z.s)) || (a.d - z.d) || (S.indexOf(a.f) - S.indexOf(z.f)));
+  return filas;
+}
+function mover(b, a, s, d, f) { const n = b.slice(); n[a - 1] = ordenar(b[a - 1] + s); n[d - 1] = b[d - 1].replace(f, ''); return n; }
+/* El cambio que ensena la caja «Probar un cambio».
+   Automatico: el partido pulsado recibe un signo y la pagina busca de donde quitarlo al mismo precio.
+   Manual: se eligen los dos partidos y los dos signos; si el precio cambia, se dice. */
+function cambioActual(todos) {
+  if (modoCambio === 'manual') {
+    const nums = E.partidos.map(p => p.num), reciben = nums.filter(n => bet[n - 1].length < 3);
+    const sinPareja = {manual: true, nada: 'Para mover un signo hace falta un partido con hueco y otro con doble o triple.'};
+    if (!reciben.length) return sinPareja;
+    const a = reciben.includes(manA) ? manA : (reciben.includes(foco + 1) ? foco + 1 : reciben[0]);
+    const ceden = nums.filter(n => n !== a && bet[n - 1].length > 1);
+    if (!ceden.length) return sinPareja;
+    const signosA = [...S].filter(s => !bet[a - 1].includes(s));
+    const s = signosA.includes(manS) ? manS : signosA.slice().sort((x, z) => E.p[a - 1][z] - E.p[a - 1][x])[0];
+    // Por defecto, el que deja el 14 mas alto SIN cambiar el precio total; si no lo hay, el mejor a secas.
+    const total0 = medidas(bet, e8).total, orden = (x, z) => (z.igual - x.igual) || (z.p14 - x.p14);
+    const mejorDe = n => [...bet[n - 1]].map(f => { const m = medidas(mover(bet, a, s, n, f), e8); return {n, f, p14: m.p14, igual: Math.abs(m.total - total0) < 1e-9 ? 1 : 0}; }).sort(orden)[0];
+    const d = ceden.includes(manB) ? manB : ceden.map(mejorDe).sort(orden)[0].n;
+    const signosB = [...bet[d - 1]], f = signosB.includes(manF) ? manF : mejorDe(d).f;
+    return {manual: true, reciben, ceden, signosA, signosB, k: a, s, d, f, signos: mover(bet, a, s, d, f)};
+  }
+  const propios = todos.filter(x => x.k === foco + 1);
+  if (!propios.length) return {manual: false, nada: bet[foco].length === 3
+    ? 'Este partido ya es triple: no puede recibir más cobertura. En Manual puedes quitarle un signo y dárselo a otro.'
+    : 'No hay otro partido del que quitar un signo al mismo precio. En Manual puedes elegir cualquier pareja.'};
+  const signosA = [...S].filter(s => propios.some(x => x.s === s));
+  const s = signosA.includes(elS) ? elS : (propios.find(x => !x.cambiaE8) || propios[0]).s;
+  const delSigno = propios.filter(x => x.s === s), x = delSigno.find(y => !y.cambiaE8) || delSigno[0];
+  return {manual: false, signosA, k: x.k, s: x.s, d: x.d, f: x.f, signos: x.signos};
+}
+/* Lo que pasa si en un partido se anade o se quita un signo, sin tocar nada mas. */
+function opcionesDe(num) {
+  const filas = [], act = bet[num - 1];
+  for (const s of S) {
+    const tiene = act.includes(s);
+    if (tiene ? act.length < 2 : act.length > 2) continue;
+    const nuevo = bet.slice(); nuevo[num - 1] = tiene ? act.replace(s, '') : ordenar(act + s);
+    filas.push({num, s, quitar: tiene, cuota: E.p[num - 1][s], m: medidas(nuevo, e8), obs: obsDe(num, s).length});
+  }
   return filas;
 }
 function avisosDe(b) {
@@ -436,18 +494,7 @@ function pintar() {
   const bajas = ['local', 'visitante'].map(l => (d[l] || {}).fuente_bajas && d[l].fuente_bajas !== 'sin_fuente' && d[l].bajas_seguras != null ? `${esc(d[l].equipo || l)}: ${d[l].bajas_seguras} bajas seguras` : '').filter(Boolean);
   const tit = (d.titulares || []).filter(t => /^https?:\/\//.test(t.url || '')).slice(0, 3);
   const masa = E.masa[i];
-  // El partido elegido puede RECIBIR un signo (lo cede otro) o CEDERLO (lo recibe otro): se eligen los dos lados.
-  const recibe = todos.filter(x => x.k === p.num), cede = todos.filter(x => x.d === p.num);
-  const modoAct = (modo === 'cede' && cede.length) || !recibe.length ? 'cede' : 'recibe';
-  const lista = modoAct === 'recibe' ? recibe : cede;
-  const suyo = x => modoAct === 'recibe' ? x.s : x.f, otro = x => modoAct === 'recibe' ? x.d + ':' + x.f : x.k + ':' + x.s;
-  let sim = null, signosSim = [], opciones = [];
-  if (lista.length) {
-    signosSim = [...S].filter(s => lista.some(x => suyo(x) === s));
-    const s = signosSim.includes(elS) ? elS : suyo(lista.find(x => !x.cambiaE8) || lista[0]);
-    opciones = lista.filter(x => suyo(x) === s);
-    sim = opciones.find(x => otro(x) === elOtro) || opciones.find(x => !x.cambiaE8) || opciones[0];
-  }
+  const cb = cambioActual(todos);
   let h = `<article id="ficha"><div class="line"><label class="et">PARTIDO ${p.num}${competicion(p.num) ? '　·　' + competicion(p.num) : ''}</label><span class="tag${bet[i].includes('X') ? '' : ' amber'}">${bet[i].includes('X') ? 'X cubierta' : 'X sin cubrir'}</span></div>` +
     `<h2 class="nombre">${nombre(p.num)}</h2><div class="line">${[...S].map((s, k) => `<b>${['Local', 'Empate', 'Visitante'][k]}　${fmt(q[s] * 100, 0)} %</b>`).join('')}</div>` +
     `<div class="bar">${[...S].map((s, k) => `<div style="flex:${q[s]};background:${['#235fe5', '#f2ac33', '#637994'][k]}"></div>`).join('')}</div>` +
@@ -458,25 +505,40 @@ function pintar() {
     (bajas.length ? `<div class="note">${bajas.join(' · ')}</div>` : '') +
     (tit.length ? `<div class="note"><b style="font-size:13px;color:#62718b">ÚLTIMA HORA</b>${tit.map(t => `<small style="font-size:13.5px;margin-top:6px"><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.titulo)}</a> · ${esc(t.fuente || '')}</small>`).join('')}</div>` : '') +
     '</article>';
-  if (sim) {
-    const dif = sim.total - m.total;
-    h += `<article id="cambio"><div class="line"><h2>Probar un cambio</h2><span class="tag${sim.cambiaE8 ? ' amber' : ''}">${sim.cambiaE8 ? `Cambia el Elige 8: ${dif > 0 ? '+' : ''}${eur(dif)}` : 'Mismo coste'}</span></div>` +
-      `<div class="seg"><button data-modo="recibe" class="${modoAct === 'recibe' ? 'on' : ''}" ${recibe.length ? '' : 'disabled'} title="Este partido gana un signo y otro partido lo pierde">Añadir un signo aquí</button><button data-modo="cede" class="${modoAct === 'cede' ? 'on' : ''}" ${cede.length ? '' : 'disabled'} title="Este partido pierde un signo y otro partido lo gana">Quitar un signo de aquí</button></div>` +
-      `<div class="line stat"><span>${modoAct === 'recibe' ? 'Signo que entra aquí' : 'Signo que sale de aquí'}</span><span class="seg peq">${signosSim.map(s => `<button data-el-s="${s}" class="${suyo(sim) === s ? 'on' : ''}">${s}</button>`).join('')}</span></div>` +
-      `<div class="line stat"><span style="white-space:nowrap">${modoAct === 'recibe' ? 'Lo cede' : 'Lo recibe'}</span><select id="elOtro" aria-label="El otro partido del intercambio">${opciones.map(x => `<option value="${otro(x)}"${x === sim ? ' selected' : ''}>${modoAct === 'recibe' ? `${x.f} de ${nombre(x.d)}` : `${x.s} en ${nombre(x.k)}`} · 14: ${pct(x.p14, 3)}${x.cambiaE8 ? ' · mueve el Elige 8' : ''}</option>`).join('')}</select></div>` +
-      linea(nombre(sim.d), `${bet[sim.d - 1]} → ${sim.signos[sim.d - 1]}`) + linea(nombre(sim.k), `${bet[sim.k - 1]} → ${sim.signos[sim.k - 1]}`) +
-      (sim.aFavor.length ? `<div class="arg"><b>A favor (${sim.aFavor.length}):</b> ${esc(String(sim.aFavor[0].que_se_vio).split(/[.;]/)[0])}.</div>` : `<div class="arg">Ninguna observación sugería el ${sim.s} en ${nombre(sim.k)}.</div>`) +
-      (sim.enContra.length ? `<div class="arg contra"><b>En contra (${sim.enContra.length}):</b> ${esc(String(sim.enContra[0].que_se_vio).split(/[.;]/)[0])}.</div>` : '') +
-      `<div class="box"><div class="line"><span><small>Probabilidad de 14</small><h2 style="margin-top:5px">${pct(m.p14, 3)}　→　<span class="pick">${pct(sim.p14, 3)}</span></h2></span>` +
-      `<span style="text-align:right"><small>Coste total</small><div style="margin-top:5px;font-weight:650">${eur(m.total)} → ${eur(sim.total)}</div></span></div></div>` +
-      `<button class="blue wide" id="aplicar">Simular intercambio　→</button>` +
-      `<div class="otras">` +
-      `<button class="enlace" id="verIntercambios" style="text-align:left;margin-top:4px">Ver los mejores intercambios de todo el boleto (${todos.filter(x => x.mejora).length} suben el 14)</button></div></article>`;
-  } else {
-    h += `<article id="cambio"><div class="note" style="margin:0 0 10px">Con este boleto no hay ningún intercambio al mismo precio que toque este partido.</div><button class="enlace" id="verIntercambios">Ver los mejores intercambios de todo el boleto (${todos.filter(x => x.mejora).length} suben el 14)</button></article>`;
+  const cuotas = n => [...S].map(s => `${s} ${fmt(E.p[n - 1][s] * 100, 0)} %`).join(' · ');
+  const partidoCambio = n => `<div class="line stat"><span style="min-width:0">${nombre(n)}<small class="pc">${cuotas(n)}</small></span><b style="white-space:nowrap">${bet[n - 1]} → ${cb.signos[n - 1]}</b></div>`;
+  const boton = (s, activo, dato) => `<button ${dato}="${s}" class="${activo ? 'on' : ''}">${s}</button>`;
+  let cuerpo = '', etiqueta = '';
+  if (cb.nada) cuerpo = `<div class="note">${cb.nada}</div><div class="botones"><button id="btnComparar" title="Estudiar dos partidos lado a lado, sin cambiar el boleto">Comparar dos partidos</button><button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶ Deshacer</button></div>`;
+  else {
+    const m1 = medidas(cb.signos, e8), dif = m1.total - m.total, aFavor = obsDe(cb.k, cb.s), enContra = obsDe(cb.d, cb.f);
+    const frase = o => esc(String(o.que_se_vio).split(/[.;]/)[0]);
+    etiqueta = Math.abs(dif) < 1e-9 ? '<span class="tag">Mismo coste</span>' : `<span class="tag amber">Cambia el precio: ${dif > 0 ? '+' : ''}${eur(dif)}</span>`;
+    const op = (lista, sel) => lista.map(n => `<option value="${n}"${n === sel ? ' selected' : ''}>${n}. ${nombre(n)} (${bet[n - 1]})</option>`).join('');
+    cuerpo = (cb.manual
+      ? `<div class="par"><label>Añado</label><span class="seg peq">${cb.signosA.map(s => boton(s, s === cb.s, 'data-man-s')).join('')}</span><label class="c">en</label><select id="manA" aria-label="Partido que recibe el signo">${op(cb.reciben, cb.k)}</select></div>` +
+        `<div class="par"><label>Quito</label><span class="seg peq">${cb.signosB.map(s => boton(s, s === cb.f, 'data-man-f')).join('')}</span><label class="c">de</label><select id="manB" aria-label="Partido que cede el signo">${op(cb.ceden, cb.d)}</select></div>`
+      : `<div class="line stat"><span>Signo que entra en el partido ${cb.k}</span><span class="seg peq">${cb.signosA.map(s => boton(s, s === cb.s, 'data-el-s')).join('')}</span></div>` +
+        `<div class="arg" style="margin-top:0">La página busca de qué partido quitarlo sin cambiar el precio.</div>`) +
+      partidoCambio(cb.k) + partidoCambio(cb.d) +
+      (aFavor.length ? `<div class="arg"><b>A favor del ${cb.s} (${aFavor.length}):</b> ${frase(aFavor[0])}.</div>` : `<div class="arg">Ninguna observación sugiere el ${cb.s} en ${nombre(cb.k)}.</div>`) +
+      (enContra.length ? `<div class="arg contra"><b>En contra de quitar el ${cb.f} (${enContra.length}):</b> ${frase(enContra[0])}.</div>` : '') +
+      `<div class="box"><table class="ad">` +
+        `<tr><td>14 aciertos</td><td>${pct(m.p14, 3)}　→　<span class="${m1.p14 > m.p14 ? 'pick' : 'baja'}">${pct(m1.p14, 3)}</span></td></tr>` +
+        `<tr><td>13 o más</td><td>${pct(m.p13, 2)}　→　<span class="${m1.p13 > m.p13 ? 'pick' : 'baja'}">${pct(m1.p13, 2)}</span></td></tr>` +
+        `<tr><td>Quiniela</td><td>${eur(m.quiniela)}　→　${eur(m1.quiniela)}</td></tr>` +
+        `<tr><td>Elige 8</td><td>${e8.length === 8 ? `${eur(m.elige8)}　→　${eur(m1.elige8)}` : 'sin elegir'}</td></tr></table></div>` +
+      `<div class="botones"><button id="btnComparar" title="Ver los dos partidos lado a lado, con todas sus notas, sin cambiar el boleto">Comparar</button>` +
+      `<button class="blue" id="aplicar" title="Aplica este cambio al boleto; se puede deshacer">Aplicar　→</button>` +
+      (cb.manual ? `<button id="btnCancelar" title="Descarta la elección manual y vuelve al modo automático">Cancelar</button>` : '') +
+      `<button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶</button></div>`;
   }
+  h += `<article id="cambio"><div class="line"><h2>Probar un cambio</h2>${etiqueta}</div>` +
+    `<div class="seg"><button data-modo-cambio="auto" class="${cb.manual ? '' : 'on'}" title="Tú eliges el partido que proteges y la página busca de dónde quitar">Automático</button>` +
+    `<button data-modo-cambio="manual" class="${cb.manual ? 'on' : ''}" title="Tú eliges los dos partidos y los dos signos">Manual</button></div>` + cuerpo +
+    `<button class="enlace" id="verIntercambios" style="display:block;text-align:left;margin-top:10px">Ver los mejores intercambios de todo el boleto (${todos.filter(x => x.mejora).length} suben el 14)</button></article>`;
   $('detalle').innerHTML = h;
-  E._sim = sim; E._todos = todos; E._avisos = av;
+  E._cambio = cb.signos ? cb : null; E._todos = todos; E._avisos = av;
 }
 
 /* ------------------------------------------------------------------ acciones de Mi boleto */
@@ -488,7 +550,9 @@ function alternarE8(num) {
   const nuevo = e8.includes(num) ? e8.filter(x => x !== num) : (e8.length < 8 ? e8.concat(num).sort((a, z) => a - z) : e8);
   if (nuevo !== e8) poner({bet, e8: nuevo, pleno}, true);
 }
-function enfocar(n) { foco = Math.max(0, Math.min(13, n)); elS = null; elOtro = null; pintar(); const f = document.querySelector(`.row[data-fila="${foco}"]`); if (f) f.focus({preventScroll: true}); }
+function enfocar(n) { foco = Math.max(0, Math.min(13, n)); elS = null;
+  if (modoCambio === 'manual' && bet[foco].length < 3 && manA !== foco + 1) { manA = foco + 1; manS = null; if (manB === manA) { manB = null; manF = null; } }
+  pintar(); const f = document.querySelector(`.row[data-fila="${foco}"]`); if (f) f.focus({preventScroll: true}); }
 document.addEventListener('click', ev => {
   const t = ev.target;
   if (!t.closest('.menu') && !t.closest('#btnGenerar') && !t.closest('#btnVariantes')) { $('menuGenerar').hidden = true; $('menuVariantes').hidden = true; }
@@ -500,9 +564,15 @@ document.addEventListener('click', ev => {
     return enfocar(n);
   }
   const ir = t.closest('[data-ir]'); if (ir) { cerrarCapa(); return enfocar(+ir.dataset.ir - 1); }
-  if (t.id === 'aplicar' && E._sim) return poner({bet: E._sim.signos, e8, pleno}, true);
-  if (t.dataset.modo) { modo = t.dataset.modo; elS = null; elOtro = null; return pintar(); }
-  if (t.dataset.elS) { elS = t.dataset.elS; elOtro = null; return pintar(); }
+  if (t.id === 'aplicar' && E._cambio) return poner({bet: E._cambio.signos, e8, pleno}, true);
+  if (t.dataset.modoCambio) { modoCambio = t.dataset.modoCambio; manA = bet[foco].length < 3 ? foco + 1 : null; manB = manS = manF = null; return pintar(); }
+  if (t.dataset.elS) { elS = t.dataset.elS; return pintar(); }
+  if (t.dataset.manS) { manS = t.dataset.manS; return pintar(); }
+  if (t.dataset.manF) { manF = t.dataset.manF; return pintar(); }
+  if (t.id === 'btnCancelar') { modoCambio = 'auto'; manA = manB = manS = manF = null; return pintar(); }
+  if (t.id === 'btnDeshacer2') return deshacer();
+  if (t.id === 'btnComparar') { const c = E._cambio; cmpA = c ? c.k : foco + 1; cmpB = c ? c.d : (foco + 1) % 14 + 1; return ventanaComparar(); }
+  if (t.dataset.llevar) { const [k, s, d, f] = t.dataset.llevar.split(':'); modoCambio = 'manual'; manA = +k; manS = s; manB = +d; manF = f; cerrarCapa(); return enfocar(+k - 1); }
   if (t.id === 'verIntercambios') return ventanaIntercambios();
   if (t.id === 'verAvisos') return ventanaAvisos();
   if (t.id === 'quitarComparar') { comparar = null; return pintar(); }
@@ -510,7 +580,9 @@ document.addEventListener('click', ev => {
   if (t.dataset.cerrar || t.classList.contains('velo')) return cerrarCapa();
 });
 document.addEventListener('change', ev => {
-  if (ev.target.id === 'elOtro') { elOtro = ev.target.value; return pintar(); }
+  if (ev.target.id === 'manA') { manA = +ev.target.value; manS = null; if (manB === manA) { manB = null; manF = null; } return pintar(); }
+  if (ev.target.id === 'manB') { manB = +ev.target.value; manF = null; return pintar(); }
+  if (ev.target.id === 'cmpA' || ev.target.id === 'cmpB') { cmpA = +$('cmpA').value; cmpB = +$('cmpB').value; return ventanaComparar(); }
   if (ev.target.id === 'plenoL' || ev.target.id === 'plenoV') poner({bet, e8, pleno: [$('plenoL').value, $('plenoV').value]}, true);
 });
 document.addEventListener('keydown', ev => {
@@ -540,6 +612,60 @@ function ventanaIntercambios() {
       `<td class="n">${eur(x.total)}${x.cambiaE8 ? `<br><span class="tag amber">Cambia el Elige 8: ${x.e8Despues > x.e8Antes ? '+' : ''}${eur(x.e8Despues - x.e8Antes)}</span>` : ''}</td>` +
       `<td>${x.aFavor.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td><td>${x.enContra.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td>` +
       `<td><button class="mini" data-aplicar="${n}">Simular</button></td></tr>`).join('') + '</table>');
+}
+function bloquePartido(num) {
+  const i = num - 1, q = E.p[i], masa = E.masa[i], d = E.disp[String(num)] || {};
+  const obs = E.obs.filter(o => o.num === num).sort((a, z) => String(z.observado_en).localeCompare(String(a.observado_en)));
+  const bajas = ['local', 'visitante'].map(l => (d[l] || {}).fuente_bajas && d[l].fuente_bajas !== 'sin_fuente' && d[l].bajas_seguras != null ? `${esc(d[l].equipo || l)}: ${d[l].bajas_seguras} bajas seguras` : '').filter(Boolean);
+  const tit = (d.titulares || []).filter(x => /^https?:\/\//.test(x.url || '')).slice(0, 3);
+  return `<div class="col"><div class="line"><label class="et">PARTIDO ${num}${competicion(num) ? '　·　' + competicion(num) : ''}</label><span class="tag">Juegas ${esc(bet[i])}</span></div>` +
+    `<h3 style="font-size:21px;margin:12px 0">${nombre(num)}</h3><div class="line">${[...S].map((s, k) => `<b>${['Local', 'Empate', 'Visitante'][k]}　${fmt(q[s] * 100, 0)} %</b>`).join('')}</div>` +
+    `<div class="bar">${[...S].map((s, k) => `<div style="flex:${q[s]};background:${['#235fe5', '#f2ac33', '#637994'][k]}"></div>`).join('')}</div>` +
+    `<small style="font-size:13px">${esc(E.fuente)}${masa ? `　·　Apostado en LAE: ${[...S].map(s => fmt(masa[s], 0)).join(' / ')}` : ''}</small>` +
+    `<h4>Notas del ojeador (${obs.length})</h4>` +
+    (obs.map(o => `<div class="note">${esc(o.que_se_vio)}<small>${fechaCorta(o.observado_en)} UTC · ${esc(String(o.tipo || '').replace(/_/g, ' '))}${(o.signos_sugeridos || []).length ? ' · sugiere ' + esc(o.signos_sugeridos.join(' y ')) : ''} · ${esc(o.fuente)}</small></div>`).join('') || '<div class="note">Sin observaciones guardadas todavía.</div>') +
+    (bajas.length ? `<div class="note">${bajas.join(' · ')}</div>` : '') +
+    (tit.length ? `<h4>Última hora</h4>${tit.map(x => `<div class="note" style="margin:6px 0"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.titulo)}</a><small>${esc(x.fuente || '')}${x.fecha ? ' · ' + fechaCorta(x.fecha) + ' UTC' : ''}</small></div>`).join('')}` : '') + '</div>';
+}
+/* Dos partidos lado a lado. No cambia el boleto: solo ensena que pasaria. */
+function ventanaComparar() {
+  if (cmpA === cmpB) cmpB = cmpA % 14 + 1;
+  const m = medidas(bet, e8), ops = [...opcionesDe(cmpA), ...opcionesDe(cmpB)];
+  const anadir = ops.filter(x => !x.quitar).sort((a, z) => z.m.p14 - a.m.p14), quitar = ops.filter(x => x.quitar).sort((a, z) => z.m.p14 - a.m.p14);
+  const sel = (id, v, otro) => `<select id="${id}">${E.partidos.filter(p => p.num !== otro).map(p => `<option value="${p.num}"${p.num === v ? ' selected' : ''}>${p.num}. ${nombre(p.num)} (${esc(bet[p.num - 1])})</option>`).join('')}</select>`;
+  const fila = x => `<tr><td>${x.quitar ? 'Quitar' : 'Añadir'} <b>${x.s}</b> en ${nombre(x.num)}</td><td class="n">${fmt(x.cuota * 100, 0)} %</td>` +
+    `<td class="n">${pct(m.p14, 3)} → <b>${pct(x.m.p14, 3)}</b></td><td class="n">${pct(m.p13, 2)} → <b>${pct(x.m.p13, 2)}</b></td>` +
+    `<td class="n">${eur(m.quiniela)} → ${eur(x.m.quiniela)}</td><td class="n">${e8.length === 8 ? `${eur(m.elige8)} → ${eur(x.m.elige8)}` : 'sin elegir'}</td><td class="n">${x.obs || '—'}</td></tr>`;
+  const cab = '<tr><th>Si solo haces esto</th><th>Cuota</th><th>14 aciertos</th><th>13 o más</th><th>Quiniela</th><th>Elige 8</th><th>Notas a favor</th></tr>';
+  // Que cobertura rinde mas, solo con cuotas: la mejor de cada partido.
+  const mejor = n => anadir.find(x => x.num === n), a = mejor(cmpA), b = mejor(cmpB);
+  let veredicto = '';
+  if (a && b) {
+    const [g, o] = a.m.p14 >= b.m.p14 ? [a, b] : [b, a];
+    const mismoTotal = Math.abs(g.m.total - o.m.total) < 1e-9, mismaQuiniela = Math.abs(g.m.quiniela - o.m.quiniela) < 1e-9;
+    const xa = anadir.find(x => x.num === cmpA && x.s === 'X'), xb = anadir.find(x => x.num === cmpB && x.s === 'X');
+    veredicto = `Solo con las cuotas: cubrir el <b>${g.s}</b> de ${nombre(g.num)} deja el 14 en <b>${pct(g.m.p14, 3)}</b>; cubrir el <b>${o.s}</b> de ${nombre(o.num)}, en <b>${pct(o.m.p14, 3)}</b>. ` +
+      (mismoTotal ? 'Las dos cuestan lo mismo.' : mismaQuiniela
+        ? `La Quiniela cuesta lo mismo (${eur(g.m.quiniela)}); el total cambia por el Elige 8: ${eur(g.m.total)} frente a ${eur(o.m.total)}.`
+        : `Cuestan distinto: ${eur(g.m.total)} frente a ${eur(o.m.total)}.`) +
+      (xa && xb && (g.s !== 'X' || o.s !== 'X') ? ` Empate contra empate: la X de ${nombre(xa.num)} deja el 14 en ${pct(xa.m.p14, 3)} y la de ${nombre(xb.num)} en ${pct(xb.m.p14, 3)}.` : '') +
+      ' Las notas del ojeador no entran en esta cuenta: están arriba para que decidas tú.';
+  }
+  const pares = [];
+  for (const [k, d] of [[cmpA, cmpB], [cmpB, cmpA]]) if (bet[k - 1].length < 3 && bet[d - 1].length > 1)
+    for (const s of S) if (!bet[k - 1].includes(s)) for (const f of bet[d - 1]) pares.push({k, s, d, f, m: medidas(mover(bet, k, s, d, f), e8)});
+  pares.sort((x, z) => z.m.p14 - x.m.p14);
+  abrirCapa(`<div class="line"><h3>Comparar dos partidos</h3><span><span class="tag gris">Esta ventana no cambia el boleto</span>　<button data-cerrar="1">Cerrar</button></span></div>` +
+    `<div class="dos" style="margin:12px 0"><div>${sel('cmpA', cmpA, cmpB)}</div><div>${sel('cmpB', cmpB, cmpA)}</div></div>` +
+    `<div class="dos">${bloquePartido(cmpA)}${bloquePartido(cmpB)}</div>` +
+    (veredicto ? `<div class="box" style="font-size:15px;line-height:1.5">${veredicto}</div>` : '') +
+    `<h4>Añadir o quitar un signo en uno de los dos</h4><table class="t">${cab}${[...anadir, ...quitar].map(fila).join('') || '<tr><td colspan="7">Nada que añadir ni quitar en estos dos partidos.</td></tr>'}</table>` +
+    `<h4>Mover un signo de uno al otro</h4>` + (pares.length
+      ? `<table class="t"><tr><th>Cambio</th><th>14 aciertos</th><th>13 o más</th><th>Quiniela</th><th>Elige 8</th><th></th></tr>${pares.map(x =>
+          `<tr><td>Añadir <b>${x.s}</b> en ${nombre(x.k)} y quitar <b>${x.f}</b> de ${nombre(x.d)}</td><td class="n">${pct(m.p14, 3)} → <b>${pct(x.m.p14, 3)}</b></td><td class="n">${pct(m.p13, 2)} → <b>${pct(x.m.p13, 2)}</b></td>` +
+          `<td class="n">${eur(m.quiniela)} → ${eur(x.m.quiniela)}</td><td class="n">${e8.length === 8 ? `${eur(m.elige8)} → ${eur(x.m.elige8)}` : 'sin elegir'}</td>` +
+          `<td><button class="mini" data-llevar="${x.k}:${x.s}:${x.d}:${x.f}" title="Lo deja preparado en «Probar un cambio», sin aplicarlo">Preparar</button></td></tr>`).join('')}</table>`
+      : '<p class="muted" style="font-size:14px">Entre estos dos no se puede mover ningún signo: hace falta que uno tenga hueco y el otro un doble o un triple.</p>'));
 }
 function ventanaAvisos() {
   const pend = E._avisos.filter(a => !a.cubierto), tipos = {1: 'Observación sin cubrir', 2: 'Favorito fuera', 3: 'Fijo flojo', 4: 'Empate sin cubrir'};

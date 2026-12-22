@@ -2292,3 +2292,14 @@ un signo o cederlo; se elige el signo y, en un desplegable, el otro partido, con
 deja cada opción y la marca de las que mueven el Elige 8. Antes el otro partido lo ponía la
 página. Comprobado con la J31: X al Tenerife quitándola del Ceuta 0,215 %, del Sabadell
 0,224 %; el 2 al Tenerife quitando la X del Sabadell 0,221 % (las mismas cifras que Python).
+
+Ampliado después con la petición completa de Marc: «Probar un cambio» tiene dos modos.
+**Automático**: se pulsa el partido que se quiere proteger, se elige el signo y la página busca
+de dónde quitarlo sin cambiar el precio. **Manual**: dos desplegables para los dos partidos y
+botones para el signo que se añade y el que se quita; puede no ser al mismo precio y entonces
+lo dice («Cambia el precio: +X €»). En los dos, antes de aplicar se ven las cuotas de ambos
+partidos, la nota a favor y en contra, y el 14, el 13 o más, la Quiniela y el Elige 8 antes y
+después. Botones Comparar, Aplicar, Cancelar y Deshacer. **Comparar** abre los dos partidos
+lado a lado con todas sus notas y lo que pasaría al añadir o quitar cada signo o al moverlo de
+uno a otro; esa ventana no cambia el boleto (hay un test que lo vigila) y sirve para cualquier
+pareja de partidos. Su frase de resumen es solo de cuotas y así lo dice.
