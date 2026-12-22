@@ -191,6 +191,10 @@ SCRIPTS_ACTIVOS = [
     # clasificacion de las tres competiciones europeas (ESPN, sin clave) y titulares de
     # ultima hora de los RSS de AS y Mundo Deportivo. Solo informan; no tocan probabilidades.
     "actualizar_europa.py",
+    # Clasificacion y ultimos partidos de las ligas extranjeras de la jornada (22/12/2026, J32 de
+    # futbol britanico; ESPN, sin clave). Si la jornada no tiene ninguna, no pide nada. Escribe
+    # data/memoria_ia/forma_equipos.json, que lee la portada. Solo informa.
+    "actualizar_ligas_extranjeras.py",
     "actualizar_ultima_hora.py",
     # Quien falta en cada equipo y que se publico, dentro de la prediccion para que la foto
     # pre-cierre lo guarde (11/12/2026, auditoria externa de mejora predictiva). Solo archivo.

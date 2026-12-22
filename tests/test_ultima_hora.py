@@ -77,6 +77,53 @@ class AuditoriaCodexTests(unittest.TestCase):
         self.assertTrue(uh.nombra(tn, uh.frases_de("Real Madrid CF")))
         self.assertFalse(uh.nombra(uh.normalizar("El Sporting de Gijón gana"), uh.frases_de("Sporting Lisboa") + ["sporting"]))
 
+    def test_titular_de_otro_partido_se_marca_y_va_al_final(self):
+        """Auditoria funcional de Codex (22/12/2026): "Chelsea - Aston Villa, en directo" salia en
+        la ficha del Aston Villa - Leeds como si fuera una noticia de ese partido."""
+        partidos = [{"num": 1, "local": "Aston Villa", "visitante": "Leeds"},
+                    {"num": 8, "local": "Coventry", "visitante": "Chelsea"}]
+        def n(titulo, hora):
+            return {"titulo": titulo, "url": "https://ejemplo.test/" + str(hora), "fuente": "AS",
+                    "fecha": f"2026-12-21T{hora:02d}:00:00+00:00"}
+        noticias = [n("Chelsea - Aston Villa, en directo | Premier League", 19),
+                    n("Emery pierde a su central para recibir al Leeds", 9),
+                    n("El Aston Villa confirma la lesión de su portero", 8),
+                    n("Aston Villa - Leeds: horario y dónde ver", 7)]
+        r = uh.emparejar(noticias, partidos, datetime(2026, 12, 22, 9, 0, tzinfo=timezone.utc))
+        self.assertEqual([(f["ambito"], f["otros"]) for f in r["1"]],
+                         [("partido", []), ("equipo", []), ("equipo", []), ("otro_equipo", ["Chelsea"])])
+        self.assertEqual(r["1"][1]["temas"], ["bajas"])   # dentro de cada grupo, primero los que traen tema
+        self.assertEqual(r["1"][-1]["titulo"], "Chelsea - Aston Villa, en directo | Premier League")  # el mas reciente, pero al final
+        self.assertEqual([(f["ambito"], f["otros"]) for f in r["8"]], [("otro_equipo", ["Aston Villa"])])
+
+    def test_el_tercero_puede_venir_de_la_clasificacion(self):
+        partidos = [{"num": 9, "local": "Manchester United", "visitante": "Nottingham Forest"}]
+        noticias = [{"titulo": "Un mito del United señala a Rashford: no se lo quedó el Barça", "url": "https://ejemplo.test/r",
+                     "fuente": "AS", "fecha": "2026-12-21T14:00:00+00:00"}]
+        ahora = datetime(2026, 12, 22, 9, 0, tzinfo=timezone.utc)
+        self.assertEqual(uh.emparejar(noticias, partidos, ahora)["9"][0]["ambito"], "equipo")
+        con = uh.emparejar(noticias, partidos, ahora, conocidos=["FC Barcelona", "Manchester United FC"])["9"][0]
+        self.assertEqual((con["ambito"], con["otros"]), ("otro_equipo", ["FC Barcelona"]))  # el propio equipo con otro nombre no cuenta
+
+    def test_un_alias_compartido_no_inventa_un_tercero(self):
+        partidos = [{"num": 3, "local": "Sporting Lisboa", "visitante": "Como"}]
+        noticias = [{"titulo": "El Sporting de Portugal recupera a su goleador", "url": "https://ejemplo.test/s",
+                     "fuente": "AS", "fecha": "2026-12-21T14:00:00+00:00"}]
+        r = uh.emparejar(noticias, partidos, datetime(2026, 12, 22, 9, 0, tzinfo=timezone.utc), conocidos=["Real Sporting de Gijon"])
+        self.assertEqual((r["3"][0]["ambito"], r["3"][0]["otros"]), ("equipo", []))
+
+    def test_apellidos_ingleses_y_escoceses_no_se_cruzan(self):
+        def nombra(titulo, equipo):
+            return uh.nombra(uh.normalizar(titulo), uh.frases_de(equipo), titulo)
+        self.assertFalse(nombra("El Hull City sorprende en Anfield", "Manchester City"))
+        self.assertFalse(nombra("El Leeds United vuelve a ganar", "Manchester United"))
+        self.assertTrue(nombra("El City no falla", "Manchester City"))
+        self.assertFalse(nombra("El Dundee United golea", "Dundee"))
+        self.assertTrue(nombra("El Dundee golea", "Dundee"))
+        self.assertFalse(nombra("El Dundee golea", "Dundee United"))
+        self.assertFalse(nombra("David Villa vuelve a los banquillos", "Aston Villa"))
+        self.assertFalse(nombra("El Luton Town asciende", "Ipswich Town"))
+
     def test_titular_fechado_en_el_futuro_no_entra(self):
         futuro = RSS.replace(b"Wed, 09 Dec 2026 22:21:00 +0100", b"Fri, 11 Dec 2026 22:21:00 +0100")
         datos = uh.construir(PREDICCION, ahora=AHORA, pedir=lambda url: futuro)

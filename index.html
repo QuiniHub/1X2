@@ -94,6 +94,15 @@ button:focus-visible,.row:focus-visible,select:focus-visible,input:focus-visible
 .pleno{padding:0 24px;height:62px}
 .pleno select{font:700 15px Inter,Arial,sans-serif;color:#1852b9;background:#edf3ff;border:0;border-radius:7px;padding:6px 8px;cursor:pointer}
 .note{font-size:15px;line-height:1.5;color:#42546e;margin:12px 0}
+.forma{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 12px;align-items:center;margin:12px 0 4px;font-size:13.5px}
+.forma b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .forma .pp{white-space:nowrap;color:#42546e;font-size:12.5px}
+.forma .rac{display:flex;gap:3px;align-items:center;white-space:nowrap} .forma .rac small{display:inline;font-size:11.5px;color:#62718b;margin-right:2px}
+.forma+small{display:block;font-size:12px;margin-bottom:10px}
+.r{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:5px;font:700 11px/1 Inter,system-ui,sans-serif;color:#fff;font-style:normal;cursor:default}
+.r.v{background:#1f9d6b}.r.e{background:#8e9bb0}.r.d{background:#d9534f}
+.row em .pos{display:inline;font-style:normal;font-weight:500;font-size:11.5px;color:#7a889e;margin-left:6px}
+.et-tit{display:inline-block;font-size:11.5px;font-weight:650;border-radius:5px;padding:1px 6px;margin-right:5px;background:#e8eef9;color:#2a4a86}
+.et-tit.fuera{background:#f1f3f7;color:#62718b;font-weight:500}
 .note small{display:block;font-size:12.5px;color:#7a889e;margin-top:3px}
 .bar{display:flex;gap:4px;height:10px;border-radius:6px;overflow:hidden;margin:13px 0}
 .box{background:#f2f6fd;padding:15px 17px;border-radius:12px;margin:14px 0}
@@ -263,7 +272,7 @@ function colorDe(nombre, giro) {
 }
 
 /* ------------------------------------------------------------------ estado */
-const E = {partidos: [], p: [], masa: [], obs: [], disp: {}, avisosWeb: [], repo: [], porEstructura: {}};
+const E = {partidos: [], p: [], masa: [], obs: [], disp: {}, forma: {}, avisosWeb: [], repo: [], porEstructura: {}};
 let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, pila = [], base = null, comparar = null, elS = null;
 let presTxt = '36', maxTxt = '';
 try { maxTxt = localStorage.getItem('quinihub:maxTotal') || ''; } catch (e) {}
@@ -357,6 +366,32 @@ function estructurasQueCaben(porEstructura, presupuesto, maxTotal, ocho) {
     return {k, t: tr, d, cols: m.cols, coste: m.quiniela, total: m.total, p14: m.p14, signos};
   }).filter(x => x && x.coste <= presupuesto + 1e-9 && (maxTotal == null || x.total <= maxTotal + 1e-9)).sort((a, z) => z.p14 - a.p14);
 }
+/* Titulares de un partido: primero los que hablan de este partido o de uno de sus equipos; los que
+   nombran ademas a un tercero (la cronica de otro partido) van al final y marcados. */
+function titularesDe(d, n) {
+  const t = ((d || {}).titulares || []).filter(x => /^https?:\/\//.test(x.url || ''));
+  return t.filter(x => x.ambito !== 'otro_equipo').concat(t.filter(x => x.ambito === 'otro_equipo')).slice(0, n || 3);
+}
+function etiquetasDeTitular(x) {
+  const TEMAS = {bajas: 'Bajas', dudas: 'Dudas', altas: 'Altas', alineacion: 'Alineación', banquillo: 'Banquillo'};
+  const e = [];
+  if (x.ambito === 'partido') e.push({texto: 'Este partido'});
+  for (const k of x.temas || []) if (TEMAS[k]) e.push({texto: TEMAS[k]});
+  if (x.ambito === 'otro_equipo') e.push({texto: 'No es de este partido' + ((x.otros || []).length ? ': nombra a ' + x.otros.join(', ') : ''), fuera: true});
+  return e;
+}
+/* Ficha de forma de un equipo (liga extranjera): null si no hay datos. Los partidos llegan del mas
+   reciente al mas antiguo y se ensenan al reves, con el ultimo a la derecha. */
+function formaDe(f) {
+  if (!f || f.estado !== 'ok' || !f.pos) return null;
+  const fila = x => ({r: x.r, texto: `${String(x.fecha).slice(8, 10)}/${String(x.fecha).slice(5, 7)} · ` +
+    (x.casa ? `${f.nombre_fuente} ${x.gf}–${x.gc} ${x.rival}` : `${x.rival} ${x.gc}–${x.gf} ${f.nombre_fuente}`)});
+  const campo = f.en_su_campo || {}, b = campo.balance || {};
+  return {puesto: `${f.pos}.º de ${f.de}`, corto: `${f.pos}.º`, puntos: f.pts, pj: f.pj, liga: f.liga,
+    ultimos: (f.ultimos || []).map(fila).reverse(),
+    donde: campo.donde === 'casa' ? 'Casa' : 'Fuera', suyos: (campo.ultimos || []).map(fila).reverse(),
+    balance: b.pj ? `${b.g}-${b.e}-${b.p} (${b.gf}:${b.gc})` : ''};
+}
 /* PURO:fin */
 /* El cambio que ensena la caja «Probar un cambio».
    Automatico: el partido pulsado recibe un signo y la pagina busca de donde quitarlo al mismo precio.
@@ -444,13 +479,17 @@ async function cargar() {
   E.porEstructura = meta.por_estructura || {};
   E.motor = E.partidos.map(p => ordenar(String(p.signo_final || '1').toUpperCase()) || '1');
   E.plenoInfo = pred.pleno15 || {};
-  const [rCapt, rObs, rAlt, rReg, jug, jor] = await Promise.all([
+  const [rCapt, rObs, rAlt, rReg, jug, jor, forma] = await Promise.all([
     leerEstado(`data/memoria_ia/capturas_mercado/${E.temporada}/jornada_${E.jornada}.json`),
     leerEstado(`data/memoria_ia/observaciones/${E.temporada}/jornada_${E.jornada}.json`),
     leerEstado(`data/memoria_ia/alternativas_boleto/${E.temporada}/jornada_${E.jornada}.json`),
     leerEstado(`data/memoria_ia/decisiones_boleto/${E.temporada}/jornada_${E.jornada}.json`),
     leer('data/quinielas_jugadas.json'),
-    leer(`data/jornadas/jornada_${E.jornada}.json`)]);
+    leer(`data/jornadas/jornada_${E.jornada}.json`),
+    leer('data/memoria_ia/forma_equipos.json')]);
+  // Clasificacion y ultimos partidos (ligas extranjeras): solo si el fichero es de esta jornada y no se mira una pasada.
+  E.forma = forma && forma.jornada === E.jornada && !E.historica ? (forma.partidos || {}) : {};
+  E.formaEn = forma && forma.generado_en;
   // Un fichero de otra jornada con el mismo numero (otra temporada) cuenta como que todavia no existe.
   const deEsta = r => r.estado === 'ok' && (!r.datos || r.datos.jornada !== E.jornada) ? {estado: 'ausente', datos: null} : r;
   const [capt, obs, alt, reg] = [rCapt, rObs, rAlt, rReg].map(r => deEsta(r).datos);
@@ -560,7 +599,7 @@ function pintar() {
     const q = E.p[n], otra = comparar ? comparar.bet[n] : null;
     return `<div class="row${n === i ? ' focus' : ''}" data-fila="${n}" tabindex="${n === i ? 0 : -1}" role="row" aria-selected="${n === i}">` +
       `<small>${p.num}</small>` +
-      ['local', 'visitante'].map((lado, k) => `<span title="${esc(p[lado])}"><i class="kit" style="--a:${colorDe(p[lado])};--b:${k ? '#e2e8ef' : '#f4f6fa'}"></i><em>${esc(p[lado])}</em></span>`).join('') +
+      ['local', 'visitante'].map((lado, k) => `<span title="${esc(p[lado])}"><i class="kit" style="--a:${colorDe(p[lado])};--b:${k ? '#e2e8ef' : '#f4f6fa'}"></i><em>${esc(p[lado])}${((E.forma[String(p.num)] || {})[lado] || {}).pos ? `<small class="pos" title="Puesto en su liga">${E.forma[String(p.num)][lado].pos}.º</small>` : ''}</em></span>`).join('') +
       [...S].map(s => `<button data-signo="${s}" class="${bet[n].includes(s) ? 'on' : ''}" aria-pressed="${bet[n].includes(s)}" tabindex="-1" title="${p.num}: ${s}">${fmt(q[s] * 100, 0)} %</button>`).join('') +
       `<button class="e8${e8.includes(p.num) ? ' si' : ''}" data-e8="${p.num}" tabindex="-1" title="Elige 8" aria-pressed="${e8.includes(p.num)}">${e8.includes(p.num) ? '✔' : '○'}</button>` +
       (comparar ? `<span class="vs${otra !== bet[n] || df.elige8.includes(p.num) ? ' dif' : ''}" style="justify-content:center" title="${df.elige8.includes(p.num) ? 'En la otra, este partido ' + ((comparar.e8 || []).includes(p.num) ? 'sí' : 'no') + ' está en el Elige 8' : ''}">${esc(otra)}${df.elige8.includes(p.num) ? ' ·E8' : ''}</span>` : '') + '</div>';
@@ -572,18 +611,19 @@ function pintar() {
   const p = E.partidos[i], q = E.p[i], obs = E.obs.filter(o => o.num === p.num).sort((a, z) => String(z.observado_en).localeCompare(String(a.observado_en)));
   const d = E.disp[String(p.num)] || {};
   const bajas = ['local', 'visitante'].map(l => (d[l] || {}).fuente_bajas && d[l].fuente_bajas !== 'sin_fuente' && d[l].bajas_seguras != null ? `${esc(d[l].equipo || l)}: ${d[l].bajas_seguras} bajas seguras` : '').filter(Boolean);
-  const tit = (d.titulares || []).filter(t => /^https?:\/\//.test(t.url || '')).slice(0, 3);
+  const tit = titularesHtml(d);
   const masa = E.masa[i];
   const cb = cambioActual(todos);
   let h = `<article id="ficha"><div class="line"><label class="et">PARTIDO ${p.num}${competicion(p.num) ? '　·　' + competicion(p.num) : ''}</label><span class="tag${bet[i].includes('X') ? '' : ' amber'}">${bet[i].includes('X') ? 'X cubierta' : 'X sin cubrir'}</span></div>` +
     `<h2 class="nombre">${nombre(p.num)}</h2><div class="line">${[...S].map((s, k) => `<b>${['Local', 'Empate', 'Visitante'][k]}　${fmt(q[s] * 100, 0)} %</b>`).join('')}</div>` +
     `<div class="bar">${[...S].map((s, k) => `<div style="flex:${q[s]};background:${['#235fe5', '#f2ac33', '#637994'][k]}"></div>`).join('')}</div>` +
+    formaHtml(p.num) +
     `<small style="font-size:13px">${esc(E.fuente)}${E.capturaEn ? ', ' + fechaCorta(E.capturaEn) + ' UTC' : ''}${masa ? `　·　Apostado en LAE: ${[...S].map(s => fmt(masa[s], 0)).join(' / ')}` : ''}</small><hr>` +
     `<h2>Notas del ojeador</h2>` +
     (obs.length ? obs.map(o => `<div class="note">${esc(o.que_se_vio)}<small>${fechaCorta(o.observado_en)} UTC · ${esc(String(o.tipo || '').replace(/_/g, ' '))}${(o.signos_sugeridos || []).length ? ' · sugiere ' + esc(o.signos_sugeridos.join(' y ')) : ''} · ${esc(o.fuente)}</small></div>`).join('')
                 : (E.estado.observaciones === 'error' ? '<div class="note aviso-nota">No se han podido leer las observaciones: error de carga. Recarga la página.</div>' : E.estado.observaciones === 'ausente' ? '<div class="note">Pendiente: todavía no se ha guardado el ojeo de esta jornada.</div>' : '<div class="note">Sin observaciones de este partido en el ojeo guardado.</div>')) +
     (bajas.length ? `<div class="note">${bajas.join(' · ')}</div>` : '') +
-    (tit.length ? `<div class="note"><b style="font-size:13px;color:#62718b">ÚLTIMA HORA</b>${tit.map(t => `<small style="font-size:13.5px;margin-top:6px"><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.titulo)}</a> · ${esc(t.fuente || '')}</small>`).join('')}</div>` : '') +
+    (tit ? `<h2 style="font-size:16px;margin-top:14px">Última hora</h2>${tit}` : '') +
     '</article>';
   const cuotas = n => [...S].map(s => `${s} ${fmt(E.p[n - 1][s] * 100, 0)} %`).join(' · ');
   const partidoCambio = n => `<div class="line stat"><span style="min-width:0">${nombre(n)}<small class="pc">${cuotas(n)}</small></span><b style="white-space:nowrap">${bet[n - 1]} → ${cb.signos[n - 1]}</b></div>`;
@@ -694,19 +734,39 @@ function ventanaIntercambios() {
       `<td>${x.aFavor.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td><td>${x.enContra.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td>` +
       `<td><button class="mini" data-aplicar="${n}">Simular</button></td></tr>`).join('') + '</table>');
 }
+function formaHtml(num) {
+  const f = E.forma[String(num)] || {}, lados = ['local', 'visitante'].map(l => formaDe(f[l]));
+  if (!lados[0] && !lados[1]) return '';
+  const pastillas = (lista, pista) => lista.map(x => `<i class="r ${x.r.toLowerCase()}" title="${esc(x.texto)}">${x.r}</i>`).join('') || `<small>${pista}</small>`;
+  const p = E.partidos[num - 1] || E.plenoInfo;
+  return '<div class="forma">' + lados.map((x, k) => {
+    const nom = esc(p[k ? 'visitante' : 'local'] || '');
+    if (!x) return `<b>${nom}</b><span class="pp">sin datos de liga</span><span></span><span></span>`;
+    return `<b title="${nom}">${nom}</b><span class="pp" title="${esc(x.liga || '')}: ${x.puesto}, ${x.puntos} puntos en ${x.pj} partidos">${x.corto} · ${x.puntos} pts</span>` +
+      `<span class="rac" title="Últimos partidos de liga; el más reciente, a la derecha">${pastillas(x.ultimos, '—')}</span>` +
+      `<span class="rac" title="${x.donde} esta temporada: ${esc(x.balance)} (ganados-empatados-perdidos y goles); el más reciente, a la derecha"><small>${x.donde}</small>${pastillas(x.suyos, '—')}</span>`;
+  }).join('') + '</div>' +
+    `<small>Últimos de liga y, a la derecha, en casa del local y fuera del visitante; el más reciente al final. ${esc((lados[0] || lados[1]).liga || 'Liga')}, sin copas · ESPN${E.formaEn ? ', ' + fechaCorta(E.formaEn) + ' UTC' : ''}</small>`;
+}
+function titularesHtml(d) {
+  return titularesDe(d, 3).map(x => `<div class="note" style="margin:6px 0;font-size:14px">` +
+    etiquetasDeTitular(x).map(e => `<span class="et-tit${e.fuera ? ' fuera' : ''}">${esc(e.texto)}</span>`).join('') +
+    `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.titulo)}</a>` +
+    `<small>${esc(x.fuente || '')}${x.fecha ? ' · ' + fechaCorta(x.fecha) + ' UTC' : ''}</small></div>`).join('');
+}
 function bloquePartido(num) {
   const i = num - 1, q = E.p[i], masa = E.masa[i], d = E.disp[String(num)] || {};
   const obs = E.obs.filter(o => o.num === num).sort((a, z) => String(z.observado_en).localeCompare(String(a.observado_en)));
   const bajas = ['local', 'visitante'].map(l => (d[l] || {}).fuente_bajas && d[l].fuente_bajas !== 'sin_fuente' && d[l].bajas_seguras != null ? `${esc(d[l].equipo || l)}: ${d[l].bajas_seguras} bajas seguras` : '').filter(Boolean);
-  const tit = (d.titulares || []).filter(x => /^https?:\/\//.test(x.url || '')).slice(0, 3);
+  const tit = titularesHtml(d);
   return `<div class="col"><div class="line"><label class="et">PARTIDO ${num}${competicion(num) ? '　·　' + competicion(num) : ''}</label><span class="tag">Juegas ${esc(bet[i])}</span></div>` +
     `<h3 style="font-size:21px;margin:12px 0">${nombre(num)}</h3><div class="line">${[...S].map((s, k) => `<b>${['Local', 'Empate', 'Visitante'][k]}　${fmt(q[s] * 100, 0)} %</b>`).join('')}</div>` +
     `<div class="bar">${[...S].map((s, k) => `<div style="flex:${q[s]};background:${['#235fe5', '#f2ac33', '#637994'][k]}"></div>`).join('')}</div>` +
-    `<small style="font-size:13px">${esc(E.fuente)}${masa ? `　·　Apostado en LAE: ${[...S].map(s => fmt(masa[s], 0)).join(' / ')}` : ''}</small>` +
+    `<small style="font-size:13px">${esc(E.fuente)}${masa ? `　·　Apostado en LAE: ${[...S].map(s => fmt(masa[s], 0)).join(' / ')}` : ''}</small>${formaHtml(num)}` +
     `<h4>Notas del ojeador (${obs.length})</h4>` +
     (obs.map(o => `<div class="note">${esc(o.que_se_vio)}<small>${fechaCorta(o.observado_en)} UTC · ${esc(String(o.tipo || '').replace(/_/g, ' '))}${(o.signos_sugeridos || []).length ? ' · sugiere ' + esc(o.signos_sugeridos.join(' y ')) : ''} · ${esc(o.fuente)}</small></div>`).join('') || (E.estado.observaciones === 'error' ? '<div class="note aviso-nota">No se han podido leer las observaciones: error de carga. Recarga la página.</div>' : E.estado.observaciones === 'ausente' ? '<div class="note">Pendiente: todavía no se ha guardado el ojeo de esta jornada.</div>' : '<div class="note">Sin observaciones de este partido en el ojeo guardado.</div>')) +
     (bajas.length ? `<div class="note">${bajas.join(' · ')}</div>` : '') +
-    (tit.length ? `<h4>Última hora</h4>${tit.map(x => `<div class="note" style="margin:6px 0"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.titulo)}</a><small>${esc(x.fuente || '')}${x.fecha ? ' · ' + fechaCorta(x.fecha) + ' UTC' : ''}</small></div>`).join('')}` : '') + '</div>';
+    (tit ? `<h4>Última hora</h4>${tit}` : '') + '</div>';
 }
 /* Dos partidos lado a lado. No cambia el boleto: solo ensena que pasaria. */
 function ventanaComparar() {

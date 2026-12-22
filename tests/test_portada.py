@@ -135,6 +135,23 @@ const salida = {
   caben_36_max_38: estructurasQueCaben(TABLA, 36, 38, ocho).map(x => x.k),
   caben_48: estructurasQueCaben(TABLA, 48, null, ocho).map(x => x.k),
 };
+const TIT = {titulares: [
+  {titulo: 'Chelsea - Aston Villa, en directo', url: 'https://ejemplo.test/a', temas: [], ambito: 'otro_equipo', otros: ['Chelsea']},
+  {titulo: 'El Aston Villa renueva a su capitan', url: 'https://ejemplo.test/c', temas: [], ambito: 'equipo', otros: []},
+  {titulo: 'Sin enlace valido', url: 'javascript:alert(1)', temas: ['bajas'], ambito: 'partido'},
+  {titulo: 'Emery pierde a su central para recibir al Leeds', url: 'https://ejemplo.test/b', temas: ['bajas', 'otra'], ambito: 'partido', otros: []},
+  {titulo: 'Fichero antiguo, sin ambito', url: 'https://ejemplo.test/d'}]};
+const FICHA = {estado: 'ok', nombre_fuente: 'Aston Villa', liga: 'Premier League', pos: 7, de: 20, pts: 25, pj: 16,
+  ultimos: [{fecha: '2026-12-21', casa: false, rival: 'Chelsea', gf: 2, gc: 0, r: 'V'}, {fecha: '2026-12-05', casa: true, rival: 'Crystal Palace', gf: 3, gc: 3, r: 'E'}],
+  en_su_campo: {donde: 'casa', balance: {pj: 8, g: 2, e: 4, p: 2, gf: 11, gc: 11}, ultimos: [{fecha: '2026-12-05', casa: true, rival: 'Crystal Palace', gf: 3, gc: 3, r: 'E'}]}};
+Object.assign(salida, {
+  tit_orden: titularesDe(TIT, 9).map(x => x.url.slice(-1)),
+  tit_tres: titularesDe(TIT).length,
+  tit_vacio: titularesDe(undefined, 3).length,
+  tit_etiquetas: titularesDe(TIT, 9).map(x => etiquetasDeTitular(x).map(e => e.texto + (e.fuera ? ' (fuera)' : ''))),
+  forma: formaDe(FICHA),
+  forma_nula: [formaDe(null), formaDe({estado: 'sin_fuente'}), formaDe({estado: 'ok'})],
+});
 """
 
 
@@ -177,6 +194,15 @@ class PortadaCuentasTextoTest(unittest.TestCase):
         self.assertIn("if (r.status === 404) return {estado: 'ausente', datos: null};", PORTADA)
         self.assertIn("Pendiente en la J", PORTADA)
         self.assertIn("Error de carga o de actualización", PORTADA)
+
+    def test_la_forma_y_los_titulares_salen_de_funciones_puras(self):
+        puros = bloques_puros()
+        for funcion in ("function titularesDe(", "function etiquetasDeTitular(", "function formaDe("):
+            self.assertIn(funcion, puros)
+        self.assertIn("leer('data/memoria_ia/forma_equipos.json')", PORTADA)
+        self.assertIn("forma.jornada === E.jornada && !E.historica", PORTADA)   # nunca la forma de otra jornada
+        self.assertNotIn("(d.titulares || []).filter", PORTADA)                 # los dos sitios pasan por titularesDe
+        self.assertEqual(PORTADA.count("titularesHtml(d)"), 3)                  # la definicion y sus dos usos
 
     def test_maximo_total_con_elige_8(self):
         self.assertIn('id="maxTotal"', PORTADA)
@@ -231,6 +257,22 @@ class PortadaCuentasNodeTest(unittest.TestCase):
         self.assertEqual(s["presupuestos"],
                          [False, False, False, False, False, False, False, 0.75, 18, 18.5, False, False, False])
         self.assertEqual((s["caben_0"], s["caben_nan"], s["caben_negativo"]), (0, 0, 0))
+
+    def test_los_titulares_de_otro_partido_van_al_final_y_marcados(self):
+        """Auditoria de Codex (22/12/2026): "Chelsea - Aston Villa" en la ficha del Aston Villa - Leeds."""
+        s = self.s
+        self.assertEqual(s["tit_orden"], ["c", "b", "d", "a"])     # sin el enlace no valido; el ajeno, el ultimo
+        self.assertEqual((s["tit_tres"], s["tit_vacio"]), (3, 0))
+        self.assertEqual(s["tit_etiquetas"], [[], ["Este partido", "Bajas"], [],
+                                              ["No es de este partido: nombra a Chelsea (fuera)"]])
+
+    def test_la_forma_ensena_el_ultimo_partido_a_la_derecha(self):
+        f = self.s["forma"]
+        self.assertEqual((f["puesto"], f["corto"], f["puntos"], f["liga"]), ("7.º de 20", "7.º", 25, "Premier League"))
+        self.assertEqual(f["ultimos"], [{"r": "E", "texto": "05/12 · Aston Villa 3–3 Crystal Palace"},
+                                        {"r": "V", "texto": "21/12 · Chelsea 0–2 Aston Villa"}])
+        self.assertEqual((f["donde"], f["balance"], len(f["suyos"])), ("Casa", "2-4-2 (11:11)", 1))
+        self.assertEqual(self.s["forma_nula"], [None, None, None])
 
     def test_presupuesto_de_quiniela_y_maximo_total(self):
         s = self.s

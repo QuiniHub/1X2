@@ -2337,3 +2337,34 @@ antes de subir y dio exactamente los valores que afirman las pruebas.
 
 Sin hacer de lo que apuntó la auditoría: filtrar las noticias por partido (el arreglo va en el
 pipeline, no en la página) y redibujar las pestañas heredadas.
+
+## 2026-12-22 — Noticias que hablan de otro partido y forma de los equipos de ligas extranjeras
+
+Tras verificar las tres correcciones, Codex propuso dedicar el trabajo a la calidad de la
+información futbolística. Las dos prioridades altas:
+
+**1. Noticias.** `actualizar_ultima_hora.py` emparejaba por nombre de equipo sin mirar de qué
+hablaba el titular: «Chelsea - Aston Villa, en directo» salía en la ficha del Aston Villa – Leeds.
+Medido en la J32: de 18 titulares, 11 eran la crónica de otro partido. Ahora cada titular lleva
+`ambito`: `partido` (nombra a los dos equipos), `equipo` (a uno) u `otro_equipo` (nombra además a
+un tercero, que va en `otros`). Los de un tercero van al final y la portada los marca «No es de
+este partido: nombra a Chelsea»; también enseña la fecha y el tema (bajas, dudas, altas,
+alineación, banquillo). No se borran: la crónica del último partido también informa.
+De paso, un fallo viejo: las parejas inglesas de `CHOQUES` («Leeds United» no es el Manchester
+United) tachaban la palabra de detrás y no la de delante, así que no hacían nada. Y «Villa» o
+«Dundee» a secas ya no valen como nombre.
+
+**2. Equipos británicos.** El repo solo tenía clasificación de Primera y Segunda; la J32 entera es
+de Premier y liga escocesa. `actualizar_ligas_extranjeras.py` (ESPN, gratis, sin clave; la misma
+fuente que las copas europeas) guarda clasificación y todos los resultados de liga, y escribe
+`data/memoria_ia/forma_equipos.json`: puesto, puntos, últimos cinco y últimos cinco en casa del
+local y fuera del visitante. Solo pide resultados de las ligas con equipos en la jornada, y nada
+si no hay ninguna extranjera. Comprobación propia: en los 30 equipos de la J32 el número de
+partidos de la fuente coincide con los jugados de la clasificación.
+
+Límites, dichos en la página: solo partidos de liga (sin copas) y solo informa; no pesa en
+ninguna probabilidad ni mueve ningún signo. Para Primera y Segunda la ficha todavía no enseña
+puesto ni forma (el dato está en el repo; falta llevarlo a la portada).
+
+Error mío por el camino: la primera versión leía el fichero de las copas europeas y diez equipos
+(Liverpool, Arsenal, Celtic…) salían dos veces y se quedaban sin ficha. Hay prueba.

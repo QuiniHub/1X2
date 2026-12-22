@@ -126,7 +126,8 @@ def construir_bloque(prediccion, sanciones=None, ultima_hora=None, lesiones=None
             "local": ficha_equipo(p.get("local"), c, les_local, sanciones.get("equipos"), en_fuente(p.get("local"), les_local)),
             "visitante": ficha_equipo(p.get("visitante"), c, les_visit, sanciones.get("equipos"), en_fuente(p.get("visitante"), les_visit)),
             "competicion": c,
-            "titulares": [{k: t.get(k) for k in ("titulo", "url", "fuente", "fecha", "equipos", "temas")}
+            "titulares": [{**{k: t.get(k) for k in ("titulo", "url", "fuente", "fecha", "equipos", "temas")},
+                           **{k: t[k] for k in ("ambito", "otros") if k in t}}
                           for t in titulares.get(str(p["num"])) or []],
         }
     con_fuente = sum(1 for f in filas.values() if f["local"]["fuente_bajas"] != "sin_fuente" and f["visitante"]["fuente_bajas"] != "sin_fuente")

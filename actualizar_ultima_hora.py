@@ -10,6 +10,12 @@ Que es y que no es:
 - No pesa en ninguna probabilidad. No sustituye al parte medico ni a la convocatoria.
 - Los titulares ya vistos se conservan mientras sigan dentro de la ventana, para que uno
   leido por la manana no desaparezca por la tarde cuando el canal ya no lo trae.
+- Cada titular dice de que habla ('ambito', 22/12/2026): 'partido' si nombra a los dos
+  equipos, 'equipo' si nombra a uno solo y 'otro_equipo' si ademas nombra a un equipo que
+  no juega este partido (casi siempre la cronica de su ultimo encuentro; a veces un
+  fichaje). Esos van al final y con el nombre del tercero en 'otros': la auditoria de
+  Codex vio "Chelsea - Aston Villa" en la ficha del Aston Villa - Leeds y parecia una
+  noticia de ese partido.
 """
 import json
 import re
@@ -24,6 +30,7 @@ import requests
 ROOT = Path(__file__).resolve().parent
 PREDICCION = ROOT / "data" / "predicciones" / "ultima_prediccion.json"
 SALIDA = ROOT / "data" / "memoria_ia" / "ultima_hora.json"
+CLASIFICACIONES = ROOT / "data" / "clasificaciones_oficiales.json"
 CABECERAS = {"User-Agent": "quiniela-ia-pipeline/1.0 (python-requests)"}
 VENTANA_HORAS = 72
 MAX_POR_PARTIDO = 8
@@ -54,7 +61,7 @@ ADORNOS = {"fc", "cf", "cd", "sd", "ud", "rc", "rcd", "ca", "sc", "sk", "fk", "f
 # Palabras que solas no identifican a un equipo.
 GENERICAS = {"real", "madrid", "manchester", "milan", "inter", "sporting", "atletico", "athletic", "racing", "deportivo",
              "union", "city", "united", "borussia", "paris", "saint", "germain", "lisboa", "portugal", "barcelona",
-             "sociedad", "santander", "gijon", "coruna", "vallecano", "uniao", "escaldes"}
+             "sociedad", "santander", "gijon", "coruna", "vallecano", "uniao", "escaldes", "town"}
 # Como llama la prensa a algunos equipos (clave: nombre sin adornos).
 ALIAS = {
     "atletico madrid": ["atletico de madrid", "atletico", "atleti"], "real madrid": ["real madrid"],
@@ -68,10 +75,18 @@ ALIAS = {
     "rayo vallecano madrid": ["rayo"], "inter escaldes": ["inter escaldes", "inter d escaldes", "inter club d escaldes"],
     "uniao torreense": ["torreense"], "espanyol barcelona": ["espanyol"], "deportivo alaves": ["alaves"],
     "marseille": ["marsella", "marseille", "olympique de marsella"], "napoles": ["napoles", "napoli"],
+    # "Villa" tambien es un apellido y una palabra corriente; "Dundee" a secas es el otro equipo.
+    "aston villa": ["aston villa"], "dundee united": ["dundee united"],
 }
-# (frase buscada, palabra que si aparece en el titular lo descarta para esa frase)
+# (frase buscada, palabra que pegada a ella, delante o detras, la descarta): "Leeds United"
+# no es el Manchester United ni "Hull City" el Manchester City. Hasta el 22/12/2026 solo se
+# tachaba la palabra de detras, asi que las parejas inglesas no hacian nada.
 CHOQUES = [("real madrid", "television"), ("real madrid", "tv"), ("inter", "miami"), ("inter", "escaldes"), ("atletico", "baleares"), ("atletico", "mineiro"),
-           ("sporting", "gijon"), ("united", "leeds"), ("united", "newcastle"), ("city", "leicester")]
+           ("sporting", "gijon"), ("united", "leeds"), ("united", "newcastle"), ("united", "dundee"), ("united", "sheffield"),
+           ("united", "west ham"), ("city", "leicester"), ("city", "hull"), ("city", "coventry"), ("city", "stoke"),
+           ("city", "norwich"), ("city", "swansea"), ("city", "cardiff"), ("city", "bristol"), ("city", "birmingham"),
+           ("dundee", "united"), ("rangers", "park")]
+AMBITOS = ("partido", "equipo", "otro_equipo")
 # Nombres de equipo que tambien son una palabra corriente: solo valen escritos con mayuscula
 # y sin ser la primera palabra del titular ("creen en De Jong como central" no es el Como).
 PALABRAS_CORRIENTES = {"como"}
@@ -114,7 +129,8 @@ def frases_de_femenino(equipo):
     return frases_de(base)
 
 
-def nombra(titulo_norm, frases, titulo=""):
+def frase_que_nombra(titulo_norm, frases, titulo=""):
+    """La frase con la que el titular nombra al equipo, o None."""
     for f in frases:
         # Se tacha solo la expresion que choca ("real madrid television", "inter miami",
         # "sporting de gijon") y se mira si el equipo sigue nombrado en el resto: asi un
@@ -122,13 +138,32 @@ def nombra(titulo_norm, frases, titulo=""):
         t = f" {titulo_norm} "
         for a, b in CHOQUES:
             if a == f:
-                t = t.replace(f" {a} {b} ", " | ").replace(f" {a} de {b} ", " | ")
+                t = t.replace(f" {a} {b} ", " | ").replace(f" {a} de {b} ", " | ").replace(f" {b} {a} ", " | ")
         if f" {f} " not in t:
             continue
         if f in PALABRAS_CORRIENTES and not re.search("[a-záéíóúñ,] " + f.capitalize() + "(?![a-záéíóúñ])", str(titulo)):
             continue
-        return True
-    return False
+        return f
+    return None
+
+
+def nombra(titulo_norm, frases, titulo=""):
+    return frase_que_nombra(titulo_norm, frases, titulo) is not None
+
+
+def _frases_por_seccion(equipo):
+    return es_femenino(equipo), (frases_de_femenino(equipo) if es_femenino(equipo) else frases_de(equipo))
+
+
+def otros_nombrados(titulo_norm, titulo, propios, resto, femenina):
+    """Equipos conocidos, ajenos al partido, que el titular tambien nombra. Antes se tacha
+    como nombra a los del partido: "Sporting de Portugal" no es tambien el Sporting de Gijon."""
+    t = f" {titulo_norm} "
+    usadas = sorted({f for _, ef, fr in propios if ef == femenina for f in fr if f" {f} " in t}, key=len, reverse=True)
+    for f in usadas:
+        t = t.replace(f" {f} ", " | ")
+    t = t.strip()
+    return [e for e, ef, fr in resto if ef == femenina and nombra(t, fr, titulo)]
 
 
 def temas_de(titulo_norm):
@@ -155,14 +190,21 @@ def leer_canal(fuente, url, pedir=None):
     return salida
 
 
-def emparejar(noticias, partidos, ahora, ventana_horas=VENTANA_HORAS):
-    """{num: [titulares]} con lo publicado dentro de la ventana que nombra a un equipo del partido."""
+def emparejar(noticias, partidos, ahora, ventana_horas=VENTANA_HORAS, conocidos=()):
+    """{num: [titulares]} con lo publicado dentro de la ventana que nombra a un equipo del partido.
+    'conocidos': mas equipos (los de la clasificacion) para reconocer al rival de otro partido."""
     limite = (ahora - timedelta(hours=ventana_horas)).isoformat(timespec="seconds")
     tope = ahora.astimezone(timezone.utc).isoformat(timespec="seconds")  # nada fechado en el futuro
     por_partido, vistos = {}, set()
+    todos = {}
+    for e in [x for p in partidos for x in (p.get("local"), p.get("visitante")) if x] + [x for x in conocidos if x]:
+        todos.setdefault(normalizar(e), (e, *_frases_por_seccion(e)))
     for p in partidos:
-        equipos = [(e, es_femenino(e), frases_de_femenino(e) if es_femenino(e) else frases_de(e))
-                   for e in (p.get("local"), p.get("visitante")) if e]
+        equipos = [(e, *_frases_por_seccion(e)) for e in (p.get("local"), p.get("visitante")) if e]
+        propias = {f for _, _, fr in equipos for f in fr}
+        # Un "conocido" que se nombra igual que un equipo del partido es el mismo equipo
+        # con otro nombre ("FC Barcelona" y "Barcelona"), no un rival.
+        resto = [x for clave, x in todos.items() if x[2] and not propias.intersection(x[2])]
         filas = []
         for n in noticias:
             tn = normalizar(n["titulo"])
@@ -175,15 +217,18 @@ def emparejar(noticias, partidos, ahora, ventana_horas=VENTANA_HORAS):
             if not quien or (p.get("num"), tn) in vistos:
                 continue
             vistos.add((p.get("num"), tn))
-            filas.append({**n, "equipos": quien, "temas": temas_de(tn)})
+            otros = otros_nombrados(tn, n["titulo"], equipos, resto, femenina)
+            ambito = "partido" if len(quien) == 2 else ("otro_equipo" if otros else "equipo")
+            filas.append({**n, "equipos": quien, "temas": temas_de(tn), "ambito": ambito, "otros": otros})
         filas = sorted(filas, key=lambda x: x["fecha"], reverse=True)
         filas = [f for f in filas if f["temas"]] + [f for f in filas if not f["temas"]]
+        filas = sorted(filas, key=lambda x: AMBITOS.index(x["ambito"]))  # estable: conserva el orden de arriba
         if filas:
             por_partido[str(p.get("num"))] = filas[:MAX_POR_PARTIDO]
     return por_partido
 
 
-def construir(prediccion, anterior=None, ahora=None, pedir=None):
+def construir(prediccion, anterior=None, ahora=None, pedir=None, conocidos=()):
     ahora = ahora or datetime.now(timezone.utc)
     partidos = [p for p in prediccion.get("partidos") or [] if isinstance(p.get("num"), int)]
     pleno = prediccion.get("pleno15") or prediccion.get("pleno_al_15")
@@ -212,10 +257,21 @@ def construir(prediccion, anterior=None, ahora=None, pedir=None):
         "ventana_horas": VENTANA_HORAS,
         "nota": ("Titulares de AS y Mundo Deportivo que nombran a un equipo del partido (para los equipos '(F)', "
                  "de los canales de futbol femenino de AS y Marca). Emparejado por nombre: "
-                 "puede colarse alguno de otro equipo. No pesan en ninguna probabilidad."),
+                 "puede colarse alguno de otro equipo. 'ambito' dice si el titular habla de este partido, "
+                 "solo de uno de sus equipos o si nombra ademas a un tercero. No pesan en ninguna probabilidad."),
         "canales": canales,
-        "partidos": emparejar(list(unicas.values()), partidos, ahora),
+        "partidos": emparejar(list(unicas.values()), partidos, ahora, conocidos=conocidos),
     }
+
+
+def equipos_de_la_clasificacion(ruta=None):
+    """Nombres de los equipos de Primera y Segunda, para reconocer al rival de otro partido."""
+    try:
+        datos = json.loads(Path(ruta or CLASIFICACIONES).read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    return [str(f.get("equipo")) for liga in ("primera", "segunda") for f in datos.get(liga) or []
+            if isinstance(f, dict) and f.get("equipo")]
 
 
 def main():
@@ -228,7 +284,7 @@ def main():
         anterior = json.loads(SALIDA.read_text(encoding="utf-8"))
     except Exception:
         anterior = None
-    datos = construir(prediccion, anterior)
+    datos = construir(prediccion, anterior, conocidos=equipos_de_la_clasificacion())
     if not any(c["estado"] == "ok" for c in datos["canales"]) and anterior:
         print("Ultima hora: ningun canal ha respondido; se conserva el fichero anterior.")
         return 0
