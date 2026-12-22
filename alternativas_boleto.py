@@ -17,8 +17,14 @@ Reglas para no enganarse:
 SOLO ARCHIVO Y MEDIDA. No toca probabilidades ni signos.
 
 PREGUNTA ESCRITA ANTES DE TENER DATOS (22/12/2026): el boleto recomendado por cada autor,
-¿suma mas aciertos que el de solo cuotas con la misma estructura? Se mira con 20 jornadas
-recomendadas por autor. Hasta entonces, descripcion.
+¿suma mas aciertos que el de solo cuotas con la misma estructura? Se decide con 20 jornadas
+DECISIVAS por autor (gana o pierde aciertos frente a las cuotas; las iguales se guardan y no
+deciden). Con menos, 'datos_insuficientes'. Con 20 o mas: binomial exacta de una cola sobre
+las decisivas, con el 0,05 repartido entre los autores que se miden, y saldo positivo.
+
+Revisado el 22/12/2026, antes de tener ningun dato (revision externa, reproducida): la primera
+version decia 'aporta' con 19 jornadas iguales y una ganada, y sumaba como 0 EUR el premio de
+una jornada sin escrutinio.
 """
 import hashlib
 import json
@@ -32,11 +38,14 @@ S = ("1", "X", "2")
 PRECIO_APUESTA = 0.75
 CRITERIO = {
     "escrito_el": "2026-12-22",
+    "revisado_el": "2026-12-22, antes de tener datos: deciden las jornadas decisivas, con binomial exacta corregida y saldo positivo (revision externa)",
     "pregunta": "El boleto recomendado por cada autor antes del cierre, ¿suma mas aciertos que el de solo cuotas con la misma estructura?",
-    "cuando": "con 20 jornadas recomendadas por autor",
-    "decision": {"aporta": "saldo de aciertos positivo y gana en al menos el 75 % de las jornadas en que el saldo no es cero",
-                 "no_aporta": "cualquier otro resultado"},
-    "nota": "Solo cuenta la recomendada de cada autor y solo si se guardo antes del cierre.",
+    "cuando": "con 20 jornadas decisivas por autor (gana o pierde aciertos frente a las cuotas); las iguales se guardan y no deciden",
+    "decision": {"datos_insuficientes": "menos de 20 jornadas decisivas",
+                 "aporta": "binomial exacta de una cola sobre las decisivas con p <= 0,05 / numero de autores que se miden Y saldo de aciertos positivo",
+                 "no_aporta": "20 decisivas o mas y cualquier otro resultado"},
+    "nota": ("Solo cuenta la recomendada de cada autor y solo si se guardo antes del cierre. El veredicto es sobre aciertos; "
+             "13 o mas y 14 se dan aparte y solo describen. Un premio sin escrutinio es desconocido, no cero."),
 }
 
 
@@ -152,7 +161,9 @@ def evaluar(datos, oficiales, categorias=None, sellado=None):
             "momento": a["momento"], "mide": a["momento"] == "antes_del_cierre" and bool(a.get("recomendada")),
             "guardado_en": a["guardado_en"], "signos": a["signos"], "coste_eur": a["coste_eur"], "p14": a.get("p14"),
             "aciertos": aciertos, "columnas_de_14": col.get(14, 0), "columnas_de_13": col.get(13, 0), "columnas_de_12": col.get(12, 0),
-            "premio_eur": cobra, "neto_eur": round(cobra - a["coste_eur"], 2) if cobra is not None else None,
+            # None = todavia no hay escrutinio (desconocido); 0.0 = escrutinio leido y no cobra.
+            "premio_eur": cobra, "premio_estado": "confirmado" if cobra is not None else "desconocido",
+            "neto_eur": round(cobra - a["coste_eur"], 2) if cobra is not None else None,
             "aciertos_solo_cuotas": de_ref, "saldo_frente_a_cuotas": aciertos - de_ref if de_ref is not None else None,
             "es_el_sellado": bool(sellado) and list(sellado) == a["signos"],
         })
@@ -168,24 +179,43 @@ def resumen(evaluaciones):
         for f in e["alternativas"]:
             if not f["mide"]:
                 continue
-            a = autores.setdefault(f["autor"], {"jornadas": 0, "aciertos": 0, "con_referencia": 0, "aciertos_solo_cuotas": 0,
-                                                "saldo_frente_a_cuotas": 0, "ganan": 0, "pierden": 0, "igual": 0,
-                                                "catorces": 0, "treces_o_mas": 0, "coste_eur": 0.0, "premio_eur": 0.0})
+            a = autores.setdefault(f["autor"], {"jornadas": 0, "aciertos": 0, "con_referencia": 0, "aciertos_con_referencia": 0,
+                                                "aciertos_solo_cuotas": 0, "saldo_frente_a_cuotas": 0, "ganan": 0, "pierden": 0, "igual": 0,
+                                                "catorces": 0, "treces_o_mas": 0, "catorces_solo_cuotas": 0, "treces_o_mas_solo_cuotas": 0,
+                                                "coste_eur": 0.0, "jornadas_con_premio_confirmado": 0, "jornadas_con_premio_desconocido": 0,
+                                                "coste_con_premio_confirmado_eur": 0.0, "premio_confirmado_eur": 0.0})
             a["jornadas"] += 1
             a["aciertos"] += f["aciertos"]
             a["catorces"] += int(f["aciertos"] == 14)
             a["treces_o_mas"] += int(f["aciertos"] >= 13)
             a["coste_eur"] = round(a["coste_eur"] + f["coste_eur"], 2)
-            a["premio_eur"] = round(a["premio_eur"] + (f["premio_eur"] or 0), 2)
+            if f["premio_eur"] is None:
+                a["jornadas_con_premio_desconocido"] += 1
+            else:
+                a["jornadas_con_premio_confirmado"] += 1
+                a["coste_con_premio_confirmado_eur"] = round(a["coste_con_premio_confirmado_eur"] + f["coste_eur"], 2)
+                a["premio_confirmado_eur"] = round(a["premio_confirmado_eur"] + f["premio_eur"], 2)
             if f["saldo_frente_a_cuotas"] is not None:
                 a["con_referencia"] += 1
+                a["aciertos_con_referencia"] += f["aciertos"]
                 a["aciertos_solo_cuotas"] += f["aciertos_solo_cuotas"]
+                a["catorces_solo_cuotas"] += int(f["aciertos_solo_cuotas"] == 14)
+                a["treces_o_mas_solo_cuotas"] += int(f["aciertos_solo_cuotas"] >= 13)
                 a["saldo_frente_a_cuotas"] += f["saldo_frente_a_cuotas"]
                 a["ganan" if f["saldo_frente_a_cuotas"] > 0 else "pierden" if f["saldo_frente_a_cuotas"] < 0 else "igual"] += 1
     for a in autores.values():
-        decisivas = a["ganan"] + a["pierden"]
-        a["estado"] = (("midiendo: %d de 20 jornadas recomendadas" % a["jornadas"]) if a["jornadas"] < 20
-                       else "aporta" if a["saldo_frente_a_cuotas"] > 0 and decisivas and a["ganan"] / decisivas >= 0.75 else "no_aporta")
+        n, ref = a["jornadas"], a["con_referencia"]
+        # Tres medidas separadas; solo los aciertos deciden.
+        a["aciertos_medios"] = round(a["aciertos"] / n, 2) if n else None
+        a["diferencia_media_de_aciertos_frente_a_cuotas"] = round(a["saldo_frente_a_cuotas"] / ref, 3) if ref else None
+        a["frecuencia_de_13_o_mas"] = round(a["treces_o_mas"] / n, 3) if n else None
+        a["frecuencia_de_13_o_mas_solo_cuotas"] = round(a["treces_o_mas_solo_cuotas"] / ref, 3) if ref else None
+        a["frecuencia_de_14"] = round(a["catorces"] / n, 3) if n else None
+        a["frecuencia_de_14_solo_cuotas"] = round(a["catorces_solo_cuotas"] / ref, 3) if ref else None
+        # El neto solo existe sobre las jornadas con escrutinio leido.
+        a["neto_confirmado_eur"] = (round(a["premio_confirmado_eur"] - a["coste_con_premio_confirmado_eur"], 2)
+                                    if a["jornadas_con_premio_confirmado"] else None)
+        a.update(ib.veredicto(a["ganan"], a["pierden"], a["saldo_frente_a_cuotas"], len(autores), "aporta", "no_aporta"))
     return {"criterio": CRITERIO, "por_autor": autores,
             "jornadas_con_alternativas": len(evaluaciones),
             "historicas_que_no_miden": sum(1 for e in evaluaciones for f in e["alternativas"] if f["momento"] == "historica")}

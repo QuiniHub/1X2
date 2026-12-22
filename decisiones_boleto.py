@@ -593,6 +593,9 @@ def _intercambios(args):
     print(f"  Vara: {fuente}. 14 del boleto: {lista['p14_del_boleto'] * 100:.4f} % | 13 o mas: {lista['p13_mas_del_boleto'] * 100:.2f} %")
     print(f"  {lista['total']} posibles; {lista['mejoran_el_14']} suben el 14; {lista['candidatos_a_revision']} de esos tienen una "
           f"observacion a favor del signo que entra (candidatos a revision). Observaciones leidas: {len(vistas)}.")
+    print(f"  Elige 8: {lista['cambian_el_coste_del_elige8']} intercambios mueven su precio (van marcados); "
+          f"{lista['mejoran_el_14_sin_tocar_el_elige8']} suben el 14 sin tocarlo." if elige8
+          else "  Elige 8: no se ha dado (--elige8), asi que no se sabe que intercambios mueven su precio.")
     filas = [x for x in lista["intercambios"] if x["mejora_el_14"] or not args.solo_mejoran][:args.n]
     for i, fila in enumerate(filas, 1):
         print(ib.texto(fila, i, nombres))

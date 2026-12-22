@@ -15,27 +15,67 @@ lista se guardan ANTES del cierre con el boleto que recomienda cada una; despues
 evalua ese boleto, nunca otro de la lista elegido a la vista del resultado.
 
 PREGUNTA ESCRITA ANTES DE TENER DATOS (22/12/2026): cada estrategia, ¿suma mas aciertos que
-el boleto sellado al mismo precio? Se mira con 20 jornadas con recomendacion distinta del
-sellado. Hasta entonces es descripcion. Con 20: si una gana aciertos en al menos 15 de las
-jornadas en que mueve alguno (binomial p = 0,021 con 20 decisivas; con menos decisivas se
-exige la misma proporcion y se dice el numero), se propone a Marc; si no, se cierra.
+el boleto sellado al mismo precio? Se decide con 20 jornadas DECISIVAS (aquellas en que la
+recomendacion gana o pierde algun acierto frente al sellado; las iguales se guardan y no
+deciden). Con menos, 'datos_insuficientes'. Con 20 o mas: prueba binomial exacta de una cola
+sobre las decisivas, con el umbral 0,05 repartido entre las tres estrategias (0,0167: 16 de
+20), y ademas saldo de aciertos positivo. Si no, se cierra.
+
+Revisado el 22/12/2026, antes de tener ningun dato (revision externa, reproducida): la primera
+version pedia 20 jornadas con recomendacion y el 75 % de las decisivas; con 19 iguales y una
+ganada decia 'proponerlo_a_marc'.
 """
+from math import comb
+
 S = ("1", "X", "2")
 PRECIO_ELIGE8 = 0.5
 UMBRAL_FAVORITO_DEBIL = 0.45
+MIN_DECISIVAS = 20
+ALFA = 0.05
 CRITERIO_ESTRATEGIAS = {
     "escrito_el": "2026-12-22",
+    "revisado_el": "2026-12-22, antes de tener datos: la unidad que decide es la jornada decisiva y se exige prueba binomial exacta corregida y saldo positivo (revision externa)",
     "pregunta": "Cada estrategia de intercambio, ¿suma mas aciertos que el boleto sellado al mismo precio?",
-    "cuando": "con 20 jornadas en que la estrategia recomienda un boleto distinto del sellado",
-    "decision": {"proponerlo_a_marc": "gana aciertos en al menos el 75 % de las jornadas en que mueve alguno (15 de 20: binomial p = 0,021)",
-                 "cerrar": "cualquier otro resultado"},
-    "nota": "La J31 no cuenta: sus intercambios se reconstruyeron despues del resultado.",
+    "cuando": "con 20 jornadas decisivas (la recomendacion gana o pierde algun acierto frente al sellado); las iguales se guardan y no deciden",
+    "decision": {"datos_insuficientes": "menos de 20 jornadas decisivas",
+                 "proponerlo_a_marc": "binomial exacta de una cola sobre las decisivas con p <= 0,05 / 3 estrategias (16 de 20) Y saldo de aciertos positivo",
+                 "cerrar": "20 decisivas o mas y cualquier otro resultado"},
+    "nota": ("La J31 no cuenta: sus intercambios se reconstruyeron despues del resultado. El veredicto es sobre aciertos; "
+             "la frecuencia de 13 o mas y de 14 se da aparte y solo describe (son demasiado raras para decidir con ellas)."),
 }
 ESTRATEGIAS = {
     "mejor_intercambio_matematico": "el intercambio que mas sube el 14 con las cuotas; si ninguno lo sube, no recomienda nada",
     "x_del_ojeador": "el mejor intercambio que mete una X sugerida por una observacion guardada antes del cierre",
     "proteger_favorito_debil": "el mejor intercambio que cubre un fijo cuyo favorito no llega al 45 % en las cuotas",
 }
+
+
+def p_binomial(ganan, decisivas):
+    """P(X >= ganan) con X ~ Binomial(decisivas, 1/2): lo probable que es ganar tantas veces por azar."""
+    if decisivas <= 0:
+        return None
+    return sum(comb(decisivas, i) for i in range(ganan, decisivas + 1)) / 2 ** decisivas
+
+
+def veredicto(ganan, pierden, saldo, comparaciones, favorable, desfavorable):
+    """El estado de una estrategia o de un autor. Favorable solo con MIN_DECISIVAS jornadas
+    decisivas, binomial exacta por debajo de ALFA repartido entre `comparaciones`, y saldo
+    positivo. Las jornadas iguales no acercan ni alejan el veredicto."""
+    decisivas = ganan + pierden
+    p = p_binomial(ganan, decisivas)
+    alfa = ALFA / max(1, comparaciones)
+    if decisivas < MIN_DECISIVAS:
+        estado = "datos_insuficientes: %d de %d jornadas decisivas" % (decisivas, MIN_DECISIVAS)
+    elif p <= alfa and saldo > 0:
+        estado = favorable
+    else:
+        estado = desfavorable
+    return {"decisivas": decisivas, "p_binomial": round(p, 4) if p is not None else None,
+            "alfa_corregida": round(alfa, 4), "comparaciones": comparaciones, "estado": estado}
+
+
+def _frecuencia(veces, total):
+    return round(veces / total, 3) if total else None
 
 
 def p13_p14(signos, probs):
@@ -109,12 +149,19 @@ def todos(signos, probs, elige8=None, observaciones=None):
                     if elige8:
                         despues = coste_elige8(nuevo, elige8)
                         fila["elige8"] = {"coste_antes_eur": e8_antes, "coste_despues_eur": despues,
+                                          "diferencia_eur": round(despues - e8_antes, 2),
                                           "cambia_el_coste": abs(despues - e8_antes) > 1e-9}
+                    # Siempre presente: None = no se sabe porque no se dio el Elige 8.
+                    fila["cambia_el_coste_del_elige8"] = fila["elige8"]["cambia_el_coste"] if elige8 else None
                     filas.append(fila)
     filas.sort(key=lambda x: (-x["p14"], x["entra"]["num"], x["entra"]["signo"], x["sale"]["num"], x["sale"]["signo"]))
     return {"p14_del_boleto": round(base14, 6), "p13_mas_del_boleto": round(base13, 6),
             "total": len(filas), "mejoran_el_14": sum(1 for x in filas if x["mejora_el_14"]),
             "candidatos_a_revision": sum(1 for x in filas if x["candidato_a_revision"]),
+            "con_elige8": bool(elige8),
+            "cambian_el_coste_del_elige8": sum(1 for x in filas if x["cambia_el_coste_del_elige8"]) if elige8 else None,
+            "mejoran_el_14_sin_tocar_el_elige8": (sum(1 for x in filas if x["mejora_el_14"] and not x["cambia_el_coste_del_elige8"])
+                                                  if elige8 else None),
             "intercambios": filas}
 
 
@@ -127,6 +174,7 @@ def recomendaciones(lista, signos, probs):
             if filtro(x):
                 return {"signos": x["signos"], "p14": x["p14"], "mejora_el_14": x["mejora_el_14"],
                         "entra": x["entra"], "sale": x["sale"],
+                        "cambia_el_coste_del_elige8": x["cambia_el_coste_del_elige8"], "elige8": x.get("elige8"),
                         "observaciones": [o["id"] for o in x["a_favor"]], "en_contra": [o["id"] for o in x["en_contra"]]}
         return None
     def fijo_debil(x):
@@ -147,9 +195,12 @@ def bloque_para_el_registro(signos, probs, elige8=None, observaciones=None, cuan
         "que_es": "todos los intercambios al mismo precio del boleto, ordenados por la probabilidad de 14",
         "p14_del_boleto": lista["p14_del_boleto"], "p13_mas_del_boleto": lista["p13_mas_del_boleto"],
         "total": lista["total"], "mejoran_el_14": lista["mejoran_el_14"], "candidatos_a_revision": lista["candidatos_a_revision"],
+        "con_elige8": lista["con_elige8"], "cambian_el_coste_del_elige8": lista["cambian_el_coste_del_elige8"],
+        "mejoran_el_14_sin_tocar_el_elige8": lista["mejoran_el_14_sin_tocar_el_elige8"],
         "primeros": lista["intercambios"][:cuantos],
-        "todos_en_corto": [[x["entra"]["num"], x["entra"]["signo"], x["sale"]["num"], x["sale"]["signo"], x["p14"]]
-                           for x in lista["intercambios"]],
+        # [partido que recibe, signo que entra, partido donante, signo que sale, P(14), EUR que mueve el Elige 8 o None]
+        "todos_en_corto": [[x["entra"]["num"], x["entra"]["signo"], x["sale"]["num"], x["sale"]["signo"], x["p14"],
+                            (x.get("elige8") or {}).get("diferencia_eur")] for x in lista["intercambios"]],
         "recomendaciones": recomendaciones(lista, list(signos), probs),
         "estrategias": ESTRATEGIAS,
         "criterio": CRITERIO_ESTRATEGIAS,
@@ -172,10 +223,12 @@ def evaluar(bloque, signos, oficiales):
             continue
         a = _aciertos(r["signos"], oficiales)
         recs[nombre] = {"entra": r["entra"], "sale": r["sale"], "aciertos": a, "saldo": a - base,
-                        "catorce": a == 14, "trece_o_mas": a >= 13, "mejoraba_el_14": r.get("mejora_el_14")}
+                        "catorce": a == 14, "trece_o_mas": a >= 13, "mejoraba_el_14": r.get("mejora_el_14"),
+                        "cambia_el_coste_del_elige8": r.get("cambia_el_coste_del_elige8"),
+                        "elige8_diferencia_eur": (r.get("elige8") or {}).get("diferencia_eur")}
     cuenta = {"gana": 0, "pierde": 0, "igual": 0, "habrian_dado_14": 0}
     mejoran = dict(cuenta)
-    for k, s, d, f, p14 in bloque.get("todos_en_corto") or []:
+    for k, s, d, f, p14, *_ in bloque.get("todos_en_corto") or []:
         saldo = int(oficiales[k - 1] == s) - int(oficiales[d - 1] == f)
         for c, vale in ((cuenta, True), (mejoran, p14 > bloque["p14_del_boleto"] * (1 + 1e-9))):
             if vale:
@@ -194,20 +247,23 @@ def resumen(evaluaciones):
         usadas = [e for e in evaluaciones if e and (e.get("recomendaciones") or {}).get(nombre)]
         recs = [e["recomendaciones"][nombre] for e in usadas]
         ganan, pierden = sum(1 for r in recs if r["saldo"] > 0), sum(1 for r in recs if r["saldo"] < 0)
-        decisivas = ganan + pierden
-        if len(recs) < 20:
-            estado = "midiendo: %d de 20 jornadas con recomendacion" % len(recs)
-        elif decisivas and ganan / decisivas >= 0.75:
-            estado = "proponerlo_a_marc"
-        else:
-            estado = "cerrar"
-        filas[nombre] = {"jornadas": len(recs), "ganan": ganan, "pierden": pierden, "igual": len(recs) - decisivas,
-                         "saldo_de_aciertos": sum(r["saldo"] for r in recs),
-                         "catorces": sum(1 for r in recs if r["catorce"]),
-                         "catorces_del_sellado": sum(1 for e in usadas if e["aciertos_del_boleto"] == 14),
-                         "treces_o_mas": sum(1 for r in recs if r["trece_o_mas"]),
-                         "treces_o_mas_del_sellado": sum(1 for e in usadas if e["aciertos_del_boleto"] >= 13),
-                         "estado": estado}
+        n, saldo = len(recs), sum(r["saldo"] for r in recs)
+        catorces, catorces_sellado = sum(1 for r in recs if r["catorce"]), sum(1 for e in usadas if e["aciertos_del_boleto"] == 14)
+        treces, treces_sellado = sum(1 for r in recs if r["trece_o_mas"]), sum(1 for e in usadas if e["aciertos_del_boleto"] >= 13)
+        filas[nombre] = {
+            "jornadas": n, "ganan": ganan, "pierden": pierden, "igual": n - ganan - pierden,
+            "saldo_de_aciertos": saldo,
+            # Tres medidas separadas; solo la primera decide.
+            "aciertos_medios": round(sum(r["aciertos"] for r in recs) / n, 2) if n else None,
+            "aciertos_medios_del_sellado": round(sum(e["aciertos_del_boleto"] for e in usadas) / n, 2) if n else None,
+            "diferencia_media_de_aciertos": round(saldo / n, 3) if n else None,
+            "treces_o_mas": treces, "treces_o_mas_del_sellado": treces_sellado,
+            "frecuencia_de_13_o_mas": _frecuencia(treces, n), "frecuencia_de_13_o_mas_del_sellado": _frecuencia(treces_sellado, n),
+            "catorces": catorces, "catorces_del_sellado": catorces_sellado,
+            "frecuencia_de_14": _frecuencia(catorces, n), "frecuencia_de_14_del_sellado": _frecuencia(catorces_sellado, n),
+            "jornadas_en_que_cambiaba_el_coste_del_elige8": sum(1 for r in recs if r.get("cambia_el_coste_del_elige8")),
+            **veredicto(ganan, pierden, saldo, len(ESTRATEGIAS), "proponerlo_a_marc", "cerrar"),
+        }
     return {"criterio": CRITERIO_ESTRATEGIAS, "estrategias": filas}
 
 
@@ -218,8 +274,10 @@ def texto(fila, puesto, partidos=None):
     pct = lambda v: f"{v * 100:.4f}".replace(".", ",") + " %"
     t = (f"{puesto:>2}. entra {e['signo']} en P{e['num']} {nombre(e['num'])} ({e['cuota']} %), sale {s['signo']} de P{s['num']} "
          f"{nombre(s['num'])} ({s['cuota']} %) | 14: {pct(fila['p14'])} | 13 o mas: {pct(fila['p13_mas'])}")
-    if fila.get("elige8", {}).get("cambia_el_coste"):
-        t += f" | OJO Elige 8: {fila['elige8']['coste_antes_eur']:.2f} -> {fila['elige8']['coste_despues_eur']:.2f} EUR"
+    if fila.get("cambia_el_coste_del_elige8"):
+        e8 = fila["elige8"]
+        t += (f" | CAMBIA EL PRECIO DEL ELIGE 8: {e8['coste_antes_eur']:.2f} -> {e8['coste_despues_eur']:.2f} EUR "
+              f"({e8['diferencia_eur']:+.2f}); ya no es al mismo precio total")
     if fila["candidato_a_revision"]:
         t += " | CANDIDATO A REVISION"
     for etiqueta, clave in (("a favor", "a_favor"), ("en contra", "en_contra")):

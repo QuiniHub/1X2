@@ -82,9 +82,35 @@ class ListaJ31Tests(unittest.TestCase):
 
     def test_avisa_si_el_cambio_mueve_el_coste_del_elige8(self):
         primero = self.lista["intercambios"][0]                    # quita un signo del triple de P2, que esta en el Elige 8
-        self.assertEqual(primero["elige8"], {"coste_antes_eur": 3.0, "coste_despues_eur": 2.0, "cambia_el_coste": True})
+        self.assertEqual(primero["elige8"], {"coste_antes_eur": 3.0, "coste_despues_eur": 2.0, "diferencia_eur": -1.0, "cambia_el_coste": True})
+        self.assertTrue(primero["cambia_el_coste_del_elige8"])
+        self.assertIn("CAMBIA EL PRECIO DEL ELIGE 8: 3.00 -> 2.00 EUR (-1.00)", ib.texto(primero, 1))
         tercero = self.lista["intercambios"][2]                    # P14 y P12 no estan entre los 8
-        self.assertFalse(tercero["elige8"]["cambia_el_coste"])
+        self.assertFalse(tercero["cambia_el_coste_del_elige8"])
+        self.assertNotIn("ELIGE 8", ib.texto(tercero, 3))
+        decimo = self.lista["intercambios"][9]                     # mete la X del Celta (P6), que esta entre los 8: lo encarece
+        self.assertEqual((decimo["elige8"]["coste_despues_eur"], decimo["elige8"]["diferencia_eur"]), (6.0, 3.0))
+
+    def test_cuenta_cuantos_intercambios_mueven_el_elige8_y_lo_lleva_a_la_recomendacion(self):
+        mueven = [x for x in self.lista["intercambios"] if x["cambia_el_coste_del_elige8"]]
+        self.assertEqual(self.lista["cambian_el_coste_del_elige8"], len(mueven))
+        # mueve el coste exactamente el que tiene una casilla dentro de los 8 y la otra fuera
+        for x in self.lista["intercambios"]:
+            self.assertEqual(x["cambia_el_coste_del_elige8"], (x["entra"]["num"] <= 8) != (x["sale"]["num"] <= 8))
+        self.assertEqual(self.lista["mejoran_el_14_sin_tocar_el_elige8"],
+                         sum(1 for x in self.lista["intercambios"] if x["mejora_el_14"] and not x["cambia_el_coste_del_elige8"]))
+        bloque = ib.bloque_para_el_registro(J31_SELLADO, _probs(), [1, 2, 3, 4, 5, 6, 7, 8], _obs())
+        rec = bloque["recomendaciones"]["mejor_intercambio_matematico"]
+        self.assertTrue(rec["cambia_el_coste_del_elige8"])
+        self.assertEqual(bloque["todos_en_corto"][0][5], -1.0)
+        ev = ib.evaluar(bloque, J31_SELLADO, J31_OFICIALES)
+        self.assertEqual(ev["recomendaciones"]["mejor_intercambio_matematico"]["elige8_diferencia_eur"], -1.0)
+        self.assertFalse(ev["recomendaciones"]["x_del_ojeador"]["cambia_el_coste_del_elige8"])
+
+    def test_sin_elige8_no_se_afirma_nada_sobre_su_coste(self):
+        lista = ib.todos(J31_SELLADO, _probs(), None, _obs())
+        self.assertIsNone(lista["cambian_el_coste_del_elige8"])
+        self.assertIsNone(lista["intercambios"][0]["cambia_el_coste_del_elige8"])
 
     def test_recomendaciones_y_su_evaluacion(self):
         bloque = ib.bloque_para_el_registro(J31_SELLADO, _probs(), [1, 2, 3, 4, 5, 6, 7, 8], _obs())
@@ -106,7 +132,12 @@ class ListaJ31Tests(unittest.TestCase):
         r = ib.resumen([ev, None])["estrategias"]
         self.assertEqual((r["x_del_ojeador"]["jornadas"], r["x_del_ojeador"]["ganan"], r["x_del_ojeador"]["catorces"]), (1, 1, 1))
         self.assertEqual(r["mejor_intercambio_matematico"]["pierden"], 1)
-        self.assertTrue(r["x_del_ojeador"]["estado"].startswith("midiendo"))
+        self.assertEqual(r["x_del_ojeador"]["estado"], "datos_insuficientes: 1 de 20 jornadas decisivas")
+        # tres medidas separadas
+        x = r["x_del_ojeador"]
+        self.assertEqual((x["aciertos_medios"], x["aciertos_medios_del_sellado"], x["diferencia_media_de_aciertos"]), (14.0, 13.0, 1.0))
+        self.assertEqual((x["frecuencia_de_13_o_mas"], x["frecuencia_de_13_o_mas_del_sellado"]), (1.0, 1.0))
+        self.assertEqual((x["frecuencia_de_14"], x["frecuencia_de_14_del_sellado"]), (1.0, 0.0))
 
     def test_sin_intercambio_que_cumpla_la_estrategia_no_recomienda_nada(self):
         # todo fijo salvo un doble: no hay triple del que quitar ni X observada
@@ -214,6 +245,86 @@ class AlternativasTests(unittest.TestCase):
     def test_el_marcador_lee_las_propuestas_de_un_directorio(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(db.marcador_de_alternativas({}, tmp)["jornadas"], [])
+
+
+def _ev_estrategia(saldos, base=10):
+    """Evaluaciones de jornadas inventadas en las que 'x_del_ojeador' saca ese saldo frente al sellado."""
+    return [{"aciertos_del_boleto": base, "recomendaciones": {"x_del_ojeador": {
+        "entra": {}, "sale": {}, "aciertos": base + s, "saldo": s, "catorce": base + s == 14, "trece_o_mas": base + s >= 13,
+        "mejoraba_el_14": True}}} for s in saldos]
+
+
+def _ev_autor(saldos, autor="claude", premio=None):
+    return [{"alternativas": [{"mide": True, "momento": "antes_del_cierre", "autor": autor, "aciertos": 10 + s, "coste_eur": 36.0,
+                               "premio_eur": premio, "aciertos_solo_cuotas": 10, "saldo_frente_a_cuotas": s}]} for s in saldos]
+
+
+class VeredictoTests(unittest.TestCase):
+    """Revision externa del 22/12/2026: 19 jornadas iguales y una ganada decian 'proponerlo' y 'aporta'."""
+
+    def test_binomial_exacta(self):
+        self.assertAlmostEqual(ib.p_binomial(15, 20), 0.020695, places=6)
+        self.assertAlmostEqual(ib.p_binomial(16, 20), 0.005909, places=6)
+        self.assertEqual(ib.p_binomial(1, 1), 0.5)
+        self.assertIsNone(ib.p_binomial(0, 0))
+
+    def test_veinte_jornadas_con_diecinueve_iguales_y_una_ganada_son_datos_insuficientes(self):
+        e = ib.resumen(_ev_estrategia([1] + [0] * 19))["estrategias"]["x_del_ojeador"]
+        self.assertEqual((e["jornadas"], e["ganan"], e["pierden"], e["igual"], e["decisivas"]), (20, 1, 0, 19, 1))
+        self.assertEqual(e["estado"], "datos_insuficientes: 1 de 20 jornadas decisivas")
+        a = ab.resumen(_ev_autor([1] + [0] * 19))["por_autor"]["claude"]
+        self.assertEqual((a["jornadas"], a["igual"], a["decisivas"]), (20, 19, 1))        # las iguales se conservan
+        self.assertEqual(a["estado"], "datos_insuficientes: 1 de 20 jornadas decisivas")
+
+    def test_con_veinte_decisivas_hace_falta_pasar_la_binomial_corregida(self):
+        estado = lambda saldos: ib.resumen(_ev_estrategia(saldos))["estrategias"]["x_del_ojeador"]
+        quince = estado([1] * 15 + [-1] * 5)                 # p = 0,0207 > 0,05 / 3
+        self.assertEqual((quince["estado"], quince["alfa_corregida"], quince["comparaciones"]), ("cerrar", 0.0167, 3))
+        self.assertEqual(estado([1] * 16 + [-1] * 4)["estado"], "proponerlo_a_marc")       # p = 0,0059
+        self.assertEqual(estado([1] * 16 + [-1] * 4 + [0] * 30)["estado"], "proponerlo_a_marc")   # las iguales no cambian nada
+        self.assertEqual(estado([1] * 19)["estado"], "datos_insuficientes: 19 de 20 jornadas decisivas")
+
+    def test_sin_saldo_positivo_no_hay_veredicto_favorable(self):
+        # gana 16 veces un acierto y pierde 4 veces cuatro: la binomial pasa, el saldo no
+        e = ib.resumen(_ev_estrategia([1] * 16 + [-4] * 4))["estrategias"]["x_del_ojeador"]
+        self.assertEqual((e["saldo_de_aciertos"], e["estado"]), (0, "cerrar"))
+        a = ab.resumen(_ev_autor([1] * 16 + [-4] * 4))["por_autor"]["claude"]
+        self.assertEqual((a["saldo_frente_a_cuotas"], a["estado"]), (0, "no_aporta"))
+
+    def test_el_umbral_de_los_autores_se_reparte_entre_los_que_se_miden(self):
+        solo = ab.resumen(_ev_autor([1] * 15 + [-1] * 5))["por_autor"]["claude"]
+        self.assertEqual((solo["comparaciones"], solo["estado"]), (1, "aporta"))            # p = 0,0207 <= 0,05
+        dos = ab.resumen(_ev_autor([1] * 15 + [-1] * 5) + _ev_autor([0] * 3, "marc"))["por_autor"]
+        self.assertEqual((dos["claude"]["comparaciones"], dos["claude"]["estado"]), (2, "aporta"))      # 0,0207 <= 0,025
+        self.assertTrue(dos["marc"]["estado"].startswith("datos_insuficientes"))
+        tres = ab.resumen(_ev_autor([1] * 15 + [-1] * 5) + _ev_autor([0] * 3, "marc") + _ev_autor([0], "codex"))["por_autor"]
+        self.assertEqual((tres["claude"]["alfa_corregida"], tres["claude"]["estado"]), (0.0167, "no_aporta"))   # 0,0207 > 0,0167
+
+    def test_trece_y_catorce_van_aparte_de_los_aciertos(self):
+        a = ab.resumen(_ev_autor([4, 3, 0, 0]))["por_autor"]["claude"]
+        self.assertEqual((a["aciertos_medios"], a["diferencia_media_de_aciertos_frente_a_cuotas"]), (11.75, 1.75))
+        self.assertEqual((a["frecuencia_de_13_o_mas"], a["frecuencia_de_13_o_mas_solo_cuotas"]), (0.5, 0.0))
+        self.assertEqual((a["frecuencia_de_14"], a["frecuencia_de_14_solo_cuotas"]), (0.25, 0.0))
+
+    def test_premio_desconocido_no_es_cero(self):
+        sin = ab.resumen(_ev_autor([0, 0]))["por_autor"]["claude"]
+        self.assertEqual((sin["jornadas_con_premio_desconocido"], sin["jornadas_con_premio_confirmado"]), (2, 0))
+        self.assertIsNone(sin["neto_confirmado_eur"])
+        self.assertNotIn("premio_eur", sin)
+        cero = ab.resumen(_ev_autor([0, 0], premio=0.0) + _ev_autor([0]))["por_autor"]["claude"]
+        self.assertEqual((cero["jornadas_con_premio_confirmado"], cero["jornadas_con_premio_desconocido"]), (2, 1))
+        self.assertEqual((cero["premio_confirmado_eur"], cero["coste_con_premio_confirmado_eur"], cero["neto_confirmado_eur"]), (0.0, 72.0, -72.0))
+        self.assertEqual(cero["coste_eur"], 108.0)
+
+    def test_la_alternativa_dice_si_su_premio_esta_confirmado(self):
+        probs, corte = _probs(), CORTE
+        alt = ab.construir(J31_SELLADO, "marc", probs, ANTES, corte)
+        datos = ab.anadir(None, alt, "2026_2027", 31, corte, ["a - b"] * 14)
+        self.assertEqual(ab.evaluar(datos, J31_OFICIALES)["alternativas"][0]["premio_estado"], "desconocido")
+        self.assertEqual(ab.evaluar(datos, J31_OFICIALES, J31_PREMIOS)["alternativas"][0]["premio_estado"], "confirmado")
+        fallona = ab.anadir(None, ab.construir(["2"] * 14, "marc", probs, ANTES, corte), "2026_2027", 31, corte, ["a - b"] * 14)
+        f = ab.evaluar(fallona, J31_OFICIALES, J31_PREMIOS)["alternativas"][0]
+        self.assertEqual((f["premio_eur"], f["premio_estado"]), (0.0, "confirmado"))       # cero leido del escrutinio
 
 
 class CapturaTests(unittest.TestCase):

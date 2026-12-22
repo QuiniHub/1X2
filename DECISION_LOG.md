@@ -2204,3 +2204,28 @@ navegador no tiene hora fiable en el repo: para medir tiene que pasar por `alter
 cierre. Ficha por equipo, buscador de partidos similares, especialista en empates y aprendizaje
 automático quedan sin hacer: lo medido hasta hoy (rachas, pocos goles, 15 hipótesis del 11/12) no
 ganó a las cuotas, y cualquiera de ellos entraría en sombra y con la hipótesis escrita antes.
+
+## 2026-12-22 (tarde) — Los veredictos de estrategias y autores se deciden con jornadas decisivas
+
+Revisión externa del código de la mañana, reproducida: con 20 jornadas, 19 iguales y una ganada,
+`intercambios_boleto.resumen` decía «proponerlo_a_marc» y `alternativas_boleto.resumen` decía
+«aporta». Pedía 20 jornadas, pero calculaba el 75 % solo sobre las que movían algún acierto: una
+de una era el 100 %. Además, el premio de una jornada sin escrutinio se sumaba como 0 €.
+
+Corregido antes de tener ningún dato (el acumulado estaba en 0 jornadas):
+- **Deciden las jornadas decisivas** (gana o pierde algún acierto). Con menos de 20,
+  `datos_insuficientes: N de 20 jornadas decisivas`. Las iguales se guardan y no acercan el veredicto.
+- **Binomial exacta de una cola** sobre las decisivas (`p_binomial`), con el 0,05 repartido entre lo
+  que se compara: tres estrategias (0,0167, es decir 16 de 20) o los autores que se miden.
+- **Saldo de aciertos positivo** además de lo anterior: ganar 16 veces un acierto y perder 4 veces
+  cuatro no es favorable.
+- **Tres medidas separadas:** aciertos medios (la única que decide), frecuencia de 13 o más y
+  frecuencia de 14, cada una frente a su referencia.
+- **Premios:** `premio_estado` «confirmado» o «desconocido»; el neto solo sobre jornadas con
+  escrutinio leído.
+- **Elige 8:** cada intercambio lleva `cambia_el_coste_del_elige8` (None si no se dio el Elige 8)
+  y los euros que mueve; se cuenta cuántos lo mueven y cuántos suben el 14 sin tocarlo; la
+  recomendación de cada estrategia lo arrastra hasta el marcador. Uno que lo mueve ya no es
+  «al mismo precio total» y así se dice en pantalla. No se excluye: se marca.
+
+Sin decidir: si las estrategias deben recomendar solo intercambios que no muevan el Elige 8.
