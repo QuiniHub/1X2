@@ -299,13 +299,13 @@ def _resumen_ficha(ficha):
     if (ficha or {}).get("estado") != "ok":
         return {"estado": (ficha or {}).get("estado") or "sin_fuente"}
     ro, au = ficha.get("rotacion") or {}, (ficha.get("rotacion") or {}).get("ausencias") or {}
-    return {"estado": "ok", "liga": ficha.get("liga"), "pos": ficha.get("pos"), "de": ficha.get("de"), "pts": ficha.get("pts"),
+    return {"estado": "ok", "liga": ficha.get("liga"), "codigo": ficha.get("codigo"), "nombre_espn": ficha.get("nombre_espn"), "pos": ficha.get("pos"), "de": ficha.get("de"), "pts": ficha.get("pts"),
             "balance": ficha.get("balance"), "en_su_campo": (ficha.get("en_su_campo") or {}).get("balance"),
             "racha": "".join(u.get("r", "") for u in (ficha.get("ultimos") or [])[:5]), "descanso_dias": ficha.get("descanso_dias"),
             "rotacion": {"estado": ro.get("estado"), "habituales": ro.get("habituales"), "alineaciones_de_liga": ro.get("partidos_de_liga"),
                          "entre_semana": ro.get("entre_semana"), "minutos": ro.get("minutos"),
                          "descanso_habituales_dias": ro.get("descanso_habituales_dias"),
-                         "ausencias": {k: au.get(k) for k in ("habituales", "titulares_equivalentes", "por_linea", "acumulacion", "expulsados")} if au else None},
+                         "ausencias": {k: au.get(k) for k in ("habituales", "titulares_equivalentes", "por_linea", "acumulacion", "expulsados", "expulsados_id")} if au else None},
             "resultados_contrastados": (ficha.get("contraste") or {}).get("estado")}
 
 

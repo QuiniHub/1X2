@@ -22,11 +22,14 @@ reconstruyen jornadas pasadas iran en 'retrospectivo', aparte.
 CRITERIO, escrito antes de ver un solo resultado (22/12/2026, con las cautelas de Codex):
 1. Con menos de MINIMO_APARICIONES apariciones de una senal no se dice nada de ella. Llegar a ese
    minimo solo permite EMPEZAR a mirarla: nunca es una aprobacion.
-2. Hay 14 hipotesis con direccion mirandose a la vez. Si se mira cada una al 5 %, alguna parecera
-   buena por puro azar. Por eso la exigencia se reparte entre todas (Holm-Bonferroni sobre las 14,
-   se hayan podido mirar o no).
-3. La que pase eso es solo un INDICIO. Tiene que volver a salir en las jornadas POSTERIORES al dia
-   en que se detecto (fuera de muestra), con otras MINIMO_APARICIONES apariciones nuevas.
+2. Hay 14 hipotesis con direccion mirandose a la vez, y mirar cada semana hasta que algo salga
+   bien tambien fabrica aciertos falsos. Por eso cada hipotesis se mira SOLO tres veces, fijadas
+   de antemano (al llegar a 30, 60 y 120 apariciones), y la exigencia del 5 % se reparte entre las
+   14 hipotesis y las tres miradas.
+3. La que pase eso es solo un INDICIO. Se confirma con UNA prueba: las apariciones de las jornadas
+   POSTERIORES al indicio, hasta llegar a 30. Ese veredicto se calcula una vez y queda fijado; lo
+   que venga despues es seguimiento y no lo cambia (Codex, 22/12/2026: recalcularlo cada jornada
+   hacia que una misma senal pasara de no confirmada a confirmada y vuelta).
 4. Varias senales del mismo hecho son una sola causa: la tabla 'causas' cuenta cada causa de cada
    equipo una vez por partido.
 5. Una ausencia en el ultimo partido y una baja confirmada son senales distintas y se miden aparte.
@@ -47,10 +50,16 @@ SALIDA = DATA / "memoria_ia" / "aprendizaje_contexto.json"
 S = ("1", "X", "2")
 MINIMO_APARICIONES = 30
 ALFA = 0.05
+MIRADAS = (MINIMO_APARICIONES, 60, 120)     # apariciones a las que se mira cada hipotesis; no hay mas miradas
+APARICIONES_DE_CONFIRMACION = 30
+ALFA_DE_CONFIRMACION = 0.05                 # una sola prueba, sobre algo que ya paso la deteccion
+SEGUIMIENTO = DATA / "memoria_ia" / "seguimiento_ausencias"
+DIAS_DE_ESPERA = 7                          # si en una semana la fuente no da la alineacion, se deja como 'sin_datos'
 CRITERIO = (f"Prerregistrado el 22/12/2026: una senal no se mira con menos de {MINIMO_APARICIONES} apariciones registradas antes del "
-            "cierre, y llegar a ese minimo no aprueba nada. Se compara lo que salio con lo que decian las cuotas (esperado), repartiendo "
-            f"la exigencia del {round(ALFA * 100)} % entre todas las hipotesis con direccion (Holm-Bonferroni). Lo que pase es un indicio "
-            f"que tiene que repetirse en jornadas posteriores, con otras {MINIMO_APARICIONES} apariciones. El boleto experimental se compara "
+            "cierre, y llegar a ese minimo no aprueba nada. Cada hipotesis se mira solo tres veces, fijadas de antemano (al llegar a 30, "
+            f"60 y 120 apariciones), repartiendo la exigencia del {round(ALFA * 100)} % entre todas las hipotesis con direccion y las tres "
+            "miradas. Lo que pase es un indicio que tiene que repetirse en UNA prueba con las apariciones de las jornadas posteriores "
+            f"(hasta llegar a {MINIMO_APARICIONES}); ese veredicto queda fijado y lo que venga despues es solo seguimiento. El boleto experimental se compara "
             "con el de solo cuotas a igual estructura. Nada de esto cambia el motor ni el boleto: no se toca el motor hasta demostrar "
             "mejoras fuera de muestra frente a las cuotas, y aun entonces decide Marc.")
 
@@ -168,76 +177,197 @@ def cola_superior(probabilidades, observado):
     return min(1.0, sum(dist[observado:]))
 
 
-def holm(p_valores, total, alfa=ALFA):
-    """Holm-Bonferroni: de menor a mayor, el k-esimo pasa si p <= alfa / (total - k) y han pasado
-    todos los anteriores. 'total' son TODAS las hipotesis que se estan mirando, tambien las que
-    aun no tienen datos (cuentan como p = 1). Devuelve {clave: (umbral, pasa)}."""
-    salida, sigue = {}, True
-    for k, (clave, p) in enumerate(sorted(p_valores.items(), key=lambda x: (x[1], x[0]))):
-        umbral = alfa / max(1, total - k)
-        sigue = sigue and p <= umbral
-        salida[clave] = (umbral, sigue)
-    return salida
+def _por_jornada(jornadas, ident):
+    """Por jornada, las apariciones de una senal: [(salio lo que apuntaba, probabilidad de las cuotas)]."""
+    return [[(bool(s["salio_lo_que_apuntaba"]), s["esperado"]) for f in j["partidos"] for s in f["senales"]
+             if s["id"] == ident and "esperado" in s] for j in jornadas]
 
 
-def _muestras(jornadas):
-    """Por senal con direccion: lista de (salio lo que apuntaba, probabilidad que le daban las cuotas)."""
-    m = {}
-    for j in jornadas:
-        for f in j["partidos"]:
-            for s in f["senales"]:
-                if "esperado" in s:
-                    m.setdefault(s["id"], []).append((bool(s["salio_lo_que_apuntaba"]), s["esperado"]))
-    return m
+def _cuenta(muestra):
+    return {"apariciones": len(muestra), "salio_lo_que_apuntaba": sum(o for o, _ in muestra), "esperado_por_cuotas": round(sum(q for _, q in muestra), 2)}
 
 
-def _contraste(muestras, total):
-    """p-valor de cada senal que llega al minimo, y si pasa repartiendo la exigencia entre 'total'."""
-    p = {i: cola_superior([q for _, q in v], sum(o for o, _ in v)) for i, v in muestras.items() if len(v) >= MINIMO_APARICIONES}
-    corte = holm(p, total)
-    return {i: {"p_valor": round(p[i], 5), "umbral_corregido": round(corte[i][0], 5), "pasa": corte[i][1]} for i in p}
+def _donde(jornada):
+    return {"temporada": jornada.get("temporada"), "jornada": jornada.get("jornada")}
+
+
+def veredicto_de(por_jornada, jornadas, total):
+    """Estado de UNA hipotesis. Todo se decide en momentos fijados de antemano, asi que anadir
+    jornadas nuevas no puede cambiar nada de lo ya decidido:
+    - Se mira solo al cerrar la jornada en que sus apariciones llegan a 30, a 60 y a 120 (MIRADAS).
+      Cada mirada usa la exigencia repartida entre todas las hipotesis y las tres miradas.
+    - La primera mirada que pasa deja un INDICIO con su fecha. Ya no hay mas miradas.
+    - La confirmacion es UNA prueba: las apariciones de las jornadas posteriores al indicio, hasta
+      la jornada en que llegan a 30. Se calcula una vez y el veredicto queda fijado.
+    - Lo que venga despues es 'seguimiento': se cuenta, pero no toca el veredicto."""
+    umbral = ALFA / (total * len(MIRADAS))
+    acumulado, miradas, pendientes, detectado = [], [], list(MIRADAS), None
+    for k, nuevas in enumerate(por_jornada):
+        acumulado = acumulado + nuevas
+        tocan = [m for m in pendientes if len(acumulado) >= m]
+        if not tocan:
+            continue
+        pendientes = [m for m in pendientes if m not in tocan]
+        p = cola_superior([q for _, q in acumulado], sum(o for o, _ in acumulado))
+        miradas.append({"mirada_a": tocan[-1], "al_cerrar": _donde(jornadas[k]), **_cuenta(acumulado),
+                        "p_valor": round(p, 5), "umbral": round(umbral, 5), "pasa": p <= umbral})
+        if p <= umbral:
+            detectado = k
+            break
+    todas = [x for nuevas in por_jornada for x in nuevas]
+    fila = {**_cuenta(todas), "nota_de_la_cuenta": "descriptiva: el total acumulado no da ningun veredicto",
+            "llega_al_minimo_para_mirarla": len(todas) >= MIRADAS[0], "miradas": miradas}
+    if detectado is None:
+        fila["estado"] = "pocos_datos" if not miradas else ("sin_indicio" if pendientes else "sin_indicio_tras_todas_las_miradas")
+        fila["proxima_mirada_a"] = pendientes[0] if pendientes else None
+        return fila
+    muestra, fin = [], None
+    for k in range(detectado + 1, len(por_jornada)):
+        muestra = muestra + por_jornada[k]
+        if len(muestra) >= APARICIONES_DE_CONFIRMACION:
+            fin = k
+            break
+    fila["indicio"] = {"detectado_al_cerrar": _donde(jornadas[detectado]), **{k: miradas[-1][k] for k in ("mirada_a", "p_valor", "umbral")}}
+    if fin is None:
+        fila["estado"] = "indicio_pendiente_de_confirmar"
+        fila["confirmacion"] = {"veredicto": None, "apariciones_hasta_ahora": len(muestra), "hacen_falta": APARICIONES_DE_CONFIRMACION,
+                                "nota": "sin veredicto hasta completar la muestra; no se adelanta ninguna cuenta"}
+        return fila
+    p = cola_superior([q for _, q in muestra], sum(o for o, _ in muestra))
+    fila["estado"] = "confirmado_fuera_de_muestra" if p <= ALFA_DE_CONFIRMACION else "no_confirmado"
+    fila["confirmacion"] = {"veredicto": fila["estado"], "fijado_al_cerrar": _donde(jornadas[fin]),
+                            "muestra": {"desde": _donde(jornadas[detectado + 1]), "hasta": _donde(jornadas[fin])},
+                            **_cuenta(muestra), "p_valor": round(p, 5), "umbral": ALFA_DE_CONFIRMACION,
+                            "nota": "veredicto original: no se recalcula con jornadas posteriores"}
+    despues = [x for nuevas in por_jornada[fin + 1:] for x in nuevas]
+    fila["seguimiento_posterior"] = {**_cuenta(despues), "nota": "descriptivo: no cambia el veredicto de la confirmacion"}
+    return fila
 
 
 def evaluar_hipotesis(jornadas, direccionales):
     """Estado de cada hipotesis con direccion. 'jornadas' en orden cronologico.
-    pocos_datos -> sin_indicio | indicio_pendiente_de_confirmar -> no_confirmado | confirmado_fuera_de_muestra.
     Ningun estado cambia nada por si solo."""
     total = len(direccionales)
-    detectado = {}                       # senal -> (indice de la jornada en que paso por primera vez, su contraste)
-    for k in range(len(jornadas)):
-        for ident, c in _contraste(_muestras(jornadas[:k + 1]), total).items():
-            if c["pasa"] and ident not in detectado:
-                detectado[ident] = (k, c)
-    todas, ahora = _muestras(jornadas), _contraste(_muestras(jornadas), total)
-    indicios = len(detectado)
-    salida = {}
-    for ident in direccionales:
-        v = todas.get(ident, [])
-        fila = {"apariciones": len(v), "salio_lo_que_apuntaba": sum(o for o, _ in v), "esperado_por_cuotas": round(sum(q for _, q in v), 2),
-                "llega_al_minimo_para_mirarla": len(v) >= MINIMO_APARICIONES, "contraste": ahora.get(ident)}
-        if len(v) < MINIMO_APARICIONES:
-            fila["estado"] = "pocos_datos"
-        elif ident not in detectado:
-            fila["estado"] = "sin_indicio"
-        else:
-            k, c = detectado[ident]
-            despues = _muestras(jornadas[k + 1:]).get(ident, [])
-            fuera = {"detectado_en": {"temporada": jornadas[k].get("temporada"), "jornada": jornadas[k].get("jornada"), **c},
-                     "apariciones_posteriores": len(despues), "salio_lo_que_apuntaba": sum(o for o, _ in despues),
-                     "esperado_por_cuotas": round(sum(q for _, q in despues), 2)}
-            if len(despues) < MINIMO_APARICIONES:
-                fila["estado"] = "indicio_pendiente_de_confirmar"
-            else:
-                p = cola_superior([q for _, q in despues], fuera["salio_lo_que_apuntaba"])
-                fuera["p_valor"], fuera["umbral"] = round(p, 5), round(ALFA / indicios, 5)
-                fila["estado"] = "confirmado_fuera_de_muestra" if p <= ALFA / indicios else "no_confirmado"
-            fila["fuera_de_muestra"] = fuera
-        salida[ident] = fila
-    return {"hipotesis_con_direccion": total, "alfa": ALFA, "metodo": "Holm-Bonferroni sobre todas las hipotesis con direccion; una cola "
-            "(que salga lo que apunta MAS de lo que dicen las cuotas); cuenta exacta con la probabilidad de cada aparicion",
+    return {"hipotesis_con_direccion": total, "alfa": ALFA, "miradas_fijadas": list(MIRADAS),
+            "umbral_de_cada_mirada": round(ALFA / (total * len(MIRADAS)), 5),
+            "apariciones_de_confirmacion": APARICIONES_DE_CONFIRMACION, "umbral_de_confirmacion": ALFA_DE_CONFIRMACION,
+            "metodo": "miradas fijadas de antemano (al llegar a 30, 60 y 120 apariciones) con la exigencia repartida entre todas las "
+                      "hipotesis y las tres miradas (Bonferroni); una cola (que salga lo que apunta MAS de lo que dicen las cuotas); "
+                      "cuenta exacta con la probabilidad de cada aparicion; confirmacion en una sola prueba con jornadas posteriores",
             "aviso": "Llegar al minimo no aprueba nada. Un indicio tiene que repetirse en jornadas posteriores. Aun confirmado, decide Marc.",
             "limite": "Las apariciones de una misma jornada no son del todo independientes y las cuotas ya son muy buenas: lo esperable es 'sin_indicio'.",
-            "por_hipotesis": salida}
+            "por_hipotesis": {ident: veredicto_de(_por_jornada(jornadas, ident), jornadas, total) for ident in direccionales}}
+
+
+# --- Que hicieron despues los jugadores cuya ausencia se habia detectado --------------------------
+
+def ausentes_de(contexto):
+    """Los jugadores senalados antes del cierre: habituales que no jugaron el ultimo partido de
+    liga y expulsados en el. [{num, lado, equipo, id, jugador, tipo}]"""
+    filas = []
+    for num, p in sorted((contexto.get("partidos") or {}).items(), key=lambda x: int(x[0])):
+        for lado in ("local", "visitante"):
+            au = ((((p.get("equipos") or {}).get(lado) or {}).get("rotacion") or {}).get("ausencias")) or {}
+            base = {"num": int(num), "lado": lado, "equipo": p.get(lado)}
+            filas += [{**base, "id": h.get("id"), "jugador": h.get("n"), "tipo": "habitual_ausente"} for h in au.get("habituales") or []]
+            ids = au.get("expulsados_id") or []
+            filas += [{**base, "id": ids[i] if i < len(ids) else None, "jugador": n, "tipo": "expulsado"} for i, n in enumerate(au.get("expulsados") or [])]
+    return filas
+
+
+def que_paso(ausente, convocatoria):
+    """titular | suplente_que_jugo | suplente_sin_jugar | fuera_de_la_convocatoria |
+    no_jugo_sin_dato_de_banquillo (ESPN no lista el banquillo de ese partido)."""
+    papeles, nombres = convocatoria["jugadores"], convocatoria.get("nombres") or {}
+    ident = ausente.get("id") if ausente.get("id") in papeles else next((i for i, n in nombres.items() if n and n == ausente.get("jugador")), None)
+    if ident:
+        return papeles[ident]
+    return "fuera_de_la_convocatoria" if convocatoria.get("fiable") else "no_jugo_sin_dato_de_banquillo"
+
+
+def seguir_ausencias(contexto, anterior=None, ahora=None, pedir=None, pausa=0.0):
+    """Mira, cuando el partido ya se ha jugado, que hizo cada jugador senalado. Lo comprobado no
+    se vuelve a pedir. Devuelve el seguimiento de la jornada, o None si no habia nadie senalado o
+    si la jornada aun no ha cerrado (hasta el cierre la lista de senalados puede cambiar)."""
+    import time
+    from datetime import date
+    import actualizar_europa as ae
+    import alineaciones_equipos as al
+    ausentes = ausentes_de(contexto)
+    ahora = ahora or datetime.now(timezone.utc)
+    try:
+        cerrada = ahora >= datetime.fromisoformat(str(contexto.get("cierre")))
+    except ValueError:
+        cerrada = False
+    if not ausentes or not cerrada:
+        return None
+    hoy = ahora.date()
+    seg = {"jornada": contexto.get("jornada"), "contexto_guardado_en": contexto.get("foto_tomada_en"), "fuente": al.FUENTE,
+           "que_es": "Que hicieron en el partido de la jornada los jugadores cuya ausencia se habia visto antes del cierre.",
+           "partidos": dict((anterior or {}).get("partidos") or {})}
+    for num in sorted({a["num"] for a in ausentes}):
+        ya = seg["partidos"].get(str(num)) or {}
+        if ya.get("estado") in ("comprobado", "sin_datos"):
+            continue
+        p = contexto["partidos"][str(num)]
+        local = (p.get("equipos") or {}).get("local") or {}
+        visitante = (p.get("equipos") or {}).get("visitante") or {}
+        ficha, casa = (local, True) if local.get("codigo") and local.get("nombre_espn") else (visitante, False)
+        try:
+            dia = date.fromisoformat(str(p.get("fecha"))[:10])
+        except ValueError:
+            dia = None
+        fila = {"partido": p.get("partido"), "fecha": p.get("fecha"), "estado": "pendiente"}
+        if dia is None or not ficha.get("codigo") or not ficha.get("nombre_espn"):
+            fila.update(estado="sin_datos", motivo="el contexto no guardo el dia o el nombre del equipo en la fuente")
+        elif hoy > dia and pedir:
+            busca = {"fecha": dia.isoformat(), "codigo": ficha["codigo"], "casa": casa, "equipo": ficha["nombre_espn"]}
+            marcadores, evento = {}, None
+            try:
+                for d in al._dias_cerca(busca["fecha"]):
+                    datos = pedir(f"{ae.BASE}/site/v2/sports/soccer/{busca['codigo']}/scoreboard", {"dates": d.replace("-", "")})
+                    marcadores.setdefault(busca["codigo"], {})[d] = al.eventos_de_marcador(datos)
+                    time.sleep(pausa)
+                    evento = al.buscar_evento(marcadores, busca, d)
+                    if evento:
+                        break
+                conv = al.convocatoria_de(pedir(f"{ae.BASE}/site/v2/sports/soccer/{busca['codigo']}/summary", {"event": evento})) if evento else None
+            except Exception as e:
+                conv, fila["motivo"] = None, f"fallo de la fuente: {e}"
+            if conv and conv["terminado"]:
+                equipos = {}
+                for lado, f in (("local", local), ("visitante", visitante)):
+                    suyos = [a for a in ausentes if a["num"] == num and a["lado"] == lado]
+                    c = conv["equipos"].get(f.get("nombre_espn"))
+                    if suyos:
+                        equipos[lado] = {"equipo": p.get(lado), "convocatoria_fiable": bool(c and c["fiable"]),
+                                         "jugadores": [{"jugador": a["jugador"], "tipo": a["tipo"], "que_paso": que_paso(a, c) if c else "sin_datos"} for a in suyos]}
+                fila.update(estado="comprobado", evento=evento, comprobado_en=hoy.isoformat(), equipos=equipos)
+                fila.pop("motivo", None)
+            elif (hoy - dia).days > DIAS_DE_ESPERA:
+                fila.update(estado="sin_datos", motivo=fila.get("motivo") or "la fuente no dio la alineacion del partido en una semana")
+        seg["partidos"][str(num)] = fila
+    return seg
+
+
+def resumen_de_seguimientos(seguimientos):
+    """De todos los jugadores senalados y ya comprobados, que hicieron. Por tipo de aviso."""
+    tabla, jornadas = {}, []
+    for (temporada, jornada), seg in sorted((seguimientos or {}).items(), key=lambda x: (x[0][0], str((x[1] or {}).get("contexto_guardado_en") or ""))):
+        estados = [p.get("estado") for p in (seg.get("partidos") or {}).values()]
+        jornadas.append({"temporada": temporada, "jornada": jornada, "partidos_con_ausentes": len(estados),
+                         "comprobados": estados.count("comprobado"), "pendientes": estados.count("pendiente"), "sin_datos": estados.count("sin_datos")})
+        for p in (seg.get("partidos") or {}).values():
+            for e in (p.get("equipos") or {}).values():
+                for j in e.get("jugadores") or []:
+                    fila = tabla.setdefault(j["tipo"], {"senalados": 0})
+                    fila["senalados"] += 1
+                    fila[j["que_paso"]] = fila.get(j["que_paso"], 0) + 1
+    return {"que_es": "Lo que hicieron en el partido siguiente los jugadores senalados antes del cierre. Mide cuanto vale 'no jugo el ultimo "
+                      "partido' como aviso de baja.",
+            "categorias": ["titular", "suplente_que_jugo", "suplente_sin_jugar", "fuera_de_la_convocatoria", "no_jugo_sin_dato_de_banquillo", "sin_datos"],
+            "fiabilidad": "'fuera_de_la_convocatoria' solo se dice cuando la fuente lista el banquillo de ese partido; si no, 'no_jugo_sin_dato_de_banquillo'.",
+            "por_tipo": tabla, "jornadas": jornadas}
 
 
 def acumular(jornadas):
@@ -303,7 +433,7 @@ def sellado_de(jugadas, temporada, jornada):
     return None
 
 
-def construir(directorio_fotos=None, directorio_jornadas=None, jugadas=None, ahora=None, marcador=None):
+def construir(directorio_fotos=None, directorio_jornadas=None, jugadas=None, ahora=None, marcador=None, seguimientos=None):
     ahora = ahora or datetime.now(timezone.utc)
     evaluadas, pendientes = [], []
     for ruta in sorted(Path(directorio_fotos or FOTOS).glob("*/jornada_*.json")):
@@ -325,15 +455,44 @@ def construir(directorio_fotos=None, directorio_jornadas=None, jugadas=None, aho
         "que_es": "Lo aprendido de las jornadas cerradas con el contexto guardado antes del cierre. SOLO INFORMA.",
         "criterio": CRITERIO, "minimo_de_apariciones": MINIMO_APARICIONES,
         "jornadas_evaluadas": len(evaluadas), "jornadas_con_contexto_sin_cerrar": pendientes,
-        "acumulado": acumular(evaluadas), "hipotesis": evaluar_hipotesis(evaluadas, direccionales), "jornadas": evaluadas,
+        "acumulado": acumular(evaluadas), "hipotesis": evaluar_hipotesis(evaluadas, direccionales),
+        "ausencias_despues": resumen_de_seguimientos(seguimientos), "jornadas": evaluadas,
         "retrospectivo": {"jornadas": [], "nota": "Vacio. Aqui irian, aparte, los analisis hechos con datos reconstruidos despues del cierre."},
         "intercambios": "Los intercambios al mismo precio los mide decisiones_boleto.py (marcador_decisiones.json); aqui se copia su saldo por jornada.",
     }
 
 
+def actualizar_seguimientos(directorio_fotos=None, directorio=None, ahora=None, pedir=None, pausa=0.25):
+    """Pone al dia el seguimiento de cada jornada con contexto guardado. Devuelve {(temporada, jornada): seguimiento}."""
+    salida = {}
+    for ruta in sorted(Path(directorio_fotos or FOTOS).glob("*/jornada_*.json")):
+        contexto = _json(ruta, {}) or {}
+        if not contexto.get("foto_tomada_en"):
+            continue
+        destino = Path(directorio or SEGUIMIENTO) / ruta.parent.name / ruta.name
+        anterior = _json(destino, None)
+        seg = seguir_ausencias(contexto, anterior, ahora, pedir, pausa)
+        if seg is None:
+            continue
+        if seg.get("partidos") != (anterior or {}).get("partidos"):
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_text(json.dumps(seg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        salida[(ruta.parent.name, contexto.get("jornada"))] = seg
+    return salida
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    salida = construir(jugadas=_json(JUGADAS, {}), marcador=_json(DATA / "memoria_ia" / "marcador_decisiones.json", {}))
+    try:
+        import actualizar_europa as ae
+        seguimientos = actualizar_seguimientos(pedir=ae._pedir, pausa=ae.PAUSA_S)
+    except Exception as e:                      # sin red el aprendizaje sigue con lo que ya habia
+        print(f"  seguimiento de ausencias: {e}")
+        seguimientos = actualizar_seguimientos()
+    salida = construir(jugadas=_json(JUGADAS, {}), marcador=_json(DATA / "memoria_ia" / "marcador_decisiones.json", {}), seguimientos=seguimientos)
+    a = salida["ausencias_despues"]
+    print(f"Seguimiento de ausentes: {sum(j['comprobados'] for j in a['jornadas'])} partidos comprobados, "
+          f"{sum(j['pendientes'] for j in a['jornadas'])} pendientes de jugarse o de que la fuente los publique.")
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"Aprendizaje del contexto: {salida['jornadas_evaluadas']} jornadas cerradas con contexto previo, "
           f"{len(salida['jornadas_con_contexto_sin_cerrar'])} esperando resultados.")

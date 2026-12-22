@@ -123,59 +123,203 @@ def _jornada(numero, aciertos, apariciones=10, ident="cinco_sin_ganar", esperado
 
 
 class ComparacionesMultiplesTest(unittest.TestCase):
-    """Codex 22/12/2026: 18 hipotesis a la vez; 30 apariciones no aprueban nada."""
+    """Codex 22/12/2026: 18 hipotesis a la vez; 30 apariciones no aprueban nada; y un veredicto
+    que se recalcula cada jornada acaba diciendo lo que el azar quiera."""
     DIRECCIONALES = sorted(i for i, (efecto, _) in __import__("contexto_partidos").HIPOTESIS.items() if efecto != "sin_direccion")
+    FUERTE = [_jornada(k, 10) for k in (1, 2, 3)]                               # 30 de 30 al 40 %: indicio en la primera mirada
 
     def _estado(self, jornadas, ident="cinco_sin_ganar"):
         return ac.evaluar_hipotesis(jornadas, self.DIRECCIONALES)["por_hipotesis"][ident]
 
-    def test_son_catorce_hipotesis_con_direccion_y_todas_tienen_fila(self):
+    def test_son_catorce_hipotesis_con_direccion_y_tres_miradas_fijas(self):
         h = ac.evaluar_hipotesis([], self.DIRECCIONALES)
-        self.assertEqual((h["hipotesis_con_direccion"], len(h["por_hipotesis"])), (14, 14))
+        self.assertEqual((h["hipotesis_con_direccion"], len(h["por_hipotesis"]), h["miradas_fijadas"]), (14, 14, [30, 60, 120]))
+        self.assertEqual(h["umbral_de_cada_mirada"], round(0.05 / (14 * 3), 5))
         self.assertEqual({f["estado"] for f in h["por_hipotesis"].values()}, {"pocos_datos"})
 
-    def test_la_cuenta_exacta_y_el_reparto_de_la_exigencia(self):
+    def test_la_cuenta_exacta(self):
         self.assertAlmostEqual(ac.cola_superior([0.5, 0.5], 2), 0.25)
         self.assertAlmostEqual(ac.cola_superior([0.5, 0.2], 1), 0.6)
         self.assertAlmostEqual(ac.cola_superior([0.3] * 5, 0), 1.0)
-        h = ac.holm({"a": 0.001, "b": 0.004, "c": 0.2}, 14)
-        self.assertEqual([h[k][1] for k in "abc"], [True, False, False])        # b pasaria sola al 5 %, no entre catorce
-        self.assertAlmostEqual(h["a"][0], 0.05 / 14)
-        self.assertAlmostEqual(h["b"][0], 0.05 / 13)
-        self.assertEqual(ac.holm({"a": 0.2, "b": 0.0001}, 14)["a"][1], False)
 
     def test_pocas_apariciones_no_dicen_nada_aunque_acierten_todas(self):
         f = self._estado([_jornada(1, 10), _jornada(2, 10)])                    # 20 de 20
-        self.assertEqual((f["estado"], f["llega_al_minimo_para_mirarla"], f["contraste"]), ("pocos_datos", False, None))
+        self.assertEqual((f["estado"], f["llega_al_minimo_para_mirarla"], f["miradas"], f["proxima_mirada_a"]), ("pocos_datos", False, [], 30))
 
     def test_treinta_apariciones_que_salen_como_decian_las_cuotas_no_son_indicio(self):
         f = self._estado([_jornada(k, 4) for k in (1, 2, 3)])                   # 12 de 30, lo esperado
-        self.assertEqual((f["estado"], f["apariciones"], f["esperado_por_cuotas"]), ("sin_indicio", 30, 12.0))
-        self.assertFalse(f["contraste"]["pasa"])
+        self.assertEqual((f["estado"], f["apariciones"], f["esperado_por_cuotas"], f["proxima_mirada_a"]), ("sin_indicio", 30, 12.0, 60))
+        self.assertEqual(len(f["miradas"]), 1)
 
-    def test_lo_que_pasaria_mirando_una_sola_no_pasa_mirando_catorce(self):
-        f = self._estado([_jornada(1, 6), _jornada(2, 6), _jornada(3, 6)])      # 18 de 30 al 40 %: p de 0,02, pero hay catorce
-        self.assertLess(f["contraste"]["p_valor"], 0.05)
-        self.assertGreater(f["contraste"]["p_valor"], f["contraste"]["umbral_corregido"])
-        self.assertEqual(f["estado"], "sin_indicio")
+    def test_lo_que_pasaria_mirando_una_sola_no_pasa_repartiendo_la_exigencia(self):
+        f = self._estado([_jornada(k, 6) for k in (1, 2, 3)])                   # 18 de 30 al 40 %: p de 0,02
+        m = f["miradas"][0]
+        self.assertLess(m["p_valor"], 0.05)
+        self.assertGreater(m["p_valor"], m["umbral"])
+        self.assertEqual((f["estado"], m["pasa"]), ("sin_indicio", False))
 
-    def test_un_indicio_tiene_que_repetirse_despues(self):
-        fuerte = [_jornada(k, 9) for k in (1, 2, 3)]                            # 27 de 30
-        f = self._estado(fuerte)
-        self.assertEqual(f["estado"], "indicio_pendiente_de_confirmar")
-        self.assertEqual((f["fuera_de_muestra"]["detectado_en"]["jornada"], f["fuera_de_muestra"]["apariciones_posteriores"]), (3, 0))
-        f = self._estado(fuerte + [_jornada(4, 9), _jornada(5, 9)])             # 18 de 20 nuevas: aun pocas
-        self.assertEqual((f["estado"], f["fuera_de_muestra"]["apariciones_posteriores"]), ("indicio_pendiente_de_confirmar", 20))
-        f = self._estado(fuerte + [_jornada(k, 4) for k in (4, 5, 6)])          # despues sale como las cuotas: era azar
-        self.assertEqual((f["estado"], f["fuera_de_muestra"]["salio_lo_que_apuntaba"]), ("no_confirmado", 12))
-        f = self._estado(fuerte + [_jornada(k, 9) for k in (4, 5, 6)])
-        self.assertEqual(f["estado"], "confirmado_fuera_de_muestra")
-        self.assertEqual(f["fuera_de_muestra"]["detectado_en"]["jornada"], 3)   # la fecha del indicio no se mueve
+    def test_solo_se_mira_al_llegar_a_30_60_y_120_y_luego_nunca_mas(self):
+        flojas = [_jornada(k, 4) for k in range(1, 7)]                          # 60 apariciones sin nada
+        f = self._estado(flojas + [_jornada(7, 10)])                            # 70: una jornada perfecta entre miradas no se mira
+        self.assertEqual(([m["mirada_a"] for m in f["miradas"]], f["estado"], f["proxima_mirada_a"]), ([30, 60], "sin_indicio", 120))
+        f = self._estado([_jornada(k, 4) for k in range(1, 13)] + [_jornada(k, 10) for k in range(13, 20)])
+        self.assertEqual(([m["mirada_a"] for m in f["miradas"]], f["estado"], f["proxima_mirada_a"]),
+                         ([30, 60, 120], "sin_indicio_tras_todas_las_miradas", None))   # 70 aciertos seguidos despues ya no se miran
+
+    def test_un_indicio_tiene_que_repetirse_despues_en_una_sola_prueba(self):
+        f = self._estado(self.FUERTE)
+        self.assertEqual((f["estado"], f["indicio"]["detectado_al_cerrar"]["jornada"]), ("indicio_pendiente_de_confirmar", 3))
+        f = self._estado(self.FUERTE + [_jornada(4, 10), _jornada(5, 10)])      # 20 de 20 nuevas: aun no hay veredicto, ni cuenta adelantada
+        self.assertEqual((f["estado"], f["confirmacion"]["veredicto"], f["confirmacion"]["apariciones_hasta_ahora"]), ("indicio_pendiente_de_confirmar", None, 20))
+        self.assertNotIn("p_valor", f["confirmacion"])
+        f = self._estado(self.FUERTE + [_jornada(k, 4) for k in (4, 5, 6)])     # despues sale como las cuotas: era azar
+        self.assertEqual((f["estado"], f["confirmacion"]["salio_lo_que_apuntaba"]), ("no_confirmado", 12))
+        f = self._estado(self.FUERTE + [_jornada(k, 9) for k in (4, 5, 6)])
+        self.assertEqual((f["estado"], f["confirmacion"]["fijado_al_cerrar"]["jornada"]), ("confirmado_fuera_de_muestra", 6))
+        self.assertEqual(f["confirmacion"]["muestra"], {"desde": {"temporada": "2026_2027", "jornada": 4}, "hasta": {"temporada": "2026_2027", "jornada": 6}})
+
+    def test_el_caso_de_codex_19_de_30_luego_22_de_33_luego_22_de_36(self):
+        """Antes: no confirmada, confirmada, no confirmada. Ahora el veredicto se fija con las 30 primeras y no se mueve."""
+        pasos = [[_jornada(4, 19, 30, esperado=0.5)],
+                 [_jornada(4, 19, 30, esperado=0.5), _jornada(5, 3, 3, esperado=0.5)],
+                 [_jornada(4, 19, 30, esperado=0.5), _jornada(5, 3, 3, esperado=0.5), _jornada(6, 0, 3, esperado=0.5)]]
+        filas = [self._estado(self.FUERTE + extra) for extra in pasos]
+        self.assertEqual([f["estado"] for f in filas], ["no_confirmado"] * 3)
+        self.assertEqual(len({json.dumps(f["confirmacion"], sort_keys=True) for f in filas}), 1)       # el veredicto original, identico
+        self.assertEqual((filas[0]["confirmacion"]["salio_lo_que_apuntaba"], filas[0]["confirmacion"]["apariciones"]), (19, 30))
+        self.assertEqual([f["seguimiento_posterior"]["apariciones"] for f in filas], [0, 3, 6])        # lo posterior va aparte
+        self.assertEqual(filas[2]["seguimiento_posterior"]["salio_lo_que_apuntaba"], 3)
+        al_reves = self._estado(self.FUERTE + [_jornada(4, 21, 30, esperado=0.5)] + [_jornada(k, 0, 10, esperado=0.5) for k in (5, 6, 7)])
+        self.assertEqual(al_reves["estado"], "confirmado_fuera_de_muestra")                           # y uno confirmado tampoco se desconfirma solo
+        self.assertEqual(al_reves["seguimiento_posterior"]["salio_lo_que_apuntaba"], 0)               # pero el seguimiento lo ensena
+
+    def test_anadir_jornadas_nunca_cambia_lo_ya_decidido(self):
+        import random
+        azar = random.Random(7)
+        jornadas = [_jornada(k, azar.randint(0, 10), 10, esperado=0.4) for k in range(1, 31)]
+        jornadas[0:3] = self.FUERTE
+        final = self._estado(jornadas)
+        for k in range(1, 31):
+            f = self._estado(jornadas[:k])
+            self.assertEqual(f["miradas"], final["miradas"][:len(f["miradas"])])
+            if f.get("indicio"):
+                self.assertEqual(f["indicio"], final["indicio"])
+            if (f.get("confirmacion") or {}).get("veredicto"):
+                self.assertEqual(f["confirmacion"], final["confirmacion"])
 
     def test_ningun_estado_cambia_nada_por_si_solo(self):
-        h = ac.evaluar_hipotesis([_jornada(k, 9) for k in range(1, 7)], self.DIRECCIONALES)
+        h = ac.evaluar_hipotesis(self.FUERTE + [_jornada(k, 9) for k in (4, 5, 6)], self.DIRECCIONALES)
         self.assertIn("decide Marc", h["aviso"])
         self.assertIn("no se toca el motor hasta demostrar mejoras fuera de muestra", ac.CRITERIO)
+
+
+def _contexto_con_ausentes():
+    c = contexto()
+    c["partidos"]["3"].update(fecha="2026-12-26", equipos={
+        "local": {"estado": "ok", "codigo": "eng.1", "nombre_espn": "Local FC",
+                  "rotacion": {"ausencias": {"habituales": [{"id": "1", "n": "Titular"}, {"id": "2", "n": "Entra"}, {"id": "3", "n": "Banquillo"},
+                                                            {"id": "4", "n": "Fuera"}, {"n": "Sin Id"}],
+                                             "expulsados": ["Rojo"], "expulsados_id": ["9"]}}},
+        "visitante": {"estado": "ok", "codigo": "eng.1", "nombre_espn": "Visitante FC", "rotacion": {"ausencias": {"habituales": [{"id": "50", "n": "Otro"}]}}}})
+    return c
+
+
+def _resumen(banquillo=True, terminado=True):
+    def plantel(prefijo, extra):
+        titulares = [{"starter": True, "athlete": {"id": f"{prefijo}{k}", "displayName": f"T{k}"}} for k in range(10)]
+        return titulares + extra
+    local = plantel("L", [{"starter": True, "athlete": {"id": "1", "displayName": "Titular"}},
+                          {"starter": False, "subbedIn": True, "athlete": {"id": "2", "displayName": "Entra"}},
+                          {"starter": False, "subbedIn": True, "athlete": {"id": "77", "displayName": "Sin Id"}}]
+                    + ([{"starter": False, "athlete": {"id": "3", "displayName": "Banquillo"}}] if banquillo else []))
+    visitante = plantel("V", [{"starter": True, "athlete": {"id": "60", "displayName": "Once"}}])
+    return {"header": {"competitions": [{"status": {"type": {"completed": terminado, "name": "STATUS_FULL_TIME" if terminado else "STATUS_SCHEDULED"}}}]},
+            "rosters": [{"team": {"displayName": "Local FC"}, "roster": local}, {"team": {"displayName": "Visitante FC"}, "roster": visitante}]}
+
+
+class SeguimientoDeAusentesTest(unittest.TestCase):
+    """Codex 22/12/2026: mirar despues si el ausente fue titular, suplente, jugo o ni fue convocado."""
+    DESPUES = datetime(2026, 12, 28, 9, 0, tzinfo=timezone.utc)
+
+    def _pedir(self, resumen, llamadas=None):
+        def pedir(url, parametros):
+            if llamadas is not None:
+                llamadas.append(url.rsplit("/", 1)[-1])
+            if url.endswith("/scoreboard"):
+                if parametros["dates"] != "20261226":
+                    return {"events": []}
+                return {"events": [{"id": "777", "competitions": [{"competitors": [{"homeAway": "home", "team": {"displayName": "Local FC"}},
+                                                                                   {"homeAway": "away", "team": {"displayName": "Visitante FC"}}]}]}]}
+            self.assertEqual(parametros, {"event": "777"})
+            return resumen
+        return pedir
+
+    def test_lista_a_los_senalados_antes_del_cierre(self):
+        a = ac.ausentes_de(_contexto_con_ausentes())
+        self.assertEqual([(x["num"], x["lado"], x["jugador"], x["tipo"], x["id"]) for x in a],
+                         [(3, "local", "Titular", "habitual_ausente", "1"), (3, "local", "Entra", "habitual_ausente", "2"),
+                          (3, "local", "Banquillo", "habitual_ausente", "3"), (3, "local", "Fuera", "habitual_ausente", "4"),
+                          (3, "local", "Sin Id", "habitual_ausente", None), (3, "local", "Rojo", "expulsado", "9"),
+                          (3, "visitante", "Otro", "habitual_ausente", "50")])
+        self.assertEqual(ac.ausentes_de(contexto()), [])
+
+    def test_dice_que_hizo_cada_uno_en_el_partido(self):
+        s = ac.seguir_ausencias(_contexto_con_ausentes(), None, self.DESPUES, self._pedir(_resumen()))
+        p = s["partidos"]["3"]
+        self.assertEqual((p["estado"], p["evento"], p["comprobado_en"]), ("comprobado", "777", "2026-12-28"))
+        self.assertTrue(p["equipos"]["local"]["convocatoria_fiable"])
+        self.assertEqual({j["jugador"]: j["que_paso"] for j in p["equipos"]["local"]["jugadores"]},
+                         {"Titular": "titular", "Entra": "suplente_que_jugo", "Banquillo": "suplente_sin_jugar", "Fuera": "fuera_de_la_convocatoria",
+                          "Sin Id": "suplente_que_jugo", "Rojo": "fuera_de_la_convocatoria"})      # sin id se busca por el nombre exacto
+
+    def test_sin_banquillo_en_la_fuente_no_se_afirma_que_no_fue_convocado(self):
+        s = ac.seguir_ausencias(_contexto_con_ausentes(), None, self.DESPUES, self._pedir(_resumen(banquillo=False)))
+        local = s["partidos"]["3"]["equipos"]["local"]
+        self.assertFalse(local["convocatoria_fiable"])
+        self.assertEqual({j["jugador"]: j["que_paso"] for j in local["jugadores"]}["Fuera"], "no_jugo_sin_dato_de_banquillo")
+        self.assertEqual({j["jugador"]: j["que_paso"] for j in local["jugadores"]}["Banquillo"], "no_jugo_sin_dato_de_banquillo")
+
+    def test_no_se_mira_antes_del_cierre_ni_antes_del_partido_ni_dos_veces(self):
+        c = _contexto_con_ausentes()
+        self.assertIsNone(ac.seguir_ausencias(c, None, datetime(2026, 12, 26, 9, 0, tzinfo=timezone.utc), self._pedir(_resumen())))
+        llamadas = []
+        mismo_dia = ac.seguir_ausencias(c, None, datetime(2026, 12, 26, 20, 0, tzinfo=timezone.utc), self._pedir(_resumen(), llamadas))
+        self.assertEqual((mismo_dia["partidos"]["3"]["estado"], llamadas), ("pendiente", []))
+        sin_acabar = ac.seguir_ausencias(c, mismo_dia, self.DESPUES, self._pedir(_resumen(terminado=False)))
+        self.assertEqual(sin_acabar["partidos"]["3"]["estado"], "pendiente")
+        hecho = ac.seguir_ausencias(c, sin_acabar, self.DESPUES, self._pedir(_resumen()))
+        otra = ac.seguir_ausencias(c, hecho, datetime(2026, 12, 30, tzinfo=timezone.utc), self._pedir(_resumen(), llamadas))
+        self.assertEqual((otra["partidos"], llamadas), (hecho["partidos"], []))          # lo comprobado no se vuelve a pedir
+        tarde = ac.seguir_ausencias(c, None, datetime(2027, 1, 5, tzinfo=timezone.utc), self._pedir(_resumen(terminado=False)))
+        self.assertEqual(tarde["partidos"]["3"]["estado"], "sin_datos")                 # una semana sin alineacion: se deja
+
+    def test_un_fallo_de_la_fuente_deja_el_partido_pendiente(self):
+        def roto(url, parametros):
+            raise RuntimeError("sin red")
+        s = ac.seguir_ausencias(_contexto_con_ausentes(), None, self.DESPUES, roto)
+        self.assertEqual(s["partidos"]["3"]["estado"], "pendiente")
+        self.assertIn("sin red", s["partidos"]["3"]["motivo"])
+
+    def test_el_resumen_cuenta_por_tipo_de_aviso(self):
+        s = ac.seguir_ausencias(_contexto_con_ausentes(), None, self.DESPUES, self._pedir(_resumen()))
+        r = ac.resumen_de_seguimientos({("2026_2027", 32): s})
+        self.assertEqual(r["por_tipo"]["habitual_ausente"], {"senalados": 6, "titular": 1, "suplente_que_jugo": 2, "suplente_sin_jugar": 1,
+                                                             "fuera_de_la_convocatoria": 1, "no_jugo_sin_dato_de_banquillo": 1})   # el visitante no trae banquillo
+        self.assertEqual(r["por_tipo"]["expulsado"], {"senalados": 1, "fuera_de_la_convocatoria": 1})
+        self.assertEqual(r["jornadas"], [{"temporada": "2026_2027", "jornada": 32, "partidos_con_ausentes": 1, "comprobados": 1, "pendientes": 0, "sin_datos": 0}])
+        self.assertEqual(ac.resumen_de_seguimientos(None)["por_tipo"], {})
+
+    def test_se_guarda_en_su_fichero_y_entra_en_el_aprendizaje(self):
+        with tempfile.TemporaryDirectory() as d:
+            fotos = Path(d) / "fotos" / "2026_2027"
+            fotos.mkdir(parents=True)
+            (fotos / "jornada_32.json").write_text(json.dumps(_contexto_con_ausentes()), encoding="utf-8")
+            seg = ac.actualizar_seguimientos(Path(d) / "fotos", Path(d) / "seg", self.DESPUES, self._pedir(_resumen()), 0)
+            guardado = json.loads((Path(d) / "seg" / "2026_2027" / "jornada_32.json").read_text(encoding="utf-8"))
+            self.assertEqual(guardado["partidos"]["3"]["estado"], "comprobado")
+            salida = ac.construir(Path(d) / "fotos", Path(d) / "no_hay", None, self.DESPUES, None, seg)
+            self.assertEqual(salida["ausencias_despues"]["por_tipo"]["habitual_ausente"]["senalados"], 6)
+            self.assertEqual(salida["jornadas_evaluadas"], 0)                           # el seguimiento no espera al cierre de la quiniela
 
 
 class ConstruirTest(unittest.TestCase):

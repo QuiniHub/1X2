@@ -2553,3 +2553,41 @@ tocar el motor hasta demostrar mejoras fuera de muestra frente a las cuotas.
 **Lo que NO es:** ningún estado cambia nada por sí solo; el motor no se toca. Límite conocido: las
 apariciones de una misma jornada no son del todo independientes. No se comprueba todavía, después del
 partido, si el ausente jugó o no.
+
+## 2026-12-22 — El veredicto de las hipótesis ya no se recalcula; seguimiento de los jugadores ausentes
+
+**Fallo que encontró Codex (reproducido):** la detección y la confirmación se recalculaban en cada
+jornada. Una señal simulada pasaba de no confirmada con 19/30 a confirmada con 22/33 y otra vez a no
+confirmada con 22/36. Mirar hasta que salga bien fabrica aciertos falsos.
+
+**Qué se hace** (`aprendizaje_contexto.py`)
+
+- Momentos de evaluación fijados de antemano: cada hipótesis se mira solo al cerrar la jornada en que
+  sus apariciones llegan a 30, a 60 y a 120. No hay más miradas. Cada una exige p ≤ 0,05 / (14 × 3):
+  la exigencia repartida entre las 14 hipótesis con dirección y las tres miradas.
+- La primera mirada que pasa deja un indicio con su fecha. La confirmación es UNA prueba (p ≤ 0,05)
+  con las apariciones de las jornadas posteriores al indicio, hasta la jornada en que llegan a 30.
+  Se calcula una vez y queda en `confirmacion` como veredicto original. Mientras la muestra no está
+  completa no se adelanta ninguna cuenta.
+- Lo que venga después va en `seguimiento_posterior`: se cuenta y se enseña, pero no cambia el
+  veredicto. El total acumulado se rotula como descriptivo.
+- Estados: `pocos_datos`, `sin_indicio`, `sin_indicio_tras_todas_las_miradas`,
+  `indicio_pendiente_de_confirmar`, `no_confirmado`, `confirmado_fuera_de_muestra`.
+- Seguimiento de ausentes: de cada habitual que no jugó la última de liga y de cada expulsado
+  señalados antes del cierre se mira, con la alineación de ESPN del partido de la jornada, si fue
+  `titular`, `suplente_que_jugo`, `suplente_sin_jugar` o `fuera_de_la_convocatoria`. Esto último solo
+  se afirma si la fuente lista el banquillo de ese partido; si no, `no_jugo_sin_dato_de_banquillo`.
+  Empieza tras el cierre, no repite lo comprobado y se rinde a la semana (`sin_datos`). Se guarda en
+  `data/memoria_ia/seguimiento_ausencias/` y se resume en `ausencias_despues`.
+- El contexto guarda el identificador de cada ausente y el nombre del equipo en la fuente.
+
+**Comprobado (22/12/2026)**
+
+- El caso de Codex es ahora una prueba: los tres pasos dan `no_confirmado` con el mismo veredicto
+  (19/30) y lo posterior va aparte. Otra prueba recorre 30 jornadas al azar y comprueba que añadir
+  jornadas no cambia ninguna mirada, indicio ni veredicto ya fijado.
+- Seguimiento probado con un partido real ya jugado (Liverpool–Tottenham del 19/12, evento
+  401879200): Van Dijk fuera de la convocatoria, Alisson titular; ESPN lista el banquillo.
+- J32: 31 jugadores señalados con su identificador. 1.706 pruebas, 6 omitidas (Node).
+
+**Lo que NO es:** todo sigue en observación; ni el motor ni la portada cambian.

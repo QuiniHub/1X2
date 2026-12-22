@@ -104,6 +104,27 @@ def alineacion_de(resumen):
     return {"duracion": duracion, "equipos": equipos}
 
 
+def convocatoria_de(resumen):
+    """Resumen de ESPN -> {terminado, equipos: {nombre: {fiable, jugadores: {id: papel}, nombres: {id: nombre}}}}.
+    papel: titular, suplente_que_jugo o suplente_sin_jugar. 'fiable' es que ESPN lista el banquillo
+    (hay algun suplente que no jugo): solo entonces 'no esta en la lista' quiere decir 'no fue
+    convocado'. Un equipo sin once titulares no se guarda."""
+    comp = (((resumen or {}).get("header") or {}).get("competitions") or [{}])[0]
+    tipo = (comp.get("status") or {}).get("type") or {}
+    equipos = {}
+    for r in (resumen or {}).get("rosters") or []:
+        nombre, papeles, nombres = (r.get("team") or {}).get("displayName"), {}, {}
+        for x in r.get("roster") or []:
+            atleta = x.get("athlete") or {}
+            if not atleta.get("id"):
+                continue
+            papeles[str(atleta["id"])] = "titular" if x.get("starter") else ("suplente_que_jugo" if x.get("subbedIn") else "suplente_sin_jugar")
+            nombres[str(atleta["id"])] = atleta.get("displayName") or ""
+        if nombre and sum(p == "titular" for p in papeles.values()) == 11:
+            equipos[nombre] = {"fiable": "suplente_sin_jugar" in papeles.values(), "jugadores": papeles, "nombres": nombres}
+    return {"terminado": bool(tipo.get("completed")) or tipo.get("name") in CON_PRORROGA | {"STATUS_FULL_TIME"}, "equipos": equipos}
+
+
 def eventos_de_marcador(datos):
     """Marcador de un dia -> [{id, local, visitante}], jugados o no."""
     salida = []
@@ -296,8 +317,7 @@ def ausencias(partidos, con, habituales, veces):
                       "titular": veces[i], "de": len(con), "minutos_pct": round(100 * f["min"] / posibles),
                       **({"minutos_sin_dato": f["sin_minuto"]} if f["sin_minuto"] else {}),
                       "goles": f["g"], "asistencias": f["a"], "partidos_seguidos_sin_jugar": seguidos, "id": i})
-    filas = [{k: v for k, v in f.items() if k != "id"} for f in todos if f["id"] not in jugaron]
-    todos = [{k: v for k, v in f.items() if k != "id"} for f in todos]
+    filas = [f for f in todos if f["id"] not in jugaron]      # con su id: sirve para mirar despues si jugo el partido siguiente
     por_linea = Counter(f["linea"] for f in filas if f["linea"])
     return todos, {"partido": {"fecha": ultimo["fecha"], "competicion": ultimo.get("competicion"), "rival": ultimo.get("rival")},
             "motivo": "desconocido: ESPN no dice si fue lesion, sancion o descanso",
@@ -305,7 +325,8 @@ def ausencias(partidos, con, habituales, veces):
             "titulares_equivalentes": round(sum(f["minutos_pct"] for f in filas) / 100, 1),
             "por_linea": dict(por_linea),
             "acumulacion": sorted(l for l, n in por_linea.items() if n >= ACUMULACION),
-            "expulsados": [j["n"] for j in ultimo["jugadores"] if j.get("r")]}
+            "expulsados": [j["n"] for j in ultimo["jugadores"] if j.get("r")],
+            "expulsados_id": [j["id"] for j in ultimo["jugadores"] if j.get("r")]}
 
 
 def enriquecer(forma, datos):
