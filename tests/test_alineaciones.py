@@ -12,11 +12,13 @@ sys.path.insert(0, str(ROOT))
 import alineaciones_equipos as al
 
 
-def _jugador(ident, titular=True, cambios=(), sale=False, entra=False, roja=None):
+def _jugador(ident, titular=True, cambios=(), sale=False, entra=False, roja=None, posicion="Center Midfielder", goles=0, asistencias=0):
     plays = [{"clock": {"displayValue": c}, "substitution": True} for c in cambios]
     if roja:
         plays.append({"clock": {"displayValue": roja}, "substitution": False, "redCard": True})
     return {"athlete": {"id": ident, "displayName": f"Jugador {ident}"}, "starter": titular,
+            "position": {"displayName": posicion if titular else "Substitute"},
+            "stats": [{"abbreviation": "G", "displayValue": str(goles)}, {"abbreviation": "A", "displayValue": str(asistencias)}],
             "subbedIn": entra, "subbedOut": sale, "plays": plays}
 
 
@@ -29,8 +31,12 @@ def _once(desde=1):
     return [_jugador(i) for i in range(desde, desde + 11)]
 
 
+def _linea(i):
+    return "porteria" if i == 1 else "defensa" if i <= 5 else "medio" if i <= 8 else "ataque"
+
+
 def _partido(fecha, titulares, liga=True, minutos=90, competicion="Liga", suplentes=()):
-    jug = [{"id": str(i), "n": f"J{i}", "t": 1, "min": minutos} for i in titulares]
+    jug = [{"id": str(i), "n": f"J{i}", "t": 1, "min": minutos, "l": _linea(i)} for i in titulares]
     jug += [{"id": str(i), "n": f"J{i}", "t": 0, "min": m} for i, m in suplentes]
     return {"fecha": fecha, "liga": liga, "competicion": competicion, "rival": "Rival", "jugadores": jug}
 
@@ -51,6 +57,23 @@ class AlineacionTest(unittest.TestCase):
         self.assertEqual((liv["20"]["t"], liv["20"]["min"], liv["21"]["min"]), (0, 24, 45))
         self.assertNotIn("22", liv)
         self.assertEqual(liv["1"]["n"], "Jugador 1")
+        self.assertEqual((liv["2"].get("r"), liv["1"].get("r"), liv["3"]["l"], liv["20"].get("l")), (1, None, "medio", None))
+
+    def test_linea_goles_y_minutos_desconocidos(self):
+        """Codex 22/12/2026: un minuto desconocido se queda en desconocido, no en cero."""
+        local = _once()
+        local[0] = _jugador(1, posicion="Goalkeeper")
+        local[1] = _jugador(2, posicion="Center Left Defender", goles=2, asistencias=1)
+        local[2] = _jugador(3, posicion="Right Back")
+        local[3] = _jugador(4, posicion="Attacking Midfielder Left")
+        local[4] = _jugador(5, posicion="Left Forward")
+        local.append(_jugador(20, False, [], entra=True))                    # entra, pero ESPN no dice cuando
+        a = {j["id"]: j for j in al.alineacion_de(_resumen(("A", local), ("B", _once(100))))["equipos"]["A"]}
+        self.assertEqual([a[i].get("l") for i in "12345"], ["porteria", "defensa", "defensa", "medio", "ataque"])
+        self.assertEqual((a["2"]["g"], a["2"]["a"], a["3"].get("g")), (2, 1, None))
+        self.assertIsNone(a["20"]["min"])
+        self.assertEqual(al.linea_de({"displayName": "Substitute"}), None)
+        self.assertEqual(al.linea_de(None), None)
 
     def test_la_prorroga_dura_120_y_un_once_incompleto_no_se_guarda(self):
         a = al.alineacion_de(_resumen(("Sevilla", _once()), ("Cartagena", _once(100)[:10]), "STATUS_FINAL_PEN"))
@@ -106,6 +129,7 @@ class AlineacionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             datos, r = al.actualizar(forma, hoy=date(2026, 12, 22), directorio=d, pedir=pedir, pausa=0)
             self.assertEqual((r["partidos"], r["marcadores_pedidos"], r["resumenes_pedidos"], r["sin_identificador"]), (3, 3, 3, 0))
+            self.assertEqual(datos["partidos"]["11"]["v"], al.VERSION)
             self.assertEqual(sorted(datos["partidos"]), ["11", "12", "13"])
             self.assertEqual(datos["partidos"]["12"]["equipos"], {})
             guardado = json.loads((Path(d) / "2026_2027.json").read_text(encoding="utf-8"))
@@ -116,6 +140,12 @@ class AlineacionTest(unittest.TestCase):
             self.assertEqual(pedidas, [])
             _, r3 = al.actualizar(forma, hoy=date(2026, 12, 14), directorio=d, pedir=pedir, pausa=0)
             self.assertEqual(r3["resumenes_pedidos"], 1)                                     # reciente y sin alineacion: se vuelve a pedir
+            # una alineacion guardada con el formato anterior (sin linea ni goles) se vuelve a pedir una vez
+            viejo = json.loads((Path(d) / "2026_2027.json").read_text(encoding="utf-8"))
+            viejo["partidos"]["11"].pop("v")
+            (Path(d) / "2026_2027.json").write_text(json.dumps(viejo), encoding="utf-8")
+            _, r4 = al.actualizar(forma, hoy=date(2026, 12, 22), directorio=d, pedir=pedir, pausa=0)
+            self.assertEqual(r4["resumenes_pedidos"], 1)
             bien, mal = al.enriquecer(forma, datos)
             self.assertEqual((bien, mal), (0, 1))                                            # solo un partido de liga con alineacion
             self.assertEqual(forma["partidos"]["6"]["visitante"]["rotacion"]["estado"], "datos_insuficientes")
@@ -146,15 +176,16 @@ class RotacionTest(unittest.TestCase):
             _partido("2026-12-05", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 30]),                        # liga: un cambio
         ]
         r = al.rotacion(partidos, self.HASTA)
-        self.assertEqual((r["estado"], r["partidos_de_liga"], r["umbral"], r["habituales"]), ("ok", 3, 2, 11))
+        self.assertEqual((r["estado"], r["partidos_de_liga"], r["partidos_de_liga_mirados"], r["umbral"], r["habituales"]), ("ok", 3, 3, 2, 11))
         self.assertNotIn("J30", r["habituales_nombres"])                                        # una titularidad de tres no es habitual
         copa = r["entre_semana"][0]
         self.assertEqual((copa["estado"], copa["habituales_de_inicio"], copa["cambios"], copa["competicion"]), ("ok", 4, 7, "Carabao Cup"))
         self.assertEqual((r["ultima_liga"]["cambios"], r["ultimo"]["fecha"]), (0, "2026-12-19"))    # contra la liga anterior: la copa no cuenta
         self.assertEqual(r["titulares_en_los_3_ultimos"], 4)
         # 7 dias (desde el 19): un partido, 90 a cada habitual. 14 dias (desde el 12): 90+90 todos, mas la copa (4 x 90 + 30)
-        self.assertEqual(r["minutos"]["7"], {"partidos": 1, "sin_alineacion": 0, "media_por_habitual": 90})
-        self.assertEqual(r["minutos"]["14"], {"partidos": 3, "sin_alineacion": 0, "media_por_habitual": round((11 * 180 + 4 * 90 + 30) / 11)})
+        self.assertEqual(r["minutos"]["7"], {"partidos": 1, "sin_alineacion": 0, "media_por_habitual": 90, "apariciones_sin_minuto": 0})
+        self.assertEqual(r["minutos"]["14"], {"partidos": 3, "sin_alineacion": 0, "apariciones_sin_minuto": 0,
+                                              "media_por_habitual": round((11 * 180 + 4 * 90 + 30) / 11)})
         self.assertEqual(r["descanso_habituales_dias"], 7.0)
 
     def test_los_cambios_se_cuentan_contra_el_partido_de_liga_anterior(self):
@@ -170,7 +201,36 @@ class RotacionTest(unittest.TestCase):
         r = al.rotacion(partidos, self.HASTA)
         self.assertEqual(r["entre_semana"][0]["habituales_de_inicio"], 0)
         self.assertEqual(r["descanso_habituales_dias"], 7.0)
-        self.assertEqual(r["minutos"]["7"], {"partidos": 2, "sin_alineacion": 0, "media_por_habitual": 90})
+        self.assertEqual(r["minutos"]["7"], {"partidos": 2, "sin_alineacion": 0, "media_por_habitual": 90, "apariciones_sin_minuto": 0})
+
+    def test_un_minuto_desconocido_no_cuenta_como_cero(self):
+        partidos = [_partido("2026-12-19", range(1, 11), suplentes=[(11, None)]), _partido("2026-12-12", range(1, 12)), _partido("2026-12-05", range(1, 12))]
+        r = al.rotacion(partidos, self.HASTA)
+        self.assertEqual(r["minutos"]["7"]["apariciones_sin_minuto"], 1)                 # el 11 entro sin minuto conocido
+        self.assertEqual(r["minutos"]["7"]["media_por_habitual"], round(10 * 90 / 11))   # la media sale de lo que se sabe
+        self.assertEqual(r["descanso_habituales_dias"], 7.0)                             # y cuenta como que jugo ese dia
+        self.assertEqual(r["ausencias"]["habituales"], [])
+
+    def test_las_ausencias_pesan_segun_quien_falta(self):
+        """Codex 22/12/2026: titularidad, minutos, linea, goles y acumulacion en una misma linea."""
+        completo = _partido("2026-12-12", range(1, 12))
+        completo["jugadores"][9].update({"g": 2, "a": 1})                                 # el 10, delantero: dos goles y una asistencia
+        partidos = [
+            _partido("2026-12-23", range(20, 31), liga=False, competicion="Copa"),        # copa con suplentes: tampoco jugaron
+            _partido("2026-12-19", [1, 2, 3, 4, 5, 6, 7, 8, 40, 41, 42]),                 # faltan 9, 10 y 11: los tres de ataque
+            completo, _partido("2026-12-05", range(1, 12)), _partido("2026-11-28", range(1, 12)),
+        ]
+        partidos[1]["jugadores"][0]["r"] = 1                                              # el portero, expulsado en la ultima de liga
+        a = al.rotacion(partidos, self.HASTA)["ausencias"]
+        self.assertEqual(a["partido"]["fecha"], "2026-12-19")
+        self.assertEqual([h["n"] for h in a["habituales"]], ["J10", "J11", "J9"])
+        diez = a["habituales"][0]
+        self.assertEqual((diez["linea"], diez["titular"], diez["de"], diez["minutos_pct"], diez["goles"], diez["asistencias"],
+                          diez["partidos_seguidos_sin_jugar"]), ("ataque", 3, 4, 75, 2, 1, 2))
+        self.assertEqual((a["por_linea"], a["acumulacion"]), ({"ataque": 3}, ["ataque"]))
+        self.assertEqual(a["titulares_equivalentes"], 2.2)                                # tres jugadores al 75 % de los minutos
+        self.assertEqual(a["expulsados"], ["J1"])
+        self.assertIn("desconocido", a["motivo"])
 
     def test_sin_alineaciones_dice_datos_insuficientes(self):
         partidos = [_partido("2026-12-19", range(1, 12)), _partido("2026-12-12", range(1, 12)),

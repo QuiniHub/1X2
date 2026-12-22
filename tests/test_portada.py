@@ -186,6 +186,15 @@ Object.assign(salida, {
   rot_minima: rotacionDe({estado: 'ok', habituales: 10}),
   rot_nada: [rotacionDe(null), rotacionDe(undefined)],
   rot_en_ficha: [formaDe(Object.assign({}, FICHA, {rotacion: ROT})).rotacion.frases[0], formaDe(FICHA).rotacion, formaDe(FICHA).contraste],
+  rot_base: rotacionDe(Object.assign({}, ROT, {partidos_de_liga: 5, entre_semana: [], descanso_habituales_dias: null,
+    minutos: {7: {media_por_habitual: 60}, 14: {media_por_habitual: 150, sin_alineacion: 0, apariciones_sin_minuto: 2}}})).frases,
+  rot_ausencias: rotacionDe(Object.assign({}, ROT, {ausencias: {partido: {fecha: '2026-12-20'}, acumulacion: ['defensa'], expulsados: ['Rojo'],
+    habituales: [{n: 'Van Dijk', linea: 'defensa', titular: 4, de: 5, goles: 1, asistencias: 0, partidos_seguidos_sin_jugar: 3},
+                 {n: 'Gomez', linea: 'defensa', titular: 3, de: 5, goles: 2, asistencias: 0, partidos_seguidos_sin_jugar: 1}]}})).ausencias,
+  rot_sin_ausencias: [rotacionDe(Object.assign({}, ROT, {ausencias: {partido: {fecha: '2026-12-20'}, habituales: [], acumulacion: [], expulsados: []}})).ausencias, rotacionDe(ROT).ausencias],
+  sen_contexto: [senalesDeContexto({senales: [{lado: 'local', equipo: 'Hull', texto: 'Invicto en casa (3-5-0)', a_favor_de: ['1', 'X'], en_contra_de: ['2']},
+                                              {lado: 'partido', equipo: null, texto: 'El motor y las cuotas no dan el mismo favorito', a_favor_de: [], en_contra_de: []}]}),
+                 senalesDeContexto(null), senalesDeContexto({})],
   con: [contrasteDe({estado: 'coincide', coinciden: 16, comparados: 16}),
         contrasteDe({estado: 'fecha_distinta', coinciden: 15, comparados: 16, diferencias: ['contra Rayo (5-0): 2026-12-09 aqui, 2026-10-10 en la segunda fuente']}),
         contrasteDe({estado: 'difiere', coinciden: 15, comparados: 16, diferencias: ['2026-08-22 contra X: 1-2 aqui, 1-1 en la segunda fuente']}),
@@ -237,7 +246,7 @@ class PortadaCuentasTextoTest(unittest.TestCase):
     def test_la_forma_y_los_titulares_salen_de_funciones_puras(self):
         puros = bloques_puros()
         for funcion in ("function titularesDe(", "function etiquetasDeTitular(", "function formaDe(", "function senalesDe(", "function plenoDe(",
-                        "function rotacionDe(", "function contrasteDe("):
+                        "function rotacionDe(", "function contrasteDe(", "function senalesDeContexto("):
             self.assertIn(funcion, puros)
         self.assertIn("leer('data/memoria_ia/forma_equipos.json')", PORTADA)
         self.assertIn("forma.jornada === E.jornada && !E.historica", PORTADA)   # nunca la forma de otra jornada
@@ -360,6 +369,27 @@ class PortadaCuentasNodeTest(unittest.TestCase):
         self.assertEqual(self.s["rot_minima"]["frases"], ["10 habituales"])
         self.assertEqual(self.s["rot_nada"], [None, None])
         self.assertEqual(self.s["rot_en_ficha"], ["12 habituales", None, None])     # una ficha de antes, sin rotacion, no rompe
+
+    def test_los_habituales_dicen_sobre_cuantas_alineaciones_y_los_minutos_que_faltan(self):
+        """Codex 22/12/2026: un minuto desconocido no es un cero, y el habitual lo es sobre N alineaciones."""
+        self.assertEqual(self.s["rot_base"], ["12 habituales (sobre 5 alineaciones de liga)",
+                                              "al menos 60 min por habitual en 7 días, 150 en 14 (2 apariciones sin minuto conocido, no contadas)"])
+
+    def test_las_ausencias_dicen_quien_falta_y_cuanto_pesa(self):
+        self.assertEqual(self.s["rot_ausencias"], [
+            "No jugaron la última de liga (20/12; motivo sin confirmar): Van Dijk (defensa, titular 4 de 5, 1 gol, 3 partidos sin jugar); "
+            "Gomez (defensa, titular 3 de 5, 2 goles)",
+            "Se juntan ausencias en: defensa", "Expulsado en la última de liga (probable sanción, sin confirmar): Rojo"])
+        self.assertEqual(self.s["rot_sin_ausencias"], [["Todos los habituales jugaron la última de liga (20/12)"], []])
+
+    def test_las_senales_guardadas_antes_del_cierre_llevan_su_direccion(self):
+        con, nulo, vacio = self.s["sen_contexto"]
+        self.assertEqual(con, [{"lado": "local", "equipo": "Hull", "texto": "Invicto en casa (3-5-0)", "favor": "1X", "contra": "2"},
+                               {"lado": "partido", "equipo": "", "texto": "El motor y las cuotas no dan el mismo favorito", "favor": "", "contra": ""}])
+        self.assertEqual((nulo, vacio), ([], []))
+        self.assertIn("leer('data/memoria_ia/contexto_partidos.json')", PORTADA)
+        self.assertIn("ctx.jornada === E.jornada && !E.historica", PORTADA)       # nunca el contexto de otra jornada
+        self.assertIn("return senalesDeContexto(E.contexto[String(num)])", PORTADA)
 
     def test_el_contraste_con_la_segunda_fuente_distingue_fecha_de_marcador(self):
         c = self.s["con"]

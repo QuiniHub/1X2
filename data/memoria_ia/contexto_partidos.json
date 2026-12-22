@@ -1,0 +1,3246 @@
+{
+ "version": 1,
+ "jornada": 32,
+ "generado_en": "2026-12-22T18:23:08+00:00",
+ "que_es": "Lo que se sabia de cada partido antes del cierre, con senales a favor y en contra de cada signo y lo que no se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web.",
+ "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada)",
+ "hipotesis_version": "2026-12-22",
+ "hipotesis": {
+  "favorito_en_los_tres_ultimos": {
+   "efecto": "contra",
+   "que": "El favorito de las cuotas esta entre los tres ultimos de su liga"
+  },
+  "invicto_en_su_campo": {
+   "efecto": "no_pierde",
+   "que": "No ha perdido en su campo (5 partidos o mas)"
+  },
+  "sin_ganar_en_su_campo": {
+   "efecto": "contra",
+   "que": "No ha ganado en su campo (5 partidos o mas)"
+  },
+  "empata_mucho_en_su_campo": {
+   "efecto": "empate",
+   "que": "Empata mas de la mitad de sus partidos en su campo (6 o mas)"
+  },
+  "empata_mucho_en_liga": {
+   "efecto": "empate",
+   "que": "Empata el 45 % o mas de sus partidos de liga (10 o mas)"
+  },
+  "cinco_victorias_seguidas": {
+   "efecto": "a_favor",
+   "que": "Cinco victorias seguidas en liga"
+  },
+  "cinco_sin_ganar": {
+   "efecto": "contra",
+   "que": "Cinco partidos de liga sin ganar"
+  },
+  "poco_descanso": {
+   "efecto": "contra",
+   "que": "Tres dias o menos desde su ultimo partido"
+  },
+  "prorroga_reciente": {
+   "efecto": "contra",
+   "que": "Jugo una prorroga hace cinco dias o menos"
+  },
+  "desgaste_entre_semana": {
+   "efecto": "contra",
+   "que": "Jugo copa o Europa hace cuatro dias o menos con siete o mas habituales de inicio"
+  },
+  "roto_entre_semana": {
+   "efecto": "sin_direccion",
+   "que": "Jugo copa o Europa hace cuatro dias o menos con tres o menos habituales de inicio"
+  },
+  "ausencias_de_peso": {
+   "efecto": "contra",
+   "que": "Habituales que no jugaron el ultimo partido de liga y suman dos titulares o mas"
+  },
+  "ausencias_en_una_linea": {
+   "efecto": "contra",
+   "que": "Dos o mas habituales de una misma linea no jugaron el ultimo partido de liga"
+  },
+  "expulsado_probable_sancion": {
+   "efecto": "sin_direccion",
+   "que": "Un jugador fue expulsado en su ultimo partido de liga"
+  },
+  "bajas_conocidas": {
+   "efecto": "contra",
+   "que": "Tres o mas bajas seguras (lesionados y sancionados) segun la fuente de bajas"
+  },
+  "baja_conocida_de_un_habitual": {
+   "efecto": "contra",
+   "que": "Un habitual figura como lesionado o sancionado en la fuente de bajas"
+  },
+  "banquillo_nuevo": {
+   "efecto": "sin_direccion",
+   "que": "Cambio de entrenador en los ultimos 30 dias"
+  },
+  "motor_y_cuotas_discrepan": {
+   "efecto": "sin_direccion",
+   "que": "El motor y las cuotas no dan el mismo favorito"
+  }
+ },
+ "experimental": {
+  "paso": 0.03,
+  "tope": 0.08,
+  "regla": "cada senal con direccion mueve PASO de probabilidad desde los signos a los que perjudica hacia los que favorece, con TOPE por signo; despues se coloca la misma estructura a por 14"
+ },
+ "partidos": {
+  "1": {
+   "partido": "Aston Villa - Leeds",
+   "local": "Aston Villa",
+   "visitante": "Leeds",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.43,
+    "X": 0.27,
+    "2": 0.3
+   },
+   "consenso_losilla": {
+    "1": 0.515,
+    "X": 0.245,
+    "2": 0.24
+   },
+   "motor": {
+    "1": 0.529,
+    "X": 0.246,
+    "2": 0.225
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.43
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 7,
+     "de": 20,
+     "pts": 25,
+     "balance": {
+      "pj": 16,
+      "g": 6,
+      "e": 7,
+      "p": 3,
+      "gf": 29,
+      "gc": 23
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 2,
+      "e": 4,
+      "p": 2,
+      "gf": 11,
+      "gc": 11
+     },
+     "racha": "VVEVE",
+     "descanso_dias": 5,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 76,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 142,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 5.7,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Victor Lindelöf",
+         "linea": "defensa",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 73,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.7,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": [
+        "João Gomes"
+       ]
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 5,
+     "de": 20,
+     "pts": 27,
+     "balance": {
+      "pj": 16,
+      "g": 7,
+      "e": 6,
+      "p": 3,
+      "gf": 22,
+      "gc": 12
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 2,
+      "e": 3,
+      "p": 3,
+      "gf": 7,
+      "gc": 8
+     },
+     "racha": "VEVDV",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 74,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 155,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 8.3,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Noah Okafor",
+         "linea": "ataque",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 41,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2
+        }
+       ],
+       "titulares_equivalentes": 0.4,
+       "por_linea": {
+        "ataque": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "expulsado_probable_sancion",
+     "lado": "local",
+     "equipo": "Aston Villa",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): João Gomes"
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": true,
+   "desconocido": [
+    "Aston Villa: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Aston Villa: bajas y sanciones (sin fuente)",
+    "Leeds: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Leeds: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "2": {
+   "partido": "Everton - Sunderland",
+   "local": "Everton",
+   "visitante": "Sunderland",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.52,
+    "X": 0.27,
+    "2": 0.21
+   },
+   "consenso_losilla": {
+    "1": 0.5875,
+    "X": 0.2475,
+    "2": 0.165
+   },
+   "motor": {
+    "1": 0.591,
+    "X": 0.239,
+    "2": 0.17
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.52
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 14,
+     "de": 20,
+     "pts": 18,
+     "balance": {
+      "pj": 16,
+      "g": 4,
+      "e": 6,
+      "p": 6,
+      "gf": 18,
+      "gc": 23
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 3,
+      "e": 3,
+      "p": 1,
+      "gf": 11,
+      "gc": 8
+     },
+     "racha": "DDEDE",
+     "descanso_dias": 6,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [
+       {
+        "fecha": "2026-12-17",
+        "competicion": "English Carabao Cup",
+        "rival": "Fleetwood Town",
+        "estado": "ok",
+        "habituales_de_inicio": 7,
+        "cambios": 3
+       }
+      ],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 71,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 3,
+        "sin_alineacion": 0,
+        "media_por_habitual": 212,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 6.0,
+      "ausencias": {
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 16,
+     "de": 20,
+     "pts": 14,
+     "balance": {
+      "pj": 16,
+      "g": 3,
+      "e": 5,
+      "p": 8,
+      "gf": 14,
+      "gc": 25
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 1,
+      "e": 2,
+      "p": 5,
+      "gf": 8,
+      "gc": 15
+     },
+     "racha": "EEVDD",
+     "descanso_dias": 6,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [
+       {
+        "fecha": "2026-12-16",
+        "competicion": "English Carabao Cup",
+        "rival": "Crystal Palace",
+        "estado": "ok",
+        "habituales_de_inicio": 5,
+        "cambios": 6
+       }
+      ],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 60,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 3,
+        "sin_alineacion": 0,
+        "media_por_habitual": 172,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Chemsdine Talbi",
+         "linea": "medio",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 56,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2
+        },
+        {
+         "n": "Wilson Isidor",
+         "linea": "ataque",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 65,
+         "goles": 2,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2
+        },
+        {
+         "n": "Chris Rigg",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 65,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 1.9,
+       "por_linea": {
+        "medio": 2,
+        "ataque": 1
+       },
+       "acumulacion": [
+        "medio"
+       ],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "cinco_sin_ganar",
+     "lado": "local",
+     "equipo": "Everton",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Cinco partidos de liga sin ganar"
+    },
+    {
+     "id": "ausencias_en_una_linea",
+     "lado": "visitante",
+     "equipo": "Sunderland",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Ausencias juntas en: medio"
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 1,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 2,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 1
+    }
+   },
+   "sin_senales": false,
+   "desconocido": [
+    "Everton: bajas y sanciones (sin fuente)",
+    "Sunderland: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Sunderland: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "3": {
+   "partido": "Fulham - Brighton",
+   "local": "Fulham",
+   "visitante": "Brighton",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.24,
+    "X": 0.26,
+    "2": 0.5
+   },
+   "consenso_losilla": {
+    "1": 0.2325,
+    "X": 0.25,
+    "2": 0.5175
+   },
+   "motor": {
+    "1": 0.223,
+    "X": 0.247,
+    "2": 0.53
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.5
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 17,
+     "de": 20,
+     "pts": 13,
+     "balance": {
+      "pj": 16,
+      "g": 2,
+      "e": 7,
+      "p": 7,
+      "gf": 15,
+      "gc": 23
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 1,
+      "e": 2,
+      "p": 4,
+      "gf": 8,
+      "gc": 12
+     },
+     "racha": "DDEED",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 71,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 138,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 8.3,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Ryan Sessegnon",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 35,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2
+        }
+       ],
+       "titulares_equivalentes": 0.3,
+       "por_linea": {
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": [
+        "Antonee Robinson"
+       ]
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 3,
+     "de": 20,
+     "pts": 30,
+     "balance": {
+      "pj": 16,
+      "g": 9,
+      "e": 3,
+      "p": 4,
+      "gf": 32,
+      "gc": 11
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 3,
+      "e": 2,
+      "p": 3,
+      "gf": 11,
+      "gc": 8
+     },
+     "racha": "VVEED",
+     "descanso_dias": 6,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [
+       {
+        "fecha": "2026-12-17",
+        "competicion": "Conference",
+        "rival": "Panathinaikos",
+        "estado": "ok",
+        "habituales_de_inicio": 6,
+        "cambios": 6
+       }
+      ],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 86,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 3,
+        "sin_alineacion": 0,
+        "media_por_habitual": 215,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 6.0,
+      "ausencias": {
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "cinco_sin_ganar",
+     "lado": "local",
+     "equipo": "Fulham",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Cinco partidos de liga sin ganar"
+    },
+    {
+     "id": "expulsado_probable_sancion",
+     "lado": "local",
+     "equipo": "Fulham",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Antonee Robinson"
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 1,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": false,
+   "desconocido": [
+    "Fulham: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Fulham: bajas y sanciones (sin fuente)",
+    "Brighton: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "4": {
+   "partido": "Ipswich Town - Brentford",
+   "local": "Ipswich Town",
+   "visitante": "Brentford",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.21,
+    "X": 0.23,
+    "2": 0.56
+   },
+   "consenso_losilla": {
+    "1": 0.2025,
+    "X": 0.235,
+    "2": 0.5625
+   },
+   "motor": {
+    "1": 0.206,
+    "X": 0.235,
+    "2": 0.559
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.56
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 19,
+     "de": 20,
+     "pts": 12,
+     "balance": {
+      "pj": 16,
+      "g": 3,
+      "e": 3,
+      "p": 10,
+      "gf": 18,
+      "gc": 35
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 2,
+      "e": 2,
+      "p": 3,
+      "gf": 8,
+      "gc": 12
+     },
+     "racha": "DDDDE",
+     "descanso_dias": 6,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 64,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 140,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.5,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Emersonn",
+         "linea": "ataque",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 59,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        },
+        {
+         "n": "Sasa Lukic",
+         "linea": "medio",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 66,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 1.2,
+       "por_linea": {
+        "ataque": 1,
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 6,
+     "de": 20,
+     "pts": 25,
+     "balance": {
+      "pj": 16,
+      "g": 6,
+      "e": 7,
+      "p": 3,
+      "gf": 29,
+      "gc": 17
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 2,
+      "e": 4,
+      "p": 1,
+      "gf": 12,
+      "gc": 8
+     },
+     "racha": "DVEEV",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 71,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 149,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.0,
+      "ausencias": {
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [
+        "Caoimhín Kelleher"
+       ]
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "cinco_sin_ganar",
+     "lado": "local",
+     "equipo": "Ipswich Town",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Cinco partidos de liga sin ganar"
+    },
+    {
+     "id": "empata_mucho_en_su_campo",
+     "lado": "visitante",
+     "equipo": "Brentford",
+     "efecto": "empate",
+     "a_favor_de": [
+      "X"
+     ],
+     "en_contra_de": [
+      "1",
+      "2"
+     ],
+     "texto": "Empata mucho fuera: 4 de 7"
+    },
+    {
+     "id": "expulsado_probable_sancion",
+     "lado": "visitante",
+     "equipo": "Brentford",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Caoimhín Kelleher"
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 2
+    },
+    "X": {
+     "a_favor": 2,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 1
+    }
+   },
+   "sin_senales": false,
+   "desconocido": [
+    "Ipswich Town: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Ipswich Town: bajas y sanciones (sin fuente)",
+    "Brentford: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "5": {
+   "partido": "Tottenham - Bournemouth",
+   "local": "Tottenham",
+   "visitante": "Bournemouth",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.43,
+    "X": 0.27,
+    "2": 0.3
+   },
+   "consenso_losilla": {
+    "1": 0.52,
+    "X": 0.245,
+    "2": 0.235
+   },
+   "motor": {
+    "1": 0.5265,
+    "X": 0.2418,
+    "2": 0.2318
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.43
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 12,
+     "de": 20,
+     "pts": 20,
+     "balance": {
+      "pj": 16,
+      "g": 5,
+      "e": 5,
+      "p": 6,
+      "gf": 17,
+      "gc": 17
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 3,
+      "e": 3,
+      "p": 2,
+      "gf": 11,
+      "gc": 8
+     },
+     "racha": "DDEEV",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 66,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 136,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 8.2,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Archie Gray",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 58,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        },
+        {
+         "n": "Luca Williams-Barnett",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 60,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        },
+        {
+         "n": "Rodrigo Bentancur",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 60,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 1.8,
+       "por_linea": {
+        "defensa": 1,
+        "medio": 2
+       },
+       "acumulacion": [
+        "medio"
+       ],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 11,
+     "de": 20,
+     "pts": 23,
+     "balance": {
+      "pj": 16,
+      "g": 6,
+      "e": 5,
+      "p": 5,
+      "gf": 22,
+      "gc": 22
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 3,
+      "e": 1,
+      "p": 3,
+      "gf": 12,
+      "gc": 15
+     },
+     "racha": "EDDEV",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [
+       {
+        "fecha": "2026-12-16",
+        "competicion": "English Carabao Cup",
+        "rival": "Liverpool",
+        "estado": "ok",
+        "habituales_de_inicio": 6,
+        "cambios": 5
+       }
+      ],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 76,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 3,
+        "sin_alineacion": 0,
+        "media_por_habitual": 202,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.0,
+      "ausencias": {
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "ausencias_en_una_linea",
+     "lado": "local",
+     "equipo": "Tottenham",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Ausencias juntas en: medio"
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 1,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": false,
+   "desconocido": [
+    "Tottenham: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Tottenham: bajas y sanciones (sin fuente)",
+    "Bournemouth: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "6": {
+   "partido": "Hull City - Liverpool",
+   "local": "Hull City",
+   "visitante": "Liverpool",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.15,
+    "X": 0.22,
+    "2": 0.63
+   },
+   "consenso_losilla": {
+    "1": 0.1425,
+    "X": 0.1975,
+    "2": 0.66
+   },
+   "motor": {
+    "1": 0.154,
+    "X": 0.198,
+    "2": 0.648
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.63
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 9,
+     "de": 20,
+     "pts": 24,
+     "balance": {
+      "pj": 16,
+      "g": 6,
+      "e": 6,
+      "p": 4,
+      "gf": 22,
+      "gc": 16
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 3,
+      "e": 5,
+      "p": 0,
+      "gf": 12,
+      "gc": 6
+     },
+     "racha": "DVVEV",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 72,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 144,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.4,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Oliver McBurnie",
+         "linea": "ataque",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 51,
+         "goles": 3,
+         "asistencias": 1,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.5,
+       "por_linea": {
+        "ataque": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 4,
+     "de": 20,
+     "pts": 29,
+     "balance": {
+      "pj": 16,
+      "g": 8,
+      "e": 5,
+      "p": 3,
+      "gf": 23,
+      "gc": 16
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 4,
+      "e": 2,
+      "p": 1,
+      "gf": 11,
+      "gc": 8
+     },
+     "racha": "VEDVE",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [
+       {
+        "fecha": "2026-12-16",
+        "competicion": "English Carabao Cup",
+        "rival": "AFC Bournemouth",
+        "estado": "ok",
+        "habituales_de_inicio": 5,
+        "cambios": 7
+       }
+      ],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 74,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 3,
+        "sin_alineacion": 0,
+        "media_por_habitual": 175,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 8.2,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Virgil van Dijk",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 60,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 3
+        }
+       ],
+       "titulares_equivalentes": 0.6,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "invicto_en_su_campo",
+     "lado": "local",
+     "equipo": "Hull City",
+     "efecto": "no_pierde",
+     "a_favor_de": [
+      "1",
+      "X"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Invicto en casa (3-5-0)"
+    },
+    {
+     "id": "empata_mucho_en_su_campo",
+     "lado": "local",
+     "equipo": "Hull City",
+     "efecto": "empate",
+     "a_favor_de": [
+      "X"
+     ],
+     "en_contra_de": [
+      "1",
+      "2"
+     ],
+     "texto": "Empata mucho en casa: 5 de 8"
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 1,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 2,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 2
+    }
+   },
+   "sin_senales": false,
+   "desconocido": [
+    "Hull City: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Hull City: bajas y sanciones (sin fuente)",
+    "Liverpool: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Liverpool: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "7": {
+   "partido": "Newcastle - Manchester City",
+   "local": "Newcastle",
+   "visitante": "Manchester City",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.25,
+    "X": 0.24,
+    "2": 0.51
+   },
+   "consenso_losilla": {
+    "1": 0.23,
+    "X": 0.24,
+    "2": 0.53
+   },
+   "motor": {
+    "1": 0.2302,
+    "X": 0.2382,
+    "2": 0.5315
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.51
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 8,
+     "de": 20,
+     "pts": 25,
+     "balance": {
+      "pj": 16,
+      "g": 7,
+      "e": 4,
+      "p": 5,
+      "gf": 25,
+      "gc": 21
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 2,
+      "e": 3,
+      "p": 3,
+      "gf": 10,
+      "gc": 11
+     },
+     "racha": "VVDVV",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 64,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 126,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.7,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "William Osula",
+         "linea": "ataque",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 50,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.5,
+       "por_linea": {
+        "ataque": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 2,
+     "de": 20,
+     "pts": 31,
+     "balance": {
+      "pj": 16,
+      "g": 9,
+      "e": 4,
+      "p": 3,
+      "gf": 32,
+      "gc": 21
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 3,
+      "e": 2,
+      "p": 2,
+      "gf": 13,
+      "gc": 9
+     },
+     "racha": "VEEVE",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [
+       {
+        "fecha": "2026-12-15",
+        "competicion": "English Carabao Cup",
+        "rival": "Bradford City",
+        "estado": "ok",
+        "habituales_de_inicio": 3,
+        "cambios": 8
+       }
+      ],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 73,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 3,
+        "sin_alineacion": 0,
+        "media_por_habitual": 170,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.0,
+      "ausencias": {
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": true,
+   "desconocido": [
+    "Newcastle: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Newcastle: bajas y sanciones (sin fuente)",
+    "Manchester City: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "8": {
+   "partido": "Coventry - Chelsea",
+   "local": "Coventry",
+   "visitante": "Chelsea",
+   "fecha": "2026-12-27",
+   "cuotas": {
+    "1": 0.21,
+    "X": 0.22,
+    "2": 0.57
+   },
+   "consenso_losilla": {
+    "1": 0.1775,
+    "X": 0.2075,
+    "2": 0.615
+   },
+   "motor": {
+    "1": 0.192,
+    "X": 0.21,
+    "2": 0.598
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.57
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 15,
+     "de": 20,
+     "pts": 16,
+     "balance": {
+      "pj": 16,
+      "g": 5,
+      "e": 1,
+      "p": 10,
+      "gf": 17,
+      "gc": 34
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 4,
+      "e": 0,
+      "p": 4,
+      "gf": 12,
+      "gc": 17
+     },
+     "racha": "EDDVD",
+     "descanso_dias": 8,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 165,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 8.0,
+      "ausencias": {
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 10,
+     "de": 20,
+     "pts": 23,
+     "balance": {
+      "pj": 16,
+      "g": 7,
+      "e": 2,
+      "p": 7,
+      "gf": 30,
+      "gc": 29
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 2,
+      "e": 1,
+      "p": 4,
+      "gf": 11,
+      "gc": 14
+     },
+     "racha": "DEVVD",
+     "descanso_dias": 6,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 80,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 80,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 6.0,
+      "ausencias": {
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": true,
+   "desconocido": [
+    "Coventry: bajas y sanciones (sin fuente)",
+    "Chelsea: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "9": {
+   "partido": "Manchester United - Nottingham Forest",
+   "local": "Manchester United",
+   "visitante": "Nottingham Forest",
+   "fecha": "2026-12-27",
+   "cuotas": {
+    "1": 0.45,
+    "X": 0.26,
+    "2": 0.29
+   },
+   "consenso_losilla": {
+    "1": 0.5025,
+    "X": 0.26,
+    "2": 0.2375
+   },
+   "motor": {
+    "1": 0.511,
+    "X": 0.257,
+    "2": 0.232
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.45
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 20,
+     "de": 20,
+     "pts": 11,
+     "balance": {
+      "pj": 16,
+      "g": 2,
+      "e": 5,
+      "p": 9,
+      "gf": 21,
+      "gc": 35
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 2,
+      "e": 2,
+      "p": 3,
+      "gf": 13,
+      "gc": 16
+     },
+     "racha": "DDVDD",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 62,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 131,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 8.2,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Leny Yoro",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 41,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2
+        }
+       ],
+       "titulares_equivalentes": 0.4,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 13,
+     "de": 20,
+     "pts": 18,
+     "balance": {
+      "pj": 16,
+      "g": 4,
+      "e": 6,
+      "p": 6,
+      "gf": 17,
+      "gc": 21
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 1,
+      "e": 4,
+      "p": 3,
+      "gf": 9,
+      "gc": 14
+     },
+     "racha": "VEEEV",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 59,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 137,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Murillo",
+         "linea": "defensa",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 80,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.8,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "favorito_en_los_tres_ultimos",
+     "lado": "local",
+     "equipo": "Manchester United",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Favorito de las cuotas (45 %) y 20.º de 20"
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 1,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": false,
+   "desconocido": [
+    "Manchester United: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Manchester United: bajas y sanciones (sin fuente)",
+    "Nottingham Forest: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Nottingham Forest: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "10": {
+   "partido": "Celtic - Motherwell",
+   "local": "Celtic",
+   "visitante": "Motherwell",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.75,
+    "X": 0.15,
+    "2": 0.1
+   },
+   "consenso_losilla": {
+    "1": 0.775,
+    "X": 0.135,
+    "2": 0.09
+   },
+   "motor": {
+    "1": 0.708,
+    "X": 0.168,
+    "2": 0.124
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.75
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 2,
+     "de": 12,
+     "pts": 43,
+     "balance": {
+      "pj": 18,
+      "g": 14,
+      "e": 1,
+      "p": 3,
+      "gf": 44,
+      "gc": 16
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 7,
+      "e": 1,
+      "p": 1,
+      "gf": 25,
+      "gc": 7
+     },
+     "racha": "VVVDV",
+     "descanso_dias": 6,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 71,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 71,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.4,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Callum McGregor",
+         "linea": "medio",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 80,
+         "goles": 2,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.8,
+       "por_linea": {
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 8,
+     "de": 12,
+     "pts": 20,
+     "balance": {
+      "pj": 19,
+      "g": 5,
+      "e": 5,
+      "p": 9,
+      "gf": 22,
+      "gc": 28
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 1,
+      "e": 4,
+      "p": 4,
+      "gf": 12,
+      "gc": 17
+     },
+     "racha": "VDDEV",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 56,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 114,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 8.8,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Alex Paulsen",
+         "linea": "porteria",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 54,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2
+        },
+        {
+         "n": "Tawanda Maswanhise",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 57,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 1.1,
+       "por_linea": {
+        "porteria": 1,
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": true,
+   "desconocido": [
+    "Celtic: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Celtic: bajas y sanciones (sin fuente)",
+    "Motherwell: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Motherwell: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "11": {
+   "partido": "Dundee - St. Mirren",
+   "local": "Dundee",
+   "visitante": "St. Mirren",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.41,
+    "X": 0.25,
+    "2": 0.34
+   },
+   "consenso_losilla": {
+    "1": 0.4425,
+    "X": 0.2675,
+    "2": 0.29
+   },
+   "motor": {
+    "1": 0.465,
+    "X": 0.259,
+    "2": 0.276
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.41
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 9,
+     "de": 12,
+     "pts": 20,
+     "balance": {
+      "pj": 19,
+      "g": 6,
+      "e": 2,
+      "p": 11,
+      "gf": 22,
+      "gc": 35
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 4,
+      "e": 2,
+      "p": 3,
+      "gf": 13,
+      "gc": 18
+     },
+     "racha": "DDVDD",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 72,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 150,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Idris Odutayo",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 58,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.6,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 7,
+     "de": 12,
+     "pts": 21,
+     "balance": {
+      "pj": 19,
+      "g": 6,
+      "e": 3,
+      "p": 10,
+      "gf": 22,
+      "gc": 38
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 4,
+      "e": 0,
+      "p": 5,
+      "gf": 11,
+      "gc": 15
+     },
+     "racha": "EVDVD",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 76,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 153,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.0,
+      "ausencias": {
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": true,
+   "desconocido": [
+    "Dundee: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Dundee: bajas y sanciones (sin fuente)",
+    "St. Mirren: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "12": {
+   "partido": "Falkirk - Dundee United",
+   "local": "Falkirk",
+   "visitante": "Dundee United",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.36,
+    "X": 0.26,
+    "2": 0.38
+   },
+   "consenso_losilla": {
+    "1": 0.355,
+    "X": 0.2875,
+    "2": 0.3575
+   },
+   "motor": {
+    "1": 0.348,
+    "X": 0.301,
+    "2": 0.351
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.38
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 4,
+     "de": 12,
+     "pts": 27,
+     "balance": {
+      "pj": 19,
+      "g": 7,
+      "e": 6,
+      "p": 6,
+      "gf": 26,
+      "gc": 21
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 4,
+      "e": 2,
+      "p": 3,
+      "gf": 12,
+      "gc": 9
+     },
+     "racha": "EEDED",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 70,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 148,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Scott Tanser",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 47,
+         "goles": 0,
+         "asistencias": 1,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.5,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 5,
+     "de": 12,
+     "pts": 26,
+     "balance": {
+      "pj": 18,
+      "g": 7,
+      "e": 5,
+      "p": 6,
+      "gf": 26,
+      "gc": 30
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 4,
+      "e": 2,
+      "p": 3,
+      "gf": 16,
+      "gc": 14
+     },
+     "racha": "VDVDD",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 80,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 155,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Lyall Cameron",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 56,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.6,
+       "por_linea": {
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "cinco_sin_ganar",
+     "lado": "local",
+     "equipo": "Falkirk",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Cinco partidos de liga sin ganar"
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 1,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": false,
+   "desconocido": [
+    "Falkirk: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Falkirk: bajas y sanciones (sin fuente)",
+    "Dundee United: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Dundee United: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "13": {
+   "partido": "St. Johnstone - Aberdeen",
+   "local": "St. Johnstone",
+   "visitante": "Aberdeen",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.39,
+    "X": 0.27,
+    "2": 0.34
+   },
+   "consenso_losilla": {
+    "1": 0.42,
+    "X": 0.28,
+    "2": 0.3
+   },
+   "motor": {
+    "1": 0.446,
+    "X": 0.271,
+    "2": 0.283
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.39
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 6,
+     "de": 12,
+     "pts": 21,
+     "balance": {
+      "pj": 18,
+      "g": 5,
+      "e": 6,
+      "p": 7,
+      "gf": 29,
+      "gc": 35
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 3,
+      "e": 3,
+      "p": 2,
+      "gf": 13,
+      "gc": 14
+     },
+     "racha": "EDDVD",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 68,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 68,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 8.4,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Josh Campbell",
+         "linea": "ataque",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 75,
+         "goles": 4,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.8,
+       "por_linea": {
+        "ataque": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 11,
+     "de": 12,
+     "pts": 18,
+     "balance": {
+      "pj": 19,
+      "g": 5,
+      "e": 3,
+      "p": 11,
+      "gf": 22,
+      "gc": 32
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 2,
+      "e": 2,
+      "p": 5,
+      "gf": 14,
+      "gc": 18
+     },
+     "racha": "DEDDV",
+     "descanso_dias": 6,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 73,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 148,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 6.0,
+      "ausencias": {
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": true,
+   "desconocido": [
+    "St. Johnstone: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "St. Johnstone: bajas y sanciones (sin fuente)",
+    "Aberdeen: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "14": {
+   "partido": "Kilmarnock - Rangers",
+   "local": "Kilmarnock",
+   "visitante": "Rangers",
+   "fecha": "2026-12-26",
+   "cuotas": {
+    "1": 0.14,
+    "X": 0.19,
+    "2": 0.67
+   },
+   "consenso_losilla": {
+    "1": 0.1275,
+    "X": 0.15,
+    "2": 0.7225
+   },
+   "motor": {
+    "1": 0.144,
+    "X": 0.164,
+    "2": 0.692
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.67
+   },
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 12,
+     "de": 12,
+     "pts": 18,
+     "balance": {
+      "pj": 19,
+      "g": 5,
+      "e": 3,
+      "p": 11,
+      "gf": 24,
+      "gc": 38
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 2,
+      "e": 2,
+      "p": 5,
+      "gf": 13,
+      "gc": 22
+     },
+     "racha": "DVVDV",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 68,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 149,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.7,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Joe Hugill",
+         "linea": "ataque",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 80,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.8,
+       "por_linea": {
+        "ataque": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premiership de Escocia",
+     "pos": 1,
+     "de": 12,
+     "pts": 45,
+     "balance": {
+      "pj": 18,
+      "g": 14,
+      "e": 3,
+      "p": 1,
+      "gf": 37,
+      "gc": 15
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 6,
+      "e": 3,
+      "p": 0,
+      "gf": 15,
+      "gc": 8
+     },
+     "racha": "VVVVV",
+     "descanso_dias": 6,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [
+       {
+        "fecha": "2026-12-13",
+        "competicion": "Scottish League Cup",
+        "rival": "Hibernian",
+        "estado": "ok",
+        "habituales_de_inicio": 11,
+        "cambios": 0
+       }
+      ],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 72,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 154,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.2,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Daniel Neil",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 65,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        },
+        {
+         "n": "James Penrice",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 62,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 1.3,
+       "por_linea": {
+        "medio": 1,
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "invicto_en_su_campo",
+     "lado": "visitante",
+     "equipo": "Rangers",
+     "efecto": "no_pierde",
+     "a_favor_de": [
+      "2",
+      "X"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Invicto fuera (6-3-0)"
+    },
+    {
+     "id": "cinco_victorias_seguidas",
+     "lado": "visitante",
+     "equipo": "Rangers",
+     "efecto": "a_favor",
+     "a_favor_de": [
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Cinco victorias seguidas en liga"
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 2
+    },
+    "X": {
+     "a_favor": 1,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 2,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": false,
+   "desconocido": [
+    "Kilmarnock: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Kilmarnock: bajas y sanciones (sin fuente)",
+    "Rangers: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Rangers: bajas y sanciones (sin fuente)"
+   ],
+   "observaciones_del_ojeo": 0
+  },
+  "15": {
+   "partido": "Crystal Palace - Arsenal",
+   "local": "Crystal Palace",
+   "visitante": "Arsenal",
+   "fecha": "2026-12-27",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": null,
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 18,
+     "de": 20,
+     "pts": 12,
+     "balance": {
+      "pj": 16,
+      "g": 3,
+      "e": 3,
+      "p": 10,
+      "gf": 22,
+      "gc": 38
+     },
+     "en_su_campo": {
+      "pj": 7,
+      "g": 2,
+      "e": 0,
+      "p": 5,
+      "gf": 11,
+      "gc": 17
+     },
+     "racha": "EVEDD",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [
+       {
+        "fecha": "2026-12-16",
+        "competicion": "English Carabao Cup",
+        "rival": "Sunderland",
+        "estado": "ok",
+        "habituales_de_inicio": 3,
+        "cambios": 9
+       }
+      ],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 77,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 3,
+        "sin_alineacion": 0,
+        "media_por_habitual": 186,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Jaydee Canvot",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 60,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2
+        }
+       ],
+       "titulares_equivalentes": 0.6,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Premier League",
+     "pos": 1,
+     "de": 20,
+     "pts": 37,
+     "balance": {
+      "pj": 16,
+      "g": 11,
+      "e": 4,
+      "p": 1,
+      "gf": 28,
+      "gc": 14
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 4,
+      "e": 3,
+      "p": 1,
+      "gf": 9,
+      "gc": 7
+     },
+     "racha": "VVEEE",
+     "descanso_dias": 7,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 78,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 2,
+        "sin_alineacion": 0,
+        "media_por_habitual": 155,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 7.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Riccardo Calafiori",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 39,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1
+        }
+       ],
+       "titulares_equivalentes": 0.4,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": []
+      }
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": null,
+    "visitante": null
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": true,
+   "desconocido": [
+    "Crystal Palace: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Crystal Palace: bajas y sanciones (sin fuente)",
+    "Arsenal: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Arsenal: bajas y sanciones (sin fuente)",
+    "cuotas 1X2 del pleno (la referencia no las trae)"
+   ],
+   "observaciones_del_ojeo": 0
+  }
+ },
+ "resumen": {
+  "partidos": 15,
+  "con_senales": 8,
+  "sin_senales": 7,
+  "senales": 15,
+  "con_algo_desconocido": 15
+ },
+ "boletos": {
+  "aviso": "EN SOMBRA: sirven para comparar despues, no son una propuesta de boleto.",
+  "por_estructura": {
+   "1T+3D": {
+    "solo_cuotas": {
+     "signos": [
+      "1X2",
+      "1",
+      "2",
+      "2",
+      "1",
+      "2",
+      "2",
+      "2",
+      "1",
+      "1",
+      "12",
+      "12",
+      "12",
+      "2"
+     ],
+     "p14": 0.00105
+    },
+    "experimental": {
+     "signos": [
+      "1",
+      "1",
+      "2",
+      "2",
+      "1X2",
+      "2",
+      "2",
+      "2",
+      "1",
+      "1",
+      "12",
+      "12",
+      "12",
+      "2"
+     ],
+     "p14": 0.00105
+    },
+    "se_apartan_en": [
+     1,
+     5
+    ]
+   }
+  },
+  "registrado": null
+ }
+}

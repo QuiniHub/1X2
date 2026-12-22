@@ -412,12 +412,20 @@ function rotacionDe(ro) {
   if (!ro) return null;
   if (ro.estado !== 'ok') return {insuficiente: true, frases: ['datos insuficientes'], nombres: ro.motivo || ''};
   const dm = x => `${String(x.fecha).slice(8, 10)}/${String(x.fecha).slice(5, 7)}`, m = ro.minutos, coma = v => String(v).replace('.', ',');
-  const frases = [`${ro.habituales} habituales`].concat((ro.entre_semana || []).map(e => e.estado !== 'ok' ? `${dm(e)} ${e.competicion}: sin alineación`
+  const frases = [`${ro.habituales} habituales` + (ro.partidos_de_liga ? ` (sobre ${ro.partidos_de_liga} alineaciones de liga)` : '')].concat((ro.entre_semana || []).map(e => e.estado !== 'ok' ? `${dm(e)} ${e.competicion}: sin alineación`
     : `${dm(e)} ${e.competicion}: ${e.habituales_de_inicio} de ${ro.habituales} de inicio${e.cambios == null ? '' : `, ${e.cambios} cambio${e.cambios === 1 ? '' : 's'}`}`));
-  if (m && m['7'] && m['14']) frases.push(`${m['7'].media_por_habitual} min por habitual en 7 días, ${m['14'].media_por_habitual} en 14` +
-    (m['14'].sin_alineacion ? ` (falta la alineación de ${m['14'].sin_alineacion})` : ''));
+  if (m && m['7'] && m['14']) frases.push(`${m['14'].apariciones_sin_minuto ? 'al menos ' : ''}${m['7'].media_por_habitual} min por habitual en 7 días, ${m['14'].media_por_habitual} en 14` +
+    (m['14'].sin_alineacion ? ` (falta la alineación de ${m['14'].sin_alineacion})` : '') +
+    (m['14'].apariciones_sin_minuto ? ` (${m['14'].apariciones_sin_minuto} apariciones sin minuto conocido, no contadas)` : ''));
   if (ro.descanso_habituales_dias != null) frases.push(`los habituales llevan ${coma(ro.descanso_habituales_dias)} días sin jugar de media`);
-  return {insuficiente: false, frases, nombres: (ro.habituales_nombres || []).join(', ')};
+  const au = ro.ausencias, faltan = au ? au.habituales || [] : [];
+  const uno = h => `${h.n} (${[h.linea, `titular ${h.titular} de ${h.de}`, h.goles ? `${h.goles} gol${h.goles === 1 ? '' : 'es'}` : '',
+    h.partidos_seguidos_sin_jugar > 1 ? `${h.partidos_seguidos_sin_jugar} partidos sin jugar` : ''].filter(Boolean).join(', ')})`;
+  const ausencias = !au ? [] : [faltan.length ? `No jugaron la última de liga (${dm(au.partido)}; motivo sin confirmar): ${faltan.map(uno).join('; ')}`
+                                              : `Todos los habituales jugaron la última de liga (${dm(au.partido)})`]
+    .concat((au.acumulacion || []).length ? [`Se juntan ausencias en: ${au.acumulacion.join(', ')}`] : [])
+    .concat((au.expulsados || []).length ? [`Expulsado en la última de liga (probable sanción, sin confirmar): ${au.expulsados.join(', ')}`] : []);
+  return {insuficiente: false, frases, ausencias, nombres: (ro.habituales_nombres || []).join(', ')};
 }
 function contrasteDe(co) {
   if (!co) return null;
@@ -426,6 +434,12 @@ function contrasteDe(co) {
   if (co.estado === 'fecha_distinta') return {ok: true, texto: `${co.coinciden} de ${co.comparados} coinciden y uno cambia de fecha (${d})`};
   if (co.estado === 'difiere') return {ok: false, texto: `no coinciden: ${d}`};
   return {ok: null, texto: 'sin segunda fuente'};
+}
+/* Senales de un partido tal como las guarda contexto_partidos.py antes del cierre: cada una con
+   los signos a los que favorece. Si el fichero no esta, la pagina cae a senalesDe. */
+function senalesDeContexto(c) {
+  return ((c || {}).senales || []).map(s => ({lado: s.lado, equipo: s.equipo || '', texto: s.texto,
+    favor: (s.a_favor_de || []).join(''), contra: (s.en_contra_de || []).join('')}));
 }
 /* Situaciones llamativas de un equipo. SOLO INFORMAN: los umbrales los ha puesto quien escribio la
    pagina y no esta medido que mejoren a las cuotas. q son las probabilidades del partido. */
@@ -546,16 +560,17 @@ async function cargar() {
   E.porEstructura = meta.por_estructura || {};
   E.motor = E.partidos.map(p => ordenar(String(p.signo_final || '1').toUpperCase()) || '1');
   E.plenoInfo = pred.pleno15 || {};
-  const [rCapt, rObs, rAlt, rReg, jug, jor, forma] = await Promise.all([
+  const [rCapt, rObs, rAlt, rReg, jug, jor, forma, ctx] = await Promise.all([
     leerEstado(`data/memoria_ia/capturas_mercado/${E.temporada}/jornada_${E.jornada}.json`),
     leerEstado(`data/memoria_ia/observaciones/${E.temporada}/jornada_${E.jornada}.json`),
     leerEstado(`data/memoria_ia/alternativas_boleto/${E.temporada}/jornada_${E.jornada}.json`),
     leerEstado(`data/memoria_ia/decisiones_boleto/${E.temporada}/jornada_${E.jornada}.json`),
     leer('data/quinielas_jugadas.json'),
     leer(`data/jornadas/jornada_${E.jornada}.json`),
-    leer('data/memoria_ia/forma_equipos.json')]);
+    leer('data/memoria_ia/forma_equipos.json'), leer('data/memoria_ia/contexto_partidos.json')]);
   // Clasificacion y ultimos partidos (ligas extranjeras): solo si el fichero es de esta jornada y no se mira una pasada.
   E.forma = forma && forma.jornada === E.jornada && !E.historica ? (forma.partidos || {}) : {};
+  E.contexto = ctx && ctx.jornada === E.jornada && !E.historica ? (ctx.partidos || {}) : null;
   E.formaEn = forma && forma.generado_en;
   // Un fichero de otra jornada con el mismo numero (otra temporada) cuenta como que todavia no existe.
   const deEsta = r => r.estado === 'ok' && (!r.datos || r.datos.jornada !== E.jornada) ? {estado: 'ausente', datos: null} : r;
@@ -668,7 +683,7 @@ function pintar() {
     const q = E.p[n], otra = comparar ? comparar.bet[n] : null;
     return `<div class="row${n === i && !enPleno ? ' focus' : ''}" data-fila="${n}" tabindex="${n === i && !enPleno ? 0 : -1}" role="row" aria-selected="${n === i && !enPleno}">` +
       `<small>${p.num}</small>` +
-      ['local', 'visitante'].map((lado, k) => `<span title="${esc(p[lado])}"><i class="kit" style="--a:${colorDe(p[lado])};--b:${k ? '#e2e8ef' : '#f4f6fa'}"></i><em>${esc(p[lado])}${((E.forma[String(p.num)] || {})[lado] || {}).pos ? `<small class="pos" title="Puesto en su liga">${E.forma[String(p.num)][lado].pos}.º</small>` : ''}${(sx => sx.length ? `<i class="ojo" title="${esc(sx.join(' · '))}">●</i>` : '')(senalesDe((E.forma[String(p.num)] || {})[lado], lado, q))}</em></span>`).join('') +
+      ['local', 'visitante'].map((lado, k) => `<span title="${esc(p[lado])}"><i class="kit" style="--a:${colorDe(p[lado])};--b:${k ? '#e2e8ef' : '#f4f6fa'}"></i><em>${esc(p[lado])}${((E.forma[String(p.num)] || {})[lado] || {}).pos ? `<small class="pos" title="Puesto en su liga">${E.forma[String(p.num)][lado].pos}.º</small>` : ''}${(sx => sx.length ? `<i class="ojo" title="${esc(sx.join(' · '))}">●</i>` : '')(senalesDelPartido(p.num).filter(s => s.lado === lado).map(s => s.texto))}</em></span>`).join('') +
       [...S].map(s => `<button data-signo="${s}" class="${bet[n].includes(s) ? 'on' : ''}" aria-pressed="${bet[n].includes(s)}" tabindex="-1" title="${p.num}: ${s}">${fmt(q[s] * 100, 0)} %</button>`).join('') +
       `<button class="e8${e8.includes(p.num) ? ' si' : ''}" data-e8="${p.num}" tabindex="-1" title="Elige 8" aria-pressed="${e8.includes(p.num)}">${e8.includes(p.num) ? '✔' : '○'}</button>` +
       (comparar ? `<span class="vs${otra !== bet[n] || df.elige8.includes(p.num) ? ' dif' : ''}" style="justify-content:center" title="${df.elige8.includes(p.num) ? 'En la otra, este partido ' + ((comparar.e8 || []).includes(p.num) ? 'sí' : 'no') + ' está en el Elige 8' : ''}">${esc(otra)}${df.elige8.includes(p.num) ? ' ·E8' : ''}</span>` : '') + '</div>';
@@ -812,6 +827,11 @@ function ventanaIntercambios() {
       `<td>${x.aFavor.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td><td>${x.enContra.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td>` +
       `<td><button class="mini" data-aplicar="${n}">Simular</button></td></tr>`).join('') + '</table>');
 }
+function senalesDelPartido(num) {
+  if (E.contexto && E.contexto[String(num)]) return senalesDeContexto(E.contexto[String(num)]);
+  const f = E.forma[String(num)] || {}, p = E.partidos[num - 1] || E.plenoInfo || {}, q = E.p[num - 1] || null;
+  return ['local', 'visitante'].flatMap(l => senalesDe(f[l], l, q).map(texto => ({lado: l, equipo: p[l] || '', texto, favor: '', contra: ''})));
+}
 function puestos(n) {
   const f = E.forma[String(n)] || {}, a = (f.local || {}).pos, b = (f.visitante || {}).pos;
   return a && b ? `${a}.º contra ${b}.º` : '';
@@ -821,7 +841,8 @@ function formaHtml(num) {
   if (!lados[0] && !lados[1]) return '';
   const pastillas = (lista, pista) => lista.map(x => `<i class="r ${x.r.toLowerCase()}" title="${esc(x.texto)}">${x.r}</i>`).join('') || `<small>${pista}</small>`;
   const p = E.partidos[num - 1] || E.plenoInfo, q = E.p[num - 1] || null;
-  const sen = ['local', 'visitante'].flatMap(l => senalesDe(f[l], l, q).map(s => `<span class="senal">${esc(p[l] || '')}: ${esc(s)}</span>`));
+  const sen = senalesDelPartido(num).map(s => `<span class="senal" title="${s.favor ? 'Hipótesis en observación: favorece ' + esc(s.favor.split('').join(', ')) + (s.contra ? ' y perjudica ' + esc(s.contra.split('').join(', ')) : '') : 'Se apunta sin apostar por ningún signo'}">${s.equipo ? esc(s.equipo) + ': ' : ''}${esc(s.texto)}${s.favor ? ` <b>▸ ${esc(s.favor)}</b>` : ''}</span>`);
+  const nose = ((E.contexto || {})[String(num)] || {}).desconocido || [];
   const fuente = String(((f.local || {}).fuente || (f.visitante || {}).fuente || '')).startsWith('clasificacion') ? 'clasificación oficial y calendario; copas de ESPN' : 'ESPN';
   return (sen.length ? `<div class="senales" title="Situaciones llamativas. Solo informan: no está medido que mejoren a las cuotas.">${sen.join('')}</div>` : '') +
     '<div class="forma">' + lados.map((x, k) => {
@@ -833,13 +854,15 @@ function formaHtml(num) {
       `<span class="mas">Liga ${x.total || '—'}　·　${x.donde === 'Casa' ? 'En casa' : 'Fuera'} ${x.balance || '—'}` +
       (x.descanso != null ? `　·　Descanso: ${x.descanso} día${x.descanso === 1 ? '' : 's'} (último, ${esc(x.ultimo)})` : '') +
       (x.otros.length ? `<br>Copa o Europa en dos semanas: ${x.otros.map(esc).join(' · ')}` : '') +
-      (x.rotacion ? `<br><span title="${esc(x.rotacion.insuficiente ? x.rotacion.nombres : 'Habituales (titulares en 3 o más de sus últimos 5 de liga): ' + x.rotacion.nombres)}">Rotación: ${x.rotacion.frases.map(esc).join(' · ')}</span>` : '') + '</span>';
+      (x.rotacion ? `<br><span title="${esc(x.rotacion.insuficiente ? x.rotacion.nombres : 'Habituales (titulares en 3 o más de sus últimos 5 de liga): ' + x.rotacion.nombres)}">Rotación: ${x.rotacion.frases.map(esc).join(' · ')}</span>` +
+        (x.rotacion.ausencias || []).map(a => `<br>${esc(a)}`).join('') : '') + '</span>';
   }).join('') + '</div>' +
     lados.map((x, k) => x && x.contraste && x.contraste.ok === false ? `<div class="senales"><span class="senal">${esc(p[k ? 'visitante' : 'local'] || '')}: resultados que ${esc(x.contraste.texto)}</span></div>` : '').join('') +
     `<small>Pastillas: últimos de liga y, a la derecha, en casa del local y fuera del visitante; el más reciente al final. Balance: ganados-empatados-perdidos. ` +
     (lados.some(x => x && x.rotacion) ? 'Rotación: alineaciones de ESPN; minutos estimados por los cambios. ' : '') +
     (lados.some(x => x && x.contraste) ? `Resultados de liga contrastados con football-data.co.uk: ${lados.map(x => x && x.contraste ? x.contraste.texto : '—').map(esc).join(' / ')}. ` : '') +
-    `${esc((lados[0] || lados[1]).liga || 'Liga')} · ${fuente}${E.formaEn ? ', ' + fechaCorta(E.formaEn) + ' UTC' : ''}</small>`;
+    `${esc((lados[0] || lados[1]).liga || 'Liga')} · ${fuente}${E.formaEn ? ', ' + fechaCorta(E.formaEn) + ' UTC' : ''}</small>` +
+    (nose.length ? `<small><b>No se sabe:</b> ${nose.map(esc).join(' · ')}.</small>` : '');
 }
 /* Ficha del Pleno al 15: tabla de goles de Losilla (se lee al abrirla), forma, notas y titulares. */
 async function cargarPleno() {

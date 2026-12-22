@@ -449,7 +449,7 @@ def completar(forma, datos):
     return lineas
 
 
-def guardar_foto(forma, jornada, ahora=None, directorio=None, ruta_cierres=None):
+def guardar_foto(forma, jornada, ahora=None, directorio=None, ruta_cierres=None, que="Foto de las fichas"):
     """Copia de las fichas tal como estaban ANTES del cierre, para medir despues si rotaciones,
     descanso y senales ayudan frente a las cuotas. Pasado el cierre no se toca: una ficha
     rehecha con lo que se supo despues no mide nada."""
@@ -458,16 +458,16 @@ def guardar_foto(forma, jornada, ahora=None, directorio=None, ruta_cierres=None)
     ahora = ahora or datetime.now(timezone.utc)
     inicio = gs.primer_inicio_jornada(jornada or {})
     if not inicio:
-        return "Foto de las fichas: no se guarda (no se sabe cuando empieza la jornada)."
+        return f"{que}: no se guarda (no se sabe cuando empieza la jornada)."
     limite = cierre_ventas.corte(forma.get("jornada"), inicio, ruta_cierres)
     if ahora >= limite:
-        return f"Foto de las fichas: no se toca, la J{forma.get('jornada')} cerro el {limite.isoformat(timespec='minutes')}."
+        return f"{que}: no se toca, la J{forma.get('jornada')} cerro el {limite.isoformat(timespec='minutes')}."
     destino = Path(directorio or FOTOS) / ae.temporada_de(inicio.date()) / f"jornada_{forma.get('jornada')}.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
     foto = {**forma, "foto_tomada_en": ahora.replace(microsecond=0).isoformat(), "cierre": limite.isoformat(timespec="minutes"),
             "cierre_es": "cierre de ventas" if limite < inicio else "primer partido"}
     destino.write_text(json.dumps(foto, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    return f"Foto de las fichas guardada antes del cierre ({foto['cierre_es']}, {foto['cierre']})."
+    return f"{que}: guardada antes del cierre ({foto['cierre_es']}, {foto['cierre']})."
 
 
 def equipos_extranjeros(prediccion, competiciones):

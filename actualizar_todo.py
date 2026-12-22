@@ -200,6 +200,10 @@ SCRIPTS_ACTIVOS = [
     # pre-cierre lo guarde (11/12/2026, auditoria externa de mejora predictiva). Solo archivo.
     "publicar_disponibilidad.py",
     "publicar_optimizador_boleto.py",
+    # Contexto de los 15 partidos antes del cierre y lo aprendido de las jornadas cerradas
+    # (22/12/2026, Codex). Ficheros propios en data/memoria_ia; no tocan la prediccion ni el motor.
+    "contexto_partidos.py",
+    "aprendizaje_contexto.py",
     # Revisor de boleto (27/11/2026, Marc: "se anota y no se aplica"): pasa
     # las reglas de data/memoria_ia/reglas_boleto.json por el boleto del motor
     # y publica los avisos (bloque "revision_boleto", tarjeta en la web).

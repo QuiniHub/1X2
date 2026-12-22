@@ -2459,3 +2459,59 @@ todo antes del cierre. Condición: «No modificar todavía las probabilidades de
 **Lo que NO es:** no pesa en ninguna probabilidad ni mueve ningún signo. «Habitual» es una definición
 mía (3 de 5), sin medir. No hay bajas ni sanciones británicas automáticas. Queda por demostrar, con
 jornadas futuras y la foto pre-cierre, que algo de esto mejora a las cuotas.
+
+## 2026-12-22 — Aprendizaje predictivo: contexto de todos los partidos antes del cierre y lo que se aprende al cerrar
+
+**Petición (Codex, pegada por Marc):** minutos desconocidos como desconocidos; decir sobre cuántas
+alineaciones sale «habitual»; pesar las ausencias; guardar antes del cierre el contexto de TODOS los
+partidos (también los que no dan miedo); aprender tras cada jornada; tres boletos al mismo
+presupuesto; no tocar el motor ni imponer reglas. Empezar a recoger desde la J32, con fuentes gratuitas.
+
+**Qué existía ya y se reutiliza (no se duplica)**
+
+- Boleto de solo cuotas e intercambios al mismo precio: `decisiones_boleto.py` y su marcador.
+- Cuotas de referencia y colocación a por 14: `publicar_optimizador_boleto.py`.
+- Bajas y sanciones conocidas: bloque `disponibilidad`; banquillos: `ceses_actuales.json`.
+- Congelado al cierre: `guardar_foto` de las fichas (ahora sirve para cualquier fichero).
+
+**Qué se hace**
+
+- `alineaciones_equipos.py` (formato 2): cada jugador guarda línea, goles, asistencias y expulsión.
+  Un suplente sin minuto conocido ya no cuenta como cero: `apariciones_sin_minuto` lo dice y la media
+  sale solo de los minutos conocidos («al menos»). `partidos_de_liga_mirados` dice sobre cuántas
+  alineaciones se define el habitual. `ausencias`: habituales que no jugaron el último partido de
+  liga, con titularidades, % de minutos, línea, goles, asistencias y partidos seguidos sin jugar;
+  suma en «titulares equivalentes», acumulación por línea (2 o más) y expulsados. El motivo NO se
+  sabe (ESPN no lo da) y así se dice.
+- `contexto_partidos.py` → `data/memoria_ia/contexto_partidos.json` y, congelado al cierre,
+  `contexto_pre_cierre/<temporada>/jornada_N.json`. Por cada uno de los 15 partidos: cuotas, consenso
+  de Losilla y motor por separado, resumen de las dos fichas, bajas conocidas (cruzadas con los
+  habituales cuando hay fuente), banquillo, señales con los signos a los que favorecen y perjudican,
+  y la lista de lo que no se sabe. Los partidos sin ninguna señal también se guardan.
+- Hipótesis escritas de antemano (`HIPOTESIS`, versión 2026-12-22): 18 señales con su efecto. Boleto
+  experimental EN SOMBRA: cada señal con dirección mueve 3 puntos de probabilidad (tope 8 por signo)
+  y se coloca la misma estructura a por 14. Se guarda junto al de solo cuotas, medidos los dos con
+  las cuotas, para 1T+3D y para la estructura del boleto que se registre.
+- `aprendizaje_contexto.py` → `aprendizaje_contexto.json`: al cerrar la jornada, favoritos que
+  fallaron (por empate o por derrota), qué señales tenían, favoritos avisados que ganaron (falsas
+  alarmas), tabla acumulada por señal frente a lo esperado por cuotas, los tres boletos (aciertos,
+  14, sorpresas cubiertas) y el saldo de los intercambios ya medidos. Solo entra lo guardado antes
+  del cierre; lo retrospectivo iría aparte y hoy está vacío.
+- Portada: las señales salen del contexto guardado (una sola definición, en Python) con su dirección
+  («▸ 1X»), las ausencias bajo la rotación y una línea «No se sabe».
+- `actualizar_todo.py`: los dos pasos nuevos tras `publicar_optimizador_boleto.py`.
+
+**Comprobado (22/12/2026)**
+
+- J32: 15 partidos guardados; 15 señales en 8 de ellos y 7 sin ninguna; los 15 con algo desconocido
+  (las bajas británicas no tienen fuente). Ausencias de los 30 equipos; 0 apariciones sin minuto.
+- Boletos en sombra de la J32 (1T+3D): se apartan en dos partidos (el triple pasa del Aston Villa–Leeds
+  al Tottenham–Bournemouth, por las ausencias juntas en el medio del Tottenham).
+- 1.685 pruebas, 6 omitidas (las de Node; su guion se ejecutó en el navegador con los mismos valores).
+
+**Criterio, escrito antes de ver un resultado:** una señal no se valora con menos de 30 apariciones
+registradas antes del cierre; el experimental se compara con el de solo cuotas a igual estructura.
+
+**Lo que NO es:** no cambia ninguna probabilidad del motor, ni el boleto que propone la web, ni
+ninguna regla. Los umbrales y los 3 puntos por señal son míos, sin medir. Aunque una señal pase de 30
+apariciones, este fichero solo informa: decide Marc.
