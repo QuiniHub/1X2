@@ -1,17 +1,22 @@
 {
  "jornada": 32,
- "generado_en": "2026-12-22T10:20:50+00:00",
- "hasta": "2026-12-26",
- "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
- "nota": "Puesto, puntos y ultimos partidos de LIGA de cada equipo de una liga extranjera, con lo jugado antes de la jornada. No incluye copas. 'sin_fuente' significa que no se ha encontrado el equipo, no que no haya jugado. SOLO INFORMA: no pesa en ninguna probabilidad.",
+ "generado_en": "2026-12-22T10:43:52+00:00",
+ "fuentes": {
+  "ligas_extranjeras_y_copas": "marcador publico de ESPN (site.api.espn.com), sin clave",
+  "primera_y_segunda": "clasificacion oficial y calendario del repositorio",
+  "europa": "data/memoria_ia/europa (actualizar_europa.py)"
+ },
+ "nota": "Puesto, puntos y ultimos partidos de LIGA de cada equipo, con lo jugado antes de su partido; ultimo partido en cualquier competicion, dias de descanso y copas o Europa de las dos ultimas semanas. No hay alineaciones: no se sabe si entre semana jugaron los titulares. 'sin_fuente' significa que no se ha encontrado el equipo, no que no haya jugado. SOLO INFORMA: no pesa en ninguna probabilidad.",
  "partidos": {
   "1": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Aston Villa",
     "estado": "ok",
     "nombre_fuente": "Aston Villa",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 7,
     "de": 20,
     "pts": 25,
@@ -21,9 +26,17 @@
     "p": 3,
     "gf": 29,
     "gc": 23,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 6,
+     "e": 7,
+     "p": 3,
+     "gf": 29,
+     "gc": 23
+    },
     "ultimos": [
      {
       "fecha": "2026-12-21",
@@ -118,7 +131,18 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-21",
+     "casa": false,
+     "rival": "Chelsea",
+     "gf": 2,
+     "gc": 0,
+     "r": "V",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 5,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Leeds",
@@ -126,6 +150,7 @@
     "nombre_fuente": "Leeds United",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 5,
     "de": 20,
     "pts": 27,
@@ -135,9 +160,17 @@
     "p": 3,
     "gf": 22,
     "gc": 12,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 7,
+     "e": 6,
+     "p": 3,
+     "gf": 22,
+     "gc": 12
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -232,16 +265,29 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": true,
+     "rival": "Fulham",
+     "gf": 3,
+     "gc": 0,
+     "r": "V",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    }
   },
   "2": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Everton",
     "estado": "ok",
     "nombre_fuente": "Everton",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 14,
     "de": 20,
     "pts": 18,
@@ -251,9 +297,17 @@
     "p": 6,
     "gf": 18,
     "gc": 23,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 4,
+     "e": 6,
+     "p": 6,
+     "gf": 18,
+     "gc": 23
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -348,7 +402,28 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": false,
+     "rival": "Nottingham Forest",
+     "gf": 1,
+     "gc": 2,
+     "r": "D",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 6,
+    "otros_recientes": [
+     {
+      "fecha": "2026-12-17",
+      "casa": false,
+      "rival": "Fleetwood Town",
+      "gf": 4,
+      "gc": 0,
+      "r": "V",
+      "competicion": "English Carabao Cup"
+     }
+    ]
    },
    "visitante": {
     "equipo": "Sunderland",
@@ -356,6 +431,7 @@
     "nombre_fuente": "Sunderland",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 16,
     "de": 20,
     "pts": 14,
@@ -365,9 +441,17 @@
     "p": 8,
     "gf": 14,
     "gc": 25,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 3,
+     "e": 5,
+     "p": 8,
+     "gf": 14,
+     "gc": 25
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -462,16 +546,39 @@
        "r": "D"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": true,
+     "rival": "Crystal Palace",
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 6,
+    "otros_recientes": [
+     {
+      "fecha": "2026-12-16",
+      "casa": false,
+      "rival": "Crystal Palace",
+      "gf": 0,
+      "gc": 1,
+      "r": "D",
+      "competicion": "English Carabao Cup"
+     }
+    ]
    }
   },
   "3": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Fulham",
     "estado": "ok",
     "nombre_fuente": "Fulham",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 17,
     "de": 20,
     "pts": 13,
@@ -481,9 +588,17 @@
     "p": 7,
     "gf": 15,
     "gc": 23,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 2,
+     "e": 7,
+     "p": 7,
+     "gf": 15,
+     "gc": 23
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -578,7 +693,18 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": false,
+     "rival": "Leeds United",
+     "gf": 0,
+     "gc": 3,
+     "r": "D",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Brighton",
@@ -586,6 +712,7 @@
     "nombre_fuente": "Brighton & Hove Albion",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 3,
     "de": 20,
     "pts": 30,
@@ -595,9 +722,17 @@
     "p": 4,
     "gf": 32,
     "gc": 11,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 9,
+     "e": 3,
+     "p": 4,
+     "gf": 32,
+     "gc": 11
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -692,16 +827,39 @@
        "r": "D"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": true,
+     "rival": "Ipswich Town",
+     "gf": 4,
+     "gc": 0,
+     "r": "V",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 6,
+    "otros_recientes": [
+     {
+      "fecha": "2026-12-17",
+      "casa": false,
+      "rival": "Panathinaikos",
+      "gf": 1,
+      "gc": 1,
+      "r": "E",
+      "competicion": "Conference"
+     }
+    ]
    }
   },
   "4": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Ipswich Town",
     "estado": "ok",
     "nombre_fuente": "Ipswich Town",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 19,
     "de": 20,
     "pts": 12,
@@ -711,9 +869,17 @@
     "p": 10,
     "gf": 18,
     "gc": 35,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 3,
+     "e": 3,
+     "p": 10,
+     "gf": 18,
+     "gc": 35
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -808,7 +974,18 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": false,
+     "rival": "Brighton & Hove Albion",
+     "gf": 0,
+     "gc": 4,
+     "r": "D",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 6,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Brentford",
@@ -816,6 +993,7 @@
     "nombre_fuente": "Brentford",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 6,
     "de": 20,
     "pts": 25,
@@ -825,9 +1003,17 @@
     "p": 3,
     "gf": 29,
     "gc": 17,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 6,
+     "e": 7,
+     "p": 3,
+     "gf": 29,
+     "gc": 17
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -922,16 +1108,29 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": true,
+     "rival": "Newcastle United",
+     "gf": 1,
+     "gc": 4,
+     "r": "D",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    }
   },
   "5": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Tottenham",
     "estado": "ok",
     "nombre_fuente": "Tottenham Hotspur",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 12,
     "de": 20,
     "pts": 20,
@@ -941,9 +1140,17 @@
     "p": 6,
     "gf": 17,
     "gc": 17,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 5,
+     "e": 5,
+     "p": 6,
+     "gf": 17,
+     "gc": 17
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -1038,7 +1245,18 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": false,
+     "rival": "Liverpool",
+     "gf": 1,
+     "gc": 2,
+     "r": "D",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Bournemouth",
@@ -1046,6 +1264,7 @@
     "nombre_fuente": "AFC Bournemouth",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 11,
     "de": 20,
     "pts": 23,
@@ -1055,9 +1274,17 @@
     "p": 5,
     "gf": 22,
     "gc": 22,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 6,
+     "e": 5,
+     "p": 5,
+     "gf": 22,
+     "gc": 22
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -1152,16 +1379,39 @@
        "r": "D"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": true,
+     "rival": "Coventry City",
+     "gf": 1,
+     "gc": 1,
+     "r": "E",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": [
+     {
+      "fecha": "2026-12-16",
+      "casa": false,
+      "rival": "Liverpool",
+      "gf": 2,
+      "gc": 4,
+      "r": "D",
+      "competicion": "English Carabao Cup"
+     }
+    ]
    }
   },
   "6": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Hull City",
     "estado": "ok",
     "nombre_fuente": "Hull City",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 9,
     "de": 20,
     "pts": 24,
@@ -1171,9 +1421,17 @@
     "p": 4,
     "gf": 22,
     "gc": 16,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 6,
+     "e": 6,
+     "p": 4,
+     "gf": 22,
+     "gc": 16
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -1268,7 +1526,18 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": false,
+     "rival": "Manchester City",
+     "gf": 1,
+     "gc": 2,
+     "r": "D",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Liverpool",
@@ -1276,6 +1545,7 @@
     "nombre_fuente": "Liverpool",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 4,
     "de": 20,
     "pts": 29,
@@ -1285,9 +1555,17 @@
     "p": 3,
     "gf": 23,
     "gc": 16,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 8,
+     "e": 5,
+     "p": 3,
+     "gf": 23,
+     "gc": 16
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -1382,16 +1660,39 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": true,
+     "rival": "Tottenham Hotspur",
+     "gf": 2,
+     "gc": 1,
+     "r": "V",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": [
+     {
+      "fecha": "2026-12-16",
+      "casa": true,
+      "rival": "AFC Bournemouth",
+      "gf": 4,
+      "gc": 2,
+      "r": "V",
+      "competicion": "English Carabao Cup"
+     }
+    ]
    }
   },
   "7": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Newcastle",
     "estado": "ok",
     "nombre_fuente": "Newcastle United",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 8,
     "de": 20,
     "pts": 25,
@@ -1401,9 +1702,17 @@
     "p": 5,
     "gf": 25,
     "gc": 21,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 7,
+     "e": 4,
+     "p": 5,
+     "gf": 25,
+     "gc": 21
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -1498,7 +1807,18 @@
        "r": "D"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": false,
+     "rival": "Brentford",
+     "gf": 4,
+     "gc": 1,
+     "r": "V",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Manchester City",
@@ -1506,6 +1826,7 @@
     "nombre_fuente": "Manchester City",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 2,
     "de": 20,
     "pts": 31,
@@ -1515,9 +1836,17 @@
     "p": 3,
     "gf": 32,
     "gc": 21,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 9,
+     "e": 4,
+     "p": 3,
+     "gf": 32,
+     "gc": 21
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -1612,16 +1941,39 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": true,
+     "rival": "Hull City",
+     "gf": 2,
+     "gc": 1,
+     "r": "V",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": [
+     {
+      "fecha": "2026-12-15",
+      "casa": true,
+      "rival": "Bradford City",
+      "gf": 5,
+      "gc": 0,
+      "r": "V",
+      "competicion": "English Carabao Cup"
+     }
+    ]
    }
   },
   "8": {
+   "fecha": "2026-12-27",
    "local": {
     "equipo": "Coventry",
     "estado": "ok",
     "nombre_fuente": "Coventry City",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 15,
     "de": 20,
     "pts": 16,
@@ -1631,9 +1983,17 @@
     "p": 10,
     "gf": 17,
     "gc": 34,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 5,
+     "e": 1,
+     "p": 10,
+     "gf": 17,
+     "gc": 34
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -1728,7 +2088,18 @@
        "r": "D"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": false,
+     "rival": "AFC Bournemouth",
+     "gf": 1,
+     "gc": 1,
+     "r": "E",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 8,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Chelsea",
@@ -1736,6 +2107,7 @@
     "nombre_fuente": "Chelsea",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 10,
     "de": 20,
     "pts": 23,
@@ -1745,9 +2117,17 @@
     "p": 7,
     "gf": 30,
     "gc": 29,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 7,
+     "e": 2,
+     "p": 7,
+     "gf": 30,
+     "gc": 29
+    },
     "ultimos": [
      {
       "fecha": "2026-12-21",
@@ -1842,16 +2222,29 @@
        "r": "D"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-21",
+     "casa": true,
+     "rival": "Aston Villa",
+     "gf": 0,
+     "gc": 2,
+     "r": "D",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 6,
+    "otros_recientes": []
    }
   },
   "9": {
+   "fecha": "2026-12-27",
    "local": {
     "equipo": "Manchester United",
     "estado": "ok",
     "nombre_fuente": "Manchester United",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 20,
     "de": 20,
     "pts": 11,
@@ -1861,9 +2254,17 @@
     "p": 9,
     "gf": 21,
     "gc": 35,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 2,
+     "e": 5,
+     "p": 9,
+     "gf": 21,
+     "gc": 35
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -1958,7 +2359,18 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": false,
+     "rival": "Arsenal",
+     "gf": 2,
+     "gc": 3,
+     "r": "D",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Nottingham Forest",
@@ -1966,6 +2378,7 @@
     "nombre_fuente": "Nottingham Forest",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 13,
     "de": 20,
     "pts": 18,
@@ -1975,9 +2388,17 @@
     "p": 6,
     "gf": 17,
     "gc": 21,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 4,
+     "e": 6,
+     "p": 6,
+     "gf": 17,
+     "gc": 21
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -2072,16 +2493,29 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": true,
+     "rival": "Everton",
+     "gf": 2,
+     "gc": 1,
+     "r": "V",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    }
   },
   "10": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Celtic",
     "estado": "ok",
     "nombre_fuente": "Celtic",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 2,
     "de": 12,
     "pts": 43,
@@ -2091,9 +2525,17 @@
     "p": 3,
     "gf": 44,
     "gc": 16,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 18,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 18,
+     "g": 14,
+     "e": 1,
+     "p": 3,
+     "gf": 44,
+     "gc": 16
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -2188,7 +2630,18 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": false,
+     "rival": "Aberdeen",
+     "gf": 3,
+     "gc": 0,
+     "r": "V",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 6,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Motherwell",
@@ -2196,6 +2649,7 @@
     "nombre_fuente": "Motherwell",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 8,
     "de": 12,
     "pts": 20,
@@ -2205,9 +2659,17 @@
     "p": 9,
     "gf": 22,
     "gc": 28,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 19,
+     "g": 5,
+     "e": 5,
+     "p": 9,
+     "gf": 22,
+     "gc": 28
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -2302,16 +2764,29 @@
        "r": "D"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": true,
+     "rival": "Dundee",
+     "gf": 2,
+     "gc": 0,
+     "r": "V",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    }
   },
   "11": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Dundee",
     "estado": "ok",
     "nombre_fuente": "Dundee",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 9,
     "de": 12,
     "pts": 20,
@@ -2321,9 +2796,17 @@
     "p": 11,
     "gf": 22,
     "gc": 35,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 19,
+     "g": 6,
+     "e": 2,
+     "p": 11,
+     "gf": 22,
+     "gc": 35
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -2418,7 +2901,18 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": false,
+     "rival": "Motherwell",
+     "gf": 0,
+     "gc": 2,
+     "r": "D",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "St. Mirren",
@@ -2426,6 +2920,7 @@
     "nombre_fuente": "St Mirren",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 7,
     "de": 12,
     "pts": 21,
@@ -2435,9 +2930,17 @@
     "p": 10,
     "gf": 22,
     "gc": 38,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 19,
+     "g": 6,
+     "e": 3,
+     "p": 10,
+     "gf": 22,
+     "gc": 38
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -2532,16 +3035,29 @@
        "r": "D"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": true,
+     "rival": "Falkirk",
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    }
   },
   "12": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Falkirk",
     "estado": "ok",
     "nombre_fuente": "Falkirk",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 4,
     "de": 12,
     "pts": 27,
@@ -2551,9 +3067,17 @@
     "p": 6,
     "gf": 26,
     "gc": 21,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 19,
+     "g": 7,
+     "e": 6,
+     "p": 6,
+     "gf": 26,
+     "gc": 21
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -2648,7 +3172,18 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": false,
+     "rival": "St Mirren",
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Dundee United",
@@ -2656,6 +3191,7 @@
     "nombre_fuente": "Dundee United",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 5,
     "de": 12,
     "pts": 26,
@@ -2665,9 +3201,17 @@
     "p": 6,
     "gf": 26,
     "gc": 30,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 18,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 18,
+     "g": 7,
+     "e": 5,
+     "p": 6,
+     "gf": 26,
+     "gc": 30
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -2762,16 +3306,29 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": true,
+     "rival": "Kilmarnock",
+     "gf": 1,
+     "gc": 0,
+     "r": "V",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    }
   },
   "13": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "St. Johnstone",
     "estado": "ok",
     "nombre_fuente": "St Johnstone",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 6,
     "de": 12,
     "pts": 21,
@@ -2781,9 +3338,17 @@
     "p": 7,
     "gf": 29,
     "gc": 35,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 18,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 18,
+     "g": 5,
+     "e": 6,
+     "p": 7,
+     "gf": 29,
+     "gc": 35
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -2878,7 +3443,18 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": false,
+     "rival": "Hibernian",
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Aberdeen",
@@ -2886,6 +3462,7 @@
     "nombre_fuente": "Aberdeen",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 11,
     "de": 12,
     "pts": 18,
@@ -2895,9 +3472,17 @@
     "p": 11,
     "gf": 22,
     "gc": 32,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 19,
+     "g": 5,
+     "e": 3,
+     "p": 11,
+     "gf": 22,
+     "gc": 32
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -2992,16 +3577,29 @@
        "r": "D"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": true,
+     "rival": "Celtic",
+     "gf": 0,
+     "gc": 3,
+     "r": "D",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 6,
+    "otros_recientes": []
    }
   },
   "14": {
+   "fecha": "2026-12-26",
    "local": {
     "equipo": "Kilmarnock",
     "estado": "ok",
     "nombre_fuente": "Kilmarnock",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 12,
     "de": 12,
     "pts": 18,
@@ -3011,9 +3609,17 @@
     "p": 11,
     "gf": 24,
     "gc": 38,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 19,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 19,
+     "g": 5,
+     "e": 3,
+     "p": 11,
+     "gf": 24,
+     "gc": 38
+    },
     "ultimos": [
      {
       "fecha": "2026-12-19",
@@ -3108,7 +3714,18 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-19",
+     "casa": false,
+     "rival": "Dundee United",
+     "gf": 0,
+     "gc": 1,
+     "r": "D",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    },
    "visitante": {
     "equipo": "Rangers",
@@ -3116,6 +3733,7 @@
     "nombre_fuente": "Rangers",
     "liga": "Premiership de Escocia",
     "codigo": "sco.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 1,
     "de": 12,
     "pts": 45,
@@ -3125,9 +3743,17 @@
     "p": 1,
     "gf": 37,
     "gc": 15,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:31+00:00",
     "partidos_en_fuente": 18,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 18,
+     "g": 14,
+     "e": 3,
+     "p": 1,
+     "gf": 37,
+     "gc": 15
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -3222,16 +3848,39 @@
        "r": "E"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": true,
+     "rival": "Heart of Midlothian",
+     "gf": 4,
+     "gc": 1,
+     "r": "V",
+     "competicion": "Premiership de Escocia"
+    },
+    "descanso_dias": 6,
+    "otros_recientes": [
+     {
+      "fecha": "2026-12-13",
+      "casa": false,
+      "rival": "Hibernian",
+      "gf": 3,
+      "gc": 1,
+      "r": "V",
+      "competicion": "Scottish League Cup"
+     }
+    ]
    }
   },
   "15": {
+   "fecha": "2026-12-27",
    "local": {
     "equipo": "Crystal Palace",
     "estado": "ok",
     "nombre_fuente": "Crystal Palace",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 18,
     "de": 20,
     "pts": 12,
@@ -3241,9 +3890,17 @@
     "p": 10,
     "gf": 22,
     "gc": 38,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 3,
+     "e": 3,
+     "p": 10,
+     "gf": 22,
+     "gc": 38
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -3338,7 +3995,28 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": false,
+     "rival": "Sunderland",
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": [
+     {
+      "fecha": "2026-12-16",
+      "casa": true,
+      "rival": "Sunderland",
+      "gf": 1,
+      "gc": 0,
+      "r": "V",
+      "competicion": "English Carabao Cup"
+     }
+    ]
    },
    "visitante": {
     "equipo": "Arsenal",
@@ -3346,6 +4024,7 @@
     "nombre_fuente": "Arsenal",
     "liga": "Premier League",
     "codigo": "eng.1",
+    "fuente": "marcador publico de ESPN (site.api.espn.com), sin clave",
     "pos": 1,
     "de": 20,
     "pts": 37,
@@ -3355,9 +4034,17 @@
     "p": 1,
     "gf": 28,
     "gc": 14,
-    "clasificacion_capturada_en": "2026-12-22T10:20:46+00:00",
+    "clasificacion_capturada_en": "2026-12-22T10:43:29+00:00",
     "partidos_en_fuente": 16,
     "cuadra_con_clasificacion": true,
+    "balance": {
+     "pj": 16,
+     "g": 11,
+     "e": 4,
+     "p": 1,
+     "gf": 28,
+     "gc": 14
+    },
     "ultimos": [
      {
       "fecha": "2026-12-20",
@@ -3452,7 +4139,18 @@
        "r": "V"
       }
      ]
-    }
+    },
+    "ultimo_partido": {
+     "fecha": "2026-12-20",
+     "casa": true,
+     "rival": "Manchester United",
+     "gf": 3,
+     "gc": 2,
+     "r": "V",
+     "competicion": "Premier League"
+    },
+    "descanso_dias": 7,
+    "otros_recientes": []
    }
   }
  }

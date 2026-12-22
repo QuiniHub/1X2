@@ -2368,3 +2368,46 @@ puesto ni forma (el dato está en el repo; falta llevarlo a la portada).
 
 Error mío por el camino: la primera versión leía el fichero de las copas europeas y diez equipos
 (Liverpool, Arsenal, Celtic…) salían dos veces y se quedaban sin ficha. Hay prueba.
+
+## 2026-12-22 — Pleno al 15 seleccionable, fichas de Primera y Segunda, descanso y señales llamativas
+
+**Origen:** segunda verificación de Codex (22/12/2026). Confirmó las 30 fichas británicas y señaló que el
+Pleno al 15 no se podía abrir (`enfocar` limitaba la selección a 14) y cinco mejoras más. Condición
+expresa: «mantener estos indicadores como información deportiva hasta demostrar que mejoran la
+predicción frente a las cuotas».
+
+**Qué se ha hecho**
+
+- **Pleno al 15 seleccionable** (`index.html`): pulsar la línea del pleno, cambiar sus goles, la flecha
+  abajo desde el partido 14 o `?partido=15` abren su ficha en la columna derecha. Enseña la tabla de
+  goles de Losilla (columna real, `fuente_losilla.json`, leída solo al abrirla y solo si es de esta
+  jornada), el marcador más probable de la tabla y lo que vale el elegido (producto de las dos filas,
+  dicho en pantalla que supone goles independientes), la forma, las notas del ojeo del 15 y los
+  titulares. Botón «Usar 0 – M» que se puede deshacer. No cambia precio ni signos.
+- **Fichas de Primera y Segunda** (`actualizar_ligas_extranjeras.py`): salen de
+  `data/clasificaciones_oficiales.json` y de los calendarios del repo, no de ESPN. Los nombres de ESPN
+  (para la Copa y Europa) se casan comparando las dos clasificaciones (`nombres_espn`): «Deportivo» de
+  ESPN es el de La Coruña aunque la palabra esté en «Deportivo Alavés». Probado con la J31 sobre una
+  copia temporal: 20 de 20 en Primera, 21 de 22 en Segunda (Real Sociedad B no juega copas).
+- **Descanso y entre semana:** cada ficha lleva el último partido de cualquier competición, los días
+  de descanso hasta su partido de la jornada y los partidos de copa o Europa de las dos últimas
+  semanas, con prórroga, penaltis y quién pasó (copas inglesas, escocesas y españolas de ESPN).
+- **Balance a la vista:** «Liga 6-6-4 · goles 22:16 · En casa 3-5-0 · goles 12:6», sin pasar el ratón.
+- **Puestos en «Probar un cambio»** («9.º contra 4.º») además de en la ventana de comparar.
+- **Señales llamativas** (`senalesDe`, función pura): favorito de las cuotas entre los tres últimos,
+  invicto o sin ganar en su campo (5 partidos o más), empata más de la mitad en su campo (6 o más) o
+  el 45 % en liga (10 o más), cinco victorias seguidas o cinco sin ganar, tres días o menos de
+  descanso, prórroga reciente. Pastilla ámbar en la ficha y un punto junto al nombre.
+
+**Lo que NO es:** los umbrales de las señales los he puesto yo, sin medir. No pesan en ninguna
+probabilidad ni mueven ningún signo. Antes de usarlas para decidir hay que medirlas contra las cuotas.
+
+**Lo que no se ha podido hacer:** distinguir los titulares utilizados entre semana. No hay alineaciones
+en los datos; la página lo dice en la leyenda. Tampoco hay segunda fuente independiente para las rachas.
+
+**Comprobado:** J32, 30 de 30 fichas y las 30 cuadran con la clasificación. En el navegador (1920 × 1080
+y 1920 × 900): pleno Crystal Palace–Arsenal con tabla 42/36/16/6 y 13/26/27/34, más probable 0–M
+(14,3 %) frente al 1–M que trae la página (12,2 %); Hull City «Invicto en casa (3-5-0)» y «Empata
+mucho en casa: 5 de 8»; Manchester United «Favorito de las cuotas (45 %) y 20.º de 20». J31 intacta
+(39,00 €, 0,203 %). 1.631 pruebas, 6 omitidas (las de Node: su guion se ejecutó a mano en el navegador
+y dio los valores que afirman).

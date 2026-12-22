@@ -143,7 +143,15 @@ const TIT = {titulares: [
   {titulo: 'Fichero antiguo, sin ambito', url: 'https://ejemplo.test/d'}]};
 const FICHA = {estado: 'ok', nombre_fuente: 'Aston Villa', liga: 'Premier League', pos: 7, de: 20, pts: 25, pj: 16,
   ultimos: [{fecha: '2026-12-21', casa: false, rival: 'Chelsea', gf: 2, gc: 0, r: 'V'}, {fecha: '2026-12-05', casa: true, rival: 'Crystal Palace', gf: 3, gc: 3, r: 'E'}],
-  en_su_campo: {donde: 'casa', balance: {pj: 8, g: 2, e: 4, p: 2, gf: 11, gc: 11}, ultimos: [{fecha: '2026-12-05', casa: true, rival: 'Crystal Palace', gf: 3, gc: 3, r: 'E'}]}};
+  en_su_campo: {donde: 'casa', balance: {pj: 8, g: 2, e: 4, p: 2, gf: 11, gc: 11}, ultimos: [{fecha: '2026-12-05', casa: true, rival: 'Crystal Palace', gf: 3, gc: 3, r: 'E'}]},
+  balance: {pj: 16, g: 6, e: 7, p: 3, gf: 29, gc: 23}, descanso_dias: 5,
+  ultimo_partido: {fecha: '2026-12-21', casa: false, rival: 'Chelsea', gf: 2, gc: 0, r: 'V', competicion: 'Premier League'},
+  otros_recientes: [{fecha: '2026-12-17', casa: false, rival: 'Cádiz', gf: 1, gc: 1, r: 'E', competicion: 'Copa', prorroga: true, penaltis: true, pasa: true},
+                    {fecha: '2026-12-10', casa: true, rival: 'Lille', gf: 2, gc: 1, r: 'V', competicion: 'Europa League', prorroga: true}]};
+const eq = (g, e, p, extra) => Object.assign({estado: 'ok', pos: 9, de: 20, balance: {pj: 16, g: 6, e: 6, p: 4},
+  en_su_campo: {balance: {pj: g + e + p, g, e, p}}, ultimos: []}, extra || {});
+const cinco = r => [1, 2, 3, 4, 5].map(() => ({r}));
+const REAL = {porc_15L_0: 42, porc_15L_1: 36, porc_15L_2: 16, porc_15L_M: 6, porc_15V_0: 13, porc_15V_1: 26, porc_15V_2: 27, porc_15V_M: 34};
 Object.assign(salida, {
   tit_orden: titularesDe(TIT, 9).map(x => x.url.slice(-1)),
   tit_tres: titularesDe(TIT).length,
@@ -151,6 +159,23 @@ Object.assign(salida, {
   tit_etiquetas: titularesDe(TIT, 9).map(x => etiquetasDeTitular(x).map(e => e.texto + (e.fuera ? ' (fuera)' : ''))),
   forma: formaDe(FICHA),
   forma_nula: [formaDe(null), formaDe({estado: 'sin_fuente'}), formaDe({estado: 'ok'})],
+  forma_vieja: formaDe({estado: 'ok', nombre_fuente: 'A', pos: 1, de: 2, pts: 3, pj: 1, g: 1, e: 0, p: 0, gf: 2, gc: 0}),
+  sen_hull: senalesDe(eq(3, 5, 0), 'local', {1: 0.15, X: 0.22, 2: 0.63}),
+  sen_colista_favorito: senalesDe(eq(2, 2, 3, {pos: 20}), 'local', {1: 0.45, X: 0.26, 2: 0.29}),
+  sen_colista_no_favorito: senalesDe(eq(2, 2, 3, {pos: 20}), 'visitante', {1: 0.45, X: 0.26, 2: 0.29}),
+  sen_decimoseptimo: senalesDe(eq(2, 2, 3, {pos: 17}), 'local', {1: 0.45, X: 0.26, 2: 0.29}),
+  sen_pocos_partidos: senalesDe(eq(1, 3, 0), 'local', null),
+  sen_mitad_justa: senalesDe(eq(2, 4, 2), 'visitante', null),
+  sen_sin_ganar_fuera: senalesDe(eq(0, 2, 4), 'visitante', null),
+  sen_rachas: [senalesDe(eq(2, 1, 2, {ultimos: cinco('V')}), 'local', null), senalesDe(eq(2, 1, 2, {ultimos: cinco('E')}), 'local', null),
+               senalesDe(eq(2, 1, 2, {ultimos: cinco('V').slice(1)}), 'local', null)],
+  sen_descanso: senalesDe(eq(2, 1, 2, {descanso_dias: 3, ultimo_partido: {prorroga: true}}), 'local', null),
+  sen_descansado: senalesDe(eq(2, 1, 2, {descanso_dias: 7, ultimo_partido: {prorroga: true}}), 'local', null),
+  sen_liga: [senalesDe(eq(2, 1, 2, {balance: {pj: 16, g: 4, e: 8, p: 4}}), 'local', null), senalesDe(eq(2, 1, 2, {balance: {pj: 16, g: 5, e: 7, p: 4}}), 'local', null)],
+  sen_nada: [senalesDe(null, 'local', null), senalesDe({estado: 'sin_fuente'}, 'local', null)],
+  pleno: (p => ({mejor: p.mejor, pMejor: p.pMejor, pTuyo: p.pTuyo, suma: Object.values(p.local).reduce((a, x) => a + x, 0)}))(plenoDe(REAL, ['1', 'M'])),
+  pleno_sin_marcador: plenoDe(REAL, null).pTuyo,
+  pleno_roto: [plenoDe(null, ['1', '1']), plenoDe({porc_15L_0: 1}, ['1', '1'])],
 });
 """
 
@@ -197,12 +222,22 @@ class PortadaCuentasTextoTest(unittest.TestCase):
 
     def test_la_forma_y_los_titulares_salen_de_funciones_puras(self):
         puros = bloques_puros()
-        for funcion in ("function titularesDe(", "function etiquetasDeTitular(", "function formaDe("):
+        for funcion in ("function titularesDe(", "function etiquetasDeTitular(", "function formaDe(", "function senalesDe(", "function plenoDe("):
             self.assertIn(funcion, puros)
         self.assertIn("leer('data/memoria_ia/forma_equipos.json')", PORTADA)
         self.assertIn("forma.jornada === E.jornada && !E.historica", PORTADA)   # nunca la forma de otra jornada
         self.assertNotIn("(d.titulares || []).filter", PORTADA)                 # los dos sitios pasan por titularesDe
-        self.assertEqual(PORTADA.count("titularesHtml(d)"), 3)                  # la definicion y sus dos usos
+        self.assertEqual(PORTADA.count("titularesHtml(d)"), 4)                  # la definicion y sus tres usos
+
+    def test_el_pleno_al_15_se_puede_elegir(self):
+        """Auditoria de Codex (22/12/2026): al pulsar el pleno la columna derecha seguia en el partido 14."""
+        self.assertIn("function enfocarPleno()", PORTADA)
+        self.assertIn("if (n > 13) return enfocarPleno();", PORTADA)
+        self.assertIn("if (t.closest('#pleno'))", PORTADA)
+        self.assertIn("if (enPleno) { E._cambio = null; $('detalle').innerHTML = plenoHtml(); return; }", PORTADA)
+        self.assertNotIn("foco = Math.max(0, Math.min(13, n))", PORTADA)       # el tope que lo impedia
+        self.assertIn("pr.jornada === E.jornada", PORTADA)                      # la tabla de goles, solo la de esta jornada
+        self.assertIn("no está medido que mejoren a las cuotas", PORTADA)       # las senales solo informan
 
     def test_maximo_total_con_elige_8(self):
         self.assertIn('id="maxTotal"', PORTADA)
@@ -271,8 +306,42 @@ class PortadaCuentasNodeTest(unittest.TestCase):
         self.assertEqual((f["puesto"], f["corto"], f["puntos"], f["liga"]), ("7.º de 20", "7.º", 25, "Premier League"))
         self.assertEqual(f["ultimos"], [{"r": "E", "texto": "05/12 · Aston Villa 3–3 Crystal Palace"},
                                         {"r": "V", "texto": "21/12 · Chelsea 0–2 Aston Villa"}])
-        self.assertEqual((f["donde"], f["balance"], len(f["suyos"])), ("Casa", "2-4-2 (11:11)", 1))
+        self.assertEqual((f["donde"], f["balance"], len(f["suyos"])), ("Casa", "2-4-2 · goles 11:11", 1))
         self.assertEqual(self.s["forma_nula"], [None, None, None])
+
+    def test_la_forma_ensena_balance_descanso_y_copas_sin_pasar_el_raton(self):
+        f = self.s["forma"]
+        self.assertEqual((f["total"], f["descanso"], f["ultimo"]), ("6-7-3 · goles 29:23", 5, "21/12, Premier League"))
+        self.assertEqual(f["otros"], ["17/12 Copa: Cádiz 1–1 Aston Villa (penaltis, pasa)",
+                                      "10/12 Europa League: Aston Villa 2–1 Lille (prórroga)"])
+        vieja = self.s["forma_vieja"]      # fichero de antes de anadir descanso y copas: no rompe
+        self.assertEqual((vieja["total"], vieja["descanso"], vieja["ultimo"], vieja["otros"]), ("1-0-0 · goles 2:0", None, "", []))
+
+    def test_las_senales_llamativas(self):
+        """Codex 22/12/2026: invictos en casa, favoritos en los ultimos puestos, equipos que empatan mucho."""
+        s = self.s
+        self.assertEqual(s["sen_hull"], ["Invicto en casa (3-5-0)", "Empata mucho en casa: 5 de 8"])
+        self.assertEqual(s["sen_colista_favorito"], ["Favorito de las cuotas (45 %) y 20.º de 20"])
+        self.assertEqual(s["sen_colista_no_favorito"], [])           # el colista que no es favorito no llama la atencion
+        self.assertEqual(s["sen_decimoseptimo"], [])                 # solo los tres ultimos
+        self.assertEqual(s["sen_pocos_partidos"], [])                # cuatro partidos no son una racha
+        self.assertEqual(s["sen_mitad_justa"], [])                   # la mitad justa no es "mucho"
+        self.assertEqual(s["sen_sin_ganar_fuera"], ["Sin ganar fuera (0-2-4)"])
+        self.assertEqual(s["sen_rachas"], [["Cinco victorias seguidas en liga"], ["Cinco partidos de liga sin ganar"], []])
+        self.assertEqual(s["sen_descanso"], ["Solo 3 días de descanso", "Viene de jugar una prórroga"])
+        self.assertEqual(s["sen_descansado"], [])
+        self.assertEqual(s["sen_liga"], [["Empata mucho: 8 de 16 en liga"], []])
+        self.assertEqual(s["sen_nada"], [[], []])
+
+    def test_el_pleno_sale_de_la_tabla_de_goles(self):
+        """Regla del 11/12/2026: el pleno al 15 sale de la tabla de Losilla (columna real)."""
+        p = self.s["pleno"]
+        self.assertEqual(p["mejor"], ["0", "M"])
+        self.assertAlmostEqual(p["pMejor"], 0.42 * 0.34, places=6)
+        self.assertAlmostEqual(p["pTuyo"], 0.36 * 0.34, places=6)
+        self.assertAlmostEqual(p["suma"], 1.0, places=9)
+        self.assertIsNone(self.s["pleno_sin_marcador"])
+        self.assertEqual(self.s["pleno_roto"], [None, None])
 
     def test_presupuesto_de_quiniela_y_maximo_total(self):
         s = self.s

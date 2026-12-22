@@ -97,7 +97,14 @@ button:focus-visible,.row:focus-visible,select:focus-visible,input:focus-visible
 .forma{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 12px;align-items:center;margin:12px 0 4px;font-size:13.5px}
 .forma b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .forma .pp{white-space:nowrap;color:#42546e;font-size:12.5px}
 .forma .rac{display:flex;gap:3px;align-items:center;white-space:nowrap} .forma .rac small{display:inline;font-size:11.5px;color:#62718b;margin-right:2px}
+.forma .mas{grid-column:1/-1;font-size:12px;color:#62718b;margin-top:-3px;line-height:1.45}
 .forma+small{display:block;font-size:12px;margin-bottom:10px}
+.senales{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 2px} .senal{font-size:12px;font-weight:600;background:#fff4dc;color:#7a5200;border-radius:6px;padding:2px 7px}
+.row em .ojo{color:#e59a12;font-size:9px;margin-left:5px;font-style:normal;vertical-align:middle}
+.pleno{cursor:pointer} .pleno:hover,.pleno.focus{background:#eef5ff} .pleno.focus{box-shadow:inset 4px 0 var(--azul)}
+table.goles{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:14px} table.goles th{text-align:left;font-weight:600;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+table.goles td{text-align:center;padding:6px 4px;border-radius:6px} table.goles tr:first-child td,table.goles tr:first-child th{color:#62718b;font-size:12px;font-weight:600}
+table.goles td.on{background:#235fe5;color:#fff;font-weight:700} table.goles td.max{font-weight:700;text-decoration:underline}
 .r{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:5px;font:700 11px/1 Inter,system-ui,sans-serif;color:#fff;font-style:normal;cursor:default}
 .r.v{background:#1f9d6b}.r.e{background:#8e9bb0}.r.d{background:#d9534f}
 .row em .pos{display:inline;font-style:normal;font-weight:500;font-size:11.5px;color:#7a889e;margin-left:6px}
@@ -273,7 +280,7 @@ function colorDe(nombre, giro) {
 
 /* ------------------------------------------------------------------ estado */
 const E = {partidos: [], p: [], masa: [], obs: [], disp: {}, forma: {}, avisosWeb: [], repo: [], porEstructura: {}};
-let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, pila = [], base = null, comparar = null, elS = null;
+let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, enPleno = false, pila = [], base = null, comparar = null, elS = null;
 let presTxt = '36', maxTxt = '';
 try { maxTxt = localStorage.getItem('quinihub:maxTotal') || ''; } catch (e) {}
 const maxTotal = () => { const r = leerPresupuesto(maxTxt); return r.ok ? r.valor : null; };
@@ -384,13 +391,51 @@ function etiquetasDeTitular(x) {
    reciente al mas antiguo y se ensenan al reves, con el ultimo a la derecha. */
 function formaDe(f) {
   if (!f || f.estado !== 'ok' || !f.pos) return null;
-  const fila = x => ({r: x.r, texto: `${String(x.fecha).slice(8, 10)}/${String(x.fecha).slice(5, 7)} · ` +
-    (x.casa ? `${f.nombre_fuente} ${x.gf}–${x.gc} ${x.rival}` : `${x.rival} ${x.gc}–${x.gf} ${f.nombre_fuente}`)});
-  const campo = f.en_su_campo || {}, b = campo.balance || {};
+  const dm = x => `${String(x.fecha).slice(8, 10)}/${String(x.fecha).slice(5, 7)}`;
+  const marcador = x => (x.casa ? `${f.nombre_fuente} ${x.gf}–${x.gc} ${x.rival}` : `${x.rival} ${x.gc}–${x.gf} ${f.nombre_fuente}`) +
+    (x.penaltis ? ` (penaltis${x.pasa === true ? ', pasa' : x.pasa === false ? ', eliminado' : ''})` : x.prorroga ? ' (prórroga)' : '');
+  const fila = x => ({r: x.r, texto: `${dm(x)} · ${marcador(x)}`});
+  const bal = b => b && b.pj ? `${b.g}-${b.e}-${b.p} · goles ${b.gf}:${b.gc}` : '';
+  const campo = f.en_su_campo || {}, u = f.ultimo_partido;
   return {puesto: `${f.pos}.º de ${f.de}`, corto: `${f.pos}.º`, puntos: f.pts, pj: f.pj, liga: f.liga,
     ultimos: (f.ultimos || []).map(fila).reverse(),
     donde: campo.donde === 'casa' ? 'Casa' : 'Fuera', suyos: (campo.ultimos || []).map(fila).reverse(),
-    balance: b.pj ? `${b.g}-${b.e}-${b.p} (${b.gf}:${b.gc})` : ''};
+    balance: bal(campo.balance), total: bal(f.balance || {pj: f.pj, g: f.g, e: f.e, p: f.p, gf: f.gf, gc: f.gc}),
+    descanso: f.descanso_dias == null ? null : f.descanso_dias,
+    ultimo: u ? `${dm(u)}, ${u.competicion || f.liga}` : '',
+    otros: (f.otros_recientes || []).map(x => `${dm(x)} ${x.competicion}: ${marcador(x)}`)};
+}
+/* Situaciones llamativas de un equipo. SOLO INFORMAN: los umbrales los ha puesto quien escribio la
+   pagina y no esta medido que mejoren a las cuotas. q son las probabilidades del partido. */
+function senalesDe(f, lado, q) {
+  if (!f || f.estado !== 'ok') return [];
+  const s = [], c = (f.en_su_campo || {}).balance || {}, b = f.balance || {}, donde = lado === 'local' ? 'en casa' : 'fuera';
+  const fav = q ? ['1', 'X', '2'].sort((a, z) => q[z] - q[a])[0] : null;
+  if (fav === (lado === 'local' ? '1' : '2') && f.pos && f.de && f.pos > f.de - 3) s.push(`Favorito de las cuotas (${Math.round(q[fav] * 100)} %) y ${f.pos}.º de ${f.de}`);
+  if (c.pj >= 5 && c.p === 0) s.push(`Invicto ${donde} (${c.g}-${c.e}-${c.p})`);
+  if (c.pj >= 5 && c.g === 0) s.push(`Sin ganar ${donde} (${c.g}-${c.e}-${c.p})`);
+  if (c.pj >= 6 && c.e * 2 > c.pj) s.push(`Empata mucho ${donde}: ${c.e} de ${c.pj}`);
+  else if (b.pj >= 10 && b.e / b.pj >= 0.45) s.push(`Empata mucho: ${b.e} de ${b.pj} en liga`);
+  const u = (f.ultimos || []).slice(0, 5);
+  if (u.length === 5 && u.every(x => x.r === 'V')) s.push('Cinco victorias seguidas en liga');
+  if (u.length === 5 && u.every(x => x.r !== 'V')) s.push('Cinco partidos de liga sin ganar');
+  if (f.descanso_dias != null && f.descanso_dias <= 3) s.push(`Solo ${f.descanso_dias} días de descanso`);
+  if (f.ultimo_partido && f.ultimo_partido.prorroga && f.descanso_dias != null && f.descanso_dias <= 5) s.push('Viene de jugar una prórroga');
+  return s;
+}
+/* Tabla de goles del pleno (columna real de Losilla): cada fila a tanto por uno, el marcador mas
+   probable y lo que vale el elegido, multiplicando las dos filas (goles independientes). */
+function plenoDe(real, marcador) {
+  const G = ['0', '1', '2', 'M'];
+  const fila = L => {
+    const v = G.map(g => Number((real || {})[`porc_15${L}_${g}`])), total = v.reduce((a, x) => a + x, 0);
+    return v.every(Number.isFinite) && total > 0 ? Object.fromEntries(G.map((g, k) => [g, v[k] / total])) : null;
+  };
+  const local = fila('L'), visitante = fila('V');
+  if (!local || !visitante) return null;
+  const top = x => G.slice().sort((a, z) => x[z] - x[a])[0], mejor = [top(local), top(visitante)];
+  const vale = m => Array.isArray(m) && local[m[0]] != null && visitante[m[1]] != null ? local[m[0]] * visitante[m[1]] : null;
+  return {local, visitante, mejor, pMejor: vale(mejor), pTuyo: vale(marcador)};
 }
 /* PURO:fin */
 /* El cambio que ensena la caja «Probar un cambio».
@@ -515,6 +560,7 @@ async function cargar() {
     E.masa = E.partidos.map(() => null); E.fuente = 'Mercado de la predicción (sin captura de cuotas reales)';
   }
   E.obs = ((obs && obs.jornada === E.jornada && obs.observaciones) || []).filter(o => o.momento !== 'historica' && o.num >= 1 && o.num <= 14);
+  E.obsPleno = ((obs && obs.jornada === E.jornada && obs.observaciones) || []).filter(o => o.momento !== 'historica' && o.num === 15);
   E.repo = (alt && alt.jornada === E.jornada && alt.alternativas) || [];
   E.registro = reg && reg.jornada === E.jornada ? reg : null;
   E.sellado = ((jug && jug.jugadas) || []).find(j => j.jornada === E.jornada && j.temporada === E.temporada && (j.signos || []).length >= 14) || null;
@@ -537,6 +583,7 @@ async function cargar() {
   const ini = vale ? borrador : base;
   bet = ini.bet.slice(); e8 = (ini.e8 || []).slice(); pleno = (ini.pleno || ['1', '1']).slice();
   foco = Math.max(0, Math.min(13, (parseInt(qs.get('partido') || '', 10) || 1) - 1));
+  if (parseInt(qs.get('partido') || '', 10) === 15) { enPleno = true; cargarPleno(); }
   return true;
 }
 
@@ -597,17 +644,21 @@ function pintar() {
   $('cabecera').innerHTML = '<div>Nº</div><div>LOCAL</div><div>VISITANTE</div><center>1</center><center>X</center><center>2</center><center>Elige 8</center>' + (comparar ? `<center title="${esc(comparar.nombre)}">Otra</center>` : '');
   $('filas').innerHTML = E.partidos.map((p, n) => {
     const q = E.p[n], otra = comparar ? comparar.bet[n] : null;
-    return `<div class="row${n === i ? ' focus' : ''}" data-fila="${n}" tabindex="${n === i ? 0 : -1}" role="row" aria-selected="${n === i}">` +
+    return `<div class="row${n === i && !enPleno ? ' focus' : ''}" data-fila="${n}" tabindex="${n === i && !enPleno ? 0 : -1}" role="row" aria-selected="${n === i && !enPleno}">` +
       `<small>${p.num}</small>` +
-      ['local', 'visitante'].map((lado, k) => `<span title="${esc(p[lado])}"><i class="kit" style="--a:${colorDe(p[lado])};--b:${k ? '#e2e8ef' : '#f4f6fa'}"></i><em>${esc(p[lado])}${((E.forma[String(p.num)] || {})[lado] || {}).pos ? `<small class="pos" title="Puesto en su liga">${E.forma[String(p.num)][lado].pos}.º</small>` : ''}</em></span>`).join('') +
+      ['local', 'visitante'].map((lado, k) => `<span title="${esc(p[lado])}"><i class="kit" style="--a:${colorDe(p[lado])};--b:${k ? '#e2e8ef' : '#f4f6fa'}"></i><em>${esc(p[lado])}${((E.forma[String(p.num)] || {})[lado] || {}).pos ? `<small class="pos" title="Puesto en su liga">${E.forma[String(p.num)][lado].pos}.º</small>` : ''}${(sx => sx.length ? `<i class="ojo" title="${esc(sx.join(' · '))}">●</i>` : '')(senalesDe((E.forma[String(p.num)] || {})[lado], lado, q))}</em></span>`).join('') +
       [...S].map(s => `<button data-signo="${s}" class="${bet[n].includes(s) ? 'on' : ''}" aria-pressed="${bet[n].includes(s)}" tabindex="-1" title="${p.num}: ${s}">${fmt(q[s] * 100, 0)} %</button>`).join('') +
       `<button class="e8${e8.includes(p.num) ? ' si' : ''}" data-e8="${p.num}" tabindex="-1" title="Elige 8" aria-pressed="${e8.includes(p.num)}">${e8.includes(p.num) ? '✔' : '○'}</button>` +
       (comparar ? `<span class="vs${otra !== bet[n] || df.elige8.includes(p.num) ? ' dif' : ''}" style="justify-content:center" title="${df.elige8.includes(p.num) ? 'En la otra, este partido ' + ((comparar.e8 || []).includes(p.num) ? 'sí' : 'no') + ' está en el Elige 8' : ''}">${esc(otra)}${df.elige8.includes(p.num) ? ' ·E8' : ''}</span>` : '') + '</div>';
   }).join('');
   const op = v => ['0', '1', '2', 'M'].map(x => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('');
+  $('pleno').className = 'line pleno' + (enPleno ? ' focus' : '');
+  $('pleno').title = 'Pulsa para ver la ficha del Pleno al 15';
   $('pleno').innerHTML = `<b>Pleno al 15</b>` +
     `<span>${esc(E.plenoInfo.local || 'Local')}　<select id="plenoL" aria-label="Goles del local">${op(pleno[0])}</select>　–　<select id="plenoV" aria-label="Goles del visitante">${op(pleno[1])}</select>　${esc(E.plenoInfo.visitante || 'Visitante')}</span>`;
   // Derecha
+  E._todos = todos; E._avisos = av;
+  if (enPleno) { E._cambio = null; $('detalle').innerHTML = plenoHtml(); return; }
   const p = E.partidos[i], q = E.p[i], obs = E.obs.filter(o => o.num === p.num).sort((a, z) => String(z.observado_en).localeCompare(String(a.observado_en)));
   const d = E.disp[String(p.num)] || {};
   const bajas = ['local', 'visitante'].map(l => (d[l] || {}).fuente_bajas && d[l].fuente_bajas !== 'sin_fuente' && d[l].bajas_seguras != null ? `${esc(d[l].equipo || l)}: ${d[l].bajas_seguras} bajas seguras` : '').filter(Boolean);
@@ -626,7 +677,7 @@ function pintar() {
     (tit ? `<h2 style="font-size:16px;margin-top:14px">Última hora</h2>${tit}` : '') +
     '</article>';
   const cuotas = n => [...S].map(s => `${s} ${fmt(E.p[n - 1][s] * 100, 0)} %`).join(' · ');
-  const partidoCambio = n => `<div class="line stat"><span style="min-width:0">${nombre(n)}<small class="pc">${cuotas(n)}</small></span><b style="white-space:nowrap">${bet[n - 1]} → ${cb.signos[n - 1]}</b></div>`;
+  const partidoCambio = n => `<div class="line stat"><span style="min-width:0">${nombre(n)}<small class="pc">${cuotas(n)}${puestos(n) ? ' · ' + puestos(n) : ''}</small></span><b style="white-space:nowrap">${bet[n - 1]} → ${cb.signos[n - 1]}</b></div>`;
   const boton = (s, activo, dato) => `<button ${dato}="${s}" class="${activo ? 'on' : ''}">${s}</button>`;
   let cuerpo = '', etiqueta = '';
   if (cb.nada) cuerpo = `<div class="note">${cb.nada}</div><div class="botones"><button id="btnComparar" title="Estudiar dos partidos lado a lado, sin cambiar el boleto">Comparar dos partidos</button><button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶ Deshacer</button></div>`;
@@ -671,7 +722,8 @@ function alternarE8(num) {
   const nuevo = e8.includes(num) ? e8.filter(x => x !== num) : (e8.length < 8 ? e8.concat(num).sort((a, z) => a - z) : e8);
   if (nuevo !== e8) poner({bet, e8: nuevo, pleno}, true);
 }
-function enfocar(n) { foco = Math.max(0, Math.min(13, n)); elS = null;
+function enfocarPleno() { enPleno = true; elS = null; cargarPleno(); pintar(); }
+function enfocar(n) { if (n > 13) return enfocarPleno(); enPleno = false; foco = Math.max(0, n); elS = null;
   if (modoCambio === 'manual' && bet[foco].length < 3 && manA !== foco + 1) { manA = foco + 1; manS = null; if (manB === manA) { manB = null; manF = null; } }
   pintar(); const f = document.querySelector(`.row[data-fila="${foco}"]`); if (f) f.focus({preventScroll: true}); }
 document.addEventListener('click', ev => {
@@ -684,6 +736,8 @@ document.addEventListener('click', ev => {
     if (t.dataset.e8) return alternarE8(+t.dataset.e8);
     return enfocar(n);
   }
+  if (t.closest('#pleno')) { if (/SELECT|OPTION/.test(t.tagName)) return; return enfocarPleno(); }
+  if (t.dataset.plenoUsar) return poner({bet, e8, pleno: t.dataset.plenoUsar.split(':')}, true);
   const ir = t.closest('[data-ir]'); if (ir) { cerrarCapa(); return enfocar(+ir.dataset.ir - 1); }
   if (t.id === 'aplicar' && E._cambio) return poner({bet: E._cambio.signos, e8, pleno}, true);
   if (t.dataset.modoCambio) { modoCambio = t.dataset.modoCambio; manA = bet[foco].length < 3 ? foco + 1 : null; manB = manS = manF = null; return pintar(); }
@@ -704,6 +758,7 @@ document.addEventListener('change', ev => {
   if (ev.target.id === 'manA') { manA = +ev.target.value; manS = null; if (manB === manA) { manB = null; manF = null; } return pintar(); }
   if (ev.target.id === 'manB') { manB = +ev.target.value; manF = null; return pintar(); }
   if (ev.target.id === 'cmpA' || ev.target.id === 'cmpB') { cmpA = +$('cmpA').value; cmpB = +$('cmpB').value; return ventanaComparar(); }
+  if (ev.target.id === 'plenoL' || ev.target.id === 'plenoV') { enPleno = true; cargarPleno(); }
   if (ev.target.id === 'plenoL' || ev.target.id === 'plenoV') poner({bet, e8, pleno: [$('plenoL').value, $('plenoV').value]}, true);
 });
 document.addEventListener('keydown', ev => {
@@ -711,8 +766,9 @@ document.addEventListener('keydown', ev => {
   const k = ev.key.toLowerCase();
   if ((ev.ctrlKey || ev.metaKey) && k === 'z') { ev.preventDefault(); return deshacer(); }
   if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-  if (k === 'arrowdown') { ev.preventDefault(); return enfocar(foco + 1); }
-  if (k === 'arrowup') { ev.preventDefault(); return enfocar(foco - 1); }
+  if (k === 'arrowdown') { ev.preventDefault(); return enfocar(enPleno ? 14 : foco + 1); }
+  if (k === 'arrowup') { ev.preventDefault(); return enfocar(enPleno ? 13 : foco - 1); }
+  if (enPleno) return;
   if (k === '1' || k === 'x' || k === '2') { ev.preventDefault(); return alternar(foco, k.toUpperCase()); }
   if (k === 'e') { ev.preventDefault(); return alternarE8(foco + 1); }
 });
@@ -734,19 +790,58 @@ function ventanaIntercambios() {
       `<td>${x.aFavor.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td><td>${x.enContra.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td>` +
       `<td><button class="mini" data-aplicar="${n}">Simular</button></td></tr>`).join('') + '</table>');
 }
+function puestos(n) {
+  const f = E.forma[String(n)] || {}, a = (f.local || {}).pos, b = (f.visitante || {}).pos;
+  return a && b ? `${a}.º contra ${b}.º` : '';
+}
 function formaHtml(num) {
   const f = E.forma[String(num)] || {}, lados = ['local', 'visitante'].map(l => formaDe(f[l]));
   if (!lados[0] && !lados[1]) return '';
   const pastillas = (lista, pista) => lista.map(x => `<i class="r ${x.r.toLowerCase()}" title="${esc(x.texto)}">${x.r}</i>`).join('') || `<small>${pista}</small>`;
-  const p = E.partidos[num - 1] || E.plenoInfo;
-  return '<div class="forma">' + lados.map((x, k) => {
+  const p = E.partidos[num - 1] || E.plenoInfo, q = E.p[num - 1] || null;
+  const sen = ['local', 'visitante'].flatMap(l => senalesDe(f[l], l, q).map(s => `<span class="senal">${esc(p[l] || '')}: ${esc(s)}</span>`));
+  const fuente = String(((f.local || {}).fuente || (f.visitante || {}).fuente || '')).startsWith('clasificacion') ? 'clasificación oficial y calendario; copas de ESPN' : 'ESPN';
+  return (sen.length ? `<div class="senales" title="Situaciones llamativas. Solo informan: no está medido que mejoren a las cuotas.">${sen.join('')}</div>` : '') +
+    '<div class="forma">' + lados.map((x, k) => {
     const nom = esc(p[k ? 'visitante' : 'local'] || '');
     if (!x) return `<b>${nom}</b><span class="pp">sin datos de liga</span><span></span><span></span>`;
     return `<b title="${nom}">${nom}</b><span class="pp" title="${esc(x.liga || '')}: ${x.puesto}, ${x.puntos} puntos en ${x.pj} partidos">${x.corto} · ${x.puntos} pts</span>` +
       `<span class="rac" title="Últimos partidos de liga; el más reciente, a la derecha">${pastillas(x.ultimos, '—')}</span>` +
-      `<span class="rac" title="${x.donde} esta temporada: ${esc(x.balance)} (ganados-empatados-perdidos y goles); el más reciente, a la derecha"><small>${x.donde}</small>${pastillas(x.suyos, '—')}</span>`;
+      `<span class="rac" title="${x.donde === 'Casa' ? 'En casa' : 'Fuera'}; el más reciente, a la derecha"><small>${x.donde}</small>${pastillas(x.suyos, '—')}</span>` +
+      `<span class="mas">Liga ${x.total || '—'}　·　${x.donde === 'Casa' ? 'En casa' : 'Fuera'} ${x.balance || '—'}` +
+      (x.descanso != null ? `　·　Descanso: ${x.descanso} día${x.descanso === 1 ? '' : 's'} (último, ${esc(x.ultimo)})` : '') +
+      (x.otros.length ? `<br>Copa o Europa en dos semanas: ${x.otros.map(esc).join(' · ')}` : '') + '</span>';
   }).join('') + '</div>' +
-    `<small>Últimos de liga y, a la derecha, en casa del local y fuera del visitante; el más reciente al final. ${esc((lados[0] || lados[1]).liga || 'Liga')}, sin copas · ESPN${E.formaEn ? ', ' + fechaCorta(E.formaEn) + ' UTC' : ''}</small>`;
+    `<small>Pastillas: últimos de liga y, a la derecha, en casa del local y fuera del visitante; el más reciente al final. Balance: ganados-empatados-perdidos. No hay alineaciones: no se sabe quién jugó entre semana. ${esc((lados[0] || lados[1]).liga || 'Liga')} · ${fuente}${E.formaEn ? ', ' + fechaCorta(E.formaEn) + ' UTC' : ''}</small>`;
+}
+/* Ficha del Pleno al 15: tabla de goles de Losilla (se lee al abrirla), forma, notas y titulares. */
+async function cargarPleno() {
+  if (E.plenoTabla !== undefined || E._leyendoPleno) return;
+  if (E.historica) { E.plenoTabla = null; return; }
+  E._leyendoPleno = true;
+  const f = await leer('data/memoria_ia/fuente_losilla.json');
+  const pr = f && f.probabilidades, p15 = pr && pr.jornada === E.jornada ? pr.pleno_al_15 : null;
+  E.plenoTabla = p15 && p15.fuentes_detalle && p15.fuentes_detalle.real ? {real: p15.fuentes_detalle.real, en: pr.extraido_en} : null;
+  E._leyendoPleno = false;
+  if (enPleno) pintar();
+}
+function plenoHtml() {
+  const info = E.plenoInfo || {}, d = E.disp['15'] || {}, t = E.plenoTabla, pd = t ? plenoDe(t.real, pleno) : null, G = ['0', '1', '2', 'M'];
+  const obs = (E.obsPleno || []).slice().sort((a, z) => String(z.observado_en).localeCompare(String(a.observado_en))), tit = titularesHtml(d);
+  const filaG = (nom, tabla, mio, top) => `<tr><th title="${esc(nom || '')}">${esc(nom || '')}</th>${G.map(g => `<td class="${g === mio ? 'on' : g === top ? 'max' : ''}">${fmt(tabla[g] * 100, 0)} %</td>`).join('')}</tr>`;
+  const tabla = pd
+    ? `<table class="goles"><tr><th>Goles</th>${G.map(g => `<td>${g === 'M' ? 'M (3 o más)' : g}</td>`).join('')}</tr>${filaG(info.local, pd.local, pleno[0], pd.mejor[0])}${filaG(info.visitante, pd.visitante, pleno[1], pd.mejor[1])}</table>` +
+      `<small style="font-size:12.5px">Lo más probable en la tabla: <b>${pd.mejor.join(' – ')}</b> (${pct(pd.pMejor, 1)}). Tu marcador, ${esc(pleno.join(' – '))}: ${pd.pTuyo == null ? '—' : pct(pd.pTuyo, 1)}. Sale de multiplicar las dos filas, como si los goles de un equipo no dependieran de los del otro. Losilla, columna real${t.en ? ', ' + fechaCorta(t.en) + ' UTC' : ''}.</small>`
+    : `<div class="note">${t === undefined ? 'Leyendo la tabla de goles…' : E.historica ? 'La tabla de goles de una jornada pasada no está guardada.' : 'No se ha podido leer la tabla de goles de Losilla de esta jornada.'}</div>`;
+  return `<article id="ficha"><div class="line"><label class="et">PLENO AL 15${competicion(15) ? '　·　' + competicion(15) : ''}</label><span class="tag">Juegas ${esc(pleno.join(' – '))}</span></div>` +
+    `<h2 class="nombre">${esc(info.local || 'Local')} – ${esc(info.visitante || 'Visitante')}</h2>` + tabla + formaHtml(15) + '<hr><h2>Notas del ojeador</h2>' +
+    (obs.length ? obs.map(o => `<div class="note">${esc(o.que_se_vio)}<small>${fechaCorta(o.observado_en)} UTC · ${esc(String(o.tipo || '').replace(/_/g, ' '))} · ${esc(o.fuente)}</small></div>`).join('')
+                : `<div class="note">${E.estado.observaciones === 'error' ? 'No se han podido leer las observaciones: error de carga.' : E.estado.observaciones === 'ausente' ? 'Pendiente: todavía no se ha guardado el ojeo de esta jornada.' : 'Sin observaciones del pleno en el ojeo.'}</div>`) +
+    (tit ? `<h2 style="font-size:16px;margin-top:14px">Última hora</h2>${tit}` : '') + '</article>' +
+    `<article id="cambio"><div class="line"><h2>Pleno al 15</h2><span class="tag">No cambia el precio</span></div>` +
+    `<div class="note">El pleno se elige con los goles de cada equipo: 0, 1, 2 o M (tres o más). No entra en los cambios de signos ni en el coste.</div>` +
+    `<div class="botones">${pd && pd.mejor.join() !== pleno.join() ? `<button class="blue" data-pleno-usar="${pd.mejor.join(':')}" title="Pone en el boleto el marcador más probable de la tabla; se puede deshacer">Usar ${pd.mejor.join(' – ')}</button>` : ''}` +
+    `<button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶ Deshacer</button></div></article>`;
 }
 function titularesHtml(d) {
   return titularesDe(d, 3).map(x => `<div class="note" style="margin:6px 0;font-size:14px">` +
