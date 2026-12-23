@@ -46,7 +46,8 @@ MINIMO_DE_LIGA = 3         # con menos partidos de liga con alineacion no se dic
 PARTE_HABITUAL = 0.6       # titular en el 60 % o mas: 3 de 5, 3 de 4, 2 de 3
 VENTANAS = (7, 14)
 REPETIR_DIAS = 3           # un partido reciente sin alineacion se vuelve a pedir estos dias
-VERSION = 3                # 2: cada jugador lleva linea, goles, asistencias y expulsion; 3: cronica de goles ('cr')
+VERSION = 4                # 2: cada jugador lleva linea, goles, asistencias y expulsion; 3: cronica de goles ('cr');
+                           # 4: suplentes que no llegaron a jugar ('banq'), para no contar como ausente al que estaba convocado
 TRAMOS = (15, 30, 45, 60, 75, 90)      # goles por cuartos de hora; el descuento cuenta en su tramo (45+2 -> 31-45)
 MINIMO_DE_GUION = 3        # con menos partidos de liga con cronica valida no se resume nada
 LINEAS = (("Goalkeeper", "porteria"), ("Defender", "defensa"), ("Back", "defensa"), ("Midfielder", "medio"),
@@ -230,6 +231,13 @@ def convocatoria_de(resumen):
     return {"terminado": bool(tipo.get("completed")) or tipo.get("name") in CON_PRORROGA | {"STATUS_FULL_TIME"}, "equipos": equipos}
 
 
+def banquillo_de(resumen):
+    """{equipo: [ids de los suplentes que no llegaron a jugar]}, solo de los equipos en los que la
+    fuente lista el banquillo. Un equipo que no aparece aqui es 'no se sabe', no 'nadie'."""
+    return {nombre: sorted(i for i, papel in e["jugadores"].items() if papel == "suplente_sin_jugar")
+            for nombre, e in convocatoria_de(resumen)["equipos"].items() if e["fiable"]}
+
+
 def eventos_de_marcador(datos):
     """Marcador de un dia -> [{id, local, visitante}], jugados o no."""
     salida = []
@@ -327,7 +335,8 @@ def actualizar(forma, hoy=None, directorio=None, pedir=ae._pedir, pausa=ae.PAUSA
             break
         try:
             crudo = pedir(f"{ae.BASE}/site/v2/sports/soccer/{p['codigo']}/summary", {"event": ident})
-            guardados[ident] = {"v": VERSION, "codigo": p["codigo"], "fecha": p["fecha"], **alineacion_de(crudo), "cr": cronica_de(crudo)}
+            guardados[ident] = {"v": VERSION, "codigo": p["codigo"], "fecha": p["fecha"], **alineacion_de(crudo), "cr": cronica_de(crudo),
+                                "banq": banquillo_de(crudo)}
             resumen["resumenes_pedidos"] += 1
         except Exception as e:
             resumen["fallos"] += 1
@@ -422,11 +431,18 @@ def ausencias(partidos, con, habituales, veces):
                       "titular": veces[i], "de": len(con), "minutos_pct": round(100 * f["min"] / posibles),
                       **({"minutos_sin_dato": f["sin_minuto"]} if f["sin_minuto"] else {}),
                       "goles": f["g"], "asistencias": f["a"], "partidos_seguidos_sin_jugar": seguidos, "id": i})
-    filas = [f for f in todos if f["id"] not in jugaron]      # con su id: sirve para mirar despues si jugo el partido siguiente
+    # 23/12/2026: el habitual que estaba en el banquillo y no salio NO es una ausencia (estaba convocado:
+    # ni lesion ni sancion). En la J32 eran ocho de los veintiocho que se daban por ausentes. Se apunta aparte.
+    banquillo = ultimo.get("banquillo")             # None: la fuente no lista el banquillo de ese partido
+    sin_jugar = [f for f in todos if f["id"] not in jugaron]
+    convocados = [f for f in sin_jugar if f["id"] in (banquillo or [])]
+    filas = [{**f, **({"convocado": False} if banquillo is not None else {})} for f in sin_jugar if f["id"] not in (banquillo or [])]
     por_linea = Counter(f["linea"] for f in filas if f["linea"])
     return todos, {"partido": {"fecha": ultimo["fecha"], "competicion": ultimo.get("competicion"), "rival": ultimo.get("rival")},
             "motivo": "desconocido: ESPN no dice si fue lesion, sancion o descanso",
             "habituales": filas,
+            "en_el_banquillo": convocados,
+            "banquillo_conocido": banquillo is not None,
             "titulares_equivalentes": round(sum(f["minutos_pct"] for f in filas) / 100, 1),
             "por_linea": dict(por_linea),
             "acumulacion": sorted(l for l, n in por_linea.items() if n >= ACUMULACION),
@@ -446,7 +462,8 @@ def enriquecer(forma, datos):
             partidos = []
             for p in partidos_de_ficha(ficha):
                 g = guardados.get(buscar_evento(marcadores, p) or "") or {}
-                partidos.append({**p, "jugadores": (g.get("equipos") or {}).get(p["equipo"]), "duracion": g.get("duracion"), "cr": g.get("cr")})
+                partidos.append({**p, "jugadores": (g.get("equipos") or {}).get(p["equipo"]), "duracion": g.get("duracion"), "cr": g.get("cr"),
+                                 "banquillo": (g.get("banq") or {}).get(p["equipo"])})
             if not ficha.get("nombre_espn"):
                 ficha["rotacion"] = {"estado": "datos_insuficientes", "motivo": "no se sabe como llama ESPN a este equipo"}
             else:

@@ -77,7 +77,7 @@ class SenalesTest(unittest.TestCase):
         for ident, (efecto, que) in cp.HIPOTESIS.items():
             self.assertIn(efecto, ("contra", "a_favor", "no_pierde", "empate", "sin_direccion"), ident)
             self.assertTrue(que)
-        self.assertEqual(cp.VERSION_HIPOTESIS, "2026-12-23.1")
+        self.assertEqual(cp.VERSION_HIPOTESIS, "2026-12-23.2")
         self.assertEqual(cp.HISTORIAL[-1][0], cp.VERSION_HIPOTESIS)                   # cada cambio de regla deja su fecha
         self.assertEqual(sorted(cp.CAUSA_DE), sorted(cp.HIPOTESIS))                   # toda senal tiene una causa, y solo una
         self.assertEqual(sum(len(v) for v in cp.CAUSAS.values()), len(cp.HIPOTESIS))

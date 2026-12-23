@@ -211,6 +211,26 @@ class RotacionTest(unittest.TestCase):
         self.assertEqual(r["descanso_habituales_dias"], 7.0)                             # y cuenta como que jugo ese dia
         self.assertEqual(r["ausencias"]["habituales"], [])
 
+    def test_el_convocado_que_no_sale_del_banquillo_no_es_una_ausencia(self):
+        """23/12/2026: en la J32 ocho 'ausentes' (Gray, Bentancur, Osula, Emersonn...) estaban en el banquillo."""
+        ultimo = _partido("2026-12-19", [1, 2, 3, 4, 5, 6, 7, 8, 20, 21, 22])           # faltan J9, J10 y J11
+        antes = [_partido("2026-12-12", range(1, 12)), _partido("2026-12-05", range(1, 12))]
+        sin_dato = al.rotacion([ultimo] + antes, self.HASTA)["ausencias"]
+        self.assertEqual(([h["n"] for h in sin_dato["habituales"]], sin_dato["en_el_banquillo"], sin_dato["banquillo_conocido"]),
+                         (["J10", "J11", "J9"], [], False))
+        self.assertNotIn("convocado", sin_dato["habituales"][0])                         # sin banquillo en la fuente no se afirma nada
+        a = al.rotacion([dict(ultimo, banquillo=["9", "10", "40"])] + antes, self.HASTA)["ausencias"]
+        self.assertEqual(([h["n"] for h in a["habituales"]], [h["n"] for h in a["en_el_banquillo"]], a["banquillo_conocido"]),
+                         (["J11"], ["J10", "J9"], True))
+        self.assertIs(a["habituales"][0]["convocado"], False)                            # fuera de la convocatoria
+        self.assertEqual((a["por_linea"], a["acumulacion"]), ({"ataque": 1}, []))         # sin el dato eran tres del ataque juntos
+        self.assertEqual(sin_dato["acumulacion"], ["ataque"])
+        self.assertLess(a["titulares_equivalentes"], sin_dato["titulares_equivalentes"])
+
+    def test_el_banquillo_solo_se_guarda_si_la_fuente_lo_lista(self):
+        con = _resumen(("Casa", _once() + [_jugador(30, titular=False), _jugador(31, titular=False, entra=True)]), ("Fuera", _once(50)))
+        self.assertEqual(al.banquillo_de(con), {"Casa": ["30"]})                         # 'Fuera' no lista banquillo: no se sabe
+
     def test_las_ausencias_pesan_segun_quien_falta(self):
         """Codex 22/12/2026: titularidad, minutos, linea, goles y acumulacion en una misma linea."""
         completo = _partido("2026-12-12", range(1, 12))

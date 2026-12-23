@@ -2784,3 +2784,14 @@ selecciones descartadas; la ficha del partido, la ausencia desmentida.
 
 **Sin resolver.** La cuenta de pruebas de Codex (1.766 con 4 omitidas) y la de este equipo no
 coinciden por el entorno (aquí no hay Node y se omiten 6); no se ha investigado más.
+
+**Añadido el mismo día: el convocado que no sale del banquillo no es una ausencia.** Al repasar
+las novedades de la J32 salió que ocho de los veintiocho habituales que el contexto daba por
+ausentes (Gray y Bentancur en el Tottenham, Emersonn y Lukic en el Ipswich, Osula, Maswanhise,
+Odutayo y Calafiori) habían estado en el banquillo de ese partido sin llegar a jugar: estaban
+convocados, no eran baja. ESPN lo da en el mismo resumen. Se guarda por partido (`banq`, versión 4
+del registro) y `ausencias` los aparta en `en_el_banquillo`; solo cuentan como ausencia los que
+no jugaron ni estaban convocados, y si la fuente no lista el banquillo no se afirma nada.
+Hipótesis en la versión `2026-12-23.2`. Las 87 crónicas de goles pedidas de nuevo (Inglaterra,
+Escocia, copas y Conference) cuadran con su marcador.
+

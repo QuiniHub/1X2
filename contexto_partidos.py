@@ -45,7 +45,7 @@ SALIDA = DATA / "memoria_ia" / "contexto_partidos.json"
 FOTOS = DATA / "memoria_ia" / "contexto_pre_cierre"
 S = ("1", "X", "2")
 
-VERSION_HIPOTESIS = "2026-12-23.1"
+VERSION_HIPOTESIS = "2026-12-23.2"
 HISTORIAL = [
     ("2026-12-22", "18 senales; en el boleto experimental cada senal movia 3 puntos."),
     ("2026-12-22.2", "Antes de ningun resultado (la J32 se juega el 26/12): cada CAUSA de cada equipo mueve 3 puntos en total, "
@@ -53,6 +53,8 @@ HISTORIAL = [
     ("2026-12-23.1", "Antes de ningun resultado (Codex, caso Josh Campbell): la ausencia de un habitual en el ultimo partido de liga deja de "
                      "contar si una observacion del ojeo, posterior a ese partido y anterior al cierre, lo da por disponible. Se guardan las "
                      "dos evidencias con su fuente y su hora, y el partido lleva la contradiccion a la vista."),
+    ("2026-12-23.2", "Antes de ningun resultado: el habitual que estuvo en el banquillo del ultimo partido de liga sin llegar a jugar deja de "
+                     "contar como ausencia (estaba convocado). En la J32 eran ocho de los veintiocho que se daban por ausentes."),
 ]
 ACUMULACION = 2                         # la misma de alineaciones_equipos: ausentes de una linea para avisar
 ESTRUCTURA_DE_REFERENCIA = "1T+3D"      # 24 columnas, 18 EUR: la de la meta
@@ -618,7 +620,7 @@ def _resumen_ficha(ficha):
             "rotacion": {"estado": ro.get("estado"), "habituales": ro.get("habituales"), "alineaciones_de_liga": ro.get("partidos_de_liga"),
                          "entre_semana": ro.get("entre_semana"), "minutos": ro.get("minutos"),
                          "descanso_habituales_dias": ro.get("descanso_habituales_dias"),
-                         "ausencias": {k: au.get(k) for k in ("habituales", "titulares_equivalentes", "por_linea", "acumulacion", "expulsados", "expulsados_id")
+                         "ausencias": {k: au.get(k) for k in ("habituales", "en_el_banquillo", "banquillo_conocido", "titulares_equivalentes", "por_linea", "acumulacion", "expulsados", "expulsados_id")
                                        + (("contradichas",) if au.get("contradichas") else ())} if au else None},
             # como se le dan los partidos de liga (quien marca primero, remontadas, goles por tramos): solo se guarda
             "guion": ficha.get("guion"),

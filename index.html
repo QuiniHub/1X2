@@ -447,7 +447,9 @@ function rotacionDe(ro) {
   const uno = h => `${h.n} (${[h.linea, `titular ${h.titular} de ${h.de}`, h.goles ? `${h.goles} gol${h.goles === 1 ? '' : 'es'}` : '',
     h.partidos_seguidos_sin_jugar > 1 ? `${h.partidos_seguidos_sin_jugar} partidos sin jugar` : ''].filter(Boolean).join(', ')})`;
   const ausencias = !au ? [] : [faltan.length ? `No jugaron la última de liga (${dm(au.partido)}; motivo sin confirmar): ${faltan.map(uno).join('; ')}`
+                                              : (au.en_el_banquillo || []).length ? `Ningún habitual fuera de la convocatoria en la última de liga (${dm(au.partido)})`
                                               : `Todos los habituales jugaron la última de liga (${dm(au.partido)})`]
+    .concat((au.en_el_banquillo || []).length ? [`En el banquillo sin llegar a jugar (convocados: no son baja): ${au.en_el_banquillo.map(h => h.n).join(', ')}`] : [])
     .concat((au.acumulacion || []).length ? [`Se juntan ausencias en: ${au.acumulacion.join(', ')}`] : [])
     .concat((au.expulsados || []).length ? [`Expulsado en la última de liga (probable sanción, sin confirmar): ${au.expulsados.join(', ')}`] : []);
   return {insuficiente: false, frases, ausencias, nombres: (ro.habituales_nombres || []).join(', ')};
