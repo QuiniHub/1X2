@@ -103,8 +103,13 @@ def registrar_captura(probabilidades, ahora=None, directorio=None):
             pass  # fichero ilegible: se empieza de nuevo antes que perder la captura
     if datos["capturas"] and datos["capturas"][-1].get("partidos") == partidos:
         return "sin_cambios"
-    datos["capturas"].append({"capturado_en": ahora.astimezone(timezone.utc).isoformat(),
-                              "partidos": partidos})
+    captura = {"capturado_en": ahora.astimezone(timezone.utc).isoformat(), "partidos": partidos}
+    # De donde venia la lectura (23/12/2026): hora de cada columna segun Losilla, cuotas con
+    # decimales y cabeceras de cache. No entra en la comparacion de arriba ni en ningun calculo.
+    origen = (probabilidades or {}).get("origen")
+    if isinstance(origen, dict) and any(origen.values()):
+        captura["origen"] = origen
+    datos["capturas"].append(captura)
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return "nueva"
@@ -156,3 +161,168 @@ def ternas_al_corte(temporada, jornada, corte, fuente="real", directorio=None, v
                 salida[p["num"]] = {"terna": p[fuente], "capturado_en": c["capturado_en"],
                                     "local": p.get("local"), "visitante": p.get("visitante")}
     return salida
+
+
+# ---------------------------------------------------------------------------
+# Estabilidad de la columna de cuotas (revision de Codex, 23/12/2026)
+#
+# La columna 'real' de Losilla salta a veces a otra serie y vuelve: el 23/12 a las 10:49 y a
+# las 11:28 UTC los nueve partidos ingleses quedaron casi iguales a la columna de tecnicos
+# (Brentford 52 % en vez de 56 %) y las cuotas de otra casa daban la razon a la serie de
+# siempre. Aqui solo se mide y se avisa: ninguna captura se descarta ni se corrige sola.
+# ---------------------------------------------------------------------------
+UMBRAL_DE_SALTO = 20  # puntos sumados en las 42 casillas; entre capturas normales seguidas son 2 a 8
+
+
+def _capturas(temporada, jornada, directorio=None):
+    try:
+        return json.loads(ruta(temporada, jornada, directorio).read_text(encoding="utf-8")).get("capturas") or []
+    except (OSError, ValueError):
+        return []
+
+
+def probabilidades_de(captura, fuente="real"):
+    """{num: {signo: probabilidad}} de las 14 casillas, sin margen; None si falta alguna."""
+    salida = {}
+    for p in (captura or {}).get("partidos") or []:
+        terna = _terna(p.get(fuente))
+        if terna and sum(terna.values()) > 0:
+            total = sum(terna.values())
+            salida[p["num"]] = {s: terna[s] / total for s in SIGNOS}
+    return salida if all(n in salida for n in range(1, 15)) else None
+
+
+def salto(anterior, nueva, fuente="real"):
+    """Puntos que se mueve una columna entre dos capturas (suma de diferencias); None si no se puede."""
+    a, b = probabilidades_de(anterior, fuente), probabilidades_de(nueva, fuente)
+    if not a or not b:
+        return None
+    return round(100 * sum(abs(a[n][s] - b[n][s]) for n in range(1, 15) for s in SIGNOS), 1)
+
+
+def aciertos_del_boleto(signos, probs):
+    """(P de 14, P de 13 o mas) de un boleto directo con unas probabilidades dadas."""
+    cubre = [sum(probs[n][s] for s in SIGNOS if s in signos[n - 1]) for n in range(1, 15)]
+    p14 = math.prod(cubre)
+    p13 = sum((1 - cubre[i]) * math.prod(c for j, c in enumerate(cubre) if j != i) for i in range(14))
+    return p14, p14 + p13
+
+
+def valorar_boletos(capturas, boletos, fuente="real"):
+    """Cada boleto con CADA captura: todos se comparan siempre con la misma lectura.
+
+    'boletos' es {nombre: [14 signos]}. Devuelve una fila por captura completa con el 14 y
+    el 13 o mas de cada boleto, su orden por el 14 y el salto respecto a la captura anterior."""
+    filas, previa = [], None
+    for c in capturas:
+        probs = probabilidades_de(c, fuente)
+        if not probs:
+            continue
+        valores = {}
+        for nombre, signos in boletos.items():
+            p14, p13 = aciertos_del_boleto(signos, probs)
+            valores[nombre] = {"p14": p14, "p13_mas": p13}
+        filas.append({"capturado_en": c.get("capturado_en"), "valores": valores,
+                      "orden": sorted(valores, key=lambda n: (-valores[n]["p14"], n)),
+                      "salto": salto(previa, c, fuente) if previa else None})
+        previa = c
+    return filas
+
+
+def estabilidad_del_orden(filas):
+    """Cuantas veces queda cada boleto primero y cuantas gana cada uno a cada otro."""
+    nombres = sorted({n for f in filas for n in f["valores"]})
+    primero = {n: sum(1 for f in filas if f["orden"] and f["orden"][0] == n) for n in nombres}
+    pares = {}
+    for i, a in enumerate(nombres):
+        for b in nombres[i + 1:]:
+            gana_a = sum(1 for f in filas if f["valores"][a]["p14"] > f["valores"][b]["p14"])
+            gana_b = sum(1 for f in filas if f["valores"][b]["p14"] > f["valores"][a]["p14"])
+            pares[f"{a} > {b}"] = {"veces": gana_a, "al_reves": gana_b, "iguales": len(filas) - gana_a - gana_b}
+    return {"capturas": len(filas), "ordenes_distintos": len({tuple(f["orden"]) for f in filas}),
+            "veces_primero": primero, "pares": pares}
+
+
+def aviso_de_estabilidad(temporada, jornada, corte=None, directorio=None, ultimas=10):
+    """Aviso si la ultima captura de cuotas salta respecto a la anterior o trae cuotas mas viejas.
+
+    Devuelve None si no hay nada que decir. Es informacion para quien lee el 14: ni el
+    revisor ni la portada cambian de captura por esto."""
+    corte = corte if isinstance(corte, datetime) or corte is None else _parsear(corte)
+    capturas = [c for c in sorted(_capturas(temporada, jornada, directorio), key=lambda c: str(c.get("capturado_en")))
+                if probabilidades_de(c) and (corte is None or (_parsear(c.get("capturado_en")) or corte) <= corte)]
+    if len(capturas) < 2:
+        return None
+    ultima, tramo = capturas[-1], capturas[-(ultimas + 1):]
+    saltos = [salto(a, b) for a, b in zip(tramo, tramo[1:])]
+    hora_cuotas = lambda c: _parsear(((c.get("origen") or {}).get("modificado") or {}).get("betfair"))
+    anteriores = [h for h in (hora_cuotas(c) for c in capturas[:-1]) if h]
+    retrocede = bool(hora_cuotas(ultima) and anteriores and hora_cuotas(ultima) < max(anteriores))
+    grandes = sum(1 for s in saltos if s is not None and s >= UMBRAL_DE_SALTO)
+    if not retrocede and not (saltos and saltos[-1] is not None and saltos[-1] >= UMBRAL_DE_SALTO) and grandes < 2:
+        return None
+    partes = []
+    if retrocede:
+        partes.append("las cuotas de la ultima captura son MAS ANTIGUAS que las de una captura anterior "
+                      f"(Losilla las fecha a las {hora_cuotas(ultima).isoformat()[:16]} UTC)")
+    if saltos and saltos[-1] is not None and saltos[-1] >= UMBRAL_DE_SALTO:
+        partes.append(f"la ultima captura salta {saltos[-1]:.0f} puntos respecto a la anterior")
+    if grandes:
+        partes.append(f"{grandes} saltos de {UMBRAL_DE_SALTO} puntos o mas en las ultimas {len(saltos)} capturas")
+    return {"capturado_en": ultima.get("capturado_en"), "salto": saltos[-1] if saltos else None,
+            "saltos_recientes": grandes, "retrocede": retrocede,
+            "texto": "Cuotas inestables: " + "; ".join(partes)
+                     + ". Comparar los boletos con varias capturas (python capturas_mercado.py estabilidad) antes de fiarse de una diferencia pequena."}
+
+
+def _boletos_guardados(temporada, jornada):
+    """Las alternativas guardadas de la jornada (decisiones_boleto.py alternativa), por id y autor."""
+    fichero = ROOT / "data" / "memoria_ia" / "alternativas_boleto" / temporada / f"jornada_{int(jornada)}.json"
+    try:
+        alternativas = json.loads(fichero.read_text(encoding="utf-8")).get("alternativas") or []
+    except (OSError, ValueError):
+        return {}
+    return {f"{a.get('autor')}/{a.get('estrategia') or a.get('id')}": a["signos"]
+            for a in alternativas if len(a.get("signos") or []) == 14}
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="Estabilidad de las cuotas capturadas y del orden de los boletos guardados")
+    sub = ap.add_subparsers(dest="orden", required=True)
+    e = sub.add_parser("estabilidad", help="valora cada boleto guardado con cada una de las ultimas capturas")
+    e.add_argument("--jornada", type=int, required=True)
+    e.add_argument("--temporada", default=None)
+    e.add_argument("--ultimas", type=int, default=14)
+    e.add_argument("--boleto", action="append", default=[], help="nombre=14 signos separados por espacios (repetible)")
+    args = ap.parse_args(argv)
+    temporada = args.temporada or temporada_de(datetime.now(timezone.utc))
+    boletos = _boletos_guardados(temporada, args.jornada)
+    for b in args.boleto:
+        nombre, _, signos = b.partition("=")
+        boletos[nombre.strip()] = signos.upper().split()
+    if not boletos:
+        print("Sin boletos que valorar.")
+        return 1
+    filas = valorar_boletos(sorted(_capturas(temporada, args.jornada), key=lambda c: str(c.get("capturado_en"))), boletos)[-args.ultimas:]
+    nombres = sorted(boletos)
+    print(f"J{args.jornada} {temporada}: 14 aciertos (%) de cada boleto con cada captura; el salto es respecto a la captura anterior")
+    for i, n in enumerate(nombres, 1):
+        print(f"  [{i}] {n}: {' '.join(boletos[n])}")
+    for f in filas:
+        marca = " SALTO" if f["salto"] is not None and f["salto"] >= UMBRAL_DE_SALTO else ""
+        print(f"  {str(f['capturado_en'])[:16]} | " + " ".join(f"{100 * f['valores'][n]['p14']:.4f}" for n in nombres)
+              + " | orden " + ">".join(str(nombres.index(n) + 1) for n in f["orden"])
+              + (f" | salto {f['salto']:.0f}{marca}" if f["salto"] is not None else ""))
+    est = estabilidad_del_orden(filas)
+    print(f"  Ordenes distintos en {est['capturas']} capturas: {est['ordenes_distintos']}. Veces primero: {est['veces_primero']}")
+    for par, v in est["pares"].items():
+        print(f"    {par}: {v['veces']} de {est['capturas']} (al reves {v['al_reves']}, iguales {v['iguales']})")
+    aviso = aviso_de_estabilidad(temporada, args.jornada)
+    if aviso:
+        print("  " + aviso["texto"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

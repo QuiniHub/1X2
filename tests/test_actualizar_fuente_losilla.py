@@ -268,5 +268,24 @@ class ArchivarProbabilidadesHistoricoTests(unittest.TestCase):
         self.assertEqual(historico, {})
 
 
+class OrigenDeLasProbabilidadesTests(unittest.TestCase):
+    """23/12/2026: la hora de cada columna y los decimales de las cuotas se guardan con la captura."""
+
+    def test_fechas_y_decimales(self):
+        estado = {"probabilidades_32_2027": {
+            "fechaModificacion": {"betfair": 1798027037, "lae": 1798007052, "quinielista": "no es una hora"},
+            "partidos": {"real": [
+                {"numero": 4, "porc_1": 21, "porc_X": 23, "porc_2": 56, "porc_1_dec": 20.93, "porc_X_dec": 23.17, "porc_2_dec": 55.9},
+                {"numero": 15, "porc_1_dec": 1, "porc_X_dec": 1, "porc_2_dec": 1},
+                {"numero": 5, "porc_1_dec": 43.1, "porc_X_dec": None, "porc_2_dec": 30.2}]}}}
+        origen = afl.origen_de_las_probabilidades(estado, 32, 2027)
+        self.assertEqual(origen["modificado"], {"betfair": "2026-12-23T11:57:17+00:00", "lae": "2026-12-23T06:24:12+00:00"})
+        self.assertEqual(origen["real_decimales"], {"4": [20.93, 23.17, 55.9]})
+
+    def test_sin_bloque_no_rompe(self):
+        self.assertEqual(afl.origen_de_las_probabilidades({}, 32, 2027), {"modificado": {}, "real_decimales": {}})
+        self.assertEqual(afl.origen_de_las_probabilidades(None, 32, 2027), {"modificado": {}, "real_decimales": {}})
+
+
 if __name__ == "__main__":
     unittest.main()

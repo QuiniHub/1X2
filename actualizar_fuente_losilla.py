@@ -142,9 +142,21 @@ def entero(valor):
     return int(n) if n is not None else None
 
 
+# Cabeceras de la ultima respuesta de cada URL (23/12/2026): la pagina pasa por una cache de
+# Cloudflare (10 minutos, y hasta 24 horas si el origen falla). Se guardan con la captura para
+# poder saber, cuando la columna de cuotas salta, si la respuesta venia de cache y de cuando era.
+CABECERAS_DE_LA_RESPUESTA = {}
+CABECERAS_QUE_SE_GUARDAN = ("date", "age", "cf-cache-status", "etag", "cf-ray")
+
+
 def descargar(url):
     respuesta = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
     respuesta.raise_for_status()
+    try:
+        CABECERAS_DE_LA_RESPUESTA[url] = {k.lower(): str(v)[:80] for k, v in respuesta.headers.items()
+                                          if k.lower() in CABECERAS_QUE_SE_GUARDAN}
+    except Exception:
+        CABECERAS_DE_LA_RESPUESTA.pop(url, None)
     if not respuesta.encoding or respuesta.encoding.lower() == "iso-8859-1":
         respuesta.encoding = respuesta.apparent_encoding or "utf-8"
     return respuesta.text
@@ -439,6 +451,35 @@ def _filas_por_fuente(estado, jornada, temporada):
     return por_fuente
 
 
+def _iso_de_epoca(valor):
+    try:
+        segundos = float(valor)
+    except (TypeError, ValueError):
+        return None
+    if not 1_000_000_000 < segundos < 4_000_000_000:
+        return None
+    return datetime.fromtimestamp(segundos, timezone.utc).isoformat()
+
+
+def origen_de_las_probabilidades(estado, jornada, temporada):
+    """Cuando modifico Losilla cada columna y la columna de cuotas con decimales.
+
+    El bloque trae 'fechaModificacion' con una hora propia para 'betfair' (la columna
+    'real'), 'lae' y 'quinielista'. Hasta el 23/12/2026 se tiraba, y por eso no se pudo
+    fechar la columna de cuotas de las capturas que saltaban. Solo se guarda: no entra
+    en ninguna probabilidad."""
+    bloque = (estado or {}).get(f"probabilidades_{jornada}_{temporada}") or {}
+    fechas = bloque.get("fechaModificacion") or {}
+    modificado = {k: _iso_de_epoca(v) for k, v in fechas.items() if _iso_de_epoca(v)} if isinstance(fechas, dict) else {}
+    decimales = {}
+    for fila in ((bloque.get("partidos") or {}).get("real") or []):
+        numero_partido = entero(fila.get("numero"))
+        terna = [numero(fila.get(c)) for c in ("porc_1_dec", "porc_X_dec", "porc_2_dec")]
+        if numero_partido and 1 <= numero_partido <= 14 and all(v is not None for v in terna):
+            decimales[str(numero_partido)] = terna
+    return {"modificado": modificado, "real_decimales": decimales}
+
+
 def extraer_probabilidades_desde_estado(estado):
     """Lee jornada, equipos y porcentajes 1/X/2 y del Pleno al 15
     directamente del JSON de estado embebido -sin depender del HTML
@@ -520,6 +561,7 @@ def extraer_probabilidades_desde_estado(estado):
         "partidos_1x2": partidos_1x2,
         "pleno_al_15": pleno_al_15,
         "extraido_en": ahora_iso(),
+        "origen": origen_de_las_probabilidades(estado, jornada, temporada),
     }
 
 
@@ -539,6 +581,8 @@ def extraer_probabilidades():
         print(f"  Horas de Losilla: no se pudieron contrastar ({type(exc).__name__})")
     desde_estado = extraer_probabilidades_desde_estado(estado)
     if desde_estado:
+        if CABECERAS_DE_LA_RESPUESTA.get(URL_BOLETOS):
+            desde_estado.setdefault("origen", {})["respuesta"] = dict(CABECERAS_DE_LA_RESPUESTA[URL_BOLETOS])
         return desde_estado
 
     soup = soup_de(html)

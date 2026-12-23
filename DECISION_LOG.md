@@ -2835,3 +2835,55 @@ temporal del muestreo, sin importar al repositorio); y el estudio de si algo de 
 empates y sorpresas mejor que las cuotas, que se hará fuera de muestra y con hipótesis escritas
 antes de mirar resultados. Nada de esto entra en el motor.
 
+## 2026-12-23 (mediodía) — Las cuotas de Losilla saltan entre dos series: qué se ha comprobado
+
+**Aviso de Codex (revisión del commit `32c95a8966`):** las 14 ternas de cuotas del 23/12 a las
+11:28 UTC son idénticas a las del 22/12 a las 17:33, y las de las 11:17 a las del 22/12 a las
+21:11, con los porcentajes de LAE distintos. Reproducido con
+`data/memoria_ia/capturas_mercado/2026_2027/jornada_32.json` (97 capturas).
+
+**Qué es y qué no es, con lo que se ha podido comprobar:**
+
+- Hay DOS series. En nueve de las 97 capturas (21/12 14:17; 22/12 04:49, 14:49, 15:44, 17:33,
+  18:30 y 22:06; 23/12 10:49 y 11:28) los nueve partidos ingleses cambian a la vez y los cinco
+  escoceses no se mueven. La serie rara queda casi igual a la columna de «técnicos», que no ha
+  cambiado en toda la semana (Villa 41/28/31, Everton 51/27/22, Hull 15/22/63 y Coventry
+  22/25/53 son idénticos).
+- No es la repetición de una respuesta antigua entera: en la captura de las 11:28 la columna de
+  quinielistas era la más nueva de todas. Tampoco es una lectura nuestra repetida: ninguna de
+  las cuatro variantes de la serie rara había salido antes en la serie normal desde el 21/12.
+- La coincidencia exacta con una captura del día anterior dentro de la serie normal (11:17 con
+  el 22/12 a las 21:11) sí es natural: Losilla publica enteros y el mercado estaba quieto.
+- La página pasa por una caché de Cloudflare (`s-maxage=600`, `stale-while-revalidate=300`,
+  `stale-if-error=86400`). Diez peticiones seguidas saltando la caché (las diez `MISS`) dieron
+  la misma columna, fechada por Losilla a las 11:57:17 UTC: el origen, en ese momento, era
+  estable. El bloque trae una hora propia para la columna (`fechaModificacion.betfair`) y los
+  porcentajes con decimales; hasta hoy no se guardaban.
+- Contraste con otra casa: las cuotas de DraftKings que publica ESPN para siete de esos
+  partidos, sin margen, dan Ipswich–Brentford 21/23/56, Villa–Leeds 44/27/29 y Newcastle–City
+  25/24/52. Coinciden con la serie normal, no con la rara (23/25/52, 41/28/31, 23/25/52).
+- **Causa en el lado de Losilla: sin determinar.** Lo que encaja con los datos es que su
+  columna de cuotas, para los partidos ingleses, se construya a ratos con otro dato más viejo
+  o de respaldo; no se ha podido ver en directo. No se afirma más que eso.
+- No es solo de esta jornada: hay saltos de 20 puntos o más entre capturas seguidas en la J29
+  (18), la J30 (8) y la J31 (3). No se han estudiado uno a uno.
+
+**El orden de los boletos no cambia.** Los cinco boletos guardados de la J32 valorados con cada
+una de las 97 capturas, siempre todos con la misma: un solo orden en las 97 (matemático,
+alternativa de Codex, lecturas, X fija del United). La alternativa de Codex vale entre el 93 %
+y el 97 % del 14 del matemático según la captura. Con la de las 11:17 da 0,11532 % de 14 y
+1,1868 % de 13 o más, las cifras de Codex.
+
+**Qué cambia en el código (solo información; ninguna probabilidad se toca sola):**
+
+- `actualizar_fuente_losilla.py` guarda con cada lectura la hora en que Losilla modificó cada
+  columna, las cuotas con decimales y las cabeceras de caché de la respuesta.
+  `capturas_mercado.py` lo archiva en la captura (`origen`) sin que cuente como cambio.
+- `capturas_mercado.py estabilidad --jornada N` valora cada boleto guardado con cada captura y
+  dice cuántos órdenes distintos salen. `aviso_de_estabilidad` avisa si la última captura
+  salta 20 puntos o más respecto a la anterior o si su columna de cuotas es más antigua que la
+  de una captura previa. El revisor imprime ese aviso debajo de la vara. Todas las capturas
+  originales se conservan.
+- La alternativa de Codex queda guardada (`A-3f3f3df8`, autor `codex`, sin marcar como
+  recomendada): `1X 1 2 2 1 2 2 2 1 1 12 12 1X2 2`, pleno 0-M.
+

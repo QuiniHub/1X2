@@ -657,6 +657,14 @@ def main(argv=None):
     res["generado_en"] = datetime.now(timezone.utc).isoformat()
     print(f"Revisor de boleto J{res['jornada']} ({res['origen']}): {' '.join(res['signos'])} | {res['apuestas']} apuestas, {res['coste_eur']:.2f} EUR")
     print(f"  Probabilidades de todo el boleto: {res['vara']}" + ("" if cuotas else f" [{fuente_cuotas}]"))
+    try:        # la columna de cuotas de Losilla salta a veces de serie (23/12/2026): se avisa, no se corrige
+        import capturas_mercado as cm
+        inestable = cm.aviso_de_estabilidad(cm.temporada_de(datetime.now(timezone.utc)), prediccion.get("jornada"))
+        if inestable:
+            res["cuotas_inestables"] = inestable
+            print(f"  {inestable['texto']}")
+    except Exception:
+        pass
     if not res["avisos"]:
         print("  Sin avisos: el boleto cumple las reglas aprendidas.")
     for a in res["avisos"]:
