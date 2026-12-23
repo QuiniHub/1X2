@@ -1,7 +1,7 @@
 {
  "version": 1,
  "jornada": 32,
- "generado_en": "2026-12-23T09:01:50+00:00",
+ "generado_en": "2026-12-23T09:12:56+00:00",
  "que_es": "Lo que se sabia de cada partido antes del cierre, con senales a favor y en contra de cada signo y lo que no se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web.",
  "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada)",
  "hipotesis_version": "2026-12-22.2",
@@ -118,6 +118,49 @@
   "motor": [
    "motor_y_cuotas_discrepan"
   ]
+ },
+ "tipos_de_sorpresa": {
+  "version": "2026-12-23.1",
+  "escrito_el": "2026-12-23",
+  "que_es": "Segunda familia de hipotesis: si el favorito cae, ¿por empate o por victoria del rival? Cada senal apunta a UN signo. En observacion: no entran en las senales de arriba, no mueven el boleto experimental y se miran aparte.",
+  "hipotesis": {
+   "favorito_marca_poco": {
+    "apunta_a": "empate",
+    "que": "El favorito marca un gol o menos por partido en su liga (8 partidos o mas)"
+   },
+   "rival_encaja_poco": {
+    "apunta_a": "empate",
+    "que": "El rival encaja un gol o menos por partido en su liga (8 o mas)"
+   },
+   "favorito_sin_su_goleador": {
+    "apunta_a": "empate",
+    "que": "El maximo goleador entre los habituales del favorito (3 goles o mas) no jugo el ultimo partido de liga o es baja"
+   },
+   "favorito_sin_su_portero": {
+    "apunta_a": "derrota",
+    "que": "El portero habitual del favorito no jugo el ultimo partido de liga o es baja"
+   },
+   "favorito_con_bajas_atras": {
+    "apunta_a": "derrota",
+    "que": "Dos o mas defensas habituales del favorito no jugaron el ultimo partido de liga o son baja"
+   },
+   "favorito_encaja_mucho": {
+    "apunta_a": "derrota",
+    "que": "El favorito encaja 1,5 goles o mas por partido en su liga (8 o mas)"
+   },
+   "rival_marca_mucho": {
+    "apunta_a": "derrota",
+    "que": "El rival marca 1,5 goles o mas por partido en su liga (8 o mas)"
+   },
+   "rival_fuerte_en_su_campo": {
+    "apunta_a": "derrota",
+    "que": "El favorito juega fuera y el local suma 2 puntos o mas por partido en su campo (5 o mas)"
+   }
+  },
+  "no_se_puede_mirar": {
+   "capacidad_de_remontada": "haria falta el minuto de cada gol de cada partido; las fuentes gratuitas que se leen no lo dan de forma fiable",
+   "sorpresa_sin_fragilidad_aparente": "no es una hipotesis: se cuenta al cierre cuantos favoritos caen sin ninguna de estas senales"
+  }
  },
  "certezas": {
   "ausencia": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
@@ -351,6 +394,26 @@
     }
    },
    "sin_senales": true,
+   "tipo_de_sorpresa": [
+    {
+     "id": "rival_encaja_poco",
+     "lado": "visitante",
+     "equipo": "Leeds",
+     "efecto": "empate",
+     "apunta_a": "X",
+     "certeza": "hecho_comprobado",
+     "texto": "El rival encaja 0,75 goles por partido (12 en 16)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Aston Villa: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Aston Villa: bajas y sanciones (sin fuente)",
@@ -637,6 +700,15 @@
     }
    },
    "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Everton: bajas y sanciones (sin fuente)",
     "Sunderland: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
@@ -887,6 +959,16 @@
     }
    },
    "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Fulham: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Fulham: bajas y sanciones (sin fuente)",
@@ -1167,6 +1249,16 @@
     }
    },
    "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Ipswich Town: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Ipswich Town: bajas y sanciones (sin fuente)",
@@ -1416,6 +1508,16 @@
     }
    },
    "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Tottenham: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Tottenham: bajas y sanciones (sin fuente)",
@@ -1672,6 +1774,26 @@
     }
    },
    "sin_senales": false,
+   "tipo_de_sorpresa": [
+    {
+     "id": "rival_encaja_poco",
+     "lado": "local",
+     "equipo": "Hull City",
+     "efecto": "empate",
+     "apunta_a": "X",
+     "certeza": "hecho_comprobado",
+     "texto": "El rival encaja 1,00 goles por partido (16 en 16)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Hull City: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Hull City: bajas y sanciones (sin fuente)",
@@ -1868,6 +1990,27 @@
     }
    },
    "sin_senales": true,
+   "tipo_de_sorpresa": [
+    {
+     "id": "rival_marca_mucho",
+     "lado": "local",
+     "equipo": "Newcastle",
+     "efecto": "derrota",
+     "apunta_a": "1",
+     "certeza": "hecho_comprobado",
+     "texto": "El rival marca 1,56 goles por partido (25 en 16)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Newcastle: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Newcastle: bajas y sanciones (sin fuente)",
@@ -2040,6 +2183,26 @@
     }
    },
    "sin_senales": true,
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "visitante",
+     "equipo": "Chelsea",
+     "efecto": "derrota",
+     "apunta_a": "1",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 1,81 goles por partido (29 en 16)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Coventry: bajas y sanciones (sin fuente)",
     "Chelsea: bajas y sanciones (sin fuente)"
@@ -2268,6 +2431,26 @@
     }
    },
    "sin_senales": false,
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "local",
+     "equipo": "Manchester United",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 2,19 goles por partido (35 en 16)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Manchester United: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Manchester United: bajas y sanciones (sin fuente)",
@@ -2481,6 +2664,16 @@
     }
    },
    "sin_senales": true,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Celtic: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Celtic: bajas y sanciones (sin fuente)",
@@ -2668,6 +2861,25 @@
     }
    },
    "sin_senales": true,
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "local",
+     "equipo": "Dundee",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 1,84 goles por partido (35 en 19)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Dundee: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Dundee: bajas y sanciones (sin fuente)",
@@ -2919,6 +3131,26 @@
     }
    },
    "sin_senales": false,
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "visitante",
+     "equipo": "Dundee United",
+     "efecto": "derrota",
+     "apunta_a": "1",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 1,67 goles por partido (30 en 18)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Falkirk: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Falkirk: bajas y sanciones (sin fuente)",
@@ -3106,6 +3338,35 @@
     }
    },
    "sin_senales": true,
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "local",
+     "equipo": "St. Johnstone",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 1,94 goles por partido (35 en 18)"
+    },
+    {
+     "id": "favorito_sin_su_goleador",
+     "lado": "local",
+     "equipo": "St. Johnstone",
+     "efecto": "empate",
+     "apunta_a": "X",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "texto": "Puede faltar su maximo goleador entre los habituales: Josh Campbell (4 goles en los partidos mirados)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "St. Johnstone: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "St. Johnstone: bajas y sanciones (sin fuente)",
@@ -3373,6 +3634,17 @@
     }
    },
    "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Kilmarnock: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Kilmarnock: bajas y sanciones (sin fuente)",
@@ -3568,6 +3840,8 @@
     }
    },
    "sin_senales": true,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
    "desconocido": [
     "Crystal Palace: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Crystal Palace: bajas y sanciones (sin fuente)",
@@ -3637,5 +3911,606 @@
    }
   },
   "registrado": null
+ },
+ "pronostico_de_sorpresas": {
+  "version": "2026-12-23.1",
+  "guardado_en": "2026-12-23T09:12:56+00:00",
+  "selecciones_por_metodo": 3,
+  "que_es": "Las mismas preguntas contestadas antes del cierre por las cuotas, el motor, el contexto y el ojeador. Quien no tiene seleccion se abstiene. Al cierre se comparan con el MISMO numero de selecciones. Solo se guarda: no cambia el boleto ni el motor.",
+  "definiciones": {
+   "x": "las tres X mas probables",
+   "sorpresa": "tres signos que no son el favorito en partidos con dueno (favorito al 45 % o mas)",
+   "favorito_dudoso": "el favorito al 55 % o mas que mas dudas da: acierta si NO gana",
+   "x_fija": "la X fija mas defendible, si la hay",
+   "profunda": "un signo por debajo del 20 % en las cuotas que merece mirarse"
+  },
+  "boleto_de_referencia": "solo_cuotas_1T+3D",
+  "boleto": [
+   "1X2",
+   "1",
+   "2",
+   "2",
+   "1",
+   "2",
+   "2",
+   "2",
+   "1",
+   "1",
+   "12",
+   "12",
+   "12",
+   "2"
+  ],
+  "categorias": {
+   "x": {
+    "metodos": {
+     "cuotas": [
+      {
+       "num": 1,
+       "partido": "Aston Villa - Leeds",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.25,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.28,
+       "motivo": "empate al 28 % en las cuotas",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      },
+      {
+       "num": 2,
+       "partido": "Everton - Sunderland",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.235,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.28,
+       "motivo": "empate al 28 % en las cuotas",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 5,
+       "partido": "Tottenham - Bournemouth",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.246,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.27,
+       "motivo": "empate al 27 % en las cuotas",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "motor": [
+      {
+       "num": 12,
+       "partido": "Falkirk - Dundee United",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.26,
+       "probabilidad_del_motor": 0.299,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.26,
+       "motivo": "empate al 30 % segun el motor",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 1,
+        "signo": "X",
+        "cuota": 28.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 13,
+       "partido": "St. Johnstone - Aberdeen",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.265,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.27,
+       "motivo": "empate al 26 % segun el motor",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 1,
+        "signo": "X",
+        "cuota": 28.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 11,
+       "partido": "Dundee - St. Mirren",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.25,
+       "probabilidad_del_motor": 0.261,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.25,
+       "motivo": "empate al 26 % segun el motor",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 1,
+        "signo": "X",
+        "cuota": 28.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 3
+   },
+   "sorpresa": {
+    "metodos": {
+     "cuotas": [
+      {
+       "num": 9,
+       "partido": "Manchester United - Nottingham Forest",
+       "signo": "2",
+       "metodo": "cuotas",
+       "probabilidad": 0.29,
+       "probabilidad_del_motor": 0.23,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.29,
+       "motivo": "el 2 al 29 % con el favorito al 45 %",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "2",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 2,
+       "partido": "Everton - Sunderland",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.235,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.28,
+       "motivo": "el X al 28 % con el favorito al 51 %",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 3,
+       "partido": "Fulham - Brighton",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.26,
+       "probabilidad_del_motor": 0.24,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.26,
+       "motivo": "el X al 26 % con el favorito al 50 %",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "motor": [
+      {
+       "num": 9,
+       "partido": "Manchester United - Nottingham Forest",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.26,
+       "probabilidad_del_motor": 0.253,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.26,
+       "motivo": "el motor da el X al 25 % (cuotas 26 %)",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 3,
+       "partido": "Fulham - Brighton",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.26,
+       "probabilidad_del_motor": 0.24,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.26,
+       "motivo": "el motor da el X al 24 % (cuotas 26 %)",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 2,
+       "partido": "Everton - Sunderland",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.235,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.28,
+       "motivo": "el motor da el X al 24 % (cuotas 28 %)",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 3
+   },
+   "favorito_dudoso": {
+    "metodos": {
+     "cuotas": [
+      {
+       "num": 4,
+       "partido": "Ipswich Town - Brentford",
+       "signo": "2",
+       "metodo": "cuotas",
+       "probabilidad": 0.56,
+       "probabilidad_del_motor": 0.589,
+       "acierta_si": "no_sale_el_signo",
+       "p_de_acertar": 0.44,
+       "motivo": "el menos claro de los favoritos por encima del 55 % (56 %)",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "1",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "contexto": [
+      {
+       "num": 4,
+       "partido": "Ipswich Town - Brentford",
+       "signo": "2",
+       "metodo": "contexto",
+       "probabilidad": 0.56,
+       "probabilidad_del_motor": 0.589,
+       "acierta_si": "no_sale_el_signo",
+       "p_de_acertar": 0.44,
+       "motivo": "1 causas en contra en el contexto guardado",
+       "fuente": "contexto",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "1",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "motor": [
+      {
+       "num": 10,
+       "partido": "Celtic - Motherwell",
+       "signo": "1",
+       "metodo": "motor",
+       "probabilidad": 0.78,
+       "probabilidad_del_motor": 0.74,
+       "acierta_si": "no_sale_el_signo",
+       "p_de_acertar": 0.22,
+       "motivo": "el motor le da 74 % y las cuotas 78 %",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 1
+   },
+   "x_fija": {
+    "metodos": {
+     "cuotas": [],
+     "motor": [],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "cuotas",
+     "motor",
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 1
+   },
+   "profunda": {
+    "metodos": {
+     "cuotas": [
+      {
+       "num": 14,
+       "partido": "Kilmarnock - Rangers",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.17,
+       "probabilidad_del_motor": 0.1441,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.17,
+       "motivo": "el signo mas alto por debajo del 20 % (17 %)",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 6,
+       "partido": "Hull City - Liverpool",
+       "signo": "1",
+       "metodo": "cuotas",
+       "probabilidad": 0.15,
+       "probabilidad_del_motor": 0.146,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.15,
+       "motivo": "el signo mas alto por debajo del 20 % (15 %)",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "1",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 10,
+       "partido": "Celtic - Motherwell",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.13,
+       "probabilidad_del_motor": 0.149,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.13,
+       "motivo": "el signo mas alto por debajo del 20 % (13 %)",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "contexto": [
+      {
+       "num": 14,
+       "partido": "Kilmarnock - Rangers",
+       "signo": "X",
+       "metodo": "contexto",
+       "probabilidad": 0.17,
+       "probabilidad_del_motor": 0.1441,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.17,
+       "motivo": "1 causas a favor en el contexto guardado",
+       "fuente": "contexto",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 6,
+       "partido": "Hull City - Liverpool",
+       "signo": "1",
+       "metodo": "contexto",
+       "probabilidad": 0.15,
+       "probabilidad_del_motor": 0.146,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.15,
+       "motivo": "1 causas a favor en el contexto guardado",
+       "fuente": "contexto",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "1",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "motor": [
+      {
+       "num": 10,
+       "partido": "Celtic - Motherwell",
+       "signo": "2",
+       "metodo": "motor",
+       "probabilidad": 0.09,
+       "probabilidad_del_motor": 0.111,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.09,
+       "motivo": "el motor da el 2 al 11 % y las cuotas al 9 %",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "2",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 10,
+       "partido": "Celtic - Motherwell",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.13,
+       "probabilidad_del_motor": 0.149,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.13,
+       "motivo": "el motor da el X al 15 % y las cuotas al 13 %",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      },
+      {
+       "num": 14,
+       "partido": "Kilmarnock - Rangers",
+       "signo": "1",
+       "metodo": "motor",
+       "probabilidad": 0.11,
+       "probabilidad_del_motor": 0.1231,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.11,
+       "motivo": "el motor da el 1 al 12 % y las cuotas al 11 %",
+       "fuente": "motor",
+       "hora": "2026-12-23T09:12:56+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "1",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false
+       }
+      }
+     ],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 3
+   }
+  }
  }
 }
