@@ -3270,3 +3270,25 @@ pérdida estimada 1.224,55 €, y 1.412,39 € si solo se cuenta lo confirmado.
 No se toca el motor, las probabilidades, las reglas ni los boletos históricos. Batería: 1.899 OK,
 6 omitidas.
 
+### 2026-12-23 — Versión 1.0 cerrada y desarrollo congelado de la J32 a la J41
+
+Decisión de Marc, tras la auditoría final de aceptación de Codex sobre el commit `2208dc29f4`
+(según Codex: 1.920 pruebas pasadas, actualización automática y despliegue público verificados).
+
+**Se da por cerrada la versión 1.0 de QuiniHub.**
+
+**Congelado durante diez jornadas, de la J32 a la J41:** funcionalidades nuevas y algoritmos nuevos.
+El motor y las reglas no se modifican en ese periodo salvo error crítico demostrado.
+
+**Sigue en marcha:** las actualizaciones automáticas, el ojeo de cada jornada, el registro de
+decisiones (observaciones, `registrar` antes del cierre, lecturas dejadas fuera), el aprendizaje
+(marcadores y seguimiento prospectivo, que solo miden) y el mantenimiento correctivo imprescindible.
+
+**Al terminar la J41** se evalúan los resultados con los criterios ya escritos antes de tener los
+datos (los de los marcadores y del seguimiento prospectivo). No se escriben criterios nuevos a la
+vista de los resultados.
+
+Cómo se aplica: lo que surja en estas jornadas y parezca una regla, una señal o una mejora se anota
+(cuaderno, observaciones, memoria) y se lleva a esa evaluación; no se implanta antes. Un arreglo solo
+entra si es un fallo que impide actualizar, ojear, registrar o medir, o un error crítico demostrado.
+
