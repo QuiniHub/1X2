@@ -19,15 +19,15 @@
 -->
 <style>
 @font-face{font-family:Inter;src:url(fuentes/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--sub:91px;--fijo:398px;--fila:clamp(30px,calc((100vh - var(--fijo)) / 14),49px);--azul:#215fe8;--marino:#0d203d;--tinta:#142440;--gris:#60708a;--borde:#dfe5ef}
+:root{--cab:76px;--sub:91px;--fijo:398px;--extra:0px;--fila:clamp(28px,calc((100vh - var(--fijo) - var(--extra)) / 14),49px);--azul:#215fe8;--marino:#0d203d;--tinta:#142440;--gris:#60708a;--borde:#dfe5ef}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:#f1f4f9;color:var(--tinta);font:16px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
-header{display:flex;align-items:center;background:var(--marino);color:#fff;height:76px;padding:0 3%;gap:42px}
+header{display:flex;align-items:center;background:var(--marino);color:#fff;height:var(--cab);padding:0 3%;gap:42px}
 header b.marca{font-size:26px;letter-spacing:-1px;margin-right:32px;white-space:nowrap}
 header b.marca i{background:#b4f55c;color:#10243f;padding:5px 9px;border-radius:9px;font-size:21px;margin-right:10px;font-style:italic}
-header nav{display:flex;gap:42px;height:76px}
-header nav button{background:none;border:0;border-radius:0;color:#bbc9dd;font:500 16px Inter,Arial,sans-serif;padding:0;height:76px;border-bottom:3px solid transparent;border-top:3px solid transparent;cursor:pointer}
+header nav{display:flex;gap:42px;height:var(--cab)}
+header nav button{background:none;border:0;border-radius:0;color:#bbc9dd;font:500 16px Inter,Arial,sans-serif;padding:0;height:var(--cab);border-bottom:3px solid transparent;border-top:3px solid transparent;cursor:pointer}
 header nav button:hover{color:#fff;box-shadow:none}
 header nav button[aria-selected=true]{color:#fff;font-weight:650;border-bottom-color:#b4f55c}
 header .der{margin-left:auto;display:flex;align-items:center;gap:22px;color:#c3d1e5;white-space:nowrap}
@@ -39,15 +39,23 @@ h2{font-size:21px;letter-spacing:-.6px;margin:0}
 small,.muted{color:var(--gris);font-size:15px}
 .line{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sub{height:var(--sub)}
-.sub .izq{display:flex;align-items:center;gap:16px;min-width:0;flex-wrap:nowrap;overflow:hidden}
+.sub .izq{display:flex;align-items:center;gap:0 16px;min-width:0;flex-wrap:wrap}
 .sub .izq .muted{white-space:nowrap;font-size:14px}
 .sub .der{display:flex;gap:10px;flex:none;position:relative}
 section.tres{display:grid;grid-template-columns:minmax(0,22fr) minmax(0,49fr) minmax(0,29fr);gap:22px;align-items:start}
 section.tres>*{min-width:0}
-#detalle{height:calc(100vh - 76px - var(--sub) - 46px);display:flex;flex-direction:column;gap:18px}
+#detalle{height:calc(100vh - var(--cab) - var(--sub) - 46px - var(--extra));display:flex;flex-direction:column;gap:12px}
 #detalle article{margin:0}
 #detalle #ficha{flex:1 1 0;min-height:150px;overflow:auto}
-#detalle #cambio{flex:0 1 auto;max-height:78%;overflow:auto}
+#detalle #ficha{overflow-x:hidden;container-type:inline-size}
+#detalle #cambio{flex:0 1 auto;max-height:100%;overflow:hidden;display:flex;flex-direction:column;padding:0}
+#cambio .cab-sim{padding:20px 22px 0;flex:none}
+#cambio .cuerpo-sim{overflow-y:auto;overflow-x:hidden;min-height:0;padding:0 22px 12px}
+#cambio .pie-sim{flex:none;padding:10px 22px 12px;border-top:1px solid var(--borde);background:#fff;border-radius:0 0 18px 18px}
+#cambio .pie-sim .botones{margin-top:0}
+.res-sim{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#42546e;margin-bottom:8px;white-space:nowrap} .res-sim b{color:var(--tinta)} .res-sim b.pick{color:#1854cc} .res-sim b.baja{color:#995000}
+#detalle .conmuta{display:flex;flex:none;margin:0}
+#detalle[data-panel=ficha] #cambio,#detalle[data-panel=cambio] #ficha{display:none}
 article{background:#fff;border:1px solid var(--borde);border-radius:18px;box-shadow:0 4px 12px #203b6106;padding:25px;margin-bottom:18px}
 hr{border:0;border-top:1px solid #e6ebf2;margin:20px 0}
 .tag,label.et{font-size:13px;font-weight:700;letter-spacing:1px;color:#62718b}
@@ -69,8 +77,15 @@ button:focus-visible,.row:focus-visible,select:focus-visible,input:focus-visible
 .wide{width:100%;padding:14px}
 .match{padding:0;overflow:hidden}
 .match .cab{height:65px;padding:0 23px}
-.match .cab h2,#cambio>.line h2{white-space:nowrap;flex:none}
-#cambio>.line .tag{white-space:normal;text-align:right}
+.match .cab h2,#cambio .cab-sim h2{white-space:nowrap;flex:none}
+#cambio .cab-sim .tag{white-space:normal;text-align:right}
+.franja{padding:8px 23px 9px;background:#fffaf0;border-bottom:1px solid #f1e3c4}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+table.cmp th{font-size:11.5px;color:#7a889e;font-weight:650;text-align:right;padding:1px 6px}
+table.cmp td{text-align:right;padding:2px 6px;white-space:nowrap}
+table.cmp td:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis;max-width:190px;font-weight:600}
+.franja small{display:block;font-size:12.5px;margin-top:3px;color:#7a5200}
+.match.comparando{--fila:clamp(26px,calc((100vh - var(--fijo) - var(--extra) - 104px) / 14),49px)}
 .match .cab small{min-width:0;text-align:right}
 .match .cab .tag{white-space:normal;display:inline-block;font-size:12.5px;line-height:1.35}
 .row{display:grid;grid-template-columns:34px 1fr 1fr 78px 78px 78px 65px;gap:7px;padding:0 20px;height:var(--fila);border-bottom:1px solid #edf0f5;font-weight:560;cursor:pointer;align-items:center}
@@ -99,6 +114,8 @@ button:focus-visible,.row:focus-visible,select:focus-visible,input:focus-visible
 .forma .rac{display:flex;gap:3px;align-items:center;white-space:nowrap} .forma .rac small{display:inline;font-size:11.5px;color:#62718b;margin-right:2px}
 .forma .mas{grid-column:1/-1;font-size:12px;color:#62718b;margin-top:-3px;line-height:1.45}
 .forma+small{display:block;font-size:12px;margin-bottom:10px}
+.dos .col{container-type:inline-size}
+@container (max-width:470px){.forma{grid-template-columns:minmax(0,1fr) auto} .forma .rac:nth-of-type(odd){justify-self:end}}
 .senales{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 2px} .senal{font-size:12px;font-weight:600;background:#fff4dc;color:#7a5200;border-radius:6px;padding:2px 7px}
 .row em .ojo{color:#e59a12;font-size:9px;margin-left:5px;font-style:normal;vertical-align:middle}
 .pleno{cursor:pointer} .pleno:hover,.pleno.focus{background:#eef5ff} .pleno.focus{box-shadow:inset 4px 0 var(--azul)}
@@ -117,7 +134,7 @@ table.goles td.on{background:#235fe5;color:#fff;font-weight:700} table.goles td.
 table.fijos td{vertical-align:top} table.fijos td small{display:block;color:#7a889e;font-size:12.5px} table.fijos td>div{margin:2px 0} table.fijos .tag{display:inline-block;margin-top:4px}
 .pick{color:#1854cc;font-weight:700}
 .alert{display:block;text-align:left;width:100%;background:#fff;padding:11px 0;color:#213553;font-size:16px;border-radius:0}
-.alert small{display:block;margin-top:5px;font-weight:420;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 52px)}
+.alert small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;margin-top:5px;font-weight:420;overflow:hidden;font-size:13.5px;line-height:1.35}
 .alert b{float:right;color:#9d5300;background:#fff2db;padding:6px 10px;border-radius:7px}
 .alert b.ok{color:#0f6b4d;background:#e2f6ec}
 .enlace{background:none;padding:0;color:#1854cc;font-size:14px;font-weight:600}
@@ -136,21 +153,43 @@ footer{display:flex;justify-content:space-between;font-size:14px;color:#63728a;p
 .par label{font-size:14px;color:var(--gris);width:48px;flex:none}
 .par label.c{width:auto}
 .pc{display:block;font-size:12.5px;color:#7a889e;margin-top:2px;font-weight:500}
-table.ad{width:100%;border-collapse:collapse;font-size:14.5px}
-table.ad td{padding:4px 0;color:#42546e}
-table.ad td:last-child{text-align:right;font-weight:650;color:var(--tinta);white-space:nowrap}
+table.ad{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 4px}
+table.ad th{font-size:11.5px;color:#7a889e;font-weight:650;text-align:right;padding:2px 0 2px 10px}
+table.ad td{padding:4px 0 4px 10px;text-align:right;font-weight:650;color:var(--tinta);white-space:nowrap}
+table.ad td:first-child{text-align:left;font-weight:500;color:#42546e;padding-left:0;white-space:normal}
+table.ad td.eq{font-weight:600;color:var(--tinta);line-height:1.25}
+table.ad tr.sep td{border-top:1px solid #e6ebf2;padding-top:7px}
+table.ad td.pick{color:#1854cc} table.ad td.baja{color:#995000}
+.lado{border-radius:12px;padding:10px 12px;margin:10px 0;border-left:4px solid}
+.lado.recibe{background:#eef8f2;border-color:#1f9d6b} .lado.cede{background:#fdf1ef;border-color:#d9534f}
+.lado label.et{display:block;margin-bottom:6px;font-size:11.5px} .lado.recibe label.et{color:#0f6b4d} .lado.cede label.et{color:#a23b37}
+.lado select{width:100%} .lado .nom{font-weight:650;font-size:15px;line-height:1.25}
+.lado .op{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:14px;color:#42546e}
+.lado .op>span{display:flex;align-items:center;gap:8px}
+.sg{display:inline-block;min-width:34px;text-align:center;background:#fff;border-radius:7px;padding:4px 8px;color:var(--tinta);font-weight:700}
+.sg.quita{color:#a23b37}
+.args{font-size:13.5px;color:#42546e;margin:10px 0 2px} .args .fav{color:#0f6b4d} .args .con{color:#995000}
+.args h4{margin:10px 0 4px;font-size:12.5px;color:#0f6b4d} .args h4.con{color:#995000}
+.nota-arg{background:#f6f8fc;border-radius:8px;padding:7px 10px;margin:5px 0;line-height:1.45} .nota-arg small{display:block;font-size:12px;color:#7a889e;margin-top:2px}
+.note.prep{background:#edf3ff;color:#1852b9;border-radius:8px;padding:8px 10px;font-size:13.5px}
+.note.hecho{background:#e2f6ec;color:#0f6b4d;border-radius:8px;padding:8px 10px;font-size:13.5px}
+.enlaces-sim{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px}
+.obs .vermas{font-size:12.5px;white-space:nowrap} .arg-t{margin-bottom:6px}
+.modal.estrecha{width:min(560px,92vw)}
+.menu .fila .sig.doble{white-space:normal;line-height:1.3} .tag.mini-tag{display:block;width:max-content;font-size:11px;padding:2px 7px;margin-bottom:3px} .menu .fila .sig.doble small{display:block;font-size:12.5px;font-weight:500;color:#62718b}
 .baja{color:#995000}
 .botones{display:flex;gap:8px;margin-top:12px}
 .botones button{flex:1;padding:11px 8px;font-size:14.5px;white-space:nowrap}
 .botones .blue{flex:1.5}
 .botones #btnDeshacer2{flex:0 0 46px}
+.modal.estrecha .botones{justify-content:flex-end} .modal.estrecha .botones button{flex:0 1 auto;padding:11px 18px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .dos .col{border:1px solid var(--borde);border-radius:14px;padding:18px;min-width:0}
 .dos select,.modal select{width:100%;font:600 15px Inter,Arial,sans-serif;padding:9px;border:1px solid #cfd8e6;border-radius:8px;color:var(--tinta);background:#fff}
 .modal h4{margin:18px 0 6px;font-size:14px;color:#62718b;letter-spacing:.3px}
 #cambio .stat{margin:10px 0}
 /* Menus y ventanas */
-.menu{position:absolute;right:0;top:50px;z-index:30;width:520px;background:#fff;border:1px solid var(--borde);border-radius:16px;box-shadow:0 18px 50px #0d203d33;padding:20px;max-height:calc(100vh - 190px);overflow:auto}
+.menu{position:absolute;right:0;top:50px;z-index:30;width:540px;background:#fff;border:1px solid var(--borde);border-radius:16px;box-shadow:0 18px 50px #0d203d33;padding:20px;max-height:calc(100vh - 190px);overflow:auto}
 .menu h3,.modal h3{margin:0 0 10px;font-size:17px;letter-spacing:-.3px}
 .menu .fila{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf0f5;font-size:14px}
 .menu .fila .sig{font-weight:650;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -170,14 +209,24 @@ table.t td.n{white-space:nowrap}
 /* Otras pestanas */
 .subtabs{display:flex;gap:8px;padding:18px 0 14px;align-items:center}
 .subtabs button[aria-selected=true]{background:var(--azul);color:#fff}
-.marco-tab{width:100%;height:calc(100vh - 76px - 72px - 14px);border:1px solid var(--borde);border-radius:18px;background:#fff}
-.panel{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:25px;height:calc(100vh - 76px - 72px - 14px);overflow:auto}
+.marco-tab{width:100%;height:calc(100vh - var(--cab) - 72px - 14px);border:1px solid var(--borde);border-radius:18px;background:#fff}
+.panel{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:25px;height:calc(100vh - var(--cab) - 72px - 14px);overflow:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 10px}
+.kpi{border:1px solid var(--borde);border-radius:14px;padding:16px 18px;min-width:0} .kpi .v{font-size:30px;font-weight:720;letter-spacing:-1px;margin:6px 0 4px;white-space:nowrap}
+.kpi small{font-size:12.5px;display:block;line-height:1.35} .sube{color:#0f6b4d}
+ul.notas{margin:8px 0 16px;padding-left:20px;font-size:14px;line-height:1.6;color:#42546e}
+tr.nojug td{color:#7a889e;font-style:italic;background:#f8fafc}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(500px,1fr));gap:16px;margin-top:16px}
+.tj{border:1px solid var(--borde);border-radius:14px;padding:18px 20px;min-width:0} .tj h3{font-size:17px;letter-spacing:-.3px;margin:0 0 8px}
+.tj p{font-size:14.5px;line-height:1.55;margin:7px 0} .tj p.muted{font-size:13px} .tj table.t{margin:8px 0;font-size:13px} .tj .fte{display:block;font-size:11.5px;color:#8a97ab;margin-top:10px;overflow-wrap:anywhere}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .tarjetas{grid-template-columns:1fr}}
 .aviso-pag{background:#fff2da;color:#7a4300;border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
 .tope{margin-top:12px;font-size:13.5px;font-weight:600;color:#bed0e6;position:relative;z-index:1}
 .tope.pasa{color:#ffd28a}
 .aviso-fila{color:#995000;font-weight:600}
 .aviso-nota{color:#995000;background:#fff2da;border-radius:8px;padding:8px 10px}
 [hidden]{display:none!important}
+@media (min-height:1150px){.alert small{-webkit-line-clamp:2}}
 @media (max-height:960px){
   :root{--fijo:310px;--sub:62px}
   h1{font-size:26px}
@@ -186,14 +235,35 @@ table.t td.n{white-space:nowrap}
   .alert{padding:7px 0} #ficha h2.nombre{margin:10px 0;font-size:22px} .note{margin:8px 0;font-size:14px} .box{margin:10px 0;padding:11px 14px}
   footer{font-size:12.5px}
 }
+@media (max-width:1600px),(max-height:900px){
+  :root{--extra:80px} main{width:97%}
+  section.tres{grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:14px}
+  section.tres>aside:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px}
+  section.tres>aside:first-child>article{margin:0;padding:0 18px;height:66px;overflow:hidden;display:grid;grid-auto-flow:column;grid-template-rows:1fr 1fr;align-items:center;justify-content:start;column-gap:18px}
+  #resumen label.et,#resumen hr,#prob hr,#avisos .alert,#avisos .note,.dark:after{display:none}
+  #resumen .big{grid-row:1/3;font-size:28px;margin:0;letter-spacing:-1px}
+  #resumen .stat,#prob .stat{margin:0;gap:10px;font-size:13.5px;align-self:end} #resumen .stat+.stat,#prob .stat+.stat{align-self:start}
+  #resumen small{font-size:12.5px;align-self:end} #resumen .tope{margin:0;font-size:12.5px;align-self:start}
+  #resumen small:last-child{grid-row:1/3;align-self:center}
+  #prob h2{grid-row:1/3;font-size:13px;letter-spacing:0;color:#62718b;max-width:92px;line-height:1.25}
+  section.tres>aside:first-child>article:last-child h2{display:none}
+  section.tres>aside:first-child>article:last-child{grid-template-columns:minmax(0,1fr)}
+  #avisos{grid-row:1/3;display:flex;flex-direction:column;gap:1px;justify-content:center} #avisos .enlace{display:block!important;font-size:12.5px;line-height:1.35;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .kit{display:none}
+  .sub .izq .muted{font-size:13px} #datosDe{display:none}
+}
 @media (max-width:1500px){
   body{font-size:14.5px} header{gap:24px} header nav{gap:24px}
   .row{grid-template-columns:28px 1fr 1fr 62px 62px 62px 52px;padding:0 12px;gap:5px}
   .match.comparando .row{grid-template-columns:28px 1fr 1fr 62px 62px 62px 52px 60px}
   .big{font-size:36px} article{padding:18px}
 }
+@media (max-height:800px){
+  :root{--cab:58px;--fijo:292px} header b.marca{font-size:22px} header b.marca i{font-size:18px;padding:4px 8px} header .avatar{width:32px;height:32px}
+  footer{font-size:12px;padding-bottom:4px}
+}
 @media (max-width:1100px){section.tres{grid-template-columns:1fr} :root{--fila:44px} #detalle{height:auto}
-  header{height:auto;flex-wrap:wrap;gap:6px 18px;padding:10px 3%} header nav{height:46px;gap:18px;order:3;width:100%;overflow-x:auto} header nav button{height:46px;white-space:nowrap}
+  header{height:auto;flex-wrap:wrap;gap:6px 18px;padding:10px 3%} section.tres>aside:first-child{grid-template-columns:1fr} section.tres>aside:first-child>article{height:auto;padding:10px 18px} header nav{height:46px;gap:18px;order:3;width:100%;overflow-x:auto} header nav button{height:46px;white-space:nowrap}
   .sub{height:auto;flex-wrap:wrap;padding:12px 0} .sub .izq{flex-wrap:wrap;overflow:visible} .sub .izq .muted{white-space:normal} .sub .der{flex-wrap:wrap} .menu{width:min(520px,94vw)} footer{flex-direction:column;gap:6px}
   .row,.match.comparando .row{grid-template-columns:22px 1fr 1fr 46px 46px 46px 34px;padding:0 8px;gap:4px;font-size:13px} .row .kit{display:none} .match.comparando .row .vs{display:none}}
 </style>
@@ -216,7 +286,7 @@ table.t td.n{white-space:nowrap}
 
 <main id="pest-boleto">
   <div class="line sub">
-    <div class="izq"><h1 id="tituloJornada">Jornada</h1><span class="muted" id="fechas"></span><span class="tag" id="estadoJornada"></span><span class="muted" id="cierre"></span></div>
+    <div class="izq"><h1 id="tituloJornada">Jornada</h1><span class="muted" id="fechas"></span><span class="tag" id="estadoJornada"></span><span class="muted" id="cierre"></span><span class="muted" id="datosDe"></span></div>
     <div class="der">
       <button id="btnGenerar" aria-haspopup="true">Generar ▾</button>
       <button id="btnVariantes" aria-haspopup="true">Variantes ▾</button>
@@ -235,6 +305,7 @@ table.t td.n{white-space:nowrap}
     </aside>
     <article class="match" id="tabla">
       <div class="line cab"><h2>Mi quiniela</h2><small id="leyenda"></small></div>
+      <div class="franja" id="franjaComparar" hidden></div>
       <div class="row head" id="cabecera"></div>
       <div id="filas"></div>
       <div class="line pleno" id="pleno"></div>
@@ -280,6 +351,14 @@ function colorDe(nombre, giro) {
   return `hsl(${(h + (giro || 0)) % 360} 72% 46%)`;
 }
 
+/* El texto de una observacion: en corto y, si se ha recortado, con un boton que lo ensena entero. */
+function textoObs(texto, max) {
+  const r = resumenDe(texto, max);
+  if (!r.cortado) return esc(r.texto);
+  return `<span class="obs"><span class="corto">${esc(r.texto)} <button class="enlace vermas" data-vermas="1">ver entera</button></span>` +
+    `<span class="largo" hidden>${esc(String(texto).trim())} <button class="enlace vermas" data-vermas="0">menos</button></span></span>`;
+}
+
 /* ------------------------------------------------------------------ estado */
 const E = {partidos: [], p: [], masa: [], obs: [], disp: {}, forma: {}, avisosWeb: [], repo: [], porEstructura: {}};
 let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, enPleno = false, pila = [], base = null, comparar = null, elS = null;
@@ -287,6 +366,7 @@ let presTxt = '36', maxTxt = '';
 try { maxTxt = localStorage.getItem('quinihub:maxTotal') || ''; } catch (e) {}
 const maxTotal = () => { const r = leerPresupuesto(maxTxt); return r.ok ? r.valor : null; };
 let modoCambio = 'auto', manA = null, manB = null, manS = null, manF = null, cmpA = 1, cmpB = 2;
+let preparado = false, verArgs = false, ultimoAplicado = null, panelDer = 'ficha', pendienteDeCargar = null;
 const claveBorrador = () => `quinihub:borrador:${E.temporada}:${E.jornada}`;
 const claveVariantes = () => `quinihub:variantes:${E.temporada}:${E.jornada}`;
 const copia = () => ({bet: bet.slice(), e8: e8.slice(), pleno: pleno.slice()});
@@ -296,7 +376,20 @@ function poner(est, guardarEnPila) {
   try { localStorage.setItem(claveBorrador(), JSON.stringify(copia())); } catch (e) {}
   pintar();
 }
-function deshacer() { if (pila.length) poner(pila.pop(), false); }
+function deshacer() { if (pila.length) { ultimoAplicado = null; poner(pila.pop(), false); } }
+/* Toda carga de un boleto ENTERO pasa por aqui (estructuras, referencia, motor, variantes y restaurar).
+   Con un maximo total escrito, un boleto que lo supera no sustituye al que hay sin preguntarlo antes.
+   Auditoria de Codex 23/12/2026: con un maximo de 20 € se cargaba el del motor, de 108,50 €. */
+function cargarBoleto(est, que) {
+  const m = medidas(est.bet, est.e8 || []), max = maxTotal(), ex = excesoDe(m.total, max);
+  if (!ex) return poner(est, true);
+  pendienteDeCargar = est; $('menuGenerar').hidden = true; $('menuVariantes').hidden = true;
+  abrirCapa(`<div class="line"><h3>Ese boleto supera tu máximo</h3></div>` +
+    `<p style="font-size:16px;line-height:1.55">${esc(que)} cuesta <b>${eur(m.total)}</b> (${m.cols} columnas: Quiniela ${eur(m.quiniela)}${(est.e8 || []).length === 8 ? ' y Elige 8 ' + eur(m.elige8) : ''}) ` +
+    `y tu máximo total es <b>${eur(max)}</b>. Lo supera en <b class="baja">${eur(ex)}</b>.</p>` +
+    `<p class="muted" style="font-size:14px">Todavía no se ha cargado nada: el boleto de la pantalla sigue como estaba (${eur(medidas(bet, e8).total)}). El máximo se cambia o se borra en Generar.</p>` +
+    `<div class="botones"><button class="blue" data-cerrar="1" id="noCargar">No cargarlo</button><button id="cargarIgual">Cargarlo de todos modos</button></div>`, false, true);
+}
 
 /* ------------------------------------------------------------------ cuentas (las de intercambios_boleto.py) */
 /* PURO:inicio */
@@ -365,18 +458,48 @@ function estadoDeVariante(v, actual) {
   if (v.soloSignos === true) return {bet: v.bet.slice(), e8: actual.e8.slice(), pleno: actual.pleno.slice()};
   return {bet: v.bet.slice(), e8: (v.e8 || []).slice(), pleno: (Array.isArray(v.pleno) && v.pleno.length === 2 ? v.pleno : actual.pleno).slice()};
 }
-/* En que se diferencian dos boletos: signos, Elige 8, pleno y coste. Nunca "0 diferencias" si cambia algo. */
+/* En que se diferencian dos boletos: signos, Elige 8, pleno y coste. Nunca "0 diferencias" si cambia algo.
+   Los costes de la otra son los que quedarian EN PANTALLA al cargarla (estadoDeVariante): una propuesta
+   que solo trae signos se queda con el Elige 8 marcado, y ese Elige 8 cambia de precio si sus dobles
+   caen en otros partidos. Auditoria de Codex 23/12/2026: decia que costaba lo mismo y al cargarla el total
+   pasaba de 19,50 a 19 €. */
 function diferenciasDe(actual, otra) {
   const signos = actual.bet.map((x, n) => x !== otra.bet[n] ? n + 1 : 0).filter(Boolean);
-  if (otra.soloSignos === true) {
-    const qa = medidas(actual.bet, []).quiniela, qb = medidas(otra.bet, []).quiniela;
-    return {soloSignos: true, signos, elige8: [], pleno: false, costeActual: qa, costeOtra: qb, total: signos.length + (Math.abs(qa - qb) > 1e-9 && !signos.length ? 1 : 0)};
-  }
-  const ea = actual.e8 || [], eb = otra.e8 || [];
+  const cargada = estadoDeVariante(otra, actual), ea = actual.e8 || [], eb = cargada.e8 || [];
+  const ma = medidas(actual.bet, ea), mb = medidas(cargada.bet, eb), de = m => ({quiniela: m.quiniela, elige8: m.elige8, total: m.total});
+  const costes = {actual: de(ma), otra: de(mb), conElige8: [ea.length === 8, eb.length === 8], distinto: Math.abs(ma.total - mb.total) > 1e-9};
+  const comun = {signos, costeActual: ma.total, costeOtra: mb.total, costes, p14Actual: ma.p14, p14Otra: mb.p14};
+  if (otra.soloSignos === true)
+    return {soloSignos: true, elige8: [], pleno: false, total: signos.length + (costes.distinto && !signos.length ? 1 : 0), ...comun};
   const elige8 = [...new Set([...ea, ...eb])].filter(n => ea.includes(n) !== eb.includes(n)).sort((x, z) => x - z);
-  const pleno = (actual.pleno || []).join('-') !== (otra.pleno || actual.pleno || []).join('-');
-  const costeActual = medidas(actual.bet, ea).total, costeOtra = medidas(otra.bet, eb).total;
-  return {soloSignos: false, signos, elige8, pleno, costeActual, costeOtra, total: signos.length + (elige8.length ? 1 : 0) + (pleno ? 1 : 0)};
+  const pleno = (actual.pleno || []).join('-') !== (cargada.pleno || []).join('-');
+  return {soloSignos: false, elige8, pleno, total: signos.length + (elige8.length ? 1 : 0) + (pleno ? 1 : 0), ...comun};
+}
+/* Cuanto se pasa un total del maximo escrito: 0 si cabe o si no hay maximo. */
+function excesoDe(total, max) { return max != null && isFinite(max) && total > max + 1e-9 ? total - max : 0; }
+/* Una observacion en corto SIN romperla: entera si cabe; si no, hasta el ultimo final de frase que
+   quepa (un punto o un punto y coma seguidos de espacio, fuera de parentesis, que no sea el punto de
+   una abreviatura como «St.» ni el de un numero); si no lo hay, hasta la ultima palabra entera y con
+   puntos suspensivos. cortado dice si falta texto, para ofrecer verlo entero. Auditoria de Codex
+   23/12/2026: se cortaba en el primer punto y quedaba «St.», «(20.» o «(sancionado». */
+function resumenDe(texto, max) {
+  const t = String(texto ?? '').replace(/\s+/g, ' ').trim(), tope = max || 150;
+  if (t.length <= tope) return {texto: t, cortado: false};
+  let nivel = 0, corte = -1;
+  for (let i = 0; i < tope; i++) {
+    const c = t[i];
+    if (c === '(') nivel++;
+    else if (c === ')') nivel = Math.max(0, nivel - 1);
+    else if ((c === '.' || c === ';') && nivel === 0 && t[i + 1] === ' ' && i >= 30) {
+      const antes = t.slice(0, i).split(' ').pop();
+      if (c === ';' || !/^(?:[A-Za-zÁÉÍÓÚÑáéíóúñ]{1,3}|\d+)$/.test(antes)) corte = i;
+    }
+  }
+  if (corte > 0) return {texto: t.slice(0, corte) + '.', cortado: true};
+  const esp = t.lastIndexOf(' ', tope);
+  /* ...y que la ultima palabra no sea una abreviatura suelta: «St.…» se lee igual de roto que «St.». */
+  const base = t.slice(0, esp > 30 ? esp : tope).replace(/[ ,;:(]+$/, ''), sinAbrev = base.replace(/ (?:[A-Za-zÁÉÍÓÚÑáéíóúñ]{1,3}|\d+)\.$/, '').replace(/[ ,;:(]+$/, '');
+  return {texto: (sinAbrev.length >= 20 ? sinAbrev : base) + '…', cortado: true};
 }
 /* Un presupuesto escrito a mano: vacio, texto, negativo, cero o menos de una columna NO valen. */
 function leerPresupuesto(texto) {
@@ -549,7 +672,7 @@ function avisosDe(b) {
   };
   const recientes = E.obs.slice().sort((a, z) => String(z.observado_en).localeCompare(String(a.observado_en)));
   for (const o of recientes) for (const s of o.signos_sugeridos || [])
-    if (!b[o.num - 1].includes(s)) meter(o.num, s, String(o.que_se_vio || '').split(/[.;]/)[0], 1, E.p[o.num - 1][s]);
+    if (!b[o.num - 1].includes(s)) meter(o.num, s, String(o.que_se_vio || '').trim(), 1, E.p[o.num - 1][s]);
   E.p.forEach((q, i) => {
     const fav = [...S].sort((a, z) => q[z] - q[a])[0];
     if (!b[i].includes(fav)) meter(i + 1, fav, `Favorito de las cuotas (${fmt(q[fav] * 100, 0)} %) fuera del boleto`, 2, q[fav]);
@@ -669,8 +792,8 @@ function pintarCabecera() {
   est.textContent = E.historica ? 'Simulación histórica' : cerrada ? 'Cerrada' : E.sellado ? 'Sellada' : 'Abierta';
   est.className = 'tag' + (E.historica || cerrada ? ' amber' : E.sellado ? ' verde' : '');
   const hora = z => new Date(E.cierre).toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit', timeZone: z});
-  $('cierre').textContent = (E.cierre ? `${cerrada ? 'Cerró' : 'Cierra'} el ${new Date(E.cierre).toLocaleDateString('es-ES', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Atlantic/Canary'})} a las ${hora('Atlantic/Canary')} canaria (${hora('Europe/Madrid')} peninsular)` : '') +
-    (E.generadoEn ? `　·　Datos de ${fechaCorta(E.generadoEn, 'Atlantic/Canary')}` : '');
+  $('cierre').textContent = (E.cierre ? `${cerrada ? 'Cerró' : 'Cierra'} el ${new Date(E.cierre).toLocaleDateString('es-ES', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Atlantic/Canary'})} a las ${hora('Atlantic/Canary')} canaria (${hora('Europe/Madrid')} peninsular)` : '');
+  $('datosDe').textContent = E.generadoEn ? `Datos de ${fechaCorta(E.generadoEn, 'Atlantic/Canary')}` : '';
   // Pendiente (el fichero aun no existe) no es lo mismo que error (no se pudo leer o los datos estan viejos).
   const nombres = {capturas: 'cuotas de Losilla', observaciones: 'ojeo', registro: 'boleto registrado', alternativas: 'alternativas'};
   const de = est => Object.keys(nombres).filter(k => E.estado[k] === est).map(k => nombres[k]);
@@ -694,7 +817,7 @@ function pintar() {
     (maxTotal() != null ? `<div class="tope${m.total > maxTotal() + 1e-9 ? ' pasa' : ''}">${m.total > maxTotal() + 1e-9 ? `Supera tu máximo de ${eur(maxTotal())} en ${eur(m.total - maxTotal())}` : `Dentro de tu máximo de ${eur(maxTotal())}`}</div>` : '');
   $('prob').innerHTML = '<h2>Probabilidad estimada</h2><hr>' + linea('14 aciertos', pct(m.p14, 3)) + linea('13 o más', pct(m.p13, 2));
   const av = avisosDe(bet), pend = av.filter(a => !a.cubierto);
-  $('avisos').innerHTML = (pend.slice(0, 3).map(a => `<button class="alert" data-ir="${a.num}"><b>${a.signo}</b>${nombre(a.num)}<small>${esc(a.texto)}</small></button>`).join('') ||
+  $('avisos').innerHTML = (pend.slice(0, 3).map(a => `<button class="alert" data-ir="${a.num}"><b>${a.signo}</b>${nombre(a.num)}<small title="${esc(a.texto)}">${esc(resumenDe(a.texto, 110).texto)}</small></button>`).join('') ||
     '<div class="note">Nada pendiente con estas cuotas y observaciones.</div>') +
     `<button class="enlace" id="verAvisos">Ver los ${pend.length} avisos y los del revisor</button>` +
     (fj => `<button class="enlace" id="verFijos" style="display:block;text-align:left" title="Cada fijo con lo que deja fuera, su riesgo y cómo protegerlo sin gastar más">${fj.length} fijos · ${(n => n ? `<b class="expu">${n} ${n === 1 ? 'expuesto' : 'expuestos'}</b>` : 'ninguno expuesto')(fj.filter(f => f.expuesto).length)} · ver todos</button>`)(fijosDe(bet, todos)) +
@@ -703,11 +826,18 @@ function pintar() {
   $('tabla').classList.toggle('comparando', !!comparar);
   const df = comparar ? diferenciasDe(copia(), comparar) : null;
   $('leyenda').innerHTML = comparar
-    ? `<span class="tag amber" title="${esc(comparar.bet.join(' '))}">Comparando con ${esc(comparar.nombre)} · ${df.total} ${df.total === 1 ? 'diferencia' : 'diferencias'}: signos ${df.signos.length}` +
-      (df.soloSignos ? ' (esa propuesta solo trae signos)' : ` · Elige 8 ${df.elige8.length ? 'distinto' : 'igual'} · Pleno ${df.pleno ? esc((comparar.pleno || []).join('-')) + ' frente a ' + esc(pleno.join('-')) : 'igual'}`) +
-      ` · ${Math.abs(df.costeOtra - df.costeActual) < 1e-9 ? 'mismo coste' : eur(df.costeOtra) + ' frente a ' + eur(df.costeActual)}` +
-      (df.signos.length ? ` · 14: ${pct(medidas(comparar.bet, []).p14, 3)} frente a ${pct(m.p14, 3)}` : '') + `</span>　<button class="enlace" id="quitarComparar">Quitar</button>`
+    ? `<span class="tag amber" title="${esc(comparar.bet.join(' '))}">Comparando con ${esc(comparar.nombre)} · ${df.total} ${df.total === 1 ? 'diferencia' : 'diferencias'}</span>　<button class="enlace" id="quitarComparar">Quitar</button>`
     : `${esc(E.fuente.split(' (')[0])}　·　<span class="pick">■ Selección</span>`;
+  $('franjaComparar').hidden = !comparar;
+  if (comparar) {
+    const c = df.costes, dif = c.otra.total - c.actual.total, e8txt = (v, hay) => hay ? eur(v) : 'sin elegir';
+    const fila = (quien, x, hay, p14, marca) => `<tr><td title="${quien}">${quien}</td><td>${eur(x.quiniela)}</td><td>${e8txt(x.elige8, hay)}</td><td><b${marca ? ' class="baja"' : ''}>${eur(x.total)}</b></td><td>${pct(p14, 3)}</td></tr>`;
+    $('franjaComparar').innerHTML = `<table class="cmp"><tr><th></th><th>Quiniela</th><th>Elige 8</th><th>Total a pagar</th><th>14 aciertos</th></tr>` +
+      fila('Tu boleto', c.actual, c.conElige8[0], df.p14Actual, false) + fila(esc(comparar.nombre) + ', al cargarla', c.otra, c.conElige8[1], df.p14Otra, c.distinto) + '</table>' +
+      `<small>${c.distinto ? `Al cargarla pagarías <b>${eur(Math.abs(dif))} ${dif > 0 ? 'más' : 'menos'}</b>` + (Math.abs(c.otra.quiniela - c.actual.quiniela) < 1e-9 ? ': la Quiniela cuesta lo mismo y cambia el precio del Elige 8.' : '.') : 'Al cargarla pagarías lo mismo.'} ` +
+      `Signos distintos: ${df.signos.length}. ` + (df.soloSignos ? 'Esa propuesta solo trae signos: se quedaría con tu Elige 8 y tu pleno.'
+        : `Elige 8 ${df.elige8.length ? 'distinto' : 'igual'}. Pleno ${df.pleno ? esc((comparar.pleno || []).join('-')) + ' frente a ' + esc(pleno.join('-')) : 'igual'}.`) + '</small>';
+  }
   $('cabecera').innerHTML = '<div>Nº</div><div>LOCAL</div><div>VISITANTE</div><center>1</center><center>X</center><center>2</center><center>Elige 8</center>' + (comparar ? `<center title="${esc(comparar.nombre)}">Otra</center>` : '');
   $('filas').innerHTML = E.partidos.map((p, n) => {
     const q = E.p[n], otra = comparar ? comparar.bet[n] : null;
@@ -725,14 +855,15 @@ function pintar() {
     `<span>${esc(E.plenoInfo.local || 'Local')}　<select id="plenoL" aria-label="Goles del local">${op(pleno[0])}</select>　–　<select id="plenoV" aria-label="Goles del visitante">${op(pleno[1])}</select>　${esc(E.plenoInfo.visitante || 'Visitante')}</span>`;
   // Derecha
   E._todos = todos; E._avisos = av;
-  if (enPleno) { E._cambio = null; $('detalle').innerHTML = plenoHtml(); return; }
+  $('detalle').dataset.panel = panelDer;
+  if (enPleno) { E._cambio = null; $('detalle').innerHTML = conmutador('Ficha del pleno', 'Pleno al 15') + plenoHtml(); return; }
   const p = E.partidos[i], q = E.p[i], obs = E.obs.filter(o => o.num === p.num).sort((a, z) => String(z.observado_en).localeCompare(String(a.observado_en)));
   const d = E.disp[String(p.num)] || {};
   const bajas = ['local', 'visitante'].map(l => (d[l] || {}).fuente_bajas && d[l].fuente_bajas !== 'sin_fuente' && d[l].bajas_seguras != null ? `${esc(d[l].equipo || l)}: ${d[l].bajas_seguras} bajas seguras` : '').filter(Boolean);
   const tit = titularesHtml(d);
   const masa = E.masa[i];
   const cb = cambioActual(todos);
-  let h = `<article id="ficha"><div class="line"><label class="et">PARTIDO ${p.num}${competicion(p.num) ? '　·　' + competicion(p.num) : ''}</label><span class="tag${bet[i].includes('X') ? '' : ' amber'}">${bet[i].includes('X') ? 'X cubierta' : 'X sin cubrir'}</span></div>` +
+  let h = conmutador('Ficha del partido', 'Simular un intercambio') + `<article id="ficha"><div class="line"><label class="et">PARTIDO ${p.num}${competicion(p.num) ? '　·　' + competicion(p.num) : ''}</label><span class="tag${bet[i].includes('X') ? '' : ' amber'}">${bet[i].includes('X') ? 'X cubierta' : 'X sin cubrir'}</span></div>` +
     `<h2 class="nombre">${nombre(p.num)}</h2><div class="line">${[...S].map((s, k) => `<b>${['Local', 'Empate', 'Visitante'][k]}　${fmt(q[s] * 100, 0)} %</b>`).join('')}</div>` +
     `<div class="bar">${[...S].map((s, k) => `<div style="flex:${q[s]};background:${['#235fe5', '#f2ac33', '#637994'][k]}"></div>`).join('')}</div>` +
     fijoHtml(i + 1, todos) +
@@ -744,41 +875,67 @@ function pintar() {
     (bajas.length ? `<div class="note">${bajas.join(' · ')}</div>` : '') +
     (tit ? `<h2 style="font-size:16px;margin-top:14px">Última hora</h2>${tit}` : '') +
     '</article>';
-  const cuotas = n => [...S].map(s => `${s} ${fmt(E.p[n - 1][s] * 100, 0)} %`).join(' · ');
-  const partidoCambio = n => `<div class="line stat"><span style="min-width:0">${nombre(n)}<small class="pc">${cuotas(n)}${puestos(n) ? ' · ' + puestos(n) : ''}</small></span><b style="white-space:nowrap">${bet[n - 1]} → ${cb.signos[n - 1]}</b></div>`;
-  const boton = (s, activo, dato) => `<button ${dato}="${s}" class="${activo ? 'on' : ''}">${s}</button>`;
-  let cuerpo = '', etiqueta = '';
-  if (cb.nada) cuerpo = `<div class="note">${cb.nada}</div><div class="botones"><button id="btnComparar" title="Estudiar dos partidos lado a lado, sin cambiar el boleto">Comparar dos partidos</button><button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶ Deshacer</button></div>`;
+  const cuotas = n => [...S].map(s => `${s} ${fmt(E.p[n - 1][s] * 100, 0)} %`).join(' · ') + (puestos(n) ? ' · ' + puestos(n) : '');
+  const boton = (s, activo, dato) => `<button ${dato}="${s}" class="${activo ? 'on' : ''}" aria-pressed="${activo}">${s}</button>`;
+  const hecho = ultimoAplicado && ultimoAplicado.bet === bet.join(' ') && pila.length
+    ? `<div class="note hecho">Aplicado: ${ultimoAplicado.texto}. <button class="enlace" id="btnDeshacer3">Deshacer</button></div>` : '';
+  let cuerpo = '', etiqueta = '', puedeAplicar = false, enCorto = '';
+  if (cb.nada) cuerpo = hecho + `<div class="note">${cb.nada}</div>`;
   else {
     const m1 = medidas(cb.signos, e8), dif = m1.total - m.total, aFavor = obsDe(cb.k, cb.s), enContra = obsDe(cb.d, cb.f);
-    const frase = o => esc(String(o.que_se_vio).split(/[.;]/)[0]);
-    const pasa = maxTotal() != null && m1.total > maxTotal() + 1e-9;
+    const pasa = excesoDe(m1.total, maxTotal()) > 0;
+    puedeAplicar = true;
     etiqueta = Math.abs(dif) < 1e-9 && !pasa ? '<span class="tag">Mismo coste</span>' : `<span class="tag amber">${Math.abs(dif) < 1e-9 ? 'Mismo coste' : `Cambia el precio: ${dif > 0 ? '+' : ''}${eur(dif)}`}${pasa ? ' · supera tu máximo' : ''}</span>`;
     const op = (lista, sel) => lista.map(n => `<option value="${n}"${n === sel ? ' selected' : ''}>${n}. ${nombre(n)} (${bet[n - 1]})</option>`).join('');
-    cuerpo = (cb.manual
-      ? `<div class="par"><label>Añado</label><span class="seg peq">${cb.signosA.map(s => boton(s, s === cb.s, 'data-man-s')).join('')}</span><label class="c">en</label><select id="manA" aria-label="Partido que recibe el signo">${op(cb.reciben, cb.k)}</select></div>` +
-        `<div class="par"><label>Quito</label><span class="seg peq">${cb.signosB.map(s => boton(s, s === cb.f, 'data-man-f')).join('')}</span><label class="c">de</label><select id="manB" aria-label="Partido que cede el signo">${op(cb.ceden, cb.d)}</select></div>`
-      : `<div class="line stat"><span>Signo que entra en el partido ${cb.k}</span><span class="seg peq">${cb.signosA.map(s => boton(s, s === cb.s, 'data-el-s')).join('')}</span></div>` +
-        `<div class="arg" style="margin-top:0">La página busca de qué partido quitarlo sin cambiar el precio.</div>`) +
-      partidoCambio(cb.k) + partidoCambio(cb.d) +
-      (aFavor.length ? `<div class="arg"><b>A favor del ${cb.s} (${aFavor.length}):</b> ${frase(aFavor[0])}.</div>` : `<div class="arg">Ninguna observación sugiere el ${cb.s} en ${nombre(cb.k)}.</div>`) +
-      (enContra.length ? `<div class="arg contra"><b>En contra de quitar el ${cb.f} (${enContra.length}):</b> ${frase(enContra[0])}.</div>` : '') +
-      `<div class="box"><table class="ad">` +
-        `<tr><td>14 aciertos</td><td>${pct(m.p14, 3)}　→　<span class="${m1.p14 > m.p14 ? 'pick' : 'baja'}">${pct(m1.p14, 3)}</span></td></tr>` +
-        `<tr><td>13 o más</td><td>${pct(m.p13, 2)}　→　<span class="${m1.p13 > m.p13 ? 'pick' : 'baja'}">${pct(m1.p13, 2)}</span></td></tr>` +
-        `<tr><td>Quiniela</td><td>${eur(m.quiniela)}　→　${eur(m1.quiniela)}</td></tr>` +
-        `<tr><td>Elige 8</td><td>${e8.length === 8 ? `${eur(m.elige8)}　→　${eur(m1.elige8)}` : 'sin elegir'}</td></tr></table></div>` +
-      `<div class="botones"><button id="btnComparar" title="Ver los dos partidos lado a lado, con todas sus notas, sin cambiar el boleto">Comparar</button>` +
-      `<button class="blue" id="aplicar" title="Aplica este cambio al boleto; se puede deshacer">Aplicar　→</button>` +
-      (cb.manual ? `<button id="btnCancelar" title="Descarta la elección manual y vuelve al modo automático">Cancelar</button>` : '') +
-      `<button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶</button></div>`;
+    const flecha = (a, d) => Math.abs(d - a) < 1e-12 ? '' : d > a ? ' ↑' : ' ↓', clase = (a, d) => Math.abs(d - a) < 1e-12 ? '' : d > a ? 'pick' : 'baja';
+    enCorto = `<div class="res-sim"><span>14: ${pct(m.p14, 3)} → <b class="${clase(m.p14, m1.p14)}">${pct(m1.p14, 3)}${flecha(m.p14, m1.p14)}</b></span>` +
+      `<span>Coste: ${eur(m.total)} → <b${Math.abs(dif) < 1e-9 ? '' : ' class="baja"'}>${eur(m1.total)}</b></span></div>`;
+    const nota = o => `<div class="nota-arg">${esc(o.que_se_vio)}<small>${fechaCorta(o.observado_en)} UTC · ${esc(o.fuente)}</small></div>`;
+    cuerpo = hecho + (preparado ? `<div class="note prep">Intercambio preparado. <b>El boleto no ha cambiado</b>: «Aplicar cambio» lo hace y «Cancelar» lo descarta.</div>` : '') +
+      `<div class="lado recibe"><label class="et">PARTIDO QUE RECIBE COBERTURA</label>` +
+        (cb.manual ? `<select id="manA" aria-label="Partido que recibe el signo">${op(cb.reciben, cb.k)}</select>` : `<div class="nom">${cb.k}. ${nombre(cb.k)}</div>`) +
+        `<small class="pc">${cuotas(cb.k)}</small>` +
+        `<div class="op"><span>Ahora <b class="sg">${bet[cb.k - 1]}</b></span><span>Añadir <span class="seg peq">${cb.signosA.map(s => boton(s, s === cb.s, cb.manual ? 'data-man-s' : 'data-el-s')).join('')}</span></span></div></div>` +
+      `<div class="lado cede"><label class="et">PARTIDO QUE CEDE COBERTURA</label>` +
+        (cb.manual ? `<select id="manB" aria-label="Partido que cede el signo">${op(cb.ceden, cb.d)}</select>` : `<div class="nom">${cb.d}. ${nombre(cb.d)}</div>`) +
+        `<small class="pc">${cuotas(cb.d)}</small>` +
+        `<div class="op"><span>Ahora <b class="sg">${bet[cb.d - 1]}</b></span><span>Quitar ` +
+        (cb.manual ? `<span class="seg peq">${cb.signosB.map(s => boton(s, s === cb.f, 'data-man-f')).join('')}</span>` : `<b class="sg quita">${cb.f}</b>`) + `</span></div>` +
+        (cb.manual ? '' : `<small class="pc">Lo elige la página: el que deja el 14 más alto sin cambiar el precio. <button class="enlace" data-llevar="${cb.k}:${cb.s}:${cb.d}:${cb.f}">Elegirlo yo</button></small>`) + `</div>` +
+      `<table class="ad"><tr><th></th><th>Antes</th><th>Después</th></tr>` +
+        `<tr><td class="eq">${nombre(cb.k)}</td><td>${bet[cb.k - 1]}</td><td class="pick">${cb.signos[cb.k - 1]}</td></tr>` +
+        `<tr><td class="eq">${nombre(cb.d)}</td><td>${bet[cb.d - 1]}</td><td class="baja">${cb.signos[cb.d - 1]}</td></tr>` +
+        `<tr class="sep"><td>14 aciertos</td><td>${pct(m.p14, 3)}</td><td class="${clase(m.p14, m1.p14)}">${pct(m1.p14, 3)}${flecha(m.p14, m1.p14)}</td></tr>` +
+        `<tr><td>13 o más</td><td>${pct(m.p13, 2)}</td><td class="${clase(m.p13, m1.p13)}">${pct(m1.p13, 2)}${flecha(m.p13, m1.p13)}</td></tr>` +
+        `<tr class="sep"><td>Quiniela</td><td>${eur(m.quiniela)}</td><td>${eur(m1.quiniela)}</td></tr>` +
+        `<tr><td>Elige 8</td>${e8.length === 8 ? `<td>${eur(m.elige8)}</td><td>${eur(m1.elige8)}</td>` : '<td colspan="2">sin elegir</td>'}</tr>` +
+        `<tr><td>Coste total</td><td>${eur(m.total)}</td><td${Math.abs(dif) < 1e-9 ? '' : ' class="baja"'}>${eur(m1.total)}</td></tr></table>` +
+      `<div class="args"><div class="line"><span><b class="fav">${aFavor.length}</b> a favor del ${cb.s} · <b class="con">${enContra.length}</b> en contra de quitar el ${cb.f}</span>` +
+        (aFavor.length || enContra.length ? `<button class="enlace" id="btnArgs" aria-expanded="${verArgs}">${verArgs ? 'Ocultar' : 'Ver argumentos de fútbol'}</button>` : '') + '</div>' +
+        (verArgs && (aFavor.length || enContra.length)
+          ? `<h4>A favor del ${cb.s} en ${nombre(cb.k)}</h4>${aFavor.map(nota).join('') || `<div class="nota-arg">Ninguna observación guardada lo sugiere.</div>`}` +
+            `<h4 class="con">En contra de quitar el ${cb.f} de ${nombre(cb.d)}</h4>${enContra.map(nota).join('') || `<div class="nota-arg">Ninguna observación guardada defiende ese signo.</div>`}`
+          : !aFavor.length && !enContra.length ? `<small class="pc">Ninguna observación del ojeo habla de estos dos signos: la cuenta es solo de cuotas.</small>` : '') + '</div>';
   }
-  h += `<article id="cambio"><div class="line"><h2>Probar un cambio</h2>${etiqueta}</div>` +
+  const hayQueCancelar = cb.manual || elS != null || preparado;
+  h += `<article id="cambio"><div class="line cab-sim"><h2>Simular un intercambio</h2>${etiqueta}</div><div class="cuerpo-sim">` +
     `<div class="seg"><button data-modo-cambio="auto" class="${cb.manual ? '' : 'on'}" title="Tú eliges el partido que proteges y la página busca de dónde quitar">Automático</button>` +
     `<button data-modo-cambio="manual" class="${cb.manual ? 'on' : ''}" title="Tú eliges los dos partidos y los dos signos">Manual</button></div>` + cuerpo +
-    `<button class="enlace" id="verIntercambios" style="display:block;text-align:left;margin-top:10px">Ver los mejores intercambios de todo el boleto (${todos.filter(x => x.mejora).length} suben el 14)</button></article>`;
+    `<div class="enlaces-sim"><button class="enlace" id="btnComparar" title="Ver dos partidos lado a lado, con todas sus notas, sin cambiar el boleto">Comparar dos partidos</button>` +
+    `<button class="enlace" id="verIntercambios">Mejores intercambios del boleto (${todos.filter(x => x.mejora).length} suben el 14)</button></div></div>` +
+    `<div class="pie-sim">${enCorto}<div class="botones"><button id="btnCancelar" ${hayQueCancelar ? '' : 'disabled'} title="Descarta lo preparado: el boleto se queda como está">Cancelar</button>` +
+    `<button class="blue" id="aplicar" ${puedeAplicar ? '' : 'disabled'} title="Lleva este cambio al boleto; se puede deshacer">Aplicar cambio</button>` +
+    `<button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio aplicado al boleto">↶</button></div></div></article>`;
   $('detalle').innerHTML = h;
+  E._cambio = cb.signos ? cb : null; E._todos = todos; E._avisos = av;  $('detalle').innerHTML = h;
   E._cambio = cb.signos ? cb : null; E._todos = todos; E._avisos = av;
+}
+
+/* La columna derecha ensena un panel cada vez, la ficha entera o el simulador entero: asi ninguno
+   de los dos se queda en una rendija ni hay dos barras de desplazamiento a la vez. */
+function conmutador(a, b) {
+  return `<div class="seg conmuta" role="tablist"><button role="tab" data-panel="ficha" class="${panelDer === 'ficha' ? 'on' : ''}" aria-selected="${panelDer === 'ficha'}">${a}</button>` +
+    `<button role="tab" data-panel="cambio" class="${panelDer === 'cambio' ? 'on' : ''}" aria-selected="${panelDer === 'cambio'}">${b}</button></div>`;
 }
 
 /* ------------------------------------------------------------------ acciones de Mi boleto */
@@ -791,11 +948,12 @@ function alternarE8(num) {
   if (nuevo !== e8) poner({bet, e8: nuevo, pleno}, true);
 }
 function enfocarPleno() { enPleno = true; elS = null; cargarPleno(); pintar(); }
-function enfocar(n) { if (n > 13) return enfocarPleno(); enPleno = false; foco = Math.max(0, n); elS = null;
+function enfocar(n, conservar) { if (n > 13) return enfocarPleno(); enPleno = false; foco = Math.max(0, n); elS = null; if (!conservar) preparado = false;
   if (modoCambio === 'manual' && bet[foco].length < 3 && manA !== foco + 1) { manA = foco + 1; manS = null; if (manB === manA) { manB = null; manF = null; } }
   pintar(); const f = document.querySelector(`.row[data-fila="${foco}"]`); if (f) f.focus({preventScroll: true}); }
 document.addEventListener('click', ev => {
   const t = ev.target;
+  if (t.dataset.vermas) { const o = t.closest('.obs'); o.querySelector('.corto').hidden = t.dataset.vermas === '1'; o.querySelector('.largo').hidden = t.dataset.vermas !== '1'; return; }
   if (!t.closest('.menu') && !t.closest('#btnGenerar') && !t.closest('#btnVariantes')) { $('menuGenerar').hidden = true; $('menuVariantes').hidden = true; }
   const fila = t.closest('.row[data-fila]');
   if (fila) {
@@ -807,21 +965,26 @@ document.addEventListener('click', ev => {
   if (t.closest('#pleno')) { if (/SELECT|OPTION/.test(t.tagName)) return; return enfocarPleno(); }
   if (t.dataset.plenoUsar) return poner({bet, e8, pleno: t.dataset.plenoUsar.split(':')}, true);
   const ir = t.closest('[data-ir]'); if (ir) { cerrarCapa(); return enfocar(+ir.dataset.ir - 1); }
-  if (t.id === 'aplicar' && E._cambio) return poner({bet: E._cambio.signos, e8, pleno}, true);
-  if (t.dataset.modoCambio) { modoCambio = t.dataset.modoCambio; manA = bet[foco].length < 3 ? foco + 1 : null; manB = manS = manF = null; return pintar(); }
+  if (t.id === 'aplicar' && E._cambio) { const c = E._cambio; preparado = false;
+    ultimoAplicado = {bet: c.signos.join(' '), texto: `entra el ${c.s} en ${nombre(c.k)} y sale el ${c.f} de ${nombre(c.d)}`};
+    return poner({bet: c.signos, e8, pleno}, true); }
+  if (t.dataset.panel) { panelDer = t.dataset.panel; return pintar(); }
+  if (t.id === 'btnArgs') { verArgs = !verArgs; return pintar(); }
+  if (t.dataset.modoCambio) { modoCambio = t.dataset.modoCambio; manA = bet[foco].length < 3 ? foco + 1 : null; manB = manS = manF = null; preparado = false; return pintar(); }
   if (t.dataset.elS) { elS = t.dataset.elS; return pintar(); }
   if (t.dataset.manS) { manS = t.dataset.manS; return pintar(); }
   if (t.dataset.manF) { manF = t.dataset.manF; return pintar(); }
-  if (t.id === 'btnCancelar') { modoCambio = 'auto'; manA = manB = manS = manF = null; return pintar(); }
-  if (t.id === 'btnDeshacer2') return deshacer();
+  if (t.id === 'btnCancelar') { modoCambio = 'auto'; manA = manB = manS = manF = elS = null; preparado = false; return pintar(); }
+  if (t.id === 'btnDeshacer2' || t.id === 'btnDeshacer3') return deshacer();
   if (t.id === 'btnComparar') { const c = E._cambio; cmpA = c ? c.k : foco + 1; cmpB = c ? c.d : (foco + 1) % 14 + 1; return ventanaComparar(); }
-  if (t.dataset.llevar) { const [k, s, d, f] = t.dataset.llevar.split(':'); modoCambio = 'manual'; manA = +k; manS = s; manB = +d; manF = f; cerrarCapa(); return enfocar(+k - 1); }
+  if (t.dataset.llevar) { const [k, s, d, f] = t.dataset.llevar.split(':'); modoCambio = 'manual'; manA = +k; manS = s; manB = +d; manF = f;
+    preparado = !!$('capa').firstChild; panelDer = 'cambio'; cerrarCapa(); return enfocar(+k - 1, true); }
   if (t.id === 'verIntercambios') return ventanaIntercambios();
   if (t.id === 'verAvisos') return ventanaAvisos();
   if (t.id === 'verFijos' || t.id === 'verFijos2') return ventanaFijos();
   if (t.id === 'verPronostico') return ventanaPronostico();
   if (t.id === 'quitarComparar') { comparar = null; return pintar(); }
-  if (t.dataset.aplicar) { const x = E._todos[+t.dataset.aplicar]; cerrarCapa(); return poner({bet: x.signos, e8, pleno}, true); }
+  if (t.id === 'cargarIgual' && pendienteDeCargar) { const est = pendienteDeCargar; cerrarCapa(); return poner(est, true); }
   if (t.dataset.cerrar || t.classList.contains('velo')) return cerrarCapa();
 });
 document.addEventListener('change', ev => {
@@ -843,22 +1006,25 @@ document.addEventListener('keydown', ev => {
   if (k === 'e') { ev.preventDefault(); return alternarE8(foco + 1); }
 });
 $('btnDeshacer').onclick = deshacer;
-$('btnRestaurar').onclick = () => poner(base, true);
+$('btnRestaurar').onclick = () => cargarBoleto(base, base.nombre.charAt(0).toUpperCase() + base.nombre.slice(1));
 
 /* ------------------------------------------------------------------ ventanas */
-function abrirCapa(html, marco) { $('capa').innerHTML = `<div class="velo"><div class="modal${marco ? ' marco' : ''}" role="dialog" aria-modal="true">${html}</div></div>`; }
-function cerrarCapa() { $('capa').innerHTML = ''; }
+function abrirCapa(html, marco, estrecha) { $('capa').innerHTML = `<div class="velo"><div class="modal${marco ? ' marco' : ''}${estrecha ? ' estrecha' : ''}" role="dialog" aria-modal="true">${html}</div></div>`; }
+function cerrarCapa() { $('capa').innerHTML = ''; pendienteDeCargar = null; }
+/* Simular, en cualquier ventana, hace lo mismo: deja el intercambio preparado en la columna derecha,
+   con sus dos partidos elegidos, SIN tocar el boleto. Solo «Aplicar cambio» lo modifica. */
+const SIMULAR = 'Lo deja preparado en «Simular un intercambio», con sus dos partidos, sin tocar el boleto';
 function ventanaIntercambios() {
   const m = medidas(bet, e8), filas = E._todos.slice(0, 10), mueven = E._todos.filter(x => x.cambiaE8).length;
-  abrirCapa(`<div class="line"><h3>Intercambios al mismo precio de la Quiniela</h3><button data-cerrar="1">Cerrar</button></div>` +
+  abrirCapa(`<div class="line"><h3>Intercambios al mismo precio de la Quiniela</h3><span><span class="tag gris">Esta ventana no cambia el boleto</span>　<button data-cerrar="1">Cerrar</button></span></div>` +
     `<p class="muted" style="font-size:14px">${E._todos.length} posibles; ${E._todos.filter(x => x.mejora).length} suben el 14 (ahora ${pct(m.p14, 3)}); ${E._todos.filter(x => x.candidato).length} de esos tienen una observación a favor del signo que entra. ` +
     (e8.length === 8 ? `${mueven} mueven el precio del Elige 8 y van marcados.` : 'Sin Elige 8 completo no se sabe cuáles moverían su precio.') + ` El primero de la lista no es una orden: en la J31 el primero hacía 12 y el tercero 14.</p>` +
     `<table class="t"><tr><th>#</th><th>Entra</th><th>Sale</th><th>14</th><th>13 o más</th><th>Coste total</th><th>A favor</th><th>En contra</th><th></th></tr>` +
     filas.map((x, n) => `<tr class="${x.candidato ? 'cand' : ''}"><td>${n + 1}</td><td><b>${x.s}</b> en ${nombre(x.k)} (${fmt(E.p[x.k - 1][x.s] * 100, 0)} %)</td><td><b>${x.f}</b> de ${nombre(x.d)} (${fmt(E.p[x.d - 1][x.f] * 100, 0)} %)</td>` +
       `<td class="n"><b>${pct(x.p14, 4)}</b>${x.candidato ? '<br><span class="tag">Candidato a revisión</span>' : ''}</td><td class="n">${pct(x.p13, 2)}</td>` +
       `<td class="n">${eur(x.total)}${x.cambiaE8 ? `<br><span class="tag amber">Cambia el Elige 8: ${x.e8Despues > x.e8Antes ? '+' : ''}${eur(x.e8Despues - x.e8Antes)}</span>` : ''}</td>` +
-      `<td>${x.aFavor.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td><td>${x.enContra.map(o => esc(String(o.que_se_vio).split(/[.;]/)[0])).join('<br>') || '—'}</td>` +
-      `<td><button class="mini" data-aplicar="${n}">Simular</button></td></tr>`).join('') + '</table>');
+      `<td>${x.aFavor.map(o => `<div class="arg-t">${textoObs(o.que_se_vio, 110)}</div>`).join('') || '—'}</td><td>${x.enContra.map(o => `<div class="arg-t">${textoObs(o.que_se_vio, 110)}</div>`).join('') || '—'}</td>` +
+      `<td><button class="mini" data-llevar="${x.k}:${x.s}:${x.d}:${x.f}" title="${SIMULAR}">Simular</button></td></tr>`).join('') + '</table>');
 }
 function senalesDelPartido(num) {
   if (E.contexto && E.contexto[String(num)]) return senalesDeContexto(E.contexto[String(num)]);
@@ -929,10 +1095,10 @@ function plenoHtml() {
     (obs.length ? obs.map(o => `<div class="note">${esc(o.que_se_vio)}<small>${fechaCorta(o.observado_en)} UTC · ${esc(String(o.tipo || '').replace(/_/g, ' '))} · ${esc(o.fuente)}</small></div>`).join('')
                 : `<div class="note">${E.estado.observaciones === 'error' ? 'No se han podido leer las observaciones: error de carga.' : E.estado.observaciones === 'ausente' ? 'Pendiente: todavía no se ha guardado el ojeo de esta jornada.' : 'Sin observaciones del pleno en el ojeo.'}</div>`) +
     (tit ? `<h2 style="font-size:16px;margin-top:14px">Última hora</h2>${tit}` : '') + '</article>' +
-    `<article id="cambio"><div class="line"><h2>Pleno al 15</h2><span class="tag">No cambia el precio</span></div>` +
-    `<div class="note">El pleno se elige con los goles de cada equipo: 0, 1, 2 o M (tres o más). No entra en los cambios de signos ni en el coste.</div>` +
-    `<div class="botones">${pd && pd.mejor.join() !== pleno.join() ? `<button class="blue" data-pleno-usar="${pd.mejor.join(':')}" title="Pone en el boleto el marcador más probable de la tabla; se puede deshacer">Usar ${pd.mejor.join(' – ')}</button>` : ''}` +
-    `<button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶ Deshacer</button></div></article>`;
+    `<article id="cambio"><div class="line cab-sim"><h2>Pleno al 15</h2><span class="tag">No cambia el precio</span></div>` +
+    `<div class="cuerpo-sim"><div class="note">El pleno se elige con los goles de cada equipo: 0, 1, 2 o M (tres o más). No entra en los cambios de signos ni en el coste.</div></div>` +
+    `<div class="pie-sim"><div class="botones">${pd && pd.mejor.join() !== pleno.join() ? `<button class="blue" data-pleno-usar="${pd.mejor.join(':')}" title="Pone en el boleto el marcador más probable de la tabla; se puede deshacer">Usar ${pd.mejor.join(' – ')}</button>` : ''}` +
+    `<button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶ Deshacer</button></div></div></article>`;
 }
 function titularesHtml(d) {
   return titularesDe(d, 3).map(x => `<div class="note" style="margin:6px 0;font-size:14px">` +
@@ -991,14 +1157,14 @@ function ventanaComparar() {
       ? `<table class="t"><tr><th>Cambio</th><th>14 aciertos</th><th>13 o más</th><th>Quiniela</th><th>Elige 8</th><th></th></tr>${pares.map(x =>
           `<tr><td>Añadir <b>${x.s}</b> en ${nombre(x.k)} y quitar <b>${x.f}</b> de ${nombre(x.d)}</td><td class="n">${pct(m.p14, 3)} → <b>${pct(x.m.p14, 3)}</b></td><td class="n">${pct(m.p13, 2)} → <b>${pct(x.m.p13, 2)}</b></td>` +
           `<td class="n">${eur(m.quiniela)} → ${eur(x.m.quiniela)}</td><td class="n">${e8.length === 8 ? `${eur(m.elige8)} → ${eur(x.m.elige8)}` : 'sin elegir'}</td>` +
-          `<td><button class="mini" data-llevar="${x.k}:${x.s}:${x.d}:${x.f}" title="Lo deja preparado en «Probar un cambio», sin aplicarlo">Preparar</button></td></tr>`).join('')}</table>`
+          `<td><button class="mini" data-llevar="${x.k}:${x.s}:${x.d}:${x.f}" title="${SIMULAR}">Simular</button></td></tr>`).join('')}</table>`
       : '<p class="muted" style="font-size:14px">Entre estos dos no se puede mover ningún signo: hace falta que uno tenga hueco y el otro un doble o un triple.</p>'));
 }
 function ventanaAvisos() {
   const pend = E._avisos.filter(a => !a.cubierto), tipos = {1: 'Observación sin cubrir', 2: 'Favorito fuera', 3: 'Fijo flojo', 4: 'Empate sin cubrir'};
   abrirCapa(`<div class="line"><h3>Signos para revisar en este boleto</h3><button data-cerrar="1">Cerrar</button></div>` +
     `<table class="t"><tr><th>Partido</th><th>Signo</th><th>Cuota</th><th>Tipo</th><th>Motivo</th><th></th></tr>` +
-    (pend.map(a => `<tr><td>${a.num}. ${nombre(a.num)}</td><td><b>${a.signo}</b></td><td>${fmt(a.peso * 100, 0)} %</td><td>${tipos[a.prio]}</td><td>${esc(a.texto)}</td><td><button class="mini" data-ir="${a.num}">Ver</button></td></tr>`).join('') || '<tr><td colspan="6">Nada pendiente.</td></tr>') + '</table>' +
+    (pend.map(a => `<tr><td>${a.num}. ${nombre(a.num)}</td><td><b>${a.signo}</b></td><td>${fmt(a.peso * 100, 0)} %</td><td>${tipos[a.prio]}</td><td>${textoObs(a.texto, 170)}</td><td><button class="mini" data-ir="${a.num}">Ver</button></td></tr>`).join('') || '<tr><td colspan="6">Nada pendiente.</td></tr>') + '</table>' +
     `<h3 style="margin-top:22px">Avisos del revisor sobre el boleto de la web</h3><p class="muted" style="font-size:14px">Son los del revisor de Python para el boleto del motor publicado, no para este borrador. El boleto que se selle sigue pasando por el revisor completo antes del cierre.</p>` +
     `<table class="t"><tr><th>Regla</th><th>Gravedad</th><th>Mensaje</th><th>Sugerencia</th></tr>` +
     (E.avisosWeb.map(a => `<tr><td>${esc(a.regla)}</td><td>${esc(a.severidad)}</td><td>${esc(a.mensaje)}</td><td>${esc(a.sugerencia || '')}</td></tr>`).join('') || '<tr><td colspan="4">Sin avisos publicados.</td></tr>') + '</table>');
@@ -1007,7 +1173,7 @@ const RIESGO_FIJO = {signo_poco_probable: 'El signo no llega al 45 %', favorito_
 /* Lo que dice el contexto guardado y el ojeo de un fijo: a favor del signo jugado y en contra, con el signo al que apunta. */
 function contextoDeFijo(f) {
   const sen = senalesDelPartido(f.num), obs = E.obs.filter(o => o.num === f.num && (o.signos_sugeridos || []).length);
-  const frase = o => String(o.que_se_vio || '').split(/\.\s|;/)[0];
+  const frase = o => String(o.que_se_vio || '').trim();
   return {
     favor: sen.filter(s => s.favor.includes(f.fijo)).map(s => s.texto).concat(obs.filter(o => o.signos_sugeridos.includes(f.fijo)).map(frase)),
     contra: sen.filter(s => s.contra.includes(f.fijo)).map(s => ({texto: s.texto, apunta: [...s.favor].filter(g => g !== f.fijo).join(' y ')}))
@@ -1038,10 +1204,10 @@ function ventanaFijos() {
         `${f.riesgos.map(r => `<span class="tag amber">${esc(RIESGO_FIJO[r])}</span>`).join(' ')}</td>` +
       `<td><b>${pc(f.descartados)}</b><div>${f.fijo === 'X' ? f.fuera.map(x => `el ${x.s}: ${pc(x.p)}`).join(' · ') : `Empate: ${pc(f.empate)} · gana el contrario: ${pc(f.contrario)}`}</div>` +
         `<small>2.º signo del partido: el ${f.segundo} (${pc(f.pSegundo)}), a ${fmt(f.diferencia * 100, 0)} puntos del 1.º</small></td>` +
-      `<td><small>A favor del ${f.fijo}</small>${lista(c.favor.map(esc), 'nada anotado')}<small style="margin-top:6px">En contra</small>` +
-        `${lista(c.contra.map(x => esc(x.texto) + (x.apunta ? ` <small style="display:inline">(apunta al ${esc(x.apunta)})</small>` : '')), 'nada anotado')}</td>` +
+      `<td><small>A favor del ${f.fijo}</small>${lista(c.favor.map(x => textoObs(x, 120)), 'nada anotado')}<small style="margin-top:6px">En contra</small>` +
+        `${lista(c.contra.map(x => textoObs(x.texto, 120) + (x.apunta ? ` <small style="display:inline">(apunta al ${esc(x.apunta)})</small>` : '')), 'nada anotado')}</td>` +
       `<td>${lista(f.proteccion.map(x => `Con el <b>${x.s}</b>: sale el ${x.f} de ${nombre(x.d)} (${pc(E.p[x.d - 1][x.f])})<small>14: <span class="${x.mejora ? 'pick' : 'baja'}">${pct(x.p14, 3)}</span> · 13 o más: <span class="${x.p13 > m.p13 ? 'pick' : 'baja'}">${pct(x.p13, 2)}</span>` +
-          `${x.cambiaE8 ? ' · cambia el Elige 8' : ''}${x.enContra.length ? ` · ${x.enContra.length} en contra de quitarlo` : ''}　<button class="mini" data-llevar="${x.k}:${x.s}:${x.d}:${x.f}">Probar</button></small>`), 'No hay doble ni triple del que quitar un signo.')}</td></tr>`; }).join('') ||
+          `${x.cambiaE8 ? ' · cambia el Elige 8' : ''}${x.enContra.length ? ` · ${x.enContra.length} en contra de quitarlo` : ''}　<button class="mini" data-llevar="${x.k}:${x.s}:${x.d}:${x.f}" title="${SIMULAR}">Simular</button></small>`), 'No hay doble ni triple del que quitar un signo.')}</td></tr>`; }).join('') ||
       '<tr><td colspan="4">Este boleto no tiene fijos.</td></tr>') + '</table>');
 }
 /* El pronostico de sorpresas guardado antes del cierre (contexto_partidos.py). La cobertura se
@@ -1095,21 +1261,33 @@ function listaGenerar() {
   if (!lista.length) return `<div class="fila aviso-fila">Ninguna estructura de la tabla cabe en ${eur(pr.valor)} de Quiniela${hayMax ? ' y ' + eur(mx.valor) + ' en total' : ''}.</div>`;
   return lista.map(x => `<div class="fila"><span class="sig">${x.t}T + ${x.d}D · ${x.cols} col · Quiniela ${eur(x.coste)}${ocho.length ? ' · total ' + eur(x.total) : ''} · 14: ${pct(x.p14, 3)}</span><button data-estructura="${esc(x.k)}">Cargar</button></div>`).join('');
 }
+/* La referencia y el boleto del motor, con lo que costarian con el Elige 8 marcado y si pasan del maximo. */
+function filasCarga() {
+  const fila = (titulo, signos, dato) => {
+    if (!signos) return `<div class="fila"><span class="sig">${titulo}</span><button disabled>Cargar</button></div>`;
+    const m = medidas(signos, e8), ex = excesoDe(m.total, maxTotal());
+    return `<div class="fila"><span class="sig doble">${titulo}<small>${m.cols} col · Quiniela ${eur(m.quiniela)}${e8.length === 8 ? ' · total ' + eur(m.total) : ''}` +
+      `${ex ? ` · <b class="aviso-fila">supera tu máximo en ${eur(ex)}</b>` : ''}</small></span><button data-cargar="${dato}">Cargar</button></div>`;
+  };
+  return fila('Referencia de la web a por 14', E.ref ? E.ref.map(ordenar) : null, 'ref') + fila('Boleto del motor (pestaña Predicción)', E.motor, 'motor');
+}
 function menuGenerar() {
   $('menuGenerar').innerHTML = `<h3>Generar un boleto con las cuotas</h3>` +
     `<div class="fila"><span style="flex:1">Presupuesto de Quiniela</span><input id="presupuesto" inputmode="decimal" value="${esc(presTxt)}" style="width:110px" aria-label="Presupuesto de Quiniela en euros"> €</div>` +
     `<div class="fila"><span style="flex:1">Máximo total con Elige 8 <small style="font-size:12.5px">(opcional; se guarda en este navegador)</small></span><input id="maxTotal" inputmode="decimal" value="${esc(maxTxt)}" placeholder="sin límite" style="width:110px" aria-label="Máximo total con Elige 8 en euros"> €</div>` +
     `<div id="listaGenerar">${listaGenerar()}</div>` +
     `<p class="muted" style="font-size:13px">Cada fila es el boleto que más sube el 14 con esa estructura y solo las cuotas (tabla publicada por el optimizador). Arriba, la que más da dentro de los límites. El total cuenta el Elige 8 que tengas marcado.</p>` +
-    `<div class="fila"><span class="sig">Referencia de la web a por 14</span><button data-cargar="ref" ${E.ref ? '' : 'disabled'}>Cargar</button></div>` +
-    `<div class="fila"><span class="sig">Boleto del motor (pestaña Predicción)</span><button data-cargar="motor">Cargar</button></div>` +
+    `<div id="filasCarga">${filasCarga()}</div>` +
     `<div class="fila" style="border:0"><span class="sig">Generador clásico, con todos sus controles</span><button data-marco="prediccion">Abrir</button></div>`;
 }
 function variantesLocales() { try { return JSON.parse(localStorage.getItem(claveVariantes()) || '[]'); } catch (e) { return []; } }
 function menuVariantes() {
-  const loc = variantesLocales(), fila = (etq, clase, nom, est, extra) => {
-    const m = medidas(est.bet, est.e8 || []), sin = est.soloSignos ? 'solo signos' : (est.e8 || []).length === 8 ? 'con Elige 8' : 'sin Elige 8';
-    return `<div class="fila"><span class="tag ${clase}">${etq}</span><span class="sig" title="${esc(est.bet.join(' '))}${est.pleno ? ' | pleno ' + esc(est.pleno.join('-')) : ''}">${esc(nom)} · ${eur(m.total)} (${sin}) · 14: ${pct(m.p14, 3)}</span>${extra}</div>`;
+  const loc = variantesLocales(), fila = (etq, clase, nom, est, extra, entero) => {
+    // El precio es el que quedaria en pantalla al cargarla: una propuesta de solo signos se queda con el Elige 8 marcado.
+    const c = estadoDeVariante(est, copia()), m = medidas(c.bet, c.e8), ex = excesoDe(m.total, maxTotal());
+    const precio = est.soloSignos ? `Quiniela ${eur(m.quiniela)}${c.e8.length === 8 ? ', y con tu Elige 8 ' + eur(m.total) : ''} (solo signos)` : `${eur(m.total)} (${c.e8.length === 8 ? 'con' : 'sin'} Elige 8)`;
+    return `<div class="fila"><span class="sig doble" title="${entero ? esc(entero) + ' | ' : ''}${esc(est.bet.join(' '))}${est.pleno ? ' | pleno ' + esc(est.pleno.join('-')) : ''}"><span class="tag mini-tag ${clase}">${etq}</span>${esc(nom)}` +
+      `<small>${precio} · 14: ${pct(m.p14, 3)}${ex ? ` · <b class="aviso-fila">supera tu máximo en ${eur(ex)}</b>` : ''}</small></span>${extra}</div>`;
   };
   const botones = id => `<button data-var-cargar="${id}">Cargar</button><button data-var-comparar="${id}">Comparar</button>`;
   E._variantes = {};
@@ -1117,7 +1295,7 @@ function menuVariantes() {
   loc.forEach((v, n) => { E._variantes['l' + n] = v; h += fila('Borrador local', 'gris', v.nombre, v, botones('l' + n) + `<button data-var-borrar="${n}">Borrar</button>`); });
   if (E.sellado) { E._variantes.sellado = {nombre: 'Sellado', bet: base.nombre === 'el boleto sellado' ? base.bet : E.sellado.signos.slice(0, 14).map(x => ordenar(String(x).toUpperCase())), e8: E.sellado.elige8 || [], pleno: /^[012M]-[012M]$/.test(String(E.sellado.pleno15 || '')) ? String(E.sellado.pleno15).split('-') : null}; h += fila('Sellado', 'verde', 'Boleto del resguardo', E._variantes.sellado, botones('sellado')); }
   E.repo.forEach((a, n) => { E._variantes['r' + n] = {nombre: `${a.autor}${a.recomendada ? ' (recomendada)' : ''}`, bet: a.signos, e8: [], soloSignos: true};
-    h += fila(a.momento === 'historica' ? 'Histórica, no mide' : 'Registrada antes del cierre', a.momento === 'historica' ? 'amber' : '', `${a.autor}${a.recomendada ? ' ★' : ''}: ${a.motivo || ''}`, E._variantes['r' + n], botones('r' + n)); });
+    h += fila(a.momento === 'historica' ? 'Histórica, no mide' : 'Registrada antes del cierre', a.momento === 'historica' ? 'amber' : '', `${a.autor}${a.recomendada ? ' ★' : ''}: ${resumenDe(a.motivo || '', 80).texto}`, E._variantes['r' + n], botones('r' + n), a.motivo); });
   if (E.ref) { E._variantes.ref = {nombre: 'Referencia de la web', bet: E.ref.map(x => ordenar(x)), e8: [], soloSignos: true}; h += fila('Web', '', 'Referencia a por 14', E._variantes.ref, botones('ref')); }
   h += `<p class="muted" style="font-size:13px">Un borrador local vive solo en este navegador y <b>no mide</b>. Para que una propuesta cuente en el histórico tiene que registrarse antes del cierre.</p>` +
     `<div class="fila" style="border:0"><button id="copiarRegistro">Copiar el boleto actual para registrarlo</button><button id="exportar">Exportar borradores (JSON)</button></div>`;
@@ -1129,13 +1307,13 @@ $('menuGenerar').addEventListener('input', ev => {
   if (ev.target.id === 'presupuesto') presTxt = ev.target.value;
   else if (ev.target.id === 'maxTotal') { maxTxt = ev.target.value.trim(); try { maxTxt ? localStorage.setItem('quinihub:maxTotal', maxTxt) : localStorage.removeItem('quinihub:maxTotal'); } catch (e) {} pintar(); }
   else return;
-  $('listaGenerar').innerHTML = listaGenerar();
+  $('listaGenerar').innerHTML = listaGenerar(); $('filasCarga').innerHTML = filasCarga();
 });
 $('menuGenerar').addEventListener('click', ev => {
   const t = ev.target;
-  if (t.dataset.estructura) { const x = E.porEstructura[t.dataset.estructura]; poner({bet: String(x.signos).split(/\s+/).map(ordenar), e8, pleno}, true); }
-  if (t.dataset.cargar === 'ref') poner({bet: E.ref.map(ordenar), e8, pleno}, true);
-  if (t.dataset.cargar === 'motor') poner({bet: E.motor, e8, pleno}, true);
+  if (t.dataset.estructura) { const x = E.porEstructura[t.dataset.estructura]; cargarBoleto({bet: String(x.signos).trim().split(/\s+/).map(ordenar), e8, pleno}, 'Esa estructura'); }
+  if (t.dataset.cargar === 'ref') cargarBoleto({bet: E.ref.map(ordenar), e8, pleno}, 'La referencia de la web');
+  if (t.dataset.cargar === 'motor') cargarBoleto({bet: E.motor, e8, pleno}, 'El boleto del motor');
   if (t.dataset.marco) ventanaMarco('Generador clásico (pestaña Predicción de la versión clásica)', t.dataset.marco);
 });
 $('menuVariantes').addEventListener('click', ev => {
@@ -1145,7 +1323,7 @@ $('menuVariantes').addEventListener('click', ev => {
     try { localStorage.setItem(claveVariantes(), JSON.stringify(loc)); } catch (e) {} return menuVariantes();
   }
   if (t.dataset.varBorrar) { const loc = variantesLocales(); loc.splice(+t.dataset.varBorrar, 1); localStorage.setItem(claveVariantes(), JSON.stringify(loc)); return menuVariantes(); }
-  if (t.dataset.varCargar) return poner(estadoDeVariante(E._variantes[t.dataset.varCargar], copia()), true);
+  if (t.dataset.varCargar) { const v = E._variantes[t.dataset.varCargar]; return cargarBoleto(estadoDeVariante(v, copia()), '«' + v.nombre + '»'); }
   if (t.dataset.varComparar) { comparar = E._variantes[t.dataset.varComparar]; $('menuVariantes').hidden = true; return pintar(); }
   if (t.id === 'copiarRegistro') { const txt = `J${E.jornada}: ${bet.join(' ')} | pleno ${pleno.join('-')} | Elige 8: ${e8.join(',') || 'no'}`; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => t.textContent = 'Copiado: pégaselo a Claude', () => prompt('Copia este texto:', txt)); }
   if (t.id === 'exportar') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({temporada: E.temporada, jornada: E.jornada, aviso: 'Borradores locales: no miden', variantes: variantesLocales()}, null, 2)], {type: 'application/json'})); a.download = `borradores_J${E.jornada}.json`; a.click(); }
@@ -1164,15 +1342,15 @@ function prepararMarco(marco, pestana) {
 }
 const SECCIONES = {
   analisis: [['ojeo', 'Ojeo de la jornada', null], ['liga', 'Liga y clasificaciones', 'liga'], ['chat', 'IA', 'chat']],
-  resultados: [['historial', 'Historial', 'historial'], ['jugadas', 'Quinielas jugadas', 'jugadas']],
-  aprendizaje: [['autores', 'Autores y estrategias', null], ['metricas', 'Métricas', 'aprendizaje'], ['laboratorio', 'Laboratorio', 'laboratorio']],
+  resultados: [['balance', 'Balance', null], ['historial', 'Historial', 'historial'], ['jugadas', 'Quinielas jugadas', 'jugadas']],
+  aprendizaje: [['resumen', 'Resumen', null], ['autores', 'Autores y estrategias', null], ['metricas', 'Métricas', 'aprendizaje'], ['laboratorio', 'Laboratorio', 'laboratorio']],
 };
 const vistaDe = {};
 function pintarSeccion(pest) {
   const cont = $('pest-' + pest), subs = SECCIONES[pest], act = vistaDe[pest] || subs[0][0];
   if (!cont.dataset.hecho) {
     cont.dataset.hecho = '1';
-    cont.innerHTML = `<div class="subtabs" role="tablist">${subs.map(s => `<button role="tab" data-sub="${s[0]}">${s[1]}</button>`).join('')}<span class="muted" style="margin-left:auto;font-size:13px">Herramientas de la versión clásica, tal cual, dentro de un marco.</span></div>` +
+    cont.innerHTML = `<div class="subtabs" role="tablist">${subs.map(s => `<button role="tab" data-sub="${s[0]}">${s[1]}</button>`).join('')}<span class="muted" style="margin-left:auto;font-size:13px">${subs.some(s => s[2]) ? 'Las pestañas heredadas enseñan la versión clásica dentro de un marco.' : ''}</span></div>` +
       subs.map(s => s[2] ? `<iframe class="marco-tab" data-vista="${s[0]}" data-origen="${s[2]}" title="${esc(s[1])}" hidden></iframe>` : `<div class="panel" data-vista="${s[0]}" hidden></div>`).join('');
     cont.addEventListener('click', ev => { if (ev.target.dataset.sub) { vistaDe[pest] = ev.target.dataset.sub; pintarSeccion(pest); } });
   }
@@ -1183,7 +1361,109 @@ function pintarSeccion(pest) {
     if (v.tagName === 'IFRAME' && !v.src) { prepararMarco(v, v.dataset.origen); v.src = 'clasica.html'; }
     if (v.dataset.vista === 'ojeo') pintarOjeo(v);
     if (v.dataset.vista === 'autores') pintarAutores(v);
+    if (v.dataset.vista === 'balance') pintarBalance(v);
+    if (v.dataset.vista === 'resumen') pintarResumen(v);
   });
+}
+/* ------------------------------------------------------------------ Balance y Resumen (resumen_web.py)
+   Recuentos de lo ya archivado, hechos en Python y guardados en un fichero: la pagina solo los ensena.
+   Un importe que no se conoce NUNCA se pinta como 0,00 EUR. */
+let tempBalance = null;
+async function resumenWeb() { if (!E._resumen) E._resumen = await leer('data/memoria_ia/resumen_web.json'); return E._resumen; }
+const temporadaLarga = t => String(t || '').replace('_', ' / ').replace(/\/ 20/, '/ ');
+const oDash = (v, f) => v == null ? '<span class="tag gris">sin anotar</span>' : f(v);
+const tramoDe = l => { const s = []; for (const n of l) { const u = s[s.length - 1]; if (u && n === u[1] + 1) u[1] = n; else s.push([n, n]); } return s.map(([a, z]) => a === z ? `J${a}` : `J${a}–J${z}`).join(', '); };
+/* PURO:inicio */
+/* Las cuatro cifras del balance de una temporada. Sin jornadas con coste Y premio no hay cifras: null. */
+function cifrasDeBalance(b) {
+  const m = (b || {}).medible || {};
+  if (!m.jornadas) return null;
+  return {jornadas: m.jornadas, invertido: m.invertido_eur, recuperado: m.recuperado_eur, neto: m.neto_eur, recuperacion: m.recuperacion,
+          confirmado: (m.recuperado_por_origen || {}).confirmado || 0, calculado: (m.recuperado_por_origen || {}).calculado || 0};
+}
+/* PURO:fin */
+async function pintarBalance(v) {
+  if (!v.dataset.listo) v.innerHTML = '<p class="muted">Cargando el balance…</p>';
+  const r = await resumenWeb();
+  if (!r || !r.balance) { v.innerHTML = '<p>No se ha podido leer el balance (data/memoria_ia/resumen_web.json).</p>'; return; }
+  v.dataset.listo = '1';
+  const temporadas = Object.keys(r.balance); if (!temporadas.includes(tempBalance)) tempBalance = r.temporada_actual || temporadas[0];
+  const b = r.balance[tempBalance], c = cifrasDeBalance(b), ORIG = r.origenes_de_premio || {};
+  const kpi = (et, valor, pie, clase) => `<div class="kpi"><label class="et">${et}</label><div class="v ${clase || ''}">${valor}</div><small>${pie}</small></div>`;
+  const sobre = c ? `en ${c.jornadas} ${c.jornadas === 1 ? 'jornada' : 'jornadas'} con coste y premio` : 'sin jornadas con coste y premio anotados';
+  const fila = f => !f.jugada ? `<tr class="nojug"><td>J${f.jornada}</td><td colspan="5">${esc(f.motivo)}</td></tr>`
+    : `<tr><td>J${f.jornada}</td><td>${f.aciertos == null ? '—' : f.aciertos}</td><td class="n">${oDash(f.coste_eur, eur)}</td>` +
+      `<td class="n">${oDash(f.cobrado_eur, x => (x > 0 ? '<b>' + eur(x) + '</b>' : eur(x)) + (f.elige8_premio_eur ? ` <small>(${eur(f.elige8_premio_eur)} del Elige 8)</small>` : ''))}</td>` +
+      `<td class="n">${f.neto_eur == null ? '—' : `<span class="${f.neto_eur >= 0 ? 'sube' : 'baja'}">${f.neto_eur > 0 ? '+' : ''}${eur(f.neto_eur)}</span>`}</td>` +
+      `<td><small>${esc(ORIG[f.premio_origen] || f.premio_origen || '')}</small></td></tr>`;
+  v.innerHTML = `<div class="line" style="flex-wrap:wrap;gap:10px"><h2>Balance de la temporada ${esc(temporadaLarga(tempBalance))}</h2>` +
+    `<div class="seg" style="margin:0">${temporadas.map(t => `<button data-temp="${esc(t)}" class="${t === tempBalance ? 'on' : ''}">${esc(temporadaLarga(t))}</button>`).join('')}</div></div>` +
+    `<div class="kpis">` +
+      kpi('INVERTIDO', c ? eur(c.invertido) : '—', sobre) +
+      kpi('RECUPERADO', c ? eur(c.recuperado) : '—', c ? `${eur(c.confirmado)} confirmados por Marc${c.calculado ? ' y ' + eur(c.calculado) + ' calculados' : ''}` : 'no se puede comparar') +
+      kpi('BALANCE NETO', c ? (c.neto > 0 ? '+' : '') + eur(c.neto) : '—', c ? (c.neto >= 0 ? 'ganancia' : 'pérdida') : '', c ? (c.neto >= 0 ? 'sube' : 'baja') : '') +
+      kpi('RECUPERACIÓN', c && c.recuperacion != null ? pct(c.recuperacion, 1) : '—', c ? 'de cada euro jugado, lo que ha vuelto' : '') + `</div>` +
+    `<ul class="notas">` +
+      `<li>${b.jornadas_jugadas} jornadas jugadas · mejor resultado: ${b.mejor_resultado == null ? '—' : b.mejor_resultado + ' aciertos'}.</li>` +
+      (b.sin_coste.length ? `<li><b>Sin coste anotado:</b> ${tramoDe(b.sin_coste)}. No entran en la cuenta` + (b.premio_conocido.total_eur != null && c ? `; con sus premios, lo cobrado conocido de la temporada es ${eur(b.premio_conocido.total_eur)}` : b.premio_conocido.total_eur != null ? `; premios conocidos: ${eur(b.premio_conocido.total_eur)} en ${b.premio_conocido.jornadas} jornadas` : '') + '.</li>' : '') +
+      (b.sin_premio.length ? `<li><b>Premio sin anotar:</b> ${tramoDe(b.sin_premio)}. No se cuentan como cero.</li>` : '') +
+      b.no_jugadas.map(n => `<li><b>J${n.jornada}.</b> ${esc(n.motivo)}</li>`).join('') +
+      (c && c.calculado ? `<li>«Calculado» es la tabla oficial de premios aplicada a las columnas del boleto; no es un cobro confirmado.</li>` : '') + `</ul>` +
+    `<table class="t"><tr><th>Jornada</th><th>Aciertos</th><th>Coste</th><th>Cobrado</th><th>Neto</th><th>De dónde sale el premio</th></tr>${b.jornadas.slice().reverse().map(fila).join('')}</table>` +
+    `<p class="muted" style="font-size:13px">Datos de data/quinielas_jugadas.json y data/premios/historial_premios.json · ${fechaCorta(r.generado_en)} UTC</p>`;
+  v.onclick = ev => { if (ev.target.dataset.temp) { tempBalance = ev.target.dataset.temp; pintarBalance(v); } };
+}
+async function pintarResumen(v) {
+  if (!v.dataset.listo) v.innerHTML = '<p class="muted">Cargando el resumen…</p>';
+  const r = await resumenWeb();
+  if (!r) { v.innerHTML = '<p>No se ha podido leer el resumen (data/memoria_ia/resumen_web.json).</p>'; return; }
+  v.dataset.listo = '1';
+  const m = r.motor_frente_a_cuotas || {}, e = r.empates_y_coberturas || {}, a = r.aprendido || {}, d = a.dobles || {}, so = a.sorpresas || {};
+  const c = cifrasDeBalance((r.balance || {})[r.temporada_actual]), dec = (x, n) => fmt(x, n == null ? 4 : n);
+  const tj = (titulo, cuerpo, fuente) => `<div class="tj"><h3>${titulo}</h3>${cuerpo}${fuente ? `<small class="fte">Fuente: ${esc(fuente)}</small>` : ''}</div>`;
+  const de = (x, n) => n ? `${x} de ${n} (${fmt(100 * x / n, 0)} %)` : '—';
+  let t1 = '<p>Todavía no hay partidos con las dos probabilidades guardadas.</p>';
+  if (m.partidos) {
+    const dif = m.motor.aciertos - m.cuotas.aciertos, mejorRps = m.motor.rps < m.cuotas.rps;
+    t1 = `<p><b>${dif > 0 ? 'El motor va por delante' : dif < 0 ? 'Las cuotas van por delante' : 'Van igualados en aciertos'}.</b> En los mismos ${m.partidos} partidos (${m.jornadas} jornadas), ` +
+      `las cuotas aciertan el signo más probable en ${de(m.cuotas.aciertos, m.partidos)} y el motor en ${de(m.motor.aciertos, m.partidos)}. ` +
+      `En calidad de las probabilidades (RPS, menor es mejor): cuotas ${dec(m.cuotas.rps)}, motor ${dec(m.motor.rps)}${mejorRps ? '' : ': también mejor las cuotas'}.</p>` +
+      `<table class="t"><tr><th>Tramo</th><th>Partidos</th><th>Motor</th><th>Cuotas</th><th>RPS motor</th><th>RPS cuotas</th></tr>` +
+      (m.tramos || []).map(x => `<tr><td>J${x.desde}–J${x.hasta}</td><td>${x.partidos}</td><td>${x.motor.aciertos}</td><td>${x.cuotas.aciertos}</td><td>${dec(x.motor.rps)}</td><td>${dec(x.cuotas.rps)}</td></tr>`).join('') + '</table>' +
+      `<p class="muted">Por jornadas: el motor acierta más en ${m.jornadas_gana_el_motor}, las cuotas en ${m.jornadas_ganan_las_cuotas} y empatan en ${m.jornadas_empatan}. ${(m.avisos || []).map(esc).join(' ')}</p>`;
+  }
+  const t2 = e.partidos ? `<p>En los ${e.partidos} partidos de los boletos jugados (${e.jornadas} jornadas) salieron <b>${e.x_salieron} empates</b>: el boleto cubría ${e.x_cubiertas} y dejó fuera ${e.x_sin_cubrir}.</p>` +
+    `<p>De nuestros ${e.fallos} fallos, <b>${de(e.fallos_que_fueron_x, e.fallos)}</b> fueron empates sin cubrir. Jugamos la X en ${e.signos_con_x_jugados} partidos y salió en ${e.x_jugadas_que_salieron}. X fijas: ${e.x_fijas}, acertadas ${e.x_fijas_acertadas}.</p>` +
+    (m.partidos ? `<p class="muted">Las cuotas no se quedan cortas con la X: preveían ${fmt(m.x_previstas_por_cuotas, 1)} empates en ${m.partidos} partidos y salieron ${m.x_salieron}.</p>` : '') : '<p>Sin boletos jugados con resultado.</p>';
+  const nf = so.nombradas_fuera_del_boleto || {}, sw = so.sorpresa_nombrada_por_la_web || {}, cx = so.contexto_antes_del_cierre || {};
+  const t3 = `<p>${nf.signos != null ? `De los <b>${nf.signos} signos nombrados y dejados fuera</b> del boleto (${nf.jornadas} jornadas registradas), salieron ${nf.salieron} y ${nf.falsas_alarmas} fueron falsas alarmas. Solo por cuotas se esperaban ${fmt(nf.esperados_por_cuotas, 1)}.` : 'Sin signos nombrados registrados.'}</p>` +
+    `<p>${sw.jornadas_evaluadas != null ? `La sorpresa que nombra la web: ${sw.aciertos} aciertos en ${sw.jornadas_evaluadas} jornadas (se esperaban ${fmt(sw.esperados, 1)}); ${sw.cubiertas_por_boleto} estaban cubiertas.` : ''}</p>` +
+    `<p class="muted">Señales guardadas antes del cierre: ${cx.jornadas_evaluadas || 0} jornadas medidas${(cx.jornadas_sin_cerrar || []).length ? `; la primera será la J${cx.jornadas_sin_cerrar[0].jornada}` : ''}. Son pocos casos: todavía no dicen nada.</p>`;
+  const pt = e.por_tipo || {};
+  const t4 = (d.jornadas ? `<p>En ${d.jornadas} jornadas el boleto sellado sumó <b>${d.aciertos_sellado} aciertos</b>; el de solo cuotas con la misma estructura y precio habría sumado <b>${d.aciertos_mercado_misma_estructura}</b>. Gana el de cuotas en ${d.jornadas_gana_mercado} jornadas y el sellado en ${d.jornadas_gana_sellado}.</p>` +
+    `<p>De ${d.dobles} dobles, ${d.dobles_sellado_salvaron} salvaron un acierto; colocados por cuotas habrían salvado ${d.dobles_mercado_salvaron}.</p>` : '<p>Sin jornadas medidas.</p>') +
+    (pt.FIJO ? `<p class="muted">Por tipo, en los boletos jugados: fijos ${de(pt.FIJO.acertados, pt.FIJO.partidos)}, dobles ${de(pt.DOBLE.acertados, pt.DOBLE.partidos)}, triples ${pt.TRIPLE.partidos}.</p>` : '');
+  const aut = Object.entries((a.autores || {}).por_autor || {});
+  const t5 = (aut.length ? `<table class="t"><tr><th>Autor</th><th>Jornadas</th><th>Gana</th><th>Pierde</th><th>Igual</th><th>Saldo frente a cuotas</th><th>Estado</th></tr>` +
+      aut.map(([k, x]) => `<tr><td>${esc(k)}</td><td>${x.jornadas}</td><td>${x.ganan}</td><td>${x.pierden}</td><td>${x.igual}</td><td>${x.saldo_frente_a_cuotas}</td><td>${esc(x.estado || '')}</td></tr>`).join('') + '</table>'
+      : `<p><b>Todavía no se puede decir.</b> Ningún autor (web, Marc, Claude, Codex) tiene aún una propuesta guardada antes del cierre y ya medida: empieza a contar con la J${E.jornada}.</p>`) +
+    (d.jornadas ? `<p class="muted">Lo único medido hasta hoy: el boleto sellado frente al de solo cuotas, ${d.aciertos_sellado} a ${d.aciertos_mercado_misma_estructura} en ${d.jornadas} jornadas.</p>` : '') +
+    `<p><button class="enlace" data-sub="autores">Ver autores y estrategias</button></p>`;
+  const est = a.estudios || [], re = a.reglas || {}, ob = a.en_observacion || {};
+  const t6 = `<p><b>${re.activas == null ? '—' : re.activas} reglas</b> activas en el revisor del boleto.</p>` +
+    (est.length ? `<ul class="notas">${est.map(x => `<li>${esc(x.titulo)}: ${x.pruebas} pruebas, <b>${x.cumplen_el_criterio} mejoran a las cuotas</b>.</li>`).join('')}</ul>` : '') +
+    `<p class="muted">${ob.hipotesis || 0} hipótesis siguen en observación con partidos nuevos${ob.veda ? '; no se hacen más estudios sobre los partidos ya usados' : ''}. Las reglas, una a una, en el Laboratorio.</p>` +
+    `<p><button class="enlace" data-sub="laboratorio">Ver el Laboratorio</button></p>`;
+  const t7 = (c ? `<p><b>${c.neto >= 0 ? 'Sí' : 'No'}.</b> En las ${c.jornadas} jornadas de esta temporada con coste y premio anotados se han jugado <b>${eur(c.invertido)}</b> y han vuelto <b>${eur(c.recuperado)}</b> (${pct(c.recuperacion, 0)}). Balance: <b class="${c.neto >= 0 ? 'sube' : 'baja'}">${c.neto > 0 ? '+' : ''}${eur(c.neto)}</b>.</p>` +
+      (c.calculado ? `<p class="muted">De lo recuperado, ${eur(c.confirmado)} está confirmado y ${eur(c.calculado)} es calculado con la tabla oficial de premios.</p>` : '')
+      : '<p>No hay jornadas con coste y premio anotados.</p>') + `<p><button class="enlace" data-ir-pest="resultados">Ver el balance jornada a jornada</button></p>`;
+  v.innerHTML = `<h2>Qué sabemos hoy, en claro</h2><p class="muted">Temporada ${esc(temporadaLarga(r.temporada_actual))}. Recuentos de lo ya archivado, sin veredictos nuevos. Actualizado ${fechaCorta(r.generado_en)} UTC.</p>` +
+    `<div class="tarjetas">` +
+    tj('¿Estamos mejorando frente a las cuotas?', t1, m.fuente) + tj('¿Acertamos los empates?', t2, e.fuente) +
+    tj('¿Detectamos las sorpresas?', t3, [nf.fuente, sw.fuente].filter(Boolean).join(' · ')) + tj('¿Colocamos bien los dobles?', t4, d.fuente) +
+    tj('¿Quién predice mejor?', t5, (a.autores || {}).fuente) + tj('¿Qué hemos aprendido?', t6, [re.fuente].concat(est.map(x => x.fuente)).filter(Boolean).join(' · ')) +
+    tj('¿Hemos ganado dinero?', t7, 'data/quinielas_jugadas.json · data/premios/historial_premios.json') + `</div>`;
+  v.onclick = ev => { if (ev.target.dataset.irPest) { vistaDe.resultados = 'balance'; irA(ev.target.dataset.irPest); } };
 }
 function pintarOjeo(v) {
   v.innerHTML = `<h2>Ojeo de la jornada ${E.jornada}</h2><p class="muted">Lo que se ha visto de cada partido, con su fuente y su hora, vaya o no al boleto. ${E.obs.length} observaciones guardadas.</p>` +

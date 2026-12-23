@@ -214,6 +214,10 @@ SCRIPTS_ACTIVOS = [
 
     # --- Premios ---
     "calcular_premios.py",
+    # Recuentos para las pestanas Resultados y Aprendizaje de la portada (23/12/2026, auditoria funcional de
+    # Codex): balance por temporada, motor frente a cuotas en los mismos partidos, empates del boleto jugado.
+    # Solo lee lo ya archivado; va despues de los premios y de los marcadores que resume.
+    "resumen_web.py",
 
     # --- Control de calidad ---
     "calibrar_probabilidades.py",

@@ -3153,3 +3153,63 @@ iban contra las cuotas y lo que se hizo con ellas. Es descripción: las únicas 
 decisión siguen siendo las dos escritas el 11 y el 12 de diciembre.
 
 **Decisión.** El motor no se toca. No se fuerza ningún empate ni ninguna sorpresa por jornada.
+
+### 2026-12-23 (15:30 UTC) — Auditoría funcional de Codex sobre la web pública: Simular no aplica, coste al cargar, máximo, textos enteros, balance y comparación con las cuotas
+
+Codex recorrió la web pública con los datos de la J32 y encontró cuatro fallos funcionales y cuatro
+mejoras. Todo lo de esta entrada es de la página y de un fichero de recuentos: **no se toca el motor,
+ninguna probabilidad, ninguna regla, ningún boleto registrado ni ningún estudio.**
+
+**Reproducido antes de corregir** (boleto de 19,50 €, 14 al 0,119 %): «Simular» en la lista de 129
+intercambios aplicaba el cambio (19,00 € y 0,116 %); la comparación con la propuesta de Codex decía
+que costaba lo mismo y al cargarla bajaba 0,50 € por el Elige 8; con máximo de 20 € se cargaba el
+boleto del motor de 108,50 €; y las observaciones se cortaban en el primer punto
+(`split(/[.;]/)[0]`), de ahí «(sancionado», «(20.» y «St.».
+
+**Decidido y por qué:**
+
+- **Simular, Aplicar, Cancelar, Deshacer.** «Simular» (antes también «Preparar» y «Probar») solo
+  prepara: lleva los dos partidos al simulador y cierra la ventana. El único botón que cambia el boleto
+  es «Aplicar cambio». La lista ya no tiene manejador que aplique (`data-aplicar` eliminado).
+- **El coste de una propuesta es el que tendría al cargarla.** `diferenciasDe` mide la otra con
+  `estadoDeVariante(otra, actual)`: una propuesta que solo trae signos se queda con nuestro Elige 8, y
+  su precio cambia si mueve una cobertura dentro de los ocho partidos. Se enseñan Quiniela, Elige 8 y
+  total de las dos.
+- **Una sola puerta para cargar un boleto entero** (`cargarBoleto`): estructura, referencia, motor,
+  variante y restaurar. Si supera el máximo escrito, avisa y no carga hasta que se confirma. Se avisa
+  en vez de prohibir porque el máximo es de quien juega y puede querer mirar un boleto caro.
+- **Textos.** `resumenDe` acorta solo en un final de frase que no esté dentro de un paréntesis ni sea
+  el punto de una abreviatura o de un número; si no lo hay, en palabra entera y con puntos suspensivos.
+  Lo acortado se puede abrir entero.
+- **Escritorio.** Por debajo de 1600 px de ancho o 900 de alto la columna izquierda pasa a ser una
+  franja de resumen y la derecha enseña un panel cada vez. Comprobado a 1920×1080, 1536×864, 1366×768
+  y 1180×757 sin desplazamiento horizontal.
+- **Balance por temporada** (`resumen_web.py` → `data/memoria_ia/resumen_web.json`, pestaña
+  Resultados → Balance). Invertido, recuperado, neto y porcentaje **solo con las jornadas que tienen
+  coste y premio**; lo que falta se dice. Un premio lleva su origen: declarado por Marc, calculado con
+  la tabla oficial (sin confirmar), cero seguro por aciertos, o desconocido. **Un desconocido nunca se
+  pinta como 0,00 €.**
+- **La J22 de la 26/27 no falta: no se jugó** (parón de selecciones, ya anotado en
+  `jornada_objetivo_quiniela.py`). `historial_premios.json` tiene una fila suya con el boleto del motor
+  (13 aciertos, 12,28 €) que no es un boleto jugado: no entra en ninguna cuenta. Lo mismo las filas
+  J66 y J67 de la 25/26, que son del boleto del motor y no del jugado: su premio queda como
+  desconocido (el historial clásico sí suma 3,86 € de la J67; por eso su total es 3,86 € mayor).
+- **Motor frente a cuotas, en los mismos partidos.** La tarjeta clásica ponía «Mercado (referencia)
+  ≈0.207», un número escrito a mano que no era de nuestros partidos, junto al RPS del motor (0,1832,
+  ventana móvil de 250 revisiones): parecía que el motor ganaba. Se quita. La comparación válida usa
+  la misma foto pre-cierre y el mismo resultado (`estudio_recalibracion.cargar()`, sin J9, J15 ni
+  J21): en 378 partidos, cuotas RPS 0,1736 y 222 aciertos; motor 0,1871 y 218. **Van por delante las
+  cuotas**, y se dice así. Es un recuento, no un estudio: sin hipótesis ni veredicto, y no rompe la
+  veda del 23/12.
+- **Resumen en claro** (Aprendizaje → Resumen): siete preguntas con las cifras de los marcadores que
+  ya existían, cada una con su fichero. Donde no hay datos se dice («¿Quién predice mejor?»: todavía
+  nadie tiene una propuesta guardada antes del cierre y ya medida).
+
+**Cifras del balance 26/27 a día de hoy:** 26 jornadas con coste y premio, 1.642,25 € jugados,
+417,70 € recuperados (229,86 € declarados por Marc y 187,84 € calculados), 25,4 %. Sin coste anotado:
+J1 a J4.
+
+**Pruebas:** `tests/test_resumen_web.py` (21) y pruebas nuevas en `tests/test_portada.py` de cada
+incidencia (texto y, con Node, las cuentas). Batería completa: 1.883 OK, 6 omitidas (las de Node no
+se ejecutan en este PC; las mismas cuentas se comprobaron en el navegador).
+

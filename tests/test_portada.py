@@ -125,6 +125,9 @@ const TABLA = {'1T+4D': {signos: sellado.join(' ')}, '0T+0D': {signos: '1 1 2 1 
                '3T+1D': {signos: '1 1X2 12 1 1 2 1 2 1X2 1 2 1 1 1X2'}, 'rota': {}};
 const m = medidas(sellado, ocho), t = intercambios(sellado, ocho);
 const actual = {bet: sellado, e8: ocho, pleno: ['1', '1']};
+const TXT_EV = 'Everton sin Garner (sancionado; titular en 15 de 16) y con seis jornadas de liga sin ganar. El Sunderland llega con dos victorias seguidas fuera y sin bajas nuevas en la convocatoria.';
+const TXT_MU = 'Manchester United es ultimo (20.o, 11 puntos) y no gana en casa desde octubre. El Bournemouth ha puntuado en sus cuatro ultimas salidas y recupera a su delantero titular.';
+const TXT_SJ = 'En contra de quitar el 2 (2): St. Johnstone, 6.o, solo ha ganado dos de sus ocho partidos en casa. El Aberdeen ha ganado tres de sus cuatro ultimas salidas y llega con una semana entera de descanso.';
 const rec = estadoDeVariante({nombre: 'sin Elige 8', bet: sellado, e8: [], pleno: ['1', '1']}, actual);
 const salida = {
   cols: m.cols, quiniela: m.quiniela, elige8: m.elige8, total: m.total, p14: m.p14, p13: m.p13,
@@ -138,6 +141,12 @@ const salida = {
   dif: diferenciasDe(actual, {bet: sellado, e8: [1, 2, 3, 4, 5, 6, 7, 9], pleno: ['0', 'M']}),
   dif_sin_e8: diferenciasDe(actual, {bet: sellado, e8: [], pleno: ['1', '1']}),
   dif_solo: diferenciasDe(actual, {bet: mover(sellado, 14, 'X', 12, 'X'), soloSignos: true}),
+  dif_e8_precio: (d => ({signos: d.signos, costes: d.costes, costeActual: d.costeActual, costeOtra: d.costeOtra, p14: [d.p14Actual > 0, d.p14Otra > 0]}))(
+    diferenciasDe(actual, {bet: mover(sellado, 14, 'X', 3, '2'), soloSignos: true})),
+  exceso: [excesoDe(108.5, 20), excesoDe(19.5, 20), excesoDe(20, 20), excesoDe(30, null), excesoDe(30, NaN)],
+  resumen: [resumenDe(TXT_EV, 110), resumenDe(TXT_MU, 110), resumenDe(TXT_SJ, 110), resumenDe('Texto corto.', 110), resumenDe(TXT_SJ, 40), resumenDe(null), resumenDe(TXT_EV)],
+  balance: [cifrasDeBalance(null), cifrasDeBalance({medible: {jornadas: 0}}),
+            cifrasDeBalance({medible: {jornadas: 2, invertido_eur: 40, recuperado_eur: 10, neto_eur: -30, recuperacion: 0.25, recuperado_por_origen: {confirmado: 10}}})],
   presupuestos: ['0', '', '   ', '-5', 'abc', '0.5', '0,74', '0.75', '18', '18,5', 'Infinity', 'NaN', null]
     .map(x => { const r = leerPresupuesto(x); return r.ok ? r.valor : false; }),
   caben_0: estructurasQueCaben(TABLA, 0, null, ocho).length,
@@ -235,7 +244,8 @@ class PortadaCuentasTextoTest(unittest.TestCase):
         puro = bloques_puros()
         for funcion in ("function medidas(", "function intercambios(", "function mover(",
                         "function estadoDeVariante(", "function diferenciasDe(",
-                        "function leerPresupuesto(", "function estructurasQueCaben("):
+                        "function leerPresupuesto(", "function estructurasQueCaben(",
+                        "function excesoDe(", "function resumenDe(", "function cifrasDeBalance("):
             self.assertIn(funcion, puro)
         for prohibido in ("document.", "localStorage", "$(", "fetch(", "window."):
             self.assertNotIn(prohibido, puro)
@@ -243,7 +253,7 @@ class PortadaCuentasTextoTest(unittest.TestCase):
     def test_fallo_1_la_variante_se_recupera_con_la_funcion_exacta(self):
         # Auditoria de Codex 22/12: al recuperar una variante sin Elige 8 se quedaba el anterior.
         self.assertNotIn("length === 8 ? v.e8 : e8", PORTADA)
-        self.assertIn("poner(estadoDeVariante(E._variantes[t.dataset.varCargar], copia()), true)", PORTADA)
+        self.assertIn("cargarBoleto(estadoDeVariante(v, copia())", PORTADA)   # desde el 23/12 pasa por el aviso del maximo
 
     def test_fallo_2_la_comparacion_usa_todas_las_diferencias(self):
         self.assertIn("diferenciasDe(copia(), comparar)", PORTADA)
@@ -274,7 +284,7 @@ class PortadaCuentasTextoTest(unittest.TestCase):
         self.assertIn("function enfocarPleno()", PORTADA)
         self.assertIn("if (n > 13) return enfocarPleno();", PORTADA)
         self.assertIn("if (t.closest('#pleno'))", PORTADA)
-        self.assertIn("if (enPleno) { E._cambio = null; $('detalle').innerHTML = plenoHtml(); return; }", PORTADA)
+        self.assertIn("if (enPleno) { E._cambio = null; $('detalle').innerHTML = conmutador('Ficha del pleno', 'Pleno al 15') + plenoHtml(); return; }", PORTADA)
         self.assertNotIn("foco = Math.max(0, Math.min(13, n))", PORTADA)       # el tope que lo impedia
         self.assertIn("pr.jornada === E.jornada", PORTADA)                      # la tabla de goles, solo la de esta jornada
         self.assertIn("no está medido que mejoren a las cuotas", PORTADA)       # las senales solo informan
@@ -282,6 +292,93 @@ class PortadaCuentasTextoTest(unittest.TestCase):
     def test_maximo_total_con_elige_8(self):
         self.assertIn('id="maxTotal"', PORTADA)
         self.assertIn("Supera tu máximo de", PORTADA)
+
+    def test_simular_un_intercambio_no_toca_el_boleto(self):
+        """Auditoria funcional de Codex (23/12/2026): «Simular» en la lista de intercambios aplicaba el cambio
+        (el boleto de 19,50 EUR pasaba a 19 EUR). Solo «Aplicar cambio» puede modificarlo."""
+        ini = PORTADA.index("function ventanaIntercambios()")
+        cuerpo = PORTADA[ini:PORTADA.index("\nfunction ", ini + 10)]
+        self.assertNotIn("poner(", cuerpo)
+        self.assertNotIn("alternar(", cuerpo)
+        self.assertNotIn("data-aplicar", PORTADA)                               # el boton que aplicaba desde la lista
+        self.assertIn('data-llevar="', cuerpo)
+        self.assertIn("Esta ventana no cambia el boleto", cuerpo)
+        # el manejador de «Simular» prepara y enfoca; no aplica
+        ini = PORTADA.index("if (t.dataset.llevar)")
+        manejador = PORTADA[ini:PORTADA.index("\n", PORTADA.index("enfocar(", ini))]
+        self.assertNotIn("poner(", manejador)
+        self.assertIn("preparado = ", manejador)
+        self.assertIn("El boleto no ha cambiado", PORTADA)
+        # un solo nombre para la accion: ni «Preparar» ni «Probar» como botones
+        self.assertNotRegex(PORTADA, r">\s*(Preparar|Probar)\s*</button>")
+        self.assertIn("Simular un intercambio", PORTADA)
+
+    def test_solo_aplicar_cambia_el_boleto_y_se_puede_deshacer(self):
+        for trozo in ('id="aplicar"', "Aplicar cambio", 'id="btnCancelar"', 'id="btnDeshacer2"', 'id="btnDeshacer3"',
+                      "PARTIDO QUE RECIBE COBERTURA", "PARTIDO QUE CEDE COBERTURA", "Ver argumentos de fútbol",
+                      'class="pie-sim"', 'class="cuerpo-sim"'):
+            self.assertIn(trozo, PORTADA)
+        self.assertRegex(PORTADA, r"\.pie-sim\{flex:none")            # Aplicar y Cancelar no se van con el desplazamiento
+
+    def test_la_comparacion_ensena_el_coste_al_cargar(self):
+        """Codex 23/12: «mismo coste» y al cargarla el total bajaba 0,50 EUR por el Elige 8."""
+        self.assertIn('id="franjaComparar"', PORTADA)
+        self.assertNotIn("mismo coste", PORTADA)
+        ini = PORTADA.index("function diferenciasDe(")
+        cuerpo = PORTADA[ini:PORTADA.index("\nfunction ", ini + 10)]
+        self.assertIn("estadoDeVariante(otra, actual)", cuerpo)                 # el coste es el de la propuesta YA cargada
+        for trozo in ("al cargarla", "Total a pagar", "Al cargarla pagarías"):
+            self.assertIn(trozo, PORTADA)
+
+    def test_todas_las_cargas_de_un_boleto_entero_respetan_el_maximo(self):
+        """Codex 23/12: con maximo de 20 EUR se cargaba el boleto del motor de 108,50 EUR sin avisar."""
+        self.assertIn("function cargarBoleto(est, que)", PORTADA)
+        ini = PORTADA.index("function cargarBoleto(est, que)")
+        cuerpo = PORTADA[ini:PORTADA.index("\nfunction ", ini + 10)]
+        self.assertIn("excesoDe(", cuerpo)
+        self.assertIn("Ese boleto supera tu máximo", cuerpo)
+        for boton in ('id="noCargar"', 'id="cargarIgual"'):
+            self.assertIn(boton, PORTADA)
+        self.assertGreaterEqual(PORTADA.count("cargarBoleto("), 6)              # definicion, estructura, referencia, motor, variante, restaurar
+        self.assertIn("cargarBoleto(estadoDeVariante(v, copia())", PORTADA)
+        # fuera de cargarBoleto, nadie carga un boleto entero saltandose el aviso
+        self.assertNotIn("poner(estadoDeVariante(", PORTADA)
+        self.assertNotIn("poner(E.ref", PORTADA)
+        self.assertNotIn("poner(E.motor", PORTADA)
+
+    def test_las_observaciones_no_se_cortan_en_el_primer_punto(self):
+        """Codex 23/12: «Everton sin Garner (sancionado», «Manchester United es ultimo (20.», «…(2): St.»."""
+        self.assertNotIn("split(/[.;]/)[0]", PORTADA)
+        self.assertIn("function resumenDe(texto, max)", PORTADA)
+        self.assertIn("function textoObs(", PORTADA)
+        self.assertIn("data-vermas", PORTADA)
+        self.assertIn("ver entera", PORTADA)
+
+    def test_balance_y_resumen_son_pestanas_propias(self):
+        bloque = PORTADA[PORTADA.index("const SECCIONES = {"):PORTADA.index("const vistaDe")]
+        self.assertIn("['balance', 'Balance', null]", bloque)
+        self.assertIn("['resumen', 'Resumen', null]", bloque)
+        self.assertIn("leer('data/memoria_ia/resumen_web.json')", PORTADA)
+        for et in ("INVERTIDO", "RECUPERADO", "BALANCE NETO", "RECUPERACIÓN", "sin anotar", "No se cuentan como cero",
+                   "¿Estamos mejorando frente a las cuotas?", "¿Acertamos los empates?", "¿Detectamos las sorpresas?",
+                   "¿Colocamos bien los dobles?", "¿Quién predice mejor?", "¿Qué hemos aprendido?", "¿Hemos ganado dinero?"):
+            self.assertIn(et, PORTADA)
+
+    def test_la_clasica_no_compara_el_motor_con_una_referencia_generica(self):
+        """Codex 23/12: «Mercado (referencia) ≈0.207» junto al RPS del motor parecia una comparacion directa."""
+        self.assertNotIn("0.207", CLASICA)
+        self.assertNotIn("Mercado (referencia)", CLASICA)
+        self.assertNotIn("referencia mundial", CLASICA)
+        self.assertIn('id="rpsMismosPartidos"', CLASICA)
+        self.assertIn("getJson('data/memoria_ia/resumen_web.json'", CLASICA)
+        self.assertIn("En los mismos ${m.partidos} partidos", CLASICA)
+        self.assertIn("Temporada ${escapeHtml(temp(fila)", CLASICA)             # el historial separa temporadas
+
+    def test_los_paneles_no_desbordan_en_escritorio(self):
+        """Codex 23/12: 1920x1080, 1536x864, 1366x768 y 1180x757 sin textos cortados ni desplazamiento horizontal."""
+        self.assertIn("@media (max-width:1600px),(max-height:900px)", PORTADA)  # columna izquierda como franja
+        self.assertIn("@container (max-width:470px)", PORTADA)                  # la forma se pliega en fichas estrechas
+        self.assertRegex(PORTADA, r"--fila:clamp\(28px")
 
 
 class PortadaCuentasNodeTest(unittest.TestCase):
@@ -456,6 +553,39 @@ class PortadaCuentasNodeTest(unittest.TestCase):
         self.assertEqual(s["caben_36"], [["1T+4D", 36, 39], ["0T+0D", 0.75, 1.25]])
         self.assertEqual(s["caben_36_max_38"], ["0T+0D"])
         self.assertEqual(s["caben_48"], ["3T+1D", "1T+4D", "0T+0D"])
+
+    def test_el_coste_de_una_propuesta_es_el_que_tendria_al_cargarla(self):
+        """Codex 23/12: una propuesta de solo signos se queda con nuestro Elige 8, y su precio cambia si
+        mueve una cobertura dentro de los ocho partidos. Mismo precio de Quiniela, total distinto."""
+        d = self.s["dif_e8_precio"]
+        self.assertEqual(d["signos"], [3, 14])
+        self.assertEqual(d["costes"]["actual"], {"quiniela": 36, "elige8": 3, "total": 39})
+        self.assertEqual(d["costes"]["otra"], {"quiniela": 36, "elige8": 1.5, "total": 37.5})
+        self.assertTrue(d["costes"]["distinto"])
+        self.assertEqual(d["costes"]["conElige8"], [True, True])
+        self.assertEqual((d["costeActual"], d["costeOtra"]), (39, 37.5))
+        self.assertEqual(d["p14"], [True, True])
+
+    def test_el_exceso_sobre_el_maximo(self):
+        self.assertEqual(self.s["exceso"], [88.5, 0, 0, 0, 0])
+
+    def test_un_texto_acortado_acaba_en_un_final_de_frase(self):
+        r = self.s["resumen"]
+        self.assertEqual(r[0], {"texto": "Everton sin Garner (sancionado; titular en 15 de 16) y con seis jornadas de liga sin ganar.", "cortado": True})
+        self.assertEqual(r[1], {"texto": "Manchester United es ultimo (20.o, 11 puntos) y no gana en casa desde octubre.", "cortado": True})
+        self.assertEqual(r[2], {"texto": "En contra de quitar el 2 (2): St. Johnstone, 6.o, solo ha ganado dos de sus ocho partidos en casa.", "cortado": True})
+        self.assertEqual(r[3], {"texto": "Texto corto.", "cortado": False})
+        self.assertEqual(r[4], {"texto": "En contra de quitar el 2 (2)…", "cortado": True})   # sin frase que quepa: palabra entera, nunca «St.»
+        self.assertEqual(r[5], {"texto": "", "cortado": False})
+        self.assertEqual(r[6], r[0])                                            # el tope por defecto
+        for x in r:
+            self.assertFalse(x["texto"].endswith(("St.", "St.…", "(20.", "(sancionado")), x)
+
+    def test_sin_coste_y_premio_no_hay_cifras_de_balance(self):
+        b = self.s["balance"]
+        self.assertEqual(b[:2], [None, None])
+        self.assertEqual(b[2], {"jornadas": 2, "invertido": 40, "recuperado": 10, "neto": -30, "recuperacion": 0.25,
+                                "confirmado": 10, "calculado": 0})
 
 
 if __name__ == "__main__":
