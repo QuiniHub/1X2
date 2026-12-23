@@ -74,6 +74,22 @@ def pedir_pagina(url, intentos=2, espera=4, get=None, dormir=time.sleep):
     raise LecturaFallida(ultimo)
 
 
+SONDAS = ("https://www.futbolfantasy.com/robots.txt", "https://www.futbolfantasy.com/laliga/lesionados")
+
+
+def sondear(get=None):
+    """Que responde la misma web, al mismo cliente, en otras direcciones. Solo se llama si la
+    lectura ha fallado: separa 'la web rechaza a este cliente' de 'falla esa pagina'."""
+    partes = []
+    for url in SONDAS:
+        try:
+            r = (get or requests.get)(url, headers=CABECERAS, timeout=TIMEOUT)
+            partes.append(f"{url.split('.com')[-1]} HTTP {r.status_code} ({len(r.text or '')} caracteres)")
+        except Exception as exc:
+            partes.append(f"{url.split('.com')[-1]} {type(exc).__name__}")
+    return "; ".join(partes)
+
+
 def _texto(x):
     return " ".join(str(x or "").split())
 
@@ -186,7 +202,7 @@ def vigencia(bloque, ahora, toca=None, en_juego=False):
     return False, None
 
 
-def construir(anterior=None, pedir=None, ahora=None, pendiente=None, toca=jornada_que_toca):
+def construir(anterior=None, pedir=None, ahora=None, pendiente=None, toca=jornada_que_toca, sonda=None):
     ahora = ahora or datetime.now(timezone.utc)
     anterior = anterior or {}
     if pendiente is None:
@@ -238,6 +254,8 @@ def construir(anterior=None, pedir=None, ahora=None, pendiente=None, toca=jornad
                 propias = [f for f in filas if f.get("division") == division]
                 if propias:
                     salida["equipos"][nombre] = propias
+    if any("no se pudo leer" in a for a in salida["avisos"]) and sonda:
+        salida["diagnostico"] = "Con el mismo cliente, la misma web responde: " + sonda()
     for division in URLS:
         bloque = salida["divisiones"][division]
         for clave in ("desactualizado", "motivo_desactualizado", "jornada_que_toca"):
@@ -261,7 +279,7 @@ def main():
         anterior = json.loads(SALIDA.read_text(encoding="utf-8")) if SALIDA.exists() else {}
     except Exception:
         anterior = {}
-    datos = construir(anterior)
+    datos = construir(anterior, sonda=sondear)
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     total = sum(len(v) for v in datos["equipos"].values())
@@ -270,6 +288,8 @@ def main():
                       + (", DESACTUALIZADO" if v.get("desactualizado") else "") + ")" for d, v in datos["divisiones"].items()))
     for aviso in datos["avisos"]:
         print("  AVISO: " + aviso)
+    if datos.get("diagnostico"):
+        print("  DIAGNOSTICO: " + datos["diagnostico"])
 
 
 if __name__ == "__main__":
