@@ -14,11 +14,19 @@ guarda el numero de jornada que dice su titulo para poder contrastarlo.
 
 Si una division falla, conserva lo ultimo bueno de ESA division y deja un aviso;
 no detiene el flujo.
+
+23/12/2026 (mantenimiento autorizado por Marc): la lectura llevaba parada desde el 12/12
+y nada lo decia con claridad; el 18-19/12 se dieron por sancionados dos jugadores que
+ya habian cumplido. Desde ahora cada division dice si su dato esta DESACTUALIZADO y por
+que (la fuente no responde desde hace horas, o lo guardado es de una jornada de liga que
+ya no es la que toca), y el aviso de un fallo dice que devolvio el servidor.
+publicar_disponibilidad.py no publica sancionados de un dato desactualizado.
 """
 import json
 import re
 import sys
-from datetime import datetime, timezone
+import time
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -30,8 +38,40 @@ URLS = {
     "primera": "https://www.futbolfantasy.com/laliga/sancionados",
     "segunda": "https://www.futbolfantasy.com/laliga2/sancionados",
 }
-CABECERAS = {"User-Agent": "quiniela-ia-pipeline/1.0 (python-requests)"}
+CABECERAS = {"User-Agent": "quiniela-ia-pipeline/1.0 (python-requests)",
+             "Accept": "text/html,application/xhtml+xml", "Accept-Language": "es"}
 TIMEOUT = 20
+# Horas sin que la fuente responda a partir de las cuales el dato se da por desactualizado.
+# Es un umbral de mantenimiento (el flujo corre varias veces por hora y las sanciones se
+# publican una o dos veces por semana), no un parametro deportivo.
+HORAS_MAXIMAS_SIN_RESPUESTA = 6
+# Una jornada guardada sigue "en juego" si le queda un partido fechado en esta ventana de
+# dias respecto a hoy. Un aplazado sin fecha cercana no la mantiene viva.
+VENTANA_EN_JUEGO = (-1, 5)
+
+
+class LecturaFallida(Exception):
+    """La fuente no devolvio una pagina utilizable; el mensaje dice que devolvio."""
+
+
+def pedir_pagina(url, intentos=2, espera=4, get=None, dormir=time.sleep):
+    """HTML de la pagina con el cliente identificado. Reintenta una vez. Si no hay pagina,
+    lanza LecturaFallida diciendo el codigo HTTP y el tamaño: asi el aviso distingue un
+    bloqueo (403, pagina vacia) de una caida o de un cambio de diseño."""
+    ultimo = "sin respuesta"
+    for n in range(intentos):
+        try:
+            r = (get or requests.get)(url, headers=CABECERAS, timeout=TIMEOUT)
+            texto = r.text or ""
+            if r.status_code == 200 and "<title" in texto.lower():
+                return texto
+            inicio = _texto(re.sub(r"<[^>]+>", " ", texto))[:60]
+            ultimo = f"HTTP {r.status_code}, {len(texto)} caracteres" + (f", empieza por {inicio!r}" if inicio else ", sin contenido")
+        except Exception as exc:
+            ultimo = f"{type(exc).__name__}: {str(exc)[:70]}"
+        if n + 1 < intentos:
+            dormir(espera)
+    raise LecturaFallida(ultimo)
 
 
 def _texto(x):
@@ -72,35 +112,103 @@ def extraer_sancionados(html):
     return equipos, jornada
 
 
-def jornada_con_partidos_pendientes(division, numero):
-    """True si esa jornada de liga aun tiene partidos sin jugar segun el calendario del repo."""
+def leer_calendario(division):
     try:
-        calendario = json.loads((ROOT / "data" / f"calendario_{division}.json").read_text(encoding="utf-8"))
-        for j in calendario.get("jornadas") or []:
-            if j.get("jornada") == numero:
-                return any(p.get("estado") != "Jugado" for p in j.get("partidos") or [])
+        return json.loads((ROOT / "data" / f"calendario_{division}.json").read_text(encoding="utf-8"))
     except Exception:
-        pass
+        return {}
+
+
+def _dia(texto):
+    try:
+        return date.fromisoformat(str(texto)[:10])
+    except Exception:
+        return None
+
+
+def jornada_en_juego(division, numero, hoy=None, calendario=None):
+    """True si a esa jornada de liga le queda algun partido por jugar con fecha cercana
+    (VENTANA_EN_JUEGO). Un partido aplazado a otra semana no cuenta: si contara, la jornada
+    guardada no avanzaria nunca."""
+    hoy = hoy or datetime.now(timezone.utc).date()
+    calendario = leer_calendario(division) if calendario is None else calendario
+    desde, hasta = hoy + timedelta(days=VENTANA_EN_JUEGO[0]), hoy + timedelta(days=VENTANA_EN_JUEGO[1])
+    for j in calendario.get("jornadas") or []:
+        if j.get("jornada") == numero:
+            for p in j.get("partidos") or []:
+                dia = _dia(p.get("fecha"))
+                if p.get("estado") != "Jugado" and dia and desde <= dia <= hasta:
+                    return True
     return False
 
 
-def construir(anterior=None, pedir=None, ahora=None, pendiente=jornada_con_partidos_pendientes):
+def jornada_que_toca(division, calendario=None):
+    """La jornada de liga cuyas sanciones interesan ahora: la primera a la que le queda por
+    jugar al menos la mitad de sus partidos. None si no hay calendario."""
+    calendario = leer_calendario(division) if calendario is None else calendario
+    for j in sorted(calendario.get("jornadas") or [], key=lambda x: x.get("jornada") or 0):
+        partidos = j.get("partidos") or []
+        pendientes = sum(1 for p in partidos if p.get("estado") != "Jugado")
+        if partidos and pendientes * 2 >= len(partidos):
+            return j.get("jornada")
+    return None
+
+
+def _horas_desde(texto, ahora):
+    try:
+        antes = datetime.fromisoformat(str(texto))
+        if antes.tzinfo is None:
+            antes = antes.replace(tzinfo=timezone.utc)
+        return (ahora - antes).total_seconds() / 3600
+    except Exception:
+        return None
+
+
+def _hace(horas):
+    return f"{horas:.0f} horas" if horas < 48 else f"{horas / 24:.0f} días"
+
+
+def vigencia(bloque, ahora, toca=None, en_juego=False):
+    """(desactualizado, motivo). El dato de una division vale si la fuente ha respondido
+    hace poco Y lo guardado es de la jornada de liga que toca (o de una que sigue en juego)."""
+    jornada = bloque.get("jornada_liga")
+    if not isinstance(jornada, int):
+        return True, "no hay ninguna lectura buena guardada"
+    if not str(bloque.get("estado") or "").startswith("ok"):
+        horas = _horas_desde(bloque.get("comprobado_en") or bloque.get("leido_en"), ahora)
+        if horas is None:
+            return True, "la fuente no responde y no consta cuándo fue la última lectura buena"
+        if horas > HORAS_MAXIMAS_SIN_RESPUESTA:
+            return True, (f"la fuente no responde desde hace {_hace(horas)} "
+                          f"(última lectura buena: {str(bloque.get('comprobado_en') or bloque.get('leido_en'))[:16].replace('T', ' ')} UTC)")
+    if isinstance(toca, int) and jornada != toca and not en_juego:
+        return True, f"lo guardado es de la jornada {jornada} de liga y la que toca es la {toca}"
+    return False, None
+
+
+def construir(anterior=None, pedir=None, ahora=None, pendiente=None, toca=jornada_que_toca):
     ahora = ahora or datetime.now(timezone.utc)
     anterior = anterior or {}
+    if pendiente is None:
+        def pendiente(division, numero):
+            return jornada_en_juego(division, numero, ahora.date())
+    pedir = pedir or pedir_pagina
     salida = {
-        "version": "1.0",
+        "version": "1.1",
         "fuente": "futbolfantasy.com (LaLiga EA Sports + Hypermotion)",
         "urls": URLS,
         "actualizado_en": ahora.replace(microsecond=0).isoformat(),
         "nota": ("Sancionados para la PROXIMA jornada de liga de cada division (la que dice 'jornada_liga'). "
-                 "Un equipo que no aparece no tiene sancionados segun la fuente. Solo se archiva."),
+                 "Un equipo que no aparece no tiene sancionados segun la fuente. Solo se archiva. "
+                 "Si una division lleva 'desactualizado': true, sus sancionados NO valen para la jornada que toca."),
         "divisiones": {},
         "equipos": {},
         "avisos": [],
+        "desactualizado": [],
     }
     for division, url in URLS.items():
         try:
-            html = pedir(url) if pedir else requests.get(url, headers=CABECERAS, timeout=TIMEOUT).text
+            html = pedir(url)
             equipos, jornada = extraer_sancionados(html)
             # 12/12/2026: la fuente pasa a la jornada siguiente en cuanto se juega el primer
             # partido (viernes). Mientras la jornada guardada tenga partidos pendientes, sus
@@ -109,6 +217,7 @@ def construir(anterior=None, pedir=None, ahora=None, pendiente=jornada_con_parti
             guardada = previa.get("jornada_liga")
             if isinstance(guardada, int) and isinstance(jornada, int) and jornada > guardada and pendiente(division, guardada):
                 salida["divisiones"][division] = {**previa, "estado": "ok", "fuente_ya_en_jornada": jornada,
+                                                  "comprobado_en": salida["actualizado_en"],
                                                   "nota": f"se conserva la jornada {guardada}: aun tiene partidos pendientes"}
                 for nombre, filas in (anterior.get("equipos") or {}).items():
                     propias = [f for f in filas if f.get("division") == division]
@@ -116,6 +225,7 @@ def construir(anterior=None, pedir=None, ahora=None, pendiente=jornada_con_parti
                         salida["equipos"][nombre] = propias
                 continue
             salida["divisiones"][division] = {"estado": "ok", "jornada_liga": jornada, "leido_en": salida["actualizado_en"],
+                                              "comprobado_en": salida["actualizado_en"],
                                               "equipos_con_sancionados": len(equipos)}
             for nombre, filas in equipos.items():
                 salida["equipos"][nombre] = [{**f, "division": division} for f in filas]
@@ -123,11 +233,25 @@ def construir(anterior=None, pedir=None, ahora=None, pendiente=jornada_con_parti
             previa = (anterior.get("divisiones") or {}).get(division) or {}
             salida["divisiones"][division] = {**previa, "estado": f"fallo: {type(exc).__name__}; se conserva lo anterior"} if previa \
                 else {"estado": f"fallo: {type(exc).__name__}; sin dato"}
-            salida["avisos"].append(f"{division}: no se pudo leer ({type(exc).__name__}: {str(exc)[:80]})")
+            salida["avisos"].append(f"{division}: no se pudo leer ({type(exc).__name__}: {str(exc)[:140]})")
             for nombre, filas in (anterior.get("equipos") or {}).items():
                 propias = [f for f in filas if f.get("division") == division]
                 if propias:
                     salida["equipos"][nombre] = propias
+    for division in URLS:
+        bloque = salida["divisiones"][division]
+        for clave in ("desactualizado", "motivo_desactualizado", "jornada_que_toca"):
+            bloque.pop(clave, None)          # se recalculan en cada pasada
+        numero = toca(division) if toca else None
+        guardada = bloque.get("jornada_liga")
+        en_juego = bool(isinstance(guardada, int) and pendiente(division, guardada))
+        viejo, motivo = vigencia(bloque, ahora, numero, en_juego)
+        bloque["jornada_que_toca"] = numero
+        bloque["desactualizado"] = viejo
+        if viejo:
+            bloque["motivo_desactualizado"] = motivo
+            salida["desactualizado"].append(division)
+            salida["avisos"].append(f"{division}: DATO DESACTUALIZADO, {motivo}")
     return salida
 
 
@@ -142,7 +266,8 @@ def main():
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     total = sum(len(v) for v in datos["equipos"].values())
     print(f"Sancionados LaLiga: {total} jugadores en {len(datos['equipos'])} equipos; "
-          + "; ".join(f"{d}: {v.get('estado')} (jornada {v.get('jornada_liga')})" for d, v in datos["divisiones"].items()))
+          + "; ".join(f"{d}: {v.get('estado')} (jornada {v.get('jornada_liga')}"
+                      + (", DESACTUALIZADO" if v.get("desactualizado") else "") + ")" for d, v in datos["divisiones"].items()))
     for aviso in datos["avisos"]:
         print("  AVISO: " + aviso)
 

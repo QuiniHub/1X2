@@ -865,7 +865,7 @@ function pintar() {
   if (enPleno) { E._cambio = null; $('detalle').innerHTML = conmutador('Ficha del pleno', 'Pleno al 15') + plenoHtml(); return; }
   const p = E.partidos[i], q = E.p[i], obs = E.obs.filter(o => o.num === p.num).sort((a, z) => String(z.observado_en).localeCompare(String(a.observado_en)));
   const d = E.disp[String(p.num)] || {};
-  const bajas = ['local', 'visitante'].map(l => (d[l] || {}).fuente_bajas && d[l].fuente_bajas !== 'sin_fuente' && d[l].bajas_seguras != null ? `${esc(d[l].equipo || l)}: ${d[l].bajas_seguras} bajas seguras` : '').filter(Boolean);
+  const bajas = bajasDe(d);
   const tit = titularesHtml(d);
   const masa = E.masa[i];
   const cb = cambioActual(todos);
@@ -1106,6 +1106,18 @@ function plenoHtml() {
     `<div class="pie-sim"><div class="botones">${pd && pd.mejor.join() !== pleno.join() ? `<button class="blue" data-pleno-usar="${pd.mejor.join(':')}" title="Pone en el boleto el marcador más probable de la tabla; se puede deshacer">Usar ${pd.mejor.join(' – ')}</button>` : ''}` +
     `<button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶ Deshacer</button></div></div></article>`;
 }
+/* Bajas seguras de cada equipo. Si los sancionados no valen para este partido (la fuente
+   no responde o guarda otra jornada de liga), se dice: el número solo cuenta lesionados. */
+function bajasDe(d) {
+  return ['local', 'visitante'].map(l => {
+    const f = d[l] || {};
+    if (!f.fuente_bajas || f.fuente_bajas === 'sin_fuente' || f.bajas_seguras == null) return '';
+    const viejo = f.sanciones === 'desactualizado';
+    return `${esc(f.equipo || l)}: ${f.bajas_seguras} ${viejo ? 'lesionados' : 'bajas seguras'}` +
+      (viejo ? ` <span class="aviso-fila" title="${esc(f.sanciones_aviso || '')}">· sancionados sin dato: fuente desactualizada</span>` : '');
+  }).filter(Boolean);
+}
+
 function titularesHtml(d) {
   return titularesDe(d, 3).map(x => `<div class="note" style="margin:6px 0;font-size:14px">` +
     etiquetasDeTitular(x).map(e => `<span class="et-tit${e.fuera ? ' fuera' : ''}">${esc(e.texto)}</span>`).join('') +
@@ -1115,7 +1127,7 @@ function titularesHtml(d) {
 function bloquePartido(num) {
   const i = num - 1, q = E.p[i], masa = E.masa[i], d = E.disp[String(num)] || {};
   const obs = E.obs.filter(o => o.num === num).sort((a, z) => String(z.observado_en).localeCompare(String(a.observado_en)));
-  const bajas = ['local', 'visitante'].map(l => (d[l] || {}).fuente_bajas && d[l].fuente_bajas !== 'sin_fuente' && d[l].bajas_seguras != null ? `${esc(d[l].equipo || l)}: ${d[l].bajas_seguras} bajas seguras` : '').filter(Boolean);
+  const bajas = bajasDe(d);
   const tit = titularesHtml(d);
   return `<div class="col"><div class="line"><label class="et">PARTIDO ${num}${competicion(num) ? '　·　' + competicion(num) : ''}</label><span class="tag">Juegas ${esc(bet[i])}</span></div>` +
     `<h3 style="font-size:21px;margin:12px 0">${nombre(num)}</h3><div class="line">${[...S].map((s, k) => `<b>${['Local', 'Empate', 'Visitante'][k]}　${fmt(q[s] * 100, 0)} %</b>`).join('')}</div>` +
