@@ -212,7 +212,9 @@ def valorar_boletos(capturas, boletos, fuente="real"):
     """Cada boleto con CADA captura: todos se comparan siempre con la misma lectura.
 
     'boletos' es {nombre: [14 signos]}. Devuelve una fila por captura completa con el 14 y
-    el 13 o mas de cada boleto, su orden por el 14 y el salto respecto a la captura anterior."""
+    el 13 o mas de cada boleto, sus puestos por el 14 y el salto respecto a la captura anterior.
+    'puestos' es una lista de grupos: los boletos con el mismo 14 comparten puesto (Codex,
+    23/12/2026: ordenarlos por nombre daba el primer puesto a uno solo de dos boletos iguales)."""
     filas, previa = [], None
     for c in capturas:
         probs = probabilidades_de(c, fuente)
@@ -223,24 +225,54 @@ def valorar_boletos(capturas, boletos, fuente="real"):
             p14, p13 = aciertos_del_boleto(signos, probs)
             valores[nombre] = {"p14": p14, "p13_mas": p13}
         filas.append({"capturado_en": c.get("capturado_en"), "valores": valores,
-                      "orden": sorted(valores, key=lambda n: (-valores[n]["p14"], n)),
+                      "puestos": puestos_de({n: v["p14"] for n, v in valores.items()}),
                       "salto": salto(previa, c, fuente) if previa else None})
         previa = c
     return filas
 
 
-def estabilidad_del_orden(filas):
-    """Cuantas veces queda cada boleto primero y cuantas gana cada uno a cada otro."""
+def _empatan(a, b):
+    return math.isclose(a, b, rel_tol=1e-12, abs_tol=0.0)
+
+
+def puestos_de(valores):
+    """[[nombres del primer puesto], [del segundo], ...]: los que empatan comparten puesto."""
+    puestos = []
+    for nombre in sorted(valores, key=lambda n: (-valores[n], n)):
+        if puestos and _empatan(valores[puestos[-1][0]], valores[nombre]):
+            puestos[-1].append(nombre)
+        else:
+            puestos.append([nombre])
+    return puestos
+
+
+def boletos_identicos(boletos):
+    """Grupos de nombres que son el MISMO boleto (los mismos 14 signos), de dos o mas."""
+    grupos = {}
+    for nombre, signos in boletos.items():
+        grupos.setdefault(tuple("".join(sorted(str(s).upper())) for s in signos), []).append(nombre)
+    return sorted(sorted(g) for g in grupos.values() if len(g) > 1)
+
+
+def estabilidad_del_orden(filas, boletos=None):
+    """Cuantas veces queda cada boleto primero y cuantas gana cada uno a cada otro.
+
+    El primer puesto se cuenta de dos maneras que no se mezclan: 'primero_en_solitario' (ningun
+    otro boleto tiene ese 14) y 'primero_compartido' (empata con otro en cabeza). Con 'boletos'
+    se dice ademas que nombres son el mismo boleto: entre ellos el empate no es un resultado."""
     nombres = sorted({n for f in filas for n in f["valores"]})
-    primero = {n: sum(1 for f in filas if f["orden"] and f["orden"][0] == n) for n in nombres}
+    cabeza = lambda f: f["puestos"][0] if f.get("puestos") else []
+    solitario = {n: sum(1 for f in filas if cabeza(f) == [n]) for n in nombres}
+    compartido = {n: sum(1 for f in filas if n in cabeza(f) and len(cabeza(f)) > 1) for n in nombres}
     pares = {}
     for i, a in enumerate(nombres):
         for b in nombres[i + 1:]:
-            gana_a = sum(1 for f in filas if f["valores"][a]["p14"] > f["valores"][b]["p14"])
-            gana_b = sum(1 for f in filas if f["valores"][b]["p14"] > f["valores"][a]["p14"])
-            pares[f"{a} > {b}"] = {"veces": gana_a, "al_reves": gana_b, "iguales": len(filas) - gana_a - gana_b}
-    return {"capturas": len(filas), "ordenes_distintos": len({tuple(f["orden"]) for f in filas}),
-            "veces_primero": primero, "pares": pares}
+            iguales = sum(1 for f in filas if _empatan(f["valores"][a]["p14"], f["valores"][b]["p14"]))
+            gana_a = sum(1 for f in filas if f["valores"][a]["p14"] > f["valores"][b]["p14"] and not _empatan(f["valores"][a]["p14"], f["valores"][b]["p14"]))
+            pares[f"{a} > {b}"] = {"veces": gana_a, "al_reves": len(filas) - gana_a - iguales, "iguales": iguales}
+    return {"capturas": len(filas), "ordenes_distintos": len({tuple(tuple(g) for g in f["puestos"]) for f in filas}),
+            "primero_en_solitario": solitario, "primero_compartido": compartido,
+            "boletos_identicos": boletos_identicos(boletos) if boletos else [], "pares": pares}
 
 
 def aviso_de_estabilidad(temporada, jornada, corte=None, directorio=None, ultimas=10):
@@ -312,10 +344,14 @@ def main(argv=None):
     for f in filas:
         marca = " SALTO" if f["salto"] is not None and f["salto"] >= UMBRAL_DE_SALTO else ""
         print(f"  {str(f['capturado_en'])[:16]} | " + " ".join(f"{100 * f['valores'][n]['p14']:.4f}" for n in nombres)
-              + " | orden " + ">".join(str(nombres.index(n) + 1) for n in f["orden"])
+              + " | orden " + ">".join("=".join(str(nombres.index(n) + 1) for n in grupo) for grupo in f["puestos"])
               + (f" | salto {f['salto']:.0f}{marca}" if f["salto"] is not None else ""))
-    est = estabilidad_del_orden(filas)
-    print(f"  Ordenes distintos en {est['capturas']} capturas: {est['ordenes_distintos']}. Veces primero: {est['veces_primero']}")
+    est = estabilidad_del_orden(filas, boletos)
+    print(f"  Ordenes distintos en {est['capturas']} capturas: {est['ordenes_distintos']}.")
+    for grupo in est["boletos_identicos"]:
+        print(f"  Son el mismo boleto (su empate no es un resultado): {' = '.join(grupo)}")
+    for n in nombres:
+        print(f"    {n}: primero en solitario {est['primero_en_solitario'][n]}, primero compartido {est['primero_compartido'][n]}")
     for par, v in est["pares"].items():
         print(f"    {par}: {v['veces']} de {est['capturas']} (al reves {v['al_reves']}, iguales {v['iguales']})")
     aviso = aviso_de_estabilidad(temporada, args.jornada)

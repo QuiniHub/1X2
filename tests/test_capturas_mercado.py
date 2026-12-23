@@ -118,8 +118,32 @@ class EstabilidadTests(unittest.TestCase):
             p14, p13 = cm.aciertos_del_boleto(fijo2, cm.probabilidades_de(capturas[0]))
             self.assertAlmostEqual(p13, p14 + 0.44 * 0.5 ** 13 + 13 * 0.5 * 0.56 * 0.5 ** 12)
             est = cm.estabilidad_del_orden(filas)
-            self.assertEqual((est["capturas"], est["ordenes_distintos"], est["veces_primero"]["doble"]), (3, 1, 3))
+            self.assertEqual((est["capturas"], est["ordenes_distintos"], est["primero_en_solitario"]["doble"]), (3, 1, 3))
+            self.assertEqual((est["primero_compartido"]["doble"], est["primero_en_solitario"]["fijo"]), (0, 0))
             self.assertEqual(est["pares"]["doble > fijo"], {"veces": 3, "al_reves": 0, "iguales": 0})
+
+    def test_dos_boletos_iguales_comparten_el_primer_puesto(self):
+        """Codex, 23/12/2026: 'claude/referencia' y 'web/matematico' eran el mismo boleto y el
+        recuento daba las 98 primeras posiciones al que iba antes por orden alfabetico."""
+        with tempfile.TemporaryDirectory() as d:
+            for hora, brentford in ((9, 56), (10, 44), (11, 55)):
+                cm.registrar_captura(_completo(brentford), self.HORA(hora), d)
+            capturas = cm._capturas("2026_2027", 32, d)
+            doble = ["1"] * 3 + ["X2"] + ["1"] * 10
+            boletos = {"claude/referencia": doble, "web/matematico": ["1"] * 3 + ["2X"] + ["1"] * 10,
+                       "otro": ["1"] * 3 + ["2"] + ["1"] * 10}
+            filas = cm.valorar_boletos(capturas, boletos)
+            self.assertEqual(filas[0]["puestos"], [["claude/referencia", "web/matematico"], ["otro"]])
+            est = cm.estabilidad_del_orden(filas, boletos)
+            self.assertEqual(est["boletos_identicos"], [["claude/referencia", "web/matematico"]])
+            self.assertEqual(est["primero_en_solitario"], {"claude/referencia": 0, "otro": 0, "web/matematico": 0})
+            self.assertEqual(est["primero_compartido"], {"claude/referencia": 3, "otro": 0, "web/matematico": 3})
+            self.assertEqual(est["pares"]["claude/referencia > web/matematico"], {"veces": 0, "al_reves": 0, "iguales": 3})
+            self.assertEqual(est["ordenes_distintos"], 1)
+
+    def test_empate_entre_boletos_distintos_es_compartido_pero_no_identico(self):
+        self.assertEqual(cm.puestos_de({"a": 0.2, "b": 0.2, "c": 0.3}), [["c"], ["a", "b"]])
+        self.assertEqual(cm.boletos_identicos({"a": ["1"] * 14, "b": ["X"] * 14}), [])
 
     def test_aviso_solo_cuando_salta_o_retrocede(self):
         with tempfile.TemporaryDirectory() as d:
