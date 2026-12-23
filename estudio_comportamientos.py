@@ -395,8 +395,10 @@ def holm(valores, total):
     return ajustadas
 
 
-def evaluar(filas, pliegues=PLIEGUES):
-    """Validacion cronologica de una prueba. Devuelve el informe con todo lo medido."""
+def evaluar(filas, pliegues=PLIEGUES, con_predicciones=False):
+    """Validacion cronologica de una prueba. Devuelve el informe con todo lo medido.
+    Con 'con_predicciones' anade en '_predicciones' cada partido de prueba con su fila de origen
+    (para medir decisiones con ellas); quien lo pida debe quitarlo antes de publicar."""
     predicciones, por_pliegue = [], []
     for temporada in pliegues:
         entreno = [f for f in filas if f["temporada"] < temporada]
@@ -418,7 +420,7 @@ def evaluar(filas, pliegues=PLIEGUES):
         for f in prueba:
             p_base = _sigmoide(base[0] + base[1] * _logit(f["p0"]))
             p_modelo = _sigmoide(completo[0] + completo[1] * _logit(f["p0"]) + completo[2] * z(f))
-            del_pliegue.append({"y": f["y"], "p0": f["p0"], "p_base": p_base, "p_modelo": p_modelo, "alto": f["x"] >= corte})
+            del_pliegue.append({"y": f["y"], "p0": f["p0"], "p_base": p_base, "p_modelo": p_modelo, "alto": f["x"] >= corte, "fila": f})
         predicciones += del_pliegue
         mejora = sum(_perdida(d["p_base"], d["y"]) - _perdida(d["p_modelo"], d["y"]) for d in del_pliegue) / len(del_pliegue)
         por_pliegue.append({"temporada": temporada, "entrenamiento": len(entreno), "prueba": len(prueba), "evaluado": True,
@@ -457,12 +459,15 @@ def evaluar(filas, pliegues=PLIEGUES):
                                    "previsto_por_el_modelo": round(sum(d["p_modelo"] for d in altos) / len(altos), 4)} if altos else None),
         "calibracion_por_cuartos": cuartos,
     })
+    if con_predicciones:
+        informe["_predicciones"] = predicciones
     return informe
 
 
-def veredictos(pruebas):
-    """Aplica Holm sobre TODAS las pruebas previstas y el criterio de exito escrito en el prerregistro."""
-    total = len(pruebas_previstas())
+def veredictos(pruebas, total=None):
+    """Aplica Holm sobre TODAS las pruebas previstas y el criterio de exito escrito en el prerregistro.
+    'total' es el numero de pruebas de la familia (por defecto, las 28 de este estudio)."""
+    total = total or len(pruebas_previstas())
     ps = {clave: p["p_sin_corregir"] for clave, p in pruebas.items() if p.get("evaluable")}
     ajustadas = holm(ps, total)
     for clave, p in pruebas.items():

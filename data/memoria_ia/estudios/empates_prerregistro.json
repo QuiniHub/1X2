@@ -1,0 +1,155 @@
+{
+ "registrado_en": "2026-12-23T12:54:46+00:00",
+ "sha256": "4d5c4ae7c84d3dcf293f8168acc7b41e1db565ae3779fd73def3ff9da0c1d297",
+ "contenido": {
+  "version": "2026-12-23.1",
+  "que_es": "Definiciones escritas ANTES de ejecutar el estudio. Ninguna hipotesis es una regla ni toca el motor.",
+  "inventario_previo": {
+   "predicen_directamente_la_X": [
+    {
+     "que": "La X por franja del favorito (calibracion_x.py, 26/11/2026)",
+     "resultado": "su backtest dice DESPLEGAR, pero solo se publica en la traza (sombra) y no manda en el signo; la recalibracion del 09/12 (estudio_recalibracion.py, que incluye una variante con la X multiplicada) dio NO_DESPLEGAR"
+    },
+    {
+     "que": "La X cuando las cuotas apuntan a pocos goles (estudio_x_pocos_goles.py, 11/12/2026)",
+     "resultado": "NO CONFIRMADA (z 1,35; el Brier mejora en la cuarta cifra decimal)"
+    },
+    {
+     "que": "La X cuando juega uno de abajo contra uno de arriba (estudio_x_abajo_contra_arriba.py, 12/12/2026)",
+     "resultado": "NO CONFIRMADA (salio menos X de la prevista: 22,1 % frente a 24,3 %)"
+    },
+    {
+     "que": "La X en partidos sin dueno y que doble acierta mas en ellos (estudio_colocacion_dobles.py, 11/12/2026)",
+     "resultado": "RUIDO en el historico (30,1 % prevista y 30,1 % salida); los dos signos mas probables aciertan mas que favorito mas X y que 1 y 2"
+    },
+    {
+     "que": "Porcentaje de empates de cada equipo, casa y fuera (estudio_equipos_x_y_fiabilidad.py, 05/10/2026)",
+     "resultado": "solo descripcion: sin comparar con las cuotas y sin validacion fuera de muestra"
+    },
+    {
+     "que": "Numero de X por jornada frente al azar (estudio_distribucion_signos.py, 01/10/2026)",
+     "resultado": "descripcion por jornada, no por partido"
+    },
+    {
+     "que": "Especialistas en 0-0 (estudio_comportamientos.py, H6, 23/12/2026)",
+     "resultado": "no demostrada: empeora a las cuotas en Primera y en Segunda"
+    },
+    {
+     "que": "Senales prospectivas 'empata mucho en su campo' y 'empata mucho en liga' (contexto_partidos.py, desde la J32)",
+     "resultado": "en observacion; umbrales sobre el porcentaje bruto de empates, sin comparar con las cuotas"
+    },
+    {
+     "que": "Segunda familia prospectiva que apunta a la X: el favorito marca poco, el rival encaja poco, el favorito sin su goleador (contexto_partidos.py, desde la J32)",
+     "resultado": "en observacion; se compara con la X de las cuotas sin condicionar"
+    },
+    {
+     "que": "Pronostico prospectivo 'x' y 'x_fija' por cuotas, motor, contexto y ojeador (desde la J32)",
+     "resultado": "en observacion"
+    },
+    {
+     "que": "X fijas de nuestros boletos (auditoria J1-J31)",
+     "resultado": "12 jugadas, 3 acertadas, 3,4 esperadas: sin riesgo propio medible"
+    },
+    {
+     "que": "La X en Copa a partido unico (prorroga)",
+     "resultado": "vale 0,39 veces la de las cuotas a 90 minutos (418 partidos de ESPN)"
+    }
+   ],
+   "solo_predicen_que_el_favorito_no_gana_o_un_signo_que_no_es_la_X": [
+    "estudio_ver_sorpresas.py (17/10): 'no gana el favorito'",
+    "estudio_terceros_espana.py (21/10): gana el signo menos jugado",
+    "estudio_sobrerreaccion_rachas.py (07/12): puntos frente a los esperados tras una racha",
+    "estudio_fijos_y_reducida.py (08/12) y auditoria de Codex del 11/12: favoritos que ganan mas o menos de lo previsto",
+    "estudio_comportamientos.py (23/12): H1, H3, H5 y H8 (no gana), H2 y H7 (no pierde), H4 (gana)",
+    "primera familia de contexto_partidos.py: de sus 18 senales, diez van 'contra' el equipo, una 'a favor', una 'no pierde' y cuatro sin direccion (las otras dos son las de empate, arriba)",
+    "segunda familia: cinco senales que apuntan a la victoria del rival"
+   ],
+   "prediccion_en_dos_etapas": {
+    "que_falle_el_favorito": "implementada en observacion: primera familia de contexto_partidos.py, comparada con 1 menos la probabilidad del favorito en las cuotas",
+    "empate_si_falla": "a medias: la segunda familia apunta a la X y cuenta cuantos favoritos caen por empate, pero compara con la X de las cuotas sin condicionar; nadie calculaba la X condicionada al fallo, X / (1 - favorito)",
+    "victoria_del_rival_si_falla": "a medias, igual que la anterior",
+    "que_anade_este_estudio": "la medida D1: el reparto del fallo del favorito frente al reparto implicito de las cuotas sin margen"
+   }
+  },
+  "objetivo_de_todas": "el partido acaba en empate (X); referencia: la X de las cuotas sin margen",
+  "direccion_esperada": "en las cuatro, cuanto mayor es el rasgo mas X de la que dicen las cuotas (coeficiente positivo)",
+  "hipotesis": [
+   {
+    "id": "E1",
+    "nombre": "Equipos que empatan por encima de lo esperado por sus cuotas",
+    "sedes": [
+     "casa",
+     "fuera"
+    ],
+    "sujeto": "el equipo que juega en esa sede",
+    "rasgo": "en sus partidos previos en esa sede: (empates - suma de la X de las cuotas de esos partidos) / partidos"
+   },
+   {
+    "id": "E2",
+    "nombre": "Favoritos que pierden ventajas y terminan especificamente empatando",
+    "sedes": [
+     "favorito"
+    ],
+    "sujeto": "el favorito de las cuotas (45 % o mas y el mayor de 1 y 2), juegue en casa o fuera",
+    "rasgo": "de sus partidos previos en esa sede en los que fue por delante en algun momento, la parte que acabo en empate (minimo 3 por delante)",
+    "por_que_una_sola_sede": "con el favorito fuera hay demasiado pocos partidos para evaluar por separado (visto en el recuento de filas del estudio anterior, no en sus resultados)"
+   },
+   {
+    "id": "E3",
+    "nombre": "Equipos que comienzan perdiendo y terminan especificamente empatando",
+    "sedes": [
+     "casa",
+     "fuera"
+    ],
+    "sujeto": "el equipo que juega en esa sede",
+    "rasgo": "de sus partidos previos en esa sede en los que el primer gol fue del rival, la parte que acabo en empate (minimo 3)"
+   },
+   {
+    "id": "E4",
+    "nombre": "Enfrentamiento entre equipos que desperdician ventajas y equipos que rescatan empates",
+    "sedes": [
+     "partido"
+    ],
+    "sujeto": "el partido",
+    "rasgo": "producto de [parte de los partidos por delante de un equipo que no gano] por [parte de los partidos por detras del otro que acabo en empate], cada una en su sede y con 3 casos como minimo; media de las dos direcciones (local desperdicia y visitante rescata, y al reves) cuando se pueden calcular las dos, o la unica disponible"
+   }
+  ],
+  "datos_y_metodo": "los de estudio_comportamientos.py version 2026-12-23.1: liga de Primera y Segunda 2023/24 a hoy, cuotas medias de football-data sin margen, rasgos solo con partidos anteriores de la misma temporada y sede (minimo 5 partidos y 3 casos), regresion logistica sobre el logit de la X de las cuotas mas el rasgo, cada temporada predicha con las anteriores, permutacion de signos y Holm",
+  "pruebas_previstas": [
+   "E1|casa|esp.1",
+   "E1|casa|esp.2",
+   "E1|fuera|esp.1",
+   "E1|fuera|esp.2",
+   "E2|favorito|esp.1",
+   "E2|favorito|esp.2",
+   "E3|casa|esp.1",
+   "E3|casa|esp.2",
+   "E3|fuera|esp.1",
+   "E3|fuera|esp.2",
+   "E4|partido|esp.1",
+   "E4|partido|esp.2"
+  ],
+  "correccion": "Holm sobre las 12 pruebas de este estudio, se puedan evaluar o no",
+  "criterio_de_exito": [
+   "el coeficiente del rasgo es positivo en todos los pliegues evaluados",
+   "el log-loss fuera de muestra mejora a la X de las cuotas recalibrada con p de Holm menor que 0.05",
+   "el Brier fuera de muestra tambien mejora",
+   "la mejora de log-loss aparece por separado en al menos dos pliegues"
+  ],
+  "medidas_de_decision_por_prueba": {
+   "que_son": "secundarias: se publican siempre, pero no convierten en exito una prueba que no cumpla el criterio de arriba",
+   "probabilidad_ajustada": "la X pasa a ser la del modelo y el 1 y el 2 se reparten el resto en la proporcion de las cuotas",
+   "eleccion_del_doble": "en cada partido de prueba, el doble de las cuotas (sus dos signos mas probables) frente al doble del modelo (los dos mas probables con la probabilidad ajustada); se cuentan los partidos en que difieren y cuantos acierta cada uno; prueba binomial unilateral sobre los discordantes",
+   "x_fija": "partidos de prueba en los que, con la probabilidad ajustada, la X es el signo mas probable: cuantos son y cuantas X salieron"
+  },
+  "medidas_descriptivas_sin_veredicto": {
+   "aviso": "se calculan con todos los partidos, que ya se han usado en otros estudios: son descripcion, no prueba",
+   "D1_dos_etapas": "partidos con favorito (45 % o mas), por competicion y segun juegue en casa o fuera: (1) cuantas veces falla frente a la suma de 1 - favorito; (2) entre los que fallan, cuantos acaban en X frente a la suma de X / (1 - favorito), el reparto implicito de las cuotas",
+   "D2_dobles_con_las_cuotas": "en todos los partidos, por competicion: que doble eligen las cuotas (1X, X2 o 12), cuanto acierta cada tipo frente a lo previsto, y cuanto habria acertado cada uno de los otros dos en esos mismos partidos",
+   "D3_x_fija_con_las_cuotas": "en cuantos partidos la X es el signo mas probable de las cuotas; y por quintos de la X de las cuotas, X prevista frente a X salida y cuanto se deja de acertar por fijar la X en vez del signo mas probable"
+  },
+  "que_pasa_si_se_cumple": "indicio a confirmar con partidos que aun no se han jugado; no es una regla ni cambia el motor",
+  "que_pasa_si_no": "se publica como resultado negativo y no se repropone con otra definicion sin registrarla antes",
+  "datos_ya_usados": "estas temporadas ya se han mirado en estudio_x_pocos_goles, estudio_x_abajo_contra_arriba, estudio_colocacion_dobles y estudio_comportamientos; Holm no corrige esas miradas anteriores"
+ }
+}
