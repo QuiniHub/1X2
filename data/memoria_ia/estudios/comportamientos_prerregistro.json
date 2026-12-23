@@ -1,0 +1,157 @@
+{
+ "registrado_en": "2026-12-23T12:35:33+00:00",
+ "sha256": "a7fbda8a7925bd6b8307af328c253c2a3a51a9a6ea3076b4af68c22aeaa5da6b",
+ "contenido": {
+  "version": "2026-12-23.1",
+  "que_es": "Definiciones escritas ANTES de ejecutar el estudio. Ninguna hipotesis es una regla ni toca el motor.",
+  "direccion_esperada": "En las ocho: cuanto mayor es el rasgo, mas probable es el objetivo de lo que dicen las cuotas (coeficiente positivo).",
+  "hipotesis": [
+   {
+    "id": "H1",
+    "nombre": "Favoritos que desperdician ventajas",
+    "sedes": [
+     "casa",
+     "fuera"
+    ],
+    "sujeto": "el favorito de las cuotas (su signo vale 45 % o mas y es el mayor de 1 y 2), jugando en esa sede",
+    "rasgo": "de sus partidos previos en esa sede en los que fue por delante en algun momento, la parte que NO gano (minimo 3 partidos por delante)",
+    "objetivo": "el favorito no gana",
+    "mercado": "1 menos la probabilidad de su signo"
+   },
+   {
+    "id": "H2",
+    "nombre": "Visitantes que rescatan puntos",
+    "sedes": [
+     "fuera"
+    ],
+    "sujeto": "el visitante",
+    "rasgo": "de sus partidos previos fuera en los que fue por detras en algun momento, la parte que no perdio (minimo 3 partidos por detras)",
+    "objetivo": "el visitante no pierde (X o 2)",
+    "mercado": "X mas 2"
+   },
+   {
+    "id": "H3",
+    "nombre": "Equipos que encajan primero frecuentemente",
+    "sedes": [
+     "casa",
+     "fuera"
+    ],
+    "sujeto": "el equipo que juega en esa sede",
+    "rasgo": "parte de sus partidos previos en esa sede en los que el primer gol fue del rival (el 0-0 cuenta como no encajar primero)",
+    "objetivo": "ese equipo no gana",
+    "mercado": "1 menos la probabilidad de su signo"
+   },
+   {
+    "id": "H4",
+    "nombre": "Equipos con capacidad de remontada",
+    "sedes": [
+     "casa",
+     "fuera"
+    ],
+    "sujeto": "el equipo que juega en esa sede",
+    "rasgo": "de sus partidos previos en esa sede en los que fue por detras en algun momento, la parte que acabo ganando (minimo 3 partidos por detras)",
+    "objetivo": "ese equipo gana",
+    "mercado": "la probabilidad de su signo"
+   },
+   {
+    "id": "H5",
+    "nombre": "Equipos que encajan desde el minuto 80",
+    "sedes": [
+     "casa",
+     "fuera"
+    ],
+    "sujeto": "el equipo que juega en esa sede",
+    "rasgo": "goles encajados del minuto 80 en adelante (descuento incluido) por partido previo en esa sede",
+    "objetivo": "ese equipo no gana",
+    "mercado": "1 menos la probabilidad de su signo"
+   },
+   {
+    "id": "H6",
+    "nombre": "Especialistas en empates 0-0",
+    "sedes": [
+     "partido"
+    ],
+    "sujeto": "el partido (los dos equipos)",
+    "rasgo": "media de la parte de 0-0 del local en sus partidos previos en casa y la del visitante en sus partidos previos fuera",
+    "objetivo": "el partido acaba en empate (X)",
+    "mercado": "la probabilidad de la X"
+   },
+   {
+    "id": "H7",
+    "nombre": "Equipos que rinden especialmente bien contra rivales superiores",
+    "sedes": [
+     "casa",
+     "fuera"
+    ],
+    "sujeto": "el equipo que, antes del partido, lleva menos puntos por partido que su rival (3 jugados los dos), jugando en esa sede",
+    "rasgo": "puntos por partido en sus partidos previos en esa sede contra rivales que entonces iban por encima (minimo 3)",
+    "objetivo": "ese equipo no pierde",
+    "mercado": "1 menos la probabilidad del signo del rival"
+   },
+   {
+    "id": "H8",
+    "nombre": "Favoritos que tropiezan contra rivales inferiores",
+    "sedes": [
+     "casa",
+     "fuera"
+    ],
+    "sujeto": "el favorito de las cuotas (45 % o mas) que ademas lleva mas puntos por partido que su rival, jugando en esa sede",
+    "rasgo": "parte de sus partidos previos en esa sede contra rivales que entonces iban por debajo que NO gano (minimo 3)",
+    "objetivo": "el favorito no gana",
+    "mercado": "1 menos la probabilidad de su signo"
+   }
+  ],
+  "datos": {
+   "partidos": "liga de Primera (esp.1) y Segunda (esp.2), temporadas 2023/24 a 2026/27 (la ultima hasta hoy), con cronica valida; las promociones de ascenso no entran",
+   "cuotas": "football-data.co.uk, media del mercado (AvgH, AvgD, AvgA; Bet365 si falta), sin margen por reparto proporcional",
+   "solo_lo_anterior": "rasgos con los partidos de liga de la MISMA temporada y fecha estrictamente anterior, en la misma sede; minimo 5 partidos previos en esa sede y 3 casos en los rasgos condicionados; superior o inferior segun los puntos por partido de antes del partido, con 3 jugados los dos"
+  },
+  "metodo": {
+   "separacion": "Primera y Segunda por separado; casa y fuera por separado (el rasgo se calcula en la sede en la que se juega el partido)",
+   "modelo": "regresion logistica del objetivo sobre el logit de la probabilidad del mercado y el rasgo tipificado con la media y la desviacion del entrenamiento",
+   "comparacion": "contra la misma regresion sin el rasgo (mercado recalibrado con el mismo entrenamiento); se publica tambien el mercado sin recalibrar",
+   "validacion": "cronologica fuera de muestra: cada temporada de ['2024_2025', '2025_2026', '2026_2027'] se predice entrenando solo con las anteriores; un pliegue necesita 150 partidos de entrenamiento y 50 de prueba",
+   "medidas": "log-loss y Brier fuera de muestra, calibracion por cuartos de la probabilidad prevista, y en el tercio alto del rasgo lo observado frente a lo previsto por el mercado y por el modelo",
+   "significacion": "prueba de permutacion de signos, unilateral, sobre la diferencia de log-loss partido a partido (10000 permutaciones, semilla 20261223); correccion de Holm sobre las 28 pruebas previstas, se puedan evaluar o no"
+  },
+  "criterio_de_exito": [
+   "el coeficiente del rasgo tiene el signo esperado en todos los pliegues evaluados",
+   "el log-loss fuera de muestra mejora al mercado recalibrado con p de Holm menor que 0.05",
+   "el Brier fuera de muestra tambien mejora",
+   "la mejora de log-loss aparece por separado en al menos dos pliegues"
+  ],
+  "que_pasa_si_se_cumple": "pasa a seguimiento prospectivo en observacion; no se convierte en regla ni cambia el motor sin otra validacion posterior",
+  "que_pasa_si_no": "se publica igual como resultado negativo y no se vuelve a proponer con otra definicion sin registrarla antes",
+  "efecto_en_el_14": "solo para las hipotesis que cumplan el criterio: estructura de 18 EUR (un triple y tres dobles) colocada con las cuotas y con la probabilidad ajustada en las jornadas de la 2026/27 con capturas de cuotas fechadas; si ninguna lo cumple, no se calcula",
+  "pruebas_previstas": [
+   "H1|casa|esp.1",
+   "H1|casa|esp.2",
+   "H1|fuera|esp.1",
+   "H1|fuera|esp.2",
+   "H2|fuera|esp.1",
+   "H2|fuera|esp.2",
+   "H3|casa|esp.1",
+   "H3|casa|esp.2",
+   "H3|fuera|esp.1",
+   "H3|fuera|esp.2",
+   "H4|casa|esp.1",
+   "H4|casa|esp.2",
+   "H4|fuera|esp.1",
+   "H4|fuera|esp.2",
+   "H5|casa|esp.1",
+   "H5|casa|esp.2",
+   "H5|fuera|esp.1",
+   "H5|fuera|esp.2",
+   "H6|partido|esp.1",
+   "H6|partido|esp.2",
+   "H7|casa|esp.1",
+   "H7|casa|esp.2",
+   "H7|fuera|esp.1",
+   "H7|fuera|esp.2",
+   "H8|casa|esp.1",
+   "H8|casa|esp.2",
+   "H8|fuera|esp.1",
+   "H8|fuera|esp.2"
+  ]
+ }
+}
