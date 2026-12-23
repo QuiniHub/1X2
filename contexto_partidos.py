@@ -280,7 +280,8 @@ def bajas_de(disponibilidad, num, lado, ficha):
     seguras = d.get("bajas_seguras")
     return {"fuente": d.get("fuente_bajas"), "bajas_seguras": seguras if isinstance(seguras, int) else sum(f["tipo"] != "duda" for f in filas),
             "jugadores": filas, "se_sabe_quien_es_habitual": habituales is not None,
-            **({"sanciones": "desactualizado", "sanciones_aviso": d.get("sanciones_aviso")} if d.get("sanciones") == "desactualizado" else {})}
+            **({"sanciones": d["sanciones"], "sanciones_aviso": d.get("sanciones_aviso")}
+               if d.get("sanciones") in ("desactualizado", "sin_confirmar") else {})}
 
 
 def senales_de_bajas(bajas, lado, equipo):
@@ -609,7 +610,9 @@ def desconocido_de(equipo, ficha, bajas):
     if bajas is None:
         salida.append(f"{equipo}: bajas y sanciones (sin fuente)")
     elif bajas.get("sanciones") == "desactualizado":
-        salida.append(f"{equipo}: sancionados (fuente desactualizada: {bajas.get('sanciones_aviso') or 'sin detalle'})")
+        salida.append(f"{equipo}: sancionados (sin dato válido: {bajas.get('sanciones_aviso') or 'sin detalle'})")
+    elif bajas.get("sanciones") == "sin_confirmar":
+        salida.append(f"{equipo}: sancionados de última hora ({bajas.get('sanciones_aviso') or 'la fuente no responde'})")
     return salida
 
 

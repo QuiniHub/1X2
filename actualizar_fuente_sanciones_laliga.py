@@ -20,7 +20,16 @@ y nada lo decia con claridad; el 18-19/12 se dieron por sancionados dos jugadore
 ya habian cumplido. Desde ahora cada division dice si su dato esta DESACTUALIZADO y por
 que (la fuente no responde desde hace horas, o lo guardado es de una jornada de liga que
 ya no es la que toca), y el aviso de un fallo dice que devolvio el servidor.
-publicar_disponibilidad.py no publica sancionados de un dato desactualizado.
+publicar_disponibilidad.py no publica sancionados de otra jornada, y los de la jornada
+correcta que la fuente ya no confirma los publica con el aviso.
+
+DIAGNOSTICO (23/12/2026, sondeo desde el servidor): a las maquinas de GitHub la web les
+responde HTTP 502 a este cliente identificado en TODAS sus direcciones, robots.txt
+incluido; desde un PC domestico el mismo cliente lee bien. Los dos unicos 'ok' anteriores
+(11 y 12/12) fueron lecturas hechas desde el PC. La lectura no se arregla desde el
+servidor sin cambiar como se identifica el cliente, y eso lo decide Marc: aqui NO se
+falsea un navegador. Mientras tanto vale la lectura hecha desde el PC
+(python actualizar_fuente_sanciones_laliga.py), que el servidor conserva y marca.
 """
 import json
 import re
@@ -41,10 +50,6 @@ URLS = {
 CABECERAS = {"User-Agent": "quiniela-ia-pipeline/1.0 (python-requests)",
              "Accept": "text/html,application/xhtml+xml", "Accept-Language": "es"}
 TIMEOUT = 20
-# Horas sin que la fuente responda a partir de las cuales el dato se da por desactualizado.
-# Es un umbral de mantenimiento (el flujo corre varias veces por hora y las sanciones se
-# publican una o dos veces por semana), no un parametro deportivo.
-HORAS_MAXIMAS_SIN_RESPUESTA = 6
 # Una jornada guardada sigue "en juego" si le queda un partido fechado en esta ventana de
 # dias respecto a hoy. Un aplazado sin fecha cercana no la mantiene viva.
 VENTANA_EN_JUEGO = (-1, 5)
@@ -74,7 +79,7 @@ def pedir_pagina(url, intentos=2, espera=4, get=None, dormir=time.sleep):
     raise LecturaFallida(ultimo)
 
 
-SONDAS = ("https://www.futbolfantasy.com/robots.txt", "https://www.futbolfantasy.com/laliga/lesionados")
+SONDAS = ("https://www.futbolfantasy.com/robots.txt",)
 
 
 def sondear(get=None):
@@ -185,21 +190,24 @@ def _hace(horas):
 
 
 def vigencia(bloque, ahora, toca=None, en_juego=False):
-    """(desactualizado, motivo). El dato de una division vale si la fuente ha respondido
-    hace poco Y lo guardado es de la jornada de liga que toca (o de una que sigue en juego)."""
+    """(desactualizado, motivo, de_otra_jornada). Dos maneras de estar desactualizado:
+    - de_otra_jornada: lo guardado no es de la jornada de liga que toca (ni de una que siga
+      en juego), o no hay nada guardado. Esos sancionados NO valen.
+    - la fuente ha fallado en esta lectura: lo guardado es de la jornada correcta pero nadie
+      lo confirma desde la ultima lectura buena. Vale con aviso, diciendo de cuando es."""
     jornada = bloque.get("jornada_liga")
     if not isinstance(jornada, int):
-        return True, "no hay ninguna lectura buena guardada"
+        return True, "no hay ninguna lectura buena guardada", True
+    motivos = []
+    otra = isinstance(toca, int) and jornada != toca and not en_juego
+    if otra:
+        motivos.append(f"lo guardado es de la jornada {jornada} de liga y la que toca es la {toca}")
     if not str(bloque.get("estado") or "").startswith("ok"):
-        horas = _horas_desde(bloque.get("comprobado_en") or bloque.get("leido_en"), ahora)
-        if horas is None:
-            return True, "la fuente no responde y no consta cuándo fue la última lectura buena"
-        if horas > HORAS_MAXIMAS_SIN_RESPUESTA:
-            return True, (f"la fuente no responde desde hace {_hace(horas)} "
-                          f"(última lectura buena: {str(bloque.get('comprobado_en') or bloque.get('leido_en'))[:16].replace('T', ' ')} UTC)")
-    if isinstance(toca, int) and jornada != toca and not en_juego:
-        return True, f"lo guardado es de la jornada {jornada} de liga y la que toca es la {toca}"
-    return False, None
+        cuando = bloque.get("comprobado_en") or bloque.get("leido_en")
+        horas = _horas_desde(cuando, ahora)
+        motivos.append("la fuente no responde y no consta cuándo fue la última lectura buena" if horas is None else
+                       f"la fuente no responde; la última lectura buena es de hace {_hace(horas)} ({str(cuando)[:16].replace('T', ' ')} UTC)")
+    return bool(motivos), ("; ".join(motivos) or None), bool(otra)
 
 
 def construir(anterior=None, pedir=None, ahora=None, pendiente=None, toca=jornada_que_toca, sonda=None):
@@ -216,7 +224,8 @@ def construir(anterior=None, pedir=None, ahora=None, pendiente=None, toca=jornad
         "actualizado_en": ahora.replace(microsecond=0).isoformat(),
         "nota": ("Sancionados para la PROXIMA jornada de liga de cada division (la que dice 'jornada_liga'). "
                  "Un equipo que no aparece no tiene sancionados segun la fuente. Solo se archiva. "
-                 "Si una division lleva 'desactualizado': true, sus sancionados NO valen para la jornada que toca."),
+                 "'desactualizado': true significa que la fuente no ha confirmado el dato en esta lectura; "
+                 "si ademas lleva 'de_otra_jornada': true, sus sancionados NO valen para la jornada que toca."),
         "divisiones": {},
         "equipos": {},
         "avisos": [],
@@ -258,14 +267,15 @@ def construir(anterior=None, pedir=None, ahora=None, pendiente=None, toca=jornad
         salida["diagnostico"] = "Con el mismo cliente, la misma web responde: " + sonda()
     for division in URLS:
         bloque = salida["divisiones"][division]
-        for clave in ("desactualizado", "motivo_desactualizado", "jornada_que_toca"):
+        for clave in ("desactualizado", "motivo_desactualizado", "jornada_que_toca", "de_otra_jornada"):
             bloque.pop(clave, None)          # se recalculan en cada pasada
         numero = toca(division) if toca else None
         guardada = bloque.get("jornada_liga")
         en_juego = bool(isinstance(guardada, int) and pendiente(division, guardada))
-        viejo, motivo = vigencia(bloque, ahora, numero, en_juego)
+        viejo, motivo, otra = vigencia(bloque, ahora, numero, en_juego)
         bloque["jornada_que_toca"] = numero
         bloque["desactualizado"] = viejo
+        bloque["de_otra_jornada"] = otra
         if viejo:
             bloque["motivo_desactualizado"] = motivo
             salida["desactualizado"].append(division)

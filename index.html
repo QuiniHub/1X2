@@ -1106,15 +1106,17 @@ function plenoHtml() {
     `<div class="pie-sim"><div class="botones">${pd && pd.mejor.join() !== pleno.join() ? `<button class="blue" data-pleno-usar="${pd.mejor.join(':')}" title="Pone en el boleto el marcador más probable de la tabla; se puede deshacer">Usar ${pd.mejor.join(' – ')}</button>` : ''}` +
     `<button id="btnDeshacer2" ${pila.length ? '' : 'disabled'} title="Deshace el último cambio del boleto">↶ Deshacer</button></div></div></article>`;
 }
-/* Bajas seguras de cada equipo. Si los sancionados no valen para este partido (la fuente
-   no responde o guarda otra jornada de liga), se dice: el número solo cuenta lesionados. */
+/* Bajas seguras de cada equipo. Si los sancionados no valen para este partido (son de otra
+   jornada de liga), el número solo cuenta lesionados y se dice. Si valen pero la fuente ha
+   dejado de responder, se cuentan y se dice de cuándo es el dato. */
 function bajasDe(d) {
   return ['local', 'visitante'].map(l => {
     const f = d[l] || {};
     if (!f.fuente_bajas || f.fuente_bajas === 'sin_fuente' || f.bajas_seguras == null) return '';
-    const viejo = f.sanciones === 'desactualizado';
-    return `${esc(f.equipo || l)}: ${f.bajas_seguras} ${viejo ? 'lesionados' : 'bajas seguras'}` +
-      (viejo ? ` <span class="aviso-fila" title="${esc(f.sanciones_aviso || '')}">· sancionados sin dato: fuente desactualizada</span>` : '');
+    const sinDato = f.sanciones === 'desactualizado', sinConfirmar = f.sanciones === 'sin_confirmar';
+    return `${esc(f.equipo || l)}: ${f.bajas_seguras} ${sinDato ? (f.bajas_seguras === 1 ? 'lesionado' : 'lesionados') : 'bajas seguras'}` +
+      (sinDato ? ` <span class="aviso-fila">· sancionados sin dato: ${esc(f.sanciones_aviso || 'fuente desactualizada')}</span>` : '') +
+      (sinConfirmar ? ` <span class="aviso-fila">· sancionados sin actualizar: ${esc(f.sanciones_aviso || 'la fuente no responde')}</span>` : '');
   }).filter(Boolean);
 }
 

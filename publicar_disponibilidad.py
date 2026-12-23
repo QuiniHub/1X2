@@ -93,45 +93,54 @@ def jornada_de_liga(calendario, local, visitante):
 
 
 def aviso_de_sanciones(sanciones, competicion, jornada_partido=None):
-    """None si los sancionados guardados valen para ese partido de liga; si no, el motivo.
+    """(aviso, se_publican). aviso es None si los sancionados guardados valen sin reparos.
     23/12/2026: la fuente estuvo parada once dias y sus sancionados (de dos jornadas atras)
-    se seguian publicando como buenos. Un dato que no es de la jornada del partido, o que
-    la fuente no confirma desde hace horas, no se publica: se dice que esta desactualizado."""
+    se seguian publicando como buenos. Ahora:
+    - si son de otra jornada de liga que la del partido, o no se puede comprobar, NO se
+      publican: es un dato desconocido, no 'sin sancionados';
+    - si son de la jornada del partido pero la fuente ha dejado de responder, se publican
+      con el aviso de cuando es la ultima lectura buena."""
     bloque = ((sanciones or {}).get("divisiones") or {}).get(DIVISION_DE.get(competicion))
     if not bloque or not isinstance(bloque.get("jornada_liga"), int):
-        return "no hay ninguna lectura buena de sancionados de esta división"
-    if bloque.get("desactualizado"):
-        return bloque.get("motivo_desactualizado") or "la fuente de sancionados está desactualizada"
-    if "desactualizado" not in bloque and str(bloque.get("estado") or "").startswith("fallo"):
-        return "la última lectura de sancionados falló"
-    if isinstance(jornada_partido, int) and jornada_partido != bloque["jornada_liga"]:
+        return "no hay ninguna lectura buena de sancionados de esta división", False
+    guardada = bloque["jornada_liga"]
+    coincide = (jornada_partido == guardada) if isinstance(jornada_partido, int) else None
+    if coincide is False:
         # Un aplazado o adelantado (J30: Castellon-Albacete era de la jornada 4 de liga) puede
         # compartir sancionados con la jornada en curso, pero no se puede asegurar: desconocido.
-        return (f"los sancionados guardados son de la jornada {bloque['jornada_liga']} de liga "
-                f"y este partido es de la {jornada_partido}"
-                + (" (aplazado o adelantado: no se puede asegurar que le correspondan)" if abs(jornada_partido - bloque["jornada_liga"]) > 1 else ""))
-    return None
+        return (f"los sancionados guardados son de la jornada {guardada} de liga y este partido es de la {jornada_partido}"
+                + (" (aplazado o adelantado: no se puede asegurar que le correspondan)" if abs(jornada_partido - guardada) > 1 else "")), False
+    if bloque.get("de_otra_jornada") and not coincide:
+        return bloque.get("motivo_desactualizado") or "los sancionados guardados no son de la jornada que toca", False
+    if bloque.get("desactualizado") or str(bloque.get("estado") or "").startswith("fallo"):
+        # la fuente no confirma el dato: solo se publica si el calendario dice que es de este partido
+        return bloque.get("motivo_desactualizado") or "la última lectura de sancionados falló", bool(coincide)
+    return None, True
 
 
-def ficha_equipo(nombre, competicion, lesiones, sanciones_equipos, en_fuente, aviso_sanciones=None):
+def ficha_equipo(nombre, competicion, lesiones, sanciones_equipos, en_fuente, aviso_sanciones=None, se_publican=True):
     """Las lesiones son del EQUIPO (valen juegue lo que juegue); las sanciones son de la
     LIGA: solo se anotan si el partido es de 1a o 2a. Un equipo que la fuente no lleva
     (Liga F, rivales europeos) queda 'sin_fuente'. Si los sancionados no valen para este
-    partido (aviso_sanciones), no se listan ni se cuentan: 'desactualizado' es desconocido,
-    no 'sin sancionados'."""
+    partido (se_publican False), no se listan ni se cuentan: 'desactualizado' es desconocido,
+    no 'sin sancionados'. Si valen pero la fuente ya no los confirma, se listan con
+    'sanciones': 'sin_confirmar' y el aviso."""
     if not en_fuente:
         return {"equipo": nombre, "fuente_bajas": "sin_fuente"}
     filas = [_lesion(x) for x in lesiones or []]
     lesionados = [x for x in filas if x.get("categoria") == "lesionado"]
     dudas = [x for x in filas if x.get("categoria") == "duda"]
     ficha = {"equipo": nombre, "fuente_bajas": "futbolfantasy", "dudas_n": len(dudas), "lesionados": lesionados, "dudas": dudas}
-    if competicion in CON_FUENTE_DE_BAJAS and aviso_sanciones:
+    if competicion in CON_FUENTE_DE_BAJAS and aviso_sanciones and not se_publican:
         ficha["sanciones"] = "desactualizado"
         ficha["sanciones_aviso"] = aviso_sanciones
         ficha["bajas_seguras"] = len(lesionados)   # solo lesionados: los sancionados no se conocen
     elif competicion in CON_FUENTE_DE_BAJAS:
         ficha["sancionados"] = [{"jugador": s.get("jugador"), "motivo": s.get("motivo")} for s in _buscar(sanciones_equipos, nombre)]
         ficha["bajas_seguras"] = len(lesionados) + len(ficha["sancionados"])
+        if aviso_sanciones:
+            ficha["sanciones"] = "sin_confirmar"
+            ficha["sanciones_aviso"] = aviso_sanciones
     else:
         ficha["sanciones"] = "sin_fuente"       # partido que no es de liga: las sanciones de liga no aplican
         ficha["bajas_seguras"] = len(lesionados)
@@ -163,14 +172,14 @@ def construir_bloque(prediccion, sanciones=None, ultima_hora=None, lesiones=None
     comp = competiciones_de(jornada, partidos)
     titulares = ultima_hora.get("partidos") or {} if ultima_hora.get("jornada") == prediccion.get("jornada") else {}
     filas = {}
-    sin_sanciones = {}
+    sin_sanciones, sin_confirmar = {}, {}
     for p in partidos:
         c = comp.get(p["num"])
-        aviso = None
+        aviso, valen = None, True
         if c in CON_FUENTE_DE_BAJAS:
-            aviso = aviso_de_sanciones(sanciones, c, jornada_de_liga((calendarios or {}).get(DIVISION_DE[c]), p.get("local"), p.get("visitante")))
+            aviso, valen = aviso_de_sanciones(sanciones, c, jornada_de_liga((calendarios or {}).get(DIVISION_DE[c]), p.get("local"), p.get("visitante")))
             if aviso:
-                sin_sanciones[str(p["num"])] = aviso
+                (sin_confirmar if valen else sin_sanciones)[str(p["num"])] = aviso
         les_local = p.get("lesiones_laliga_local") if "lesiones_laliga_local" in p else _buscar(lesiones.get("equipos"), p.get("local"))
         les_visit = p.get("lesiones_laliga_visitante") if "lesiones_laliga_visitante" in p else _buscar(lesiones.get("equipos"), p.get("visitante"))
         # Equipo que la fuente lleva: esta en la lista de lesionados (trae a los 42 de 1a y 2a)
@@ -178,8 +187,8 @@ def construir_bloque(prediccion, sanciones=None, ultima_hora=None, lesiones=None
         def en_fuente(nombre, propias):
             return bool(propias) or bool(_buscar(lesiones.get("equipos"), nombre)) or bool(_buscar(sanciones.get("equipos"), nombre))
         filas[str(p["num"])] = {
-            "local": ficha_equipo(p.get("local"), c, les_local, sanciones.get("equipos"), en_fuente(p.get("local"), les_local), aviso),
-            "visitante": ficha_equipo(p.get("visitante"), c, les_visit, sanciones.get("equipos"), en_fuente(p.get("visitante"), les_visit), aviso),
+            "local": ficha_equipo(p.get("local"), c, les_local, sanciones.get("equipos"), en_fuente(p.get("local"), les_local), aviso, valen),
+            "visitante": ficha_equipo(p.get("visitante"), c, les_visit, sanciones.get("equipos"), en_fuente(p.get("visitante"), les_visit), aviso, valen),
             "competicion": c,
             "titulares": [{**{k: t.get(k) for k in ("titulo", "url", "fuente", "fecha", "equipos", "temas")},
                            **{k: t[k] for k in ("ambito", "otros") if k in t}}
@@ -206,6 +215,8 @@ def construir_bloque(prediccion, sanciones=None, ultima_hora=None, lesiones=None
         "partidos_sin_fuente_de_bajas": len(filas) - con_fuente,
         # Partidos de liga cuyos sancionados NO se publican porque el dato no vale para ellos.
         "partidos_con_sanciones_desactualizadas": sin_sanciones,
+        # Partidos de liga cuyos sancionados SI se publican, pero la fuente ya no los confirma.
+        "partidos_con_sanciones_sin_confirmar": sin_confirmar,
         "pregunta_prerregistrada": PREGUNTA,
         "partidos": filas,
     }
@@ -246,6 +257,8 @@ def main():
           f"{sum(len(f['titulares']) for f in bloque['partidos'].values())} titulares.")
     for num, aviso in bloque["partidos_con_sanciones_desactualizadas"].items():
         print(f"  AVISO: partido {num} sin sancionados publicados: {aviso}")
+    for num, aviso in bloque["partidos_con_sanciones_sin_confirmar"].items():
+        print(f"  AVISO: partido {num} con sancionados sin confirmar: {aviso}")
 
 
 if __name__ == "__main__":

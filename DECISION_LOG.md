@@ -3292,3 +3292,54 @@ Cómo se aplica: lo que surja en estas jornadas y parezca una regla, una señal 
 (cuaderno, observaciones, memoria) y se lleva a esa evaluación; no se implanta antes. Un arreglo solo
 entra si es un fallo que impide actualizar, ojear, registrar o medir, o un error crítico demostrado.
 
+### 2026-12-23 (17:00 UTC) — Sancionados de Primera y Segunda: por qué no se leían y qué queda marcado
+
+Mantenimiento imprescindible autorizado por Marc dentro de la congelación de la versión 1.0
+(«Comprueba que corresponden a la jornada vigente y que, si falla la fuente, se indique claramente
+que los datos están desactualizados»). No toca el motor, las probabilidades ni las reglas.
+
+**Diagnóstico (medido desde el servidor, no supuesto).** La lectura no se «paró» el 12/12: desde las
+máquinas de GitHub no ha funcionado nunca. Los dos únicos «ok» (11/12 18:51 y 12/12 09:40 UTC) eran
+lecturas hechas desde el PC y subidas a mano. Con el aviso nuevo, el servidor dice qué recibe:
+`HTTP 502 Bad Gateway`, y el sondeo añadido muestra que la misma web responde 502 a nuestro cliente
+identificado (`quiniela-ia-pipeline/1.0 (python-requests)`) en **todas** sus direcciones, incluido
+`robots.txt`. Desde el PC el mismo cliente lee bien (primera, jornada 18: 9 equipos; segunda,
+jornada 20: 9 equipos). El guion de lesionados sí lee esa web desde el servidor porque, desde julio,
+se presenta como un navegador Chrome. Otras dos webs probadas con el cliente identificado
+(jornadaperfecta y BeSoccer) lo rechazan con 403.
+
+**Lo que NO se ha hecho.** No se ha cambiado la identificación del cliente ni se ha falseado un
+navegador: es una regla de Marc y la decisión es suya. La lectura automática desde el servidor sigue
+sin funcionar; lo que funciona es la lectura desde el PC (`python actualizar_fuente_sanciones_laliga.py`),
+que el servidor conserva y marca.
+
+**Lo que cambia.**
+- `actualizar_fuente_sanciones_laliga.py` (v1.1): el aviso de un fallo dice el código HTTP y el
+  tamaño de lo recibido; un reintento; un sondeo a `robots.txt` solo cuando falla. Cada división
+  lleva `desactualizado`, `motivo_desactualizado`, `de_otra_jornada` y `jornada_que_toca`. Hay dos
+  maneras de estar desactualizado: la fuente ha fallado en esta lectura (se dice de cuándo es la
+  última lectura buena, sin umbral de horas) o lo guardado no es de la jornada de liga que toca ni de
+  una que siga en juego. Un partido aplazado ya no mantiene «en juego» la jornada guardada para
+  siempre (solo cuentan los partidos pendientes con fecha entre ayer y cinco días vista).
+- `publicar_disponibilidad.py`: comprueba **partido a partido**, con el calendario de liga, que los
+  sancionados guardados son de la jornada de liga de ese partido. Si son de otra jornada o no se puede
+  comprobar, no se listan ni se cuentan en las bajas seguras (`sanciones: "desactualizado"`: es
+  desconocido, no «sin sancionados»). Si son de la jornada correcta pero la fuente ya no responde, se
+  publican con `sanciones: "sin_confirmar"` y el aviso. El bloque lista los partidos de cada caso.
+- Portada y contexto: la línea de bajas de cada partido dice «sancionados sin dato: …» o «sancionados
+  sin actualizar: …» con el motivo a la vista, y «qué falta por mirar» lo recoge.
+
+**Comprobado con datos reales.** Las 222 casillas de liga de las fotos pre-cierre de la temporada
+encuentran su jornada de liga en el calendario. Con los sancionados de hoy (jornadas 18 y 20) contra
+la J31 ya jugada (jornadas 17 y 19), los 15 partidos quedan sin publicar, que es lo correcto.
+
+**Dos hallazgos de paso, sin tocar:**
+- `cronologia_jornadas.mismo_equipo` da por iguales «FC Barcelona» y «RCD Espanyol de Barcelona»
+  (Valencia–Espanyol casaba con el Valencia–Barcelona de la jornada 4). El emparejamiento nuevo con el
+  calendario va primero por nombre idéntico y no adivina si hay dos candidatos. No se ha revisado si
+  esa holgura afecta a otros usos.
+- En la J30 hubo dos partidos de Segunda aplazados (jornadas 4 y 9 de liga). Para un aplazado no se
+  puede asegurar que la lista de la jornada en curso le corresponda: queda como dato desconocido.
+
+Batería: 1.912 OK, 6 omitidas.
+

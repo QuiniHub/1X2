@@ -94,33 +94,43 @@ class SancionesDesactualizadasTests(unittest.TestCase):
         datos = san.construir({"divisiones": {"primera": dict(self.BUENA)}, "equipos": self.EQUIPOS}, self._caida, self.AHORA,
                               pendiente=lambda d, n: False, toca=lambda d: 16)
         p = datos["divisiones"]["primera"]
-        self.assertTrue(p["desactualizado"])
-        self.assertIn("no responde desde hace 12 días", p["motivo_desactualizado"])
+        self.assertEqual((p["desactualizado"], p["de_otra_jornada"]), (True, False))    # es de la jornada que toca, pero nadie la confirma
+        self.assertIn("la fuente no responde; la última lectura buena es de hace 12 días", p["motivo_desactualizado"])
         self.assertIn("2026-12-11 18:51", p["motivo_desactualizado"])
         self.assertIn("primera", datos["desactualizado"])
         self.assertTrue(any("DATO DESACTUALIZADO" in a for a in datos["avisos"]))
         self.assertTrue(any("HTTP 403" in a for a in datos["avisos"]))       # el aviso dice que devolvio el servidor
         self.assertIn("Getafe", datos["equipos"])                           # se conserva, pero marcado
         # sin ninguna lectura previa tambien queda marcado, no como "cero sancionados"
-        self.assertTrue(datos["divisiones"]["segunda"]["desactualizado"])
+        self.assertEqual((datos["divisiones"]["segunda"]["desactualizado"], datos["divisiones"]["segunda"]["de_otra_jornada"]), (True, True))
 
-    def test_un_fallo_reciente_no_marca_el_dato(self):
+    def test_cualquier_fallo_se_dice_con_la_edad_del_dato(self):
+        """Marc, 23/12/2026: 'si falla la fuente, se indique claramente que los datos estan
+        desactualizados'. No hay umbral de horas: se dice siempre, con la edad de lo guardado."""
         hace_poco = {**self.BUENA, "comprobado_en": "2026-12-23T14:00:00+00:00"}
         datos = san.construir({"divisiones": {"primera": hace_poco}, "equipos": self.EQUIPOS}, self._caida, self.AHORA,
                               pendiente=lambda d, n: False, toca=lambda d: 16)
-        self.assertFalse(datos["divisiones"]["primera"]["desactualizado"])
-        self.assertNotIn("motivo_desactualizado", datos["divisiones"]["primera"])
-        pasadas = {**self.BUENA, "comprobado_en": "2026-12-23T09:00:00+00:00"}       # 7 horas
-        datos = san.construir({"divisiones": {"primera": pasadas}, "equipos": self.EQUIPOS}, self._caida, self.AHORA,
-                              pendiente=lambda d, n: False, toca=lambda d: 16)
-        self.assertTrue(datos["divisiones"]["primera"]["desactualizado"])
+        p = datos["divisiones"]["primera"]
+        self.assertEqual((p["desactualizado"], p["de_otra_jornada"]), (True, False))
+        self.assertIn("hace 2 horas (2026-12-23 14:00 UTC)", p["motivo_desactualizado"])
+        # si ademas es de otra jornada, se dicen las dos cosas
+        datos = san.construir({"divisiones": {"primera": hace_poco}, "equipos": self.EQUIPOS}, self._caida, self.AHORA,
+                              pendiente=lambda d, n: False, toca=lambda d: 18)
+        p = datos["divisiones"]["primera"]
+        self.assertEqual((p["desactualizado"], p["de_otra_jornada"]), (True, True))
+        self.assertIn("la que toca es la 18; la fuente no responde", p["motivo_desactualizado"])
+
+    def test_si_falla_se_anota_que_responde_la_misma_web(self):
+        datos = san.construir({}, self._caida, self.AHORA, toca=None, sonda=lambda: "/robots.txt HTTP 502 (107 caracteres)")
+        self.assertIn("/robots.txt HTTP 502", datos["diagnostico"])
+        self.assertNotIn("diagnostico", san.construir({}, lambda url: PAGINA, self.AHORA, toca=None, sonda=lambda: "x"))
 
     def test_lo_guardado_de_otra_jornada_de_liga_esta_desactualizado(self):
         """La fuente responde, pero si lo guardado no es de la jornada que toca (ni de una que
         siga en juego), no vale: es el caso de Tchouaméni y Enric Gallego del 18-19/12."""
         datos = san.construir({}, lambda url: PAGINA, self.AHORA, pendiente=lambda d, n: False, toca=lambda d: 18)   # PAGINA: jornada 16
         p = datos["divisiones"]["primera"]
-        self.assertEqual((p["estado"], p["jornada_liga"], p["jornada_que_toca"], p["desactualizado"]), ("ok", 16, 18, True))
+        self.assertEqual((p["estado"], p["jornada_liga"], p["jornada_que_toca"], p["desactualizado"], p["de_otra_jornada"]), ("ok", 16, 18, True, True))
         self.assertIn("jornada 16 de liga y la que toca es la 18", p["motivo_desactualizado"])
         # la misma lectura, si esa es la jornada que toca, vale
         datos = san.construir({}, lambda url: PAGINA, self.AHORA, pendiente=lambda d, n: False, toca=lambda d: 16)
@@ -171,6 +181,7 @@ class SancionesDesactualizadasTests(unittest.TestCase):
         for division in ("primera", "segunda"):
             bloque = datos["divisiones"][division]
             self.assertIn(bloque["desactualizado"], (True, False))
+            self.assertIn(bloque["de_otra_jornada"], (True, False))
             if bloque["desactualizado"]:
                 self.assertTrue(bloque["motivo_desactualizado"])
                 self.assertIn(division, datos["desactualizado"])
@@ -256,20 +267,39 @@ class BloqueDisponibilidadTests(unittest.TestCase):
         jornada = {"partidos": [{"num": 7, "local": "Real Sociedad de Futbol", "visitante": "Getafe CF", "competicion_resuelta": "primera_division"}]}
         return disp.construir_bloque(pred, sanciones, {}, {"equipos": {}}, jornada, datetime(2026, 12, 23, 16, 0, tzinfo=timezone.utc), calendarios)
 
-    def test_sancionados_desactualizados_no_se_publican_ni_se_cuentan(self):
+    CAL18 = {"primera": {"jornadas": [{"jornada": 18, "partidos": [{"local": "Real Sociedad de Futbol", "visitante": "Getafe CF"}]}]}}
+
+    def test_sancionados_de_otra_jornada_no_se_publican_ni_se_cuentan(self):
         """23/12/2026: 'desactualizado' es desconocido. No se lista al sancionado viejo ni se
         suma a las bajas seguras, y el bloque dice en que partidos pasa y por que."""
-        b = self._con_sanciones({"estado": "fallo: LecturaFallida; se conserva lo anterior", "jornada_liga": 16,
-                                 "desactualizado": True, "motivo_desactualizado": "la fuente no responde desde hace 12 días"})
-        v = b["partidos"]["7"]["visitante"]
-        self.assertNotIn("sancionados", v)
-        self.assertEqual((v["sanciones"], v["bajas_seguras"]), ("desactualizado", 1))
-        self.assertIn("12 días", v["sanciones_aviso"])
-        self.assertEqual(list(b["partidos_con_sanciones_desactualizadas"]), ["7"])
-        self.assertIn("12 días", b["fuentes"]["sanciones"]["desactualizado"]["primera"])
-        # un fichero antiguo, sin la marca, con la lectura fallida: tampoco se publica
+        viejo = {"estado": "fallo: LecturaFallida; se conserva lo anterior", "jornada_liga": 16, "desactualizado": True, "de_otra_jornada": True,
+                 "motivo_desactualizado": "lo guardado es de la jornada 16 de liga y la que toca es la 18; la fuente no responde"}
+        for calendarios in (None, self.CAL18):          # sin calendario manda la marca del fichero; con calendario, el partido
+            b = self._con_sanciones(viejo, calendarios)
+            v = b["partidos"]["7"]["visitante"]
+            self.assertNotIn("sancionados", v)
+            self.assertEqual((v["sanciones"], v["bajas_seguras"]), ("desactualizado", 1))
+            self.assertIn("jornada 16", v["sanciones_aviso"])
+            self.assertEqual(list(b["partidos_con_sanciones_desactualizadas"]), ["7"])
+            self.assertEqual(b["partidos_con_sanciones_sin_confirmar"], {})
+        self.assertIn("jornada 16", b["fuentes"]["sanciones"]["desactualizado"]["primera"])
+        # un fichero antiguo, sin la marca, con la lectura fallida y sin calendario que lo respalde: tampoco
         b = self._con_sanciones({"estado": "fallo: ValueError; se conserva lo anterior", "jornada_liga": 16})
         self.assertEqual(b["partidos"]["7"]["visitante"]["sanciones"], "desactualizado")
+
+    def test_sancionados_de_la_jornada_correcta_sin_confirmar_se_publican_con_aviso(self):
+        """La fuente ha dejado de responder, pero lo guardado es de la jornada de liga de este
+        partido: se publica y se cuenta, diciendo de cuando es."""
+        sin_confirmar = {"estado": "fallo: LecturaFallida; se conserva lo anterior", "jornada_liga": 18, "desactualizado": True, "de_otra_jornada": False,
+                         "motivo_desactualizado": "la fuente no responde; la última lectura buena es de hace 3 días (2026-12-20 16:17 UTC)"}
+        b = self._con_sanciones(sin_confirmar, self.CAL18)
+        v = b["partidos"]["7"]["visitante"]
+        self.assertEqual(([s["jugador"] for s in v["sancionados"]], v["bajas_seguras"], v["sanciones"]), (["Terrats"], 2, "sin_confirmar"))
+        self.assertIn("hace 3 días", v["sanciones_aviso"])
+        self.assertEqual((list(b["partidos_con_sanciones_sin_confirmar"]), b["partidos_con_sanciones_desactualizadas"]), (["7"], {}))
+        self.assertIn("hace 3 días", b["fuentes"]["sanciones"]["desactualizado"]["primera"])
+        # sin calendario no se puede comprobar que sean de este partido: no se publican
+        self.assertEqual(self._con_sanciones(sin_confirmar)["partidos"]["7"]["visitante"]["sanciones"], "desactualizado")
 
     def test_los_sancionados_tienen_que_ser_de_la_jornada_de_liga_del_partido(self):
         cal = {"primera": {"jornadas": [{"jornada": 18, "partidos": [{"local": "Real Sociedad de Futbol", "visitante": "Getafe CF"}]}]}}
@@ -279,7 +309,8 @@ class BloqueDisponibilidadTests(unittest.TestCase):
         self.assertEqual(v["sanciones"], "desactualizado")
         self.assertIn("jornada 16 de liga y este partido es de la 18", v["sanciones_aviso"])
         self.assertIn("aplazado o adelantado", v["sanciones_aviso"])
-        self.assertNotIn("aplazado", disp.aviso_de_sanciones({"divisiones": {"primera": {**buena, "jornada_liga": 17}}}, "primera_division", 18))
+        self.assertNotIn("aplazado", disp.aviso_de_sanciones({"divisiones": {"primera": {**buena, "jornada_liga": 17}}}, "primera_division", 18)[0])
+        self.assertEqual(disp.aviso_de_sanciones({"divisiones": {"primera": buena}}, "primera_division", 16), (None, True))
         # si coinciden, se publican y cuentan
         b = self._con_sanciones({**buena, "jornada_liga": 18}, cal)
         v = b["partidos"]["7"]["visitante"]
