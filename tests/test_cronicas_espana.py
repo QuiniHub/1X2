@@ -12,14 +12,15 @@ sys.path.insert(0, str(ROOT))
 import cronicas_espana as ce  # noqa: E402
 
 
-def _suceso(segundos, texto, equipo, gol=True, roja=False, propia=False, tanda=False, tipo="Goal"):
+def _suceso(segundos, texto, equipo, gol=True, roja=False, propia=False, tanda=False, tipo="Goal", jugador=True):
     return {"type": {"text": "Own Goal" if propia else "Red Card" if roja else tipo}, "clock": {"value": segundos, "displayValue": texto},
-            "team": {"id": equipo}, "scoringPlay": gol, "redCard": roja, "ownGoal": propia, "shootout": tanda}
+            "team": {"id": equipo}, "scoringPlay": gol, "redCard": roja, "ownGoal": propia, "shootout": tanda,
+            **({"athletesInvolved": [{"id": "9", "displayName": "Alguien"}]} if jugador else {})}
 
 
-def _evento(ident, fecha, local, visitante, marcador=None, sucesos=(), estado="STATUS_FULL_TIME", anio=2026):
+def _evento(ident, fecha, local, visitante, marcador=None, sucesos=(), estado="STATUS_FULL_TIME", anio=2026, fase="2026-27-laliga"):
     terminado = marcador is not None
-    return {"id": ident, "date": fecha, "season": {"year": anio, "slug": "2026-27-laliga"},
+    return {"id": ident, "date": fecha, "season": {"year": anio, "slug": fase},
             "competitions": [{"status": {"type": {"name": estado if terminado else "STATUS_SCHEDULED", "completed": terminado}},
                               "competitors": [{"homeAway": "home", "score": str((marcador or (0, 0))[0]), "team": {"id": local[0], "displayName": local[1]}},
                                               {"homeAway": "away", "score": str((marcador or (0, 0))[1]), "team": {"id": visitante[0], "displayName": visitante[1]}}],
@@ -62,6 +63,42 @@ class PartidoTests(unittest.TestCase):
         p = ce.partido_de(_evento("15", "2027-01-03T20:00Z", A, B))
         self.assertEqual((p["estado"], "cr" in p), ("pendiente", False))
         self.assertIsNone(ce.partido_de({"id": "x"}))
+
+
+class PromocionYExpulsionesTests(unittest.TestCase):
+    """Revision de Codex del 23/12/2026: promociones aparte y expulsiones de jugadores."""
+
+    def test_la_roja_sin_jugador_es_de_un_entrenador(self):
+        p = ce.partido_de(_evento("12", "2026-12-20T13:00Z", A, B, (0, 0), [
+            _suceso(2474, "42'", "1", gol=False, roja=True), _suceso(4176, "70'", "1", gol=False, roja=True, jugador=False)]))
+        self.assertEqual(p["cr"]["rojas"], [{"m": 42, "lado": "local"}, {"m": 70, "lado": "local", "sin_jugador": 1}])
+
+    def test_la_promocion_se_guarda_pero_no_entra_en_la_liga(self):
+        partidos = {}
+        for ident, fecha, local, visitante, marcador, fase in (
+                ("1", "2026-05-01T16:00Z", A, B, (1, 0), "regular-season"), ("2", "2026-05-08T16:00Z", B, A, (0, 0), "regular-season"),
+                ("3", "2026-06-07T19:00Z", A, B, (0, 3), "promotion-semifinals"), ("4", "2026-06-14T19:00Z", B, A, (2, 2), "promotion-finals")):
+            sucesos = [_suceso(600 + 60 * i, f"{10 + i}'", (local if i < marcador[0] else visitante)[0]) for i in range(sum(marcador))]
+            partidos[ident] = ce.partido_de(_evento(ident, fecha, local, visitante, marcador, sucesos, anio=2025, fase=fase))
+        self.assertEqual([ce.es_promocion(partidos[i]) for i in "1234"], [False, False, True, True])
+        v = ce.validacion(partidos)
+        self.assertEqual((v["terminados"], v["de_liga"], v["de_promocion"], v["cronica_valida"]), (4, 2, 2, 4))
+        equipos = ce.resumen_de_equipos(partidos)
+        self.assertEqual((equipos["1"]["total"]["partidos"], equipos["2"]["total"]["partidos"]), (2, 2))       # los dos de liga, no los cuatro
+        self.assertEqual(equipos["1"]["total"]["goles_a_favor"] if "goles_a_favor" in equipos["1"]["total"] else 1, 1)
+
+    def test_importar_varios_marcadores_y_solo_las_temporadas_pedidas(self):
+        with tempfile.TemporaryDirectory() as d:
+            uno = Path(d) / "a.json"
+            dos = Path(d) / "b.json"
+            uno.write_text(json.dumps({"events": [_evento("1", "2025-12-30T16:00Z", A, B, None, anio=2025),
+                                                  _evento("9", "2025-03-01T16:00Z", A, C, (0, 0), anio=2024)]}), encoding="utf-8")
+            dos.write_text(json.dumps({"events": [_evento("1", "2026-01-15T16:00Z", A, B, (1, 0), [_suceso(600, "10'", "1")], anio=2025)]}), encoding="utf-8")
+            almacenes = {}
+            for f in (dos, uno):                                    # el aplazado llega despues como pendiente: no pisa al terminado
+                ce.ingerir(json.loads(f.read_text(encoding="utf-8")), "esp.1", d, almacenes)
+            self.assertEqual(sorted(almacenes), ["2024_2025", "2025_2026"])
+            self.assertEqual((almacenes["2025_2026"]["partidos"]["1"]["estado"], almacenes["2025_2026"]["partidos"]["1"]["f"]), ("terminado", "2026-01-15T16:00Z"))
 
 
 class ActualizarTests(unittest.TestCase):

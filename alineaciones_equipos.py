@@ -147,7 +147,10 @@ def cronica_de(resumen):
             goles.append({"m": reloj[0], "x": reloj[1], "per": periodo, "lado": lado, **({"pp": 1} if propia else {}),
                           **({"pen": 1} if "penalty" in tipo.lower() else {})})
         elif (e.get("redCard") or "red card" in tipo.lower()) and lado and reloj:
-            rojas.append({"m": reloj[0], "lado": lado})
+            # sin jugador en el suceso es la expulsion de un entrenador o de alguien del banquillo
+            # (Getafe-Barcelona 13/08/2023: la tercera roja era la de Xavi): no deja al equipo con uno menos
+            con_jugador = bool(e.get("athletesInvolved") or e.get("participants"))
+            rojas.append({"m": reloj[0], "lado": lado, **({} if con_jugador else {"sin_jugador": 1})})
     cuenta = lambda filas: [sum(g["lado"] == "local" for g in filas), sum(g["lado"] == "visitante" for g in filas)]
     if cuenta(goles) != oficial:
         # la fuente puede apuntar el gol en propia puerta al equipo del que lo marca: se prueba del otro lado

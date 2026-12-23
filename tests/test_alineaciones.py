@@ -277,7 +277,8 @@ class RotacionTest(unittest.TestCase):
 def _suceso(minuto, equipo, tipo="Goal", gol=True, periodo=None, tanda=False):
     base = int(str(minuto).split("'")[0] or 0)
     return {"type": {"text": tipo}, "clock": {"displayValue": minuto}, "team": {"id": equipo}, "scoringPlay": gol,
-            "period": {"number": periodo or (1 if base <= 45 else 2)}, "shootout": tanda}
+            "period": {"number": periodo or (1 if base <= 45 else 2)}, "shootout": tanda,
+            "participants": [{"athlete": {"displayName": "Alguien"}}]}       # el resumen trae al jugador en 'participants'
 
 
 def _cronica(local, visitante, sucesos, estado="STATUS_FULL_TIME"):

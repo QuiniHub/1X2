@@ -22,7 +22,11 @@ ningun partido de esa fecha ni posterior.
 
 Uso:
     python cronicas_espana.py                      actualiza la temporada en curso y publica el resumen
-    python cronicas_espana.py --importar F --codigo esp.1    guarda un marcador ya descargado (sin red)
+    python cronicas_espana.py --importar F [F...] --codigo esp.1 --temporadas 2023_2024,2024_2025
+                                                   guarda marcadores ya descargados (sin red)
+
+Las promociones de ascenso de Segunda (fase 'promotion-...') se guardan con su fase, pero no
+entran ni en la tabla ni en el resumen de liga de ningun equipo.
 """
 from __future__ import annotations
 
@@ -163,6 +167,11 @@ def actualizar(hoy=None, ahora=None, directorio=None, pedir=ae._pedir, pausa=ae.
     return salida, resumen
 
 
+def es_promocion(partido):
+    """Eliminatoria de ascenso de Segunda: se guarda, pero no es un partido de liga."""
+    return str((partido or {}).get("fase") or "").startswith("promotion")
+
+
 def _resultado(goles_propios, goles_rival):
     return "g" if goles_propios > goles_rival else "e" if goles_propios == goles_rival else "p"
 
@@ -173,7 +182,8 @@ def resumen_de_equipos(partidos, hasta=None):
     posterior entra en la cuenta: sirve para describir a un equipo antes de un partido.
     'superior' es el rival que, justo antes de ese partido, llevaba mas puntos por partido (con
     MINIMO_PARA_COMPARAR jugados los dos); con menos partidos no se compara."""
-    jugados = sorted((p for p in partidos.values() if p.get("estado") == "terminado" and (hasta is None or p["f"][:10] < hasta)), key=lambda p: p["f"])
+    jugados = sorted((p for p in partidos.values() if p.get("estado") == "terminado" and not es_promocion(p)
+                      and (hasta is None or p["f"][:10] < hasta)), key=lambda p: p["f"])
     equipos, tabla = {}, {}
     for p in jugados:
         final = (p.get("cr") or {}).get("final")
@@ -202,6 +212,7 @@ def validacion(partidos):
              for i, p in terminados if (p.get("cr") or {}).get("estado") != "ok"]
     return {"terminados": len(terminados), "pendientes": len(partidos) - len(terminados), "cronica_valida": len(terminados) - len(malos),
             "incompletas": malos, "sin_sucesos": sum(1 for _, p in terminados if (p.get("cr") or {}).get("sin_sucesos")),
+            "de_liga": sum(1 for _, p in terminados if not es_promocion(p)), "de_promocion": sum(1 for _, p in terminados if es_promocion(p)),
             "goles": sum(len((p.get("cr") or {}).get("goles") or []) for _, p in terminados)}
 
 
@@ -233,19 +244,27 @@ def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--importar", default=None, help="marcador de ESPN ya descargado (JSON); no usa la red")
+    ap.add_argument("--importar", nargs="+", default=None, help="marcadores de ESPN ya descargados (JSON); no usa la red")
     ap.add_argument("--codigo", choices=sorted(COMPETICIONES), default=None)
+    ap.add_argument("--temporadas", default=None, help="solo estas, separadas por comas (2023_2024,2024_2025); lo demas no se guarda")
     args = ap.parse_args(argv)
     if args.importar:
         if not args.codigo:
             print("NO SE IMPORTA: falta --codigo (esp.1 o esp.2).")
             return 1
-        almacenes = ingerir(json.loads(Path(args.importar).read_text(encoding="utf-8")), args.codigo)
+        almacenes = {}
+        for fichero in args.importar:               # un partido puede venir en dos marcadores anuales: gana el terminado
+            ingerir(json.loads(Path(fichero).read_text(encoding="utf-8")), args.codigo, almacenes=almacenes)
+        quiero = {x.strip() for x in args.temporadas.split(",")} if args.temporadas else None
         for temporada, datos in sorted(almacenes.items()):
+            if quiero is not None and temporada not in quiero:
+                print(f"{args.codigo} {temporada}: no se guarda (fuera de --temporadas; {len(datos['partidos'])} partidos en los ficheros).")
+                continue
             datos["actualizado_en"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
             guardar(datos)
             v = validacion(datos["partidos"])
-            print(f"{args.codigo} {temporada}: {v['terminados']} terminados, {v['cronica_valida']} con cronica valida, {len(v['incompletas'])} incompletas, {v['goles']} goles.")
+            print(f"{args.codigo} {temporada}: {v['terminados']} terminados ({v['de_liga']} de liga, {v['de_promocion']} de promocion), "
+                  f"{v['cronica_valida']} con cronica valida, {len(v['incompletas'])} incompletas, {v['pendientes']} pendientes, {v['goles']} goles.")
         return 0
     almacenes, resumen = actualizar()
     publicar(almacenes)
