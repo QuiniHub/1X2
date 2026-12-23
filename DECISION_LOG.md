@@ -3075,3 +3075,81 @@ doce pruebas es el empate y la referencia la X de las cuotas sin margen; Holm so
 **Decisión.** Nada cambia en el motor ni en el boleto. No se fijan porcentajes ni cuotas mínimas
 de empate. Sigue todo en observación con lo que ya se guarda antes de cada cierre. Resultados
 completos, también los negativos: `data/memoria_ia/estudios/empates_resultados.json`.
+
+## 2026-12-23 (13:30 UTC) — Tras el estudio de empates: X fija sin penalización, seguimiento prospectivo, veda y fallos por tipo
+
+Codex reprodujo el estudio de empates (`8fdf2fa7b4`) con los mismos resultados y pidió siete cosas.
+
+**1. La X fija, matizada.** La entrada anterior decía que una X fija «siempre cuesta acierto
+frente al signo más probable». Es inexacto: en 11 de 2.907 partidos la X ERA el signo individual
+más probable de las cuotas (salió en 4), y ahí la X fija es el fijo natural. Lo que cuesta
+acierto es fijar un signo que no es el más probable, sea un 1, una X o un 2. **No hay ninguna
+penalización por tratarse de una X** ni ninguna cuota mínima de empates. Comprobado en el
+código: el revisor avisa igual de cualquier fijo poco probable (`R13_fijo_poco_probable`, antes
+`R13_x_fija`, generalizada esta mañana) y ni en el revisor ni en los intercambios he encontrado
+otra regla que penalice a la X fija.
+Dos cosas que SÍ existen y empujan hacia la X, anteriores a hoy, que no se han tocado: el aviso
+`R09_x_cubiertas` del revisor (solo informa) y la «X de autor» del motor (19/10/2026: fija la X
+si está a 3 puntos del máximo y hay un «equipo empatador»). La premisa de esta última no la
+respalda el estudio de hoy (E1). No actúa en la J32. Queda a decisión de Marc y Codex; el motor
+no se modifica.
+
+**2 y 3. Qué queda en observación.** `data/memoria_ia/estudios/seguimiento_prospectivo.json`
+(`estudio_empates.py congelar`, que se niega a escribirlo dos veces):
+
+- Locales y visitantes de Segunda que encajan primero y acaban empatando (E3). Modelo
+  congelado con los partidos hasta el 23/12/2026 (916 y 1.028); se medirá solo con partidos de
+  liga posteriores y **una sola vez**, cuando estén jugados los 462 de la liga regular. Hasta
+  entonces `estudio_empates.py seguimiento` solo cuenta partidos (hoy: 0 nuevos, faltan 253).
+  Criterio: mejora de log-loss frente a la X de las cuotas recalibrada con Holm sobre las dos
+  pruebas, y mejora de Brier. Al visitante no se le fija dirección: en el retrospectivo salió
+  al revés de lo registrado.
+- La recalibración de la X en Primera (34 decisiones ganadas, 22 perdidas) queda como
+  **exploratoria**: salió de una comprobación hecha después de ver los resultados. Si se
+  estudia, primero se registra el método y solo con partidos posteriores al 23/12/2026.
+- Nada de esto cambia probabilidades.
+
+**4. Veda.** No se hacen más investigaciones retrospectivas sobre los partidos de liga de
+Primera y Segunda de 2023/24 al 23/12/2026. Ya se han usado en al menos cinco estudios; cada
+prueba más sobre ellos aumenta la probabilidad de encontrar un patrón por casualidad. Sí se
+puede medir con partidos nuevos lo registrado antes, y describir sin veredicto lo archivado.
+
+**5. Qué se archiva antes del cierre (comprobado con la J32).** Ya se guardaban: cada
+observación con su fuente, su hora, los signos que sugiere y las cuotas de ese momento (69 en
+la J32, 55 con signo, ninguna sin cuotas); el contexto de los 15 partidos; las alternativas de
+cada autor; y, al registrar el boleto, las cuotas usadas, lo dejado fuera, el boleto de solo
+cuotas y todos los intercambios al mismo precio. **Faltaban dos cosas**, añadidas en
+`decisiones_boleto.py`:
+
+- `lecturas`: cada signo sugerido por una observación, una nota o la sorpresa de la web, con su
+  cuota, si va contra el signo más probable de las cuotas, si el boleto lo cubre y qué habría que
+  quitar para cubrirlo. Con un boleto de prueba de la J32 salen 31 lecturas, 18 contra las cuotas.
+- El motivo por el que una lectura queda fuera: `registrar --fuera 'partido:signo:presupuesto'`
+  o `'…:criterio:explicación'`. El registro lista las que faltan por declarar.
+
+Pendiente que no depende del código: mis selecciones del pronóstico (0 guardadas) y el registro
+del boleto final, que se hace cuando Marc lo elija, antes del cierre.
+
+**6. Cada fallo, en un tipo.** Definiciones escritas hoy, antes del cierre de la J32
+(`CRITERIO_DE_FALLOS`); ninguna jornada se ha clasificado aún con ellas y los registros
+anteriores no se reclasifican. Cada partido fallado cae en uno, en este orden:
+
+| Tipo | Cuándo |
+|---|---|
+| Colocación de coberturas | El boleto de solo cuotas, con la misma estructura y precio, cubría el signo y el nuestro tenía menos signos en ese partido |
+| Error de predicción | Con la misma cobertura elegimos otros signos; o había una lectura guardada a favor del signo y se dejó fuera por criterio o sin declarar motivo; o solo lo apuntaba una señal automática que nadie leyó |
+| Condicionada por el presupuesto | Había una lectura guardada, el de solo cuotas tampoco lo cubría y al registrar se declaró fuera por dinero |
+| Sin evidencia previa | Ni el de solo cuotas lo cubría ni había nada guardado que apuntara a ese signo |
+
+No hay umbral de «improbable»: de cada fallo se guarda la cuota del signo y su puesto entre los
+tres. `marcador_decisiones.json` lleva los `fallos` de cada jornada y el recuento por tipo.
+
+**7. La pregunta que debe poder contestarse.** «¿Qué sabíamos antes del cierre que permitía
+anticipar un resultado mejor de lo que indicaban las cuotas, y qué habríamos tenido que
+sacrificar para cubrirlo?» Cada fallo lleva `sabiamos` (las evidencias con fuente y hora),
+la cuota del signo y `sacrificio` (qué signo salía, de qué partido, cómo movía el 14 y si ese
+signo salió). Cada lectura, salga o no, se compara al cierre con su cuota, separando las que
+iban contra las cuotas y lo que se hizo con ellas. Es descripción: las únicas preguntas con
+decisión siguen siendo las dos escritas el 11 y el 12 de diciembre.
+
+**Decisión.** El motor no se toca. No se fuerza ningún empate ni ninguna sorpresa por jornada.

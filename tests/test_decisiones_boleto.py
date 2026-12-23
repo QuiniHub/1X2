@@ -291,3 +291,107 @@ class InformacionFrenteACuotasTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LecturasYFallosTests(unittest.TestCase):
+    """23/12/2026: que se sabia antes del cierre, por que se dejo fuera y en que tipo cae cada fallo."""
+    REAL = "1 1 12 1 1 1 2 1 1 1 1 1 1 1X".split()
+    SOLO_CUOTAS = "12 1 12 1 1 1 1 1 1 1 1 1 1 1".split()
+    OFICIALES = ["2", "X", "X", "2", "X", "2", "1"] + ["1"] * 7
+
+    def _obs(self, num, signos, momento="antes_del_cierre"):
+        return {"id": f"P{num}-a", "num": num, "tipo": "baja", "que_se_vio": "sin su portero", "fuente": "prensa local",
+                "observado_en": "2026-12-11T10:00:00+00:00", "signos_sugeridos": list(signos), "momento": momento}
+
+    def setUp(self):
+        pred = _prediccion()
+        self.reg = db.construir_registro(
+            self.REAL, pred, {(2, "X"): {"motivo": "empata mucho", "fuente": "calendario", "tipo": "lectura_de_futbol"}}, None, None, CORTE, AHORA,
+            cuotas=_cuotas(pred), solo_cuotas=self.SOLO_CUOTAS,
+            observaciones=[self._obs(4, "2"), self._obs(6, "2"), self._obs(9, "1"), self._obs(8, "X", momento="historica")],
+            senales={5: [{"id": "poco_descanso", "a_favor_de": ["X", "2"], "texto": "tres dias de descanso"}],
+                     10: [{"id": "banquillo_nuevo", "a_favor_de": [], "texto": "entrenador nuevo"}]},
+            fuera=db._parsear_fuera(["2:X:presupuesto", "4:2:criterio:no lo creo"]))
+        self.lecturas = {(l["num"], l["signo"]): l for l in self.reg["lecturas"]}
+
+    def test_guarda_cada_lectura_con_su_cuota_y_si_va_contra_las_cuotas(self):
+        self.assertEqual(sorted(self.lecturas), [(2, "2"), (2, "X"), (4, "2"), (6, "2"), (9, "1")])      # la historica no entra
+        x = self.lecturas[(2, "X")]
+        self.assertEqual((x["cuota"], x["puesto_del_signo"], x["contra_el_mercado"], x["cubierto"]), (28.0, 2, True, False))
+        self.assertEqual(x["evidencias"][0]["origen"], "nota")
+        self.assertEqual(self.lecturas[(2, "2")]["evidencias"][0]["origen"], "web")
+        self.assertEqual(self.lecturas[(4, "2")]["evidencias"][0]["id"], "P4-a")
+        favor = self.lecturas[(9, "1")]
+        self.assertEqual((favor["contra_el_mercado"], favor["cubierto"], favor["decision"]), (False, True, "cubierto"))
+        self.assertNotIn("sacrificio", favor)
+
+    def test_guarda_por_que_queda_fuera_cada_lectura(self):
+        self.assertEqual(self.lecturas[(2, "X")]["decision"], "fuera_por_presupuesto")
+        self.assertEqual((self.lecturas[(4, "2")]["decision"], self.lecturas[(4, "2")]["explicacion"]), ("fuera_por_criterio", "no lo creo"))
+        self.assertEqual(self.lecturas[(6, "2")]["decision"], "fuera_sin_declarar")
+        self.assertEqual(self.lecturas[(2, "2")]["decision"], "fuera_sin_declarar")
+
+    def test_guarda_que_habria_que_quitar_para_cubrirla(self):
+        s = self.lecturas[(2, "X")]["sacrificio"]
+        # un fijo solo crece quitando un signo de un doble; de los dos, el cambio que deja el 14 mas alto: la X de P14 (12 %)
+        self.assertEqual(s["sale"], {"num": 14, "signo": "X", "cuota": 12.0})
+        self.assertAlmostEqual(s["p14_despues"] / s["p14_antes"], (0.78 * 0.80) / (0.50 * 0.92), places=3)
+        self.assertEqual(s["p14_antes"], self.reg["boleto"]["p14"])
+
+    def test_las_senales_de_contexto_con_direccion_se_conservan_por_signo(self):
+        self.assertEqual(list(self.reg["senales_por_signo"]), ["5"])                # la que no apunta a ningun signo no se guarda aqui
+        self.assertEqual(self.reg["criterio_de_fallos"]["escrito_el"], "2026-12-23")
+
+    def test_cada_fallo_cae_en_un_solo_tipo(self):
+        fallos = {f["num"]: (f["tipo"], f["subtipo"]) for f in db.clasificar_fallos(self.reg, self.OFICIALES)}
+        self.assertEqual(fallos, {
+            1: ("colocacion_de_coberturas", "cobertura_llevada_a_otro_partido"),      # el de solo cuotas lo cubria con un doble
+            2: ("condicionada_por_presupuesto", "lectura_fuera_por_dinero"),
+            3: ("sin_evidencia_previa", None),
+            4: ("error_de_prediccion", "lectura_descartada"),
+            5: ("error_de_prediccion", "senal_de_contexto_sin_lectura"),
+            6: ("error_de_prediccion", "lectura_sin_motivo_declarado"),
+            7: ("error_de_prediccion", "signo_distinto_al_de_las_cuotas"),
+        })
+
+    def test_el_fallo_dice_que_se_sabia_y_que_habria_costado_cubrirlo(self):
+        fallos = {f["num"]: f for f in db.clasificar_fallos(self.reg, self.OFICIALES)}
+        f = fallos[2]
+        self.assertEqual((f["jugado"], f["salio"], f["cuota"], f["puesto_del_signo"], f["en_solo_cuotas"]), ("1", "X", 28.0, 2, False))
+        self.assertEqual(f["sabiamos"][0]["que"], "empata mucho")
+        s = f["sacrificio"]
+        self.assertEqual(s["habria_perdido_un_acierto"], self.OFICIALES[s["sale"]["num"] - 1] == s["sale"]["signo"])
+        self.assertEqual(s["saldo"], 1 - int(s["habria_perdido_un_acierto"]))
+        self.assertEqual(fallos[5]["senales_de_contexto"][0]["id"], "poco_descanso")
+        self.assertEqual(fallos[3]["sabiamos"], [])
+        self.assertEqual(fallos[1]["partido"], "L1 - V1")
+
+    def test_un_acierto_no_es_un_fallo_y_un_registro_antiguo_no_se_clasifica(self):
+        self.assertEqual(db.clasificar_fallos(self.reg, [s[0] for s in self.REAL]), [])
+        antiguo = {k: v for k, v in self.reg.items() if k != "lecturas"}
+        self.assertIsNone(db.clasificar_fallos(antiguo, self.OFICIALES))
+        self.assertIsNone(db.evaluar_lecturas(antiguo, self.OFICIALES))
+        ev = db.evaluar(antiguo, self.OFICIALES)
+        self.assertEqual(db.resumen([ev])["fallos_por_tipo"]["jornadas"], 0)
+
+    def test_al_cierre_cada_lectura_dice_si_salio_y_el_resumen_las_cuenta(self):
+        ev = db.evaluar(self.reg, self.OFICIALES)
+        salio = {(l["num"], l["signo"]): l["salio"] for l in ev["lecturas"]}
+        self.assertEqual(salio, {(2, "X"): True, (2, "2"): False, (4, "2"): True, (6, "2"): True, (9, "1"): True})
+        r = db.resumen([ev])
+        self.assertEqual(r["fallos_por_tipo"]["por_tipo"], {"colocacion_de_coberturas": 1, "error_de_prediccion": 4,
+                                                           "condicionada_por_presupuesto": 1, "sin_evidencia_previa": 1})
+        self.assertEqual(r["fallos_por_tipo"]["fallos"], 7)
+        lect = r["lecturas"]
+        self.assertEqual((lect["todas"]["lecturas"], lect["todas"]["salieron"]), (5, 4))
+        self.assertAlmostEqual(lect["todas"]["esperadas_por_las_cuotas"], 0.28 + 0.22 + 0.08 + 0.08 + 0.80)
+        self.assertEqual((lect["contra_el_mercado"]["lecturas"], lect["con_el_mercado"]["lecturas"]), (4, 1))
+        self.assertEqual(lect["fuera_por_presupuesto"], {"lecturas": 1, "salieron": 1, "esperadas_por_las_cuotas": 0.28})
+        self.assertEqual(lect["cubrir_las_dejadas_fuera"]["lecturas"], 4)
+
+    def test_el_motivo_mal_escrito_no_se_acepta(self):
+        self.assertEqual(db._parsear_fuera(["6:1X:presupuesto"]), {(6, "1"): {"motivo": "presupuesto", "explicacion": None},
+                                                                   (6, "X"): {"motivo": "presupuesto", "explicacion": None}})
+        for mal in ("6:X", "6:X:porque si", "15:X:presupuesto", "6:Z:criterio"):
+            with self.assertRaises(ValueError):
+                db._parsear_fuera([mal])

@@ -181,3 +181,61 @@ class DescriptivasTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SeguimientoProspectivoTests(unittest.TestCase):
+    """Lo que queda en observacion: modelo congelado, solo partidos posteriores y una unica mirada."""
+
+    def _filas(self, n, fecha, temporada="2026_2027", desplazamiento=0):
+        filas = []
+        for i in range(n):
+            x = (i % 5) / 4
+            filas.append({"x": x, "p0": 0.22 + 0.02 * (i % 4), "y": int((i * 7 + desplazamiento) % 10 < 2 + 2 * x),
+                          "fecha": fecha, "temporada": temporada})
+        return filas
+
+    def _registro(self):
+        modelos = {clave: ee.congelar_modelo(self._filas(200, "2026-11-01")) for clave in ee.EN_OBSERVACION}
+        return ee.registro_de_seguimiento(modelos, "2026-12-23T13:00:00+00:00")
+
+    def test_el_modelo_congelado_guarda_parametros_y_no_mide_aciertos(self):
+        m = ee.congelar_modelo(self._filas(200, "2026-11-01"))
+        self.assertEqual(m["partidos_de_ajuste"], 200)
+        self.assertEqual((len(m["cuotas_recalibradas"]), len(m["con_el_rasgo"])), (2, 3))
+        self.assertGreater(m["con_el_rasgo"][2], 0)                  # en estos datos inventados el rasgo sube la X
+        self.assertFalse({"log_loss", "aciertos", "p_sin_corregir"} & set(m))
+        with self.assertRaises(ValueError):
+            ee.congelar_modelo([dict(f, x=0.5) for f in self._filas(50, "2026-11-01")])
+
+    def test_evaluar_congelado_no_reajusta_nada(self):
+        m = ee.congelar_modelo(self._filas(200, "2026-11-01"))
+        sin_rasgo = dict(m, con_el_rasgo=m["cuotas_recalibradas"] + [0.0])
+        r = ee.evaluar_congelado(sin_rasgo, self._filas(60, "2027-02-01", desplazamiento=3))
+        self.assertEqual(r["mejora_de_log_loss"], 0.0)
+        self.assertEqual(r["log_loss"]["cuotas_recalibradas"], r["log_loss"]["con_el_rasgo"])
+        self.assertEqual(r["partidos"], 60)
+
+    def test_antes_de_acabar_la_liga_solo_cuenta_partidos(self):
+        registro = self._registro()
+        filas = {clave: self._filas(30, "2026-12-20") + self._filas(40, "2027-01-10") + self._filas(9, "2027-01-10", temporada="2025_2026")
+                 for clave in ee.EN_OBSERVACION}
+        estado = ee.estado_del_seguimiento(registro, filas, 300)
+        self.assertEqual(set(estado["partidos_nuevos_por_prueba"].values()), {40})        # ni los de antes del corte ni los de otra temporada
+        self.assertNotIn("pruebas", estado)
+        self.assertIn("faltan 162", estado["estado"])
+
+    def test_con_la_liga_completa_hace_la_unica_mirada_con_holm_sobre_dos(self):
+        registro = self._registro()
+        filas = {clave: self._filas(120, "2027-03-01", desplazamiento=1) for clave in ee.EN_OBSERVACION}
+        estado = ee.estado_del_seguimiento(registro, filas, ee.PARTIDOS_DE_LIGA_DE_SEGUNDA)
+        self.assertEqual(set(estado["pruebas"]), set(ee.EN_OBSERVACION))
+        for p in estado["pruebas"].values():
+            self.assertGreaterEqual(p["p_de_holm"], p["p_sin_corregir"])
+            self.assertIn(p["cumple"], (True, False))
+
+    def test_el_registro_deja_escrita_la_veda_y_la_x_fija_sin_penalizacion(self):
+        registro = self._registro()
+        self.assertIn("No se hacen mas investigaciones retrospectivas", registro["veda"]["que"])
+        self.assertIn("exploratoria", registro["exploratorias_sin_estudio_registrado"][0]["estado"])
+        self.assertIn("no hay ninguna penalizacion por ser una X", registro["x_fija"])
+        self.assertEqual(registro["corte"], "2026-12-23")

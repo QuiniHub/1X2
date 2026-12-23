@@ -14,6 +14,10 @@ Usa los mismos datos, las mismas cuotas sin margen y las mismas medidas que
 estudio_comportamientos.py (validacion cronologica, permutacion, Holm). El objetivo de TODAS
 las pruebas es el empate, y la referencia es siempre la X de las cuotas.
 
+Despues del estudio (23/12/2026): `congelar` escribe una sola vez lo que queda en observacion
+(parametros de hoy, partidos posteriores, una unica mirada) y `seguimiento` lo cuenta sin mirar
+antes de tiempo. No hay mas estudios retrospectivos sobre los partidos ya usados.
+
 AVISO escrito en el prerregistro: estas temporadas ya se han usado en otros estudios (pocos
 goles, abajo contra arriba, colocacion de dobles, comportamientos). La correccion de Holm solo
 cubre las pruebas de este estudio; cualquier hallazgo necesita confirmarse con partidos que
@@ -330,6 +334,144 @@ def x_fija_con_las_cuotas(partidos):
             "x_maxima_de_las_cuotas": round(max(p["q"]["X"] for p in partidos), 4) if partidos else None, "por_quintos_de_la_x": quintos}
 
 
+# ---------------------------------------------------------------------------
+# Seguimiento prospectivo (23/12/2026, revision de Codex del commit 8fdf2fa7b4)
+# ---------------------------------------------------------------------------
+# Lo que queda EN OBSERVACION se mide solo con partidos posteriores al corte, con el modelo
+# congelado hoy, y se mira una sola vez. No hay mas estudios retrospectivos sobre los partidos
+# jugados hasta el corte. Nada de esto entra en el motor ni en el boleto.
+SEGUIMIENTO = ec.DIRECTORIO / "seguimiento_prospectivo.json"
+SEGUIMIENTO_RESULTADOS = ec.DIRECTORIO / "seguimiento_prospectivo_resultados.json"
+CORTE_PROSPECTIVO = "2026-12-23"            # los partidos de este dia o anteriores ya se han usado
+TEMPORADA_PROSPECTIVA = "2026_2027"
+PARTIDOS_DE_LIGA_DE_SEGUNDA = 462           # 22 equipos, liga regular: cuando esten todos, la unica mirada
+EN_OBSERVACION = ("E3|casa|esp.2", "E3|fuera|esp.2")
+
+
+def congelar_modelo(filas):
+    """Ajusta, con las filas dadas, la X de las cuotas recalibrada y el modelo con el rasgo, y
+    devuelve los parametros para aplicarlos despues tal cual. No mide ningun acierto."""
+    media = sum(f["x"] for f in filas) / len(filas)
+    desviacion = math.sqrt(sum((f["x"] - media) ** 2 for f in filas) / len(filas))
+    if desviacion < 1e-9:
+        raise ValueError("el rasgo no varia: no hay modelo que congelar")
+    y = [f["y"] for f in filas]
+    base = ec.ajustar_logistica([[1.0, ec._logit(f["p0"])] for f in filas], y)
+    completo = ec.ajustar_logistica([[1.0, ec._logit(f["p0"]), (f["x"] - media) / desviacion] for f in filas], y)
+    return {"partidos_de_ajuste": len(filas), "media_del_rasgo": media, "desviacion_del_rasgo": desviacion,
+            "cuotas_recalibradas": list(base), "con_el_rasgo": list(completo)}
+
+
+def evaluar_congelado(modelo, filas):
+    """Aplica un modelo congelado a partidos que no intervinieron en su ajuste."""
+    b, c = modelo["cuotas_recalibradas"], modelo["con_el_rasgo"]
+    filas_p = []
+    for f in filas:
+        z = (f["x"] - modelo["media_del_rasgo"]) / modelo["desviacion_del_rasgo"]
+        filas_p.append((f["y"], f["p0"], ec._sigmoide(b[0] + b[1] * ec._logit(f["p0"])),
+                        ec._sigmoide(c[0] + c[1] * ec._logit(f["p0"]) + c[2] * z)))
+    n = len(filas_p)
+    diferencias = [ec._perdida(pb, y) - ec._perdida(pm, y) for y, _, pb, pm in filas_p]
+    media_de = lambda g: round(sum(g(*r) for r in filas_p) / n, 5)
+    return {"partidos": n, "x_salio": media_de(lambda y, p0, pb, pm: y), "x_de_las_cuotas": media_de(lambda y, p0, pb, pm: p0),
+            "log_loss": {"cuotas_sin_recalibrar": media_de(lambda y, p0, pb, pm: ec._perdida(p0, y)),
+                         "cuotas_recalibradas": media_de(lambda y, p0, pb, pm: ec._perdida(pb, y)),
+                         "con_el_rasgo": media_de(lambda y, p0, pb, pm: ec._perdida(pm, y))},
+            "brier": {"cuotas_recalibradas": media_de(lambda y, p0, pb, pm: (pb - y) ** 2), "con_el_rasgo": media_de(lambda y, p0, pb, pm: (pm - y) ** 2)},
+            "mejora_de_log_loss": round(sum(diferencias) / n, 5), "p_sin_corregir": ec.p_de_permutacion(diferencias)}
+
+
+def _filas_de(codigo, directorio_csv, temporadas=None):
+    filas, cuentas = defaultdict(list), {}
+    for temporada in temporadas or ec.TEMPORADAS:
+        partidos = ce.cargar(temporada, codigo)["partidos"]
+        if not partidos:
+            continue
+        lista, cuenta = ec.partidos_con_cuotas(partidos, ec._csv(temporada, codigo, directorio_csv), temporada, codigo)
+        cuentas[temporada] = cuenta
+        for clave, lote in filas_de_estudio(lista)[0].items():
+            filas[f"{clave}|{codigo}"] += lote
+    return filas, cuentas
+
+
+def registro_de_seguimiento(modelos, ahora):
+    return {
+        "version": VERSION, "escrito_en": ahora, "corte": CORTE_PROSPECTIVO,
+        "que_es": ("Lo que queda en observacion tras el estudio de empates. Se mide SOLO con partidos posteriores al corte, con los "
+                   "parametros congelados aqui, y no cambia ninguna probabilidad ni ningun boleto."),
+        "en_observacion": [{
+            "prueba": clave,
+            "que": ("Locales" if "casa" in clave else "Visitantes") + " de Segunda que, cuando encajan primero, acaban empatando (rasgo E3 del prerregistro "
+                   "de empates, misma definicion)",
+            "en_el_estudio_retrospectivo": ("signo esperado y mejora en los tres pliegues, sin distinguirse del azar (p 0,10)" if "casa" in clave
+                                            else "mejora con el signo CONTRARIO al esperado (p 0,07 sin corregir): por eso no se le fija direccion"),
+            "modelo_congelado": modelos[clave],
+        } for clave in EN_OBSERVACION],
+        "como_se_mide": {
+            "partidos": f"liga de Segunda {TEMPORADA_PROSPECTIVA.replace('_', '/')} con fecha posterior al {CORTE_PROSPECTIVO}, con cuotas y con el rasgo calculable",
+            "una_sola_mirada": f"cuando esten jugados los {PARTIDOS_DE_LIGA_DE_SEGUNDA} partidos de la liga regular; antes, `seguimiento` solo cuenta partidos",
+            "criterio": [f"el log-loss mejora a la X de las cuotas recalibrada (congelada) con p de Holm menor que {ec.ALFA} sobre las dos pruebas",
+                         "el Brier tambien mejora"],
+            "si_se_cumple": "indicio confirmado fuera de muestra: se propone a Marc y a Codex que hacer con el; no entra solo en el motor",
+            "si_no": "se cierra como ruido y no se repropone con otra definicion",
+        },
+        "exploratorias_sin_estudio_registrado": [{
+            "que": "Recalibrar la X de las cuotas de Primera con las temporadas anteriores para elegir el doble",
+            "de_donde_sale": ("comprobacion anadida DESPUES de ver los resultados del estudio de empates: 34 decisiones ganadas y 22 perdidas en el "
+                              "conjunto mayor (p 0,07 sin corregir); en Segunda no aparece"),
+            "estado": "exploratoria: no es un hallazgo y no se usa",
+            "si_se_estudia": f"se registra antes el metodo y se usan solo partidos posteriores al {CORTE_PROSPECTIVO}, que hoy no se conocen",
+        }],
+        "veda": {
+            "que": (f"No se hacen mas investigaciones retrospectivas sobre los partidos de liga de Primera y Segunda de 2023/24 al {CORTE_PROSPECTIVO} "
+                    "(2.907 con cuotas). Ya se han usado en al menos cinco estudios y cada prueba nueva sobre ellos aumenta la probabilidad de "
+                    "encontrar un patron por casualidad."),
+            "decidido_por": "Codex y Marc, 23/12/2026",
+            "que_si_se_puede": "medir con partidos nuevos lo que este registrado antes, y describir (sin veredicto) lo que se archiva antes de cada cierre",
+        },
+        "x_fija": ("La X fue el signo individual mas probable de las cuotas en 11 de 2.907 partidos. Una X fija se valora como cualquier otro fijo, "
+                   "por su probabilidad: no hay ninguna penalizacion por ser una X ni ninguna cuota minima de empates."),
+    }
+
+
+def congelar(directorio_csv=None):
+    if SEGUIMIENTO.exists():
+        raise SystemExit("NO SE CONGELA: el seguimiento ya esta escrito y sus parametros no se vuelven a ajustar.")
+    filas, _ = _filas_de("esp.2", directorio_csv)
+    modelos = {}
+    for clave in EN_OBSERVACION:
+        previas = [f for f in filas[clave] if f["fecha"] <= CORTE_PROSPECTIVO]
+        modelos[clave] = {**congelar_modelo(previas), "ajustado_con": f"partidos hasta el {CORTE_PROSPECTIVO} inclusive"}
+    registro = registro_de_seguimiento(modelos, datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    SEGUIMIENTO.write_text(json.dumps(registro, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return registro
+
+
+def estado_del_seguimiento(registro, filas, jugados):
+    """Antes de la unica mirada solo cuenta partidos; con la liga completa, aplica los modelos congelados."""
+    nuevas = {o["prueba"]: [f for f in filas.get(o["prueba"], []) if f["fecha"] > registro["corte"] and f["temporada"] == TEMPORADA_PROSPECTIVA]
+              for o in registro["en_observacion"]}
+    salida = {"corte": registro["corte"], "partidos_de_liga_jugados": jugados, "partidos_nuevos_por_prueba": {k: len(v) for k, v in nuevas.items()}}
+    if jugados < PARTIDOS_DE_LIGA_DE_SEGUNDA:
+        return {**salida, "estado": f"midiendo: faltan {PARTIDOS_DE_LIGA_DE_SEGUNDA - jugados} partidos de liga para la unica mirada; no se calcula nada antes"}
+    pruebas = {o["prueba"]: evaluar_congelado(o["modelo_congelado"], nuevas[o["prueba"]]) for o in registro["en_observacion"] if nuevas[o["prueba"]]}
+    ajustadas = ec.holm({k: p["p_sin_corregir"] for k, p in pruebas.items()}, len(registro["en_observacion"]))
+    for k, p in pruebas.items():
+        p["p_de_holm"] = round(ajustadas[k], 4)
+        p["cumple"] = p["mejora_de_log_loss"] > 0 and ajustadas[k] < ec.ALFA and p["brier"]["con_el_rasgo"] < p["brier"]["cuotas_recalibradas"]
+    return {**salida, "estado": "mirada unica hecha", "pruebas": pruebas}
+
+
+def seguimiento(directorio_csv=None):
+    registro = json.loads(SEGUIMIENTO.read_text(encoding="utf-8"))
+    filas, cuentas = _filas_de("esp.2", directorio_csv, [TEMPORADA_PROSPECTIVA])
+    estado = estado_del_seguimiento(registro, filas, (cuentas.get(TEMPORADA_PROSPECTIVA) or {}).get("de_liga", 0))
+    if "pruebas" in estado:
+        SEGUIMIENTO_RESULTADOS.write_text(json.dumps({**estado, "mirado_en": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+                                                     ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return estado
+
+
 def ejecutar(directorio_csv=None):
     registro = json.loads(PRERREGISTRO.read_text(encoding="utf-8"))
     if registro.get("contenido", {}).get("version") != VERSION or registro.get("sha256") != ec._huella(prerregistro()):
@@ -372,7 +514,22 @@ def main(argv=None):
     sub.add_parser("registrar", help="escribe el prerregistro; se niega si ya hay resultados de esta version")
     e = sub.add_parser("ejecutar", help="ejecuta el estudio registrado")
     e.add_argument("--csv", default=None, help="carpeta con los CSV de football-data ya descargados; sin ella usa la red")
+    c = sub.add_parser("congelar", help="escribe UNA vez el seguimiento prospectivo con los parametros de hoy; no mide nada")
+    c.add_argument("--csv", default=None)
+    s = sub.add_parser("seguimiento", help="cuenta los partidos nuevos; solo calcula cuando la liga de Segunda ha terminado")
+    s.add_argument("--csv", default=None)
     args = ap.parse_args(argv)
+    if args.orden == "congelar":
+        registro = congelar(args.csv)
+        for o in registro["en_observacion"]:
+            print(f"{o['prueba']}: congelado con {o['modelo_congelado']['partidos_de_ajuste']} partidos hasta el {registro['corte']}")
+        return 0
+    if args.orden == "seguimiento":
+        estado = seguimiento(args.csv)
+        print(f"Seguimiento desde el {estado['corte']}: {estado['partidos_nuevos_por_prueba']} | {estado['estado']}")
+        for clave, p in (estado.get("pruebas") or {}).items():
+            print(f"  {clave}: n={p['partidos']} mejora de log-loss {p['mejora_de_log_loss']:+.5f} p {p['p_sin_corregir']:.3f} Holm {p['p_de_holm']:.3f} cumple={p['cumple']}")
+        return 0
     if args.orden == "registrar":
         if RESULTADOS.exists():
             try:

@@ -246,6 +246,10 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
     --nota '6:X:motivo de fútbol|fuente|tipo'` (una `--nota` por signo nombrado a mano, esté
     dentro o fuera del boleto; tipo: baja, rotacion, corazonada, lectura_de_futbol). También
     guarda el boleto de solo cuotas con la misma estructura y en qué se aparta el real.
+    Añadir un `--fuera 'partido:signo:presupuesto'` o `--fuera 'partido:signo:criterio:por qué'` por cada
+    lectura guardada (observación, nota o sorpresa de la web) que el boleto NO cubre: el registro lista las que
+    faltan por declarar (FALTA DECLARAR) y se repite hasta que no quede ninguna. Sin eso, al cierre no se puede
+    separar lo que quedó fuera por dinero de lo que se descartó.
     Guarda cuotas, lo nombrado con su motivo y fuente, y el cambio al mismo precio que
     lo habría cubierto. Tras el cierre se niega: un registro posterior no mide nada. Si
     Marc cambia el boleto antes de sellar, se vuelve a lanzar.
@@ -387,6 +391,13 @@ anotar en ella las sorpresas nombradas y cuáles quedaron cubiertas.
 - La retrospectiva habla claro: si cayó algo nombrado y sin cubrir, es "vista y no
   pagada" y cuenta como error de método propio. Prohibido "ningún dato lo daba". Solo
   si todo lo nombrado estaba cubierto y cayó otra cosa fue una sorpresa de verdad.
+- **Cada fallo, en su tipo (desde la J32, 23/12/2026).** Tras `python decisiones_boleto.py marcador`, leer en
+  `data/memoria_ia/marcador_decisiones.json` los `fallos` de la jornada y contarle a Marc cada uno por separado:
+  error de predicción, colocación de coberturas, decisión condicionada por el presupuesto o resultado sin
+  evidencia previa. De cada uno, qué se sabía antes del cierre (`sabiamos`) y qué habría costado cubrirlo
+  (`sacrificio`: qué signo salía, de qué partido, y si ese signo salió). No mezclar los cuatro tipos en una frase.
+- No se fuerza ningún empate ni ninguna sorpresa por jornada, y una X fija se valora como cualquier otro fijo:
+  por su probabilidad, sin penalización por ser una X.
 - Tras una jornada loca no se toca nada del motor: se anota y se sigue.
 - Si se mide algo con las fotos pre-cierre: las de J9, J15 y J21 de la 26/27 llevan el
   mercado de la jornada anterior y se excluyen (`estudio_recalibracion.cargar()`).

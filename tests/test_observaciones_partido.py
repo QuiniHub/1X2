@@ -86,7 +86,14 @@ class CartagenaTests(unittest.TestCase):
             d.pop("observaciones")
         self.assertEqual(con["dejados_fuera"], sin["dejados_fuera"])
         oficiales = ["2", "2", "X"] + FIJOS.split()[3:]
-        self.assertEqual(db.resumen([db.evaluar(con, oficiales)]), db.resumen([db.evaluar(sin, oficiales)]))
+        r_con, r_sin = db.resumen([db.evaluar(con, oficiales)]), db.resumen([db.evaluar(sin, oficiales)])
+        # 23/12/2026: la observacion SI cambia la contabilidad nueva (lecturas y tipo de cada fallo), que no decide
+        # nada; todo lo demas, con los dos criterios escritos el 11 y el 12 de diciembre, sigue identico.
+        contabilidad = ("fallos_por_tipo", "lecturas")
+        self.assertEqual({k: v for k, v in r_con.items() if k not in contabilidad}, {k: v for k, v in r_sin.items() if k not in contabilidad})
+        self.assertEqual((r_con["estado"], r_con["criterio"], r_con["informacion_frente_a_cuotas"]),
+                         (r_sin["estado"], r_sin["criterio"], r_sin["informacion_frente_a_cuotas"]))
+        self.assertNotEqual(r_con["lecturas"]["todas"]["lecturas"], r_sin["lecturas"]["todas"]["lecturas"])
 
 
 class ObservacionTests(unittest.TestCase):

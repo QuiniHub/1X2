@@ -1,0 +1,72 @@
+{
+ "version": "2026-12-23.1",
+ "escrito_en": "2026-12-23T13:53:19+00:00",
+ "corte": "2026-12-23",
+ "que_es": "Lo que queda en observacion tras el estudio de empates. Se mide SOLO con partidos posteriores al corte, con los parametros congelados aqui, y no cambia ninguna probabilidad ni ningun boleto.",
+ "en_observacion": [
+  {
+   "prueba": "E3|casa|esp.2",
+   "que": "Locales de Segunda que, cuando encajan primero, acaban empatando (rasgo E3 del prerregistro de empates, misma definicion)",
+   "en_el_estudio_retrospectivo": "signo esperado y mejora en los tres pliegues, sin distinguirse del azar (p 0,10)",
+   "modelo_congelado": {
+    "partidos_de_ajuste": 916,
+    "media_del_rasgo": 0.26181288083580573,
+    "desviacion_del_rasgo": 0.20470440030135634,
+    "cuotas_recalibradas": [
+     0.17648932340150886,
+     1.1993674497670177
+    ],
+    "con_el_rasgo": [
+     0.15697813922526418,
+     1.1802853169403886,
+     0.09423899841700036
+    ],
+    "ajustado_con": "partidos hasta el 2026-12-23 inclusive"
+   }
+  },
+  {
+   "prueba": "E3|fuera|esp.2",
+   "que": "Visitantes de Segunda que, cuando encajan primero, acaban empatando (rasgo E3 del prerregistro de empates, misma definicion)",
+   "en_el_estudio_retrospectivo": "mejora con el signo CONTRARIO al esperado (p 0,07 sin corregir): por eso no se le fija direccion",
+   "modelo_congelado": {
+    "partidos_de_ajuste": 1028,
+    "media_del_rasgo": 0.16303725592392912,
+    "desviacion_del_rasgo": 0.15244809801475567,
+    "cuotas_recalibradas": [
+     0.4787255783593658,
+     1.5480984682659582
+    ],
+    "con_el_rasgo": [
+     0.45862881600335204,
+     1.5307479155647765,
+     -0.14051644732789417
+    ],
+    "ajustado_con": "partidos hasta el 2026-12-23 inclusive"
+   }
+  }
+ ],
+ "como_se_mide": {
+  "partidos": "liga de Segunda 2026/2027 con fecha posterior al 2026-12-23, con cuotas y con el rasgo calculable",
+  "una_sola_mirada": "cuando esten jugados los 462 partidos de la liga regular; antes, `seguimiento` solo cuenta partidos",
+  "criterio": [
+   "el log-loss mejora a la X de las cuotas recalibrada (congelada) con p de Holm menor que 0.05 sobre las dos pruebas",
+   "el Brier tambien mejora"
+  ],
+  "si_se_cumple": "indicio confirmado fuera de muestra: se propone a Marc y a Codex que hacer con el; no entra solo en el motor",
+  "si_no": "se cierra como ruido y no se repropone con otra definicion"
+ },
+ "exploratorias_sin_estudio_registrado": [
+  {
+   "que": "Recalibrar la X de las cuotas de Primera con las temporadas anteriores para elegir el doble",
+   "de_donde_sale": "comprobacion anadida DESPUES de ver los resultados del estudio de empates: 34 decisiones ganadas y 22 perdidas en el conjunto mayor (p 0,07 sin corregir); en Segunda no aparece",
+   "estado": "exploratoria: no es un hallazgo y no se usa",
+   "si_se_estudia": "se registra antes el metodo y se usan solo partidos posteriores al 2026-12-23, que hoy no se conocen"
+  }
+ ],
+ "veda": {
+  "que": "No se hacen mas investigaciones retrospectivas sobre los partidos de liga de Primera y Segunda de 2023/24 al 2026-12-23 (2.907 con cuotas). Ya se han usado en al menos cinco estudios y cada prueba nueva sobre ellos aumenta la probabilidad de encontrar un patron por casualidad.",
+  "decidido_por": "Codex y Marc, 23/12/2026",
+  "que_si_se_puede": "medir con partidos nuevos lo que este registrado antes, y describir (sin veredicto) lo que se archiva antes de cada cierre"
+ },
+ "x_fija": "La X fue el signo individual mas probable de las cuotas en 11 de 2.907 partidos. Una X fija se valora como cualquier otro fijo, por su probabilidad: no hay ninguna penalizacion por ser una X ni ninguna cuota minima de empates."
+}
