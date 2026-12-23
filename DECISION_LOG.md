@@ -3343,3 +3343,52 @@ la J31 ya jugada (jornadas 17 y 19), los 15 partidos quedan sin publicar, que es
 
 Batería: 1.912 OK, 6 omitidas.
 
+### 2026-12-23 (18:00 UTC) — Confusión de nombres en `mismo_equipo`: comprobado, sin asignación incorrecta vigente. Fin del mantenimiento
+
+Encargo de Marc: comprobar únicamente si la confusión entre «FC Barcelona» y «RCD Espanyol de
+Barcelona» afecta hoy a predicciones, clasificaciones, resultados, bajas o sanciones; corregir solo
+si se reproduce una asignación incorrecta real; si no, pendiente hasta la J41. **Resultado: no se ha
+reproducido ninguna asignación incorrecta vigente. No se ha cambiado código.**
+
+**La holgura es más amplia que ese par.** `cronologia_jornadas.mismo_equipo` da por iguales, entre
+los nombres reales de las jornadas 26/27: Barcelona y Espanyol de Barcelona; Real Sociedad y Real
+Sociedad B; Celta y Celta Fortuna (en la fuente de lesionados); Deportivo (F) y Deportivo Alavés;
+Aston Villa y Villarreal; Dundee y Dundee United (los dos están en la J32); y cada equipo femenino
+con su masculino («(F)» se descarta al comparar).
+
+**Comprobado con datos reales, uso por uso:**
+- *Predicciones.* Los 14 partidos de la J32 llevan el mercado del partido de Losilla de su mismo
+  número, y sus nombres son los mismos equipos; igual en las fotos pre-cierre J28–J31 frente a la
+  captura archivada. El efecto revulsivo del motor compara por nombre idéntico, no con esta función.
+- *Clasificaciones y fichas.* Dundee (9.º, 20 puntos) y Dundee United (5.º, 26) coinciden con la
+  tabla de ESPN pedida hoy. Los 45 nombres con que han salido equipos de Primera y Segunda van cada
+  uno a su fila (Barcelona, Espanyol, Real Sociedad y su filial, Celta y Celta Fortuna incluidos).
+  La clasificación que usa el motor: ningún equipo recibe la fila de otro; femeninos y extranjeros,
+  ninguna.
+- *Resultados.* 212 partidos de liga de las jornadas, localizados por nombre idéntico en el
+  calendario: ninguna diferencia atribuible a nombres (ver «hallazgos aparte»).
+- *Bajas y sanciones.* Usan otro emparejador (el del motor). Los 42 equipos van cada uno a su clave;
+  el Espanyol no recibe sancionados del Barcelona ni la Real Sociedad los de su filial; femeninos y
+  británicos no casan con nadie.
+
+**Riesgo latente, pendiente hasta la J41 (no vigente).** `contexto_partidos.entrenador_de` busca el
+cambio de banquillo con esta función: habría atribuido al FC Barcelona el relevo del Espanyol del
+27/10 (jornadas 18–24) y al Valencia femenino el del Valencia (jornadas 6–14). El módulo de contexto
+existe desde el 22/12 y solo ha generado la J32, sin ningún banquillo señalado, así que no hay dato
+publicado erróneo. Vigilar a mano en el ojeo si un club de estos pares cambia de entrenador.
+
+**Hallazgos aparte, que NO vienen de la confusión de nombres (sin tocar):**
+- *Pleno al 15 de la J8.* `jornada_8.json` guarda «1-0» para Atlético de Madrid–Real Madrid; el
+  partido acabó 2-1 (ESPN, y nuestro propio calendario de liga). Se escribió por el número de
+  casilla desde la página de resultados el 20/09 a las 17:39 UTC, no por nombres. El boleto jugado
+  llevaba 2-2: no cambia aciertos ni premios. Pendiente de que Marc diga si se corrige.
+- *Copa entre dos equipos de la misma división.* En la J30, Castellón–Albacete y Cádiz–Sporting
+  eran de Copa (3-1 y 2-4 en la prórroga, según ESPN) y constan como «segunda_division». Los signos
+  son correctos; la etiqueta de competición, no. Pendiente hasta la J41; en una jornada con Copa,
+  mirar a mano qué partidos son de Copa.
+- Tres casillas con resultado distinto al del partido que se jugó después: J7 Levante–Athletic
+  (aplazado, documentado), J12 Rayo–Athletic (suspendido, documentado) y J1 Celta–Osasuna (0-0 el
+  16/08; ESPN da el partido de liga el 27/08, 1-2; no se ha verificado cómo se resolvió la casilla).
+
+Con esto se da por terminado el mantenimiento. Versión 1.0 congelada; siguiente, la J32.
+
