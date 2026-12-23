@@ -128,6 +128,19 @@ def intercambios_de(marcador, temporada, jornada):
     return None
 
 
+def _conjunto_evaluado(conjunto, boleto, oficiales):
+    """Aciertos del boleto de referencia y del boleto que cubria a la vez las selecciones de un metodo."""
+    if not conjunto or not boleto or len(boleto) != 14 or len(conjunto.get("signos") or []) != 14:
+        return None
+    aciertos = lambda signos: sum(o in s for o, s in zip(oficiales, signos))
+    return {"signos": conjunto["signos"], "estructura": conjunto.get("estructura"), "columnas": conjunto.get("columnas"), "coste_eur": conjunto.get("coste_eur"),
+            "mismo_coste_que_el_boleto": conjunto.get("mismo_coste_que_el_boleto"),
+            "cambios_aplicados": len(conjunto.get("aplicados") or []), "no_cabian": len(conjunto.get("no_caben") or []),
+            "p14_antes": conjunto.get("p14_del_boleto"), "p14_despues": conjunto.get("p14"),
+            "aciertos_del_boleto": aciertos(boleto), "aciertos_del_conjunto": aciertos(conjunto["signos"]),
+            "diferencia": aciertos(conjunto["signos"]) - aciertos(boleto)}
+
+
 def evaluar_pronostico(pronostico, oficiales):
     """Lo que acerto cada metodo del pronostico de sorpresas guardado antes del cierre. Una
     seleccion que no acierta es una falsa alarma. Cada metodo se compara con las cuotas con el
@@ -148,14 +161,21 @@ def evaluar_pronostico(pronostico, oficiales):
                 cambio = f.get("signo_sacrificado")
                 if cambio:        # lo que habria pasado cubriendola al mismo precio
                     gana, pierde = oficial == cambio["entraria"], oficiales[cambio["num"] - 1] == cambio["signo"]
-                    fila["con_el_cambio"] = {"entraba": cambio["entraria"], "salia": f"{cambio['signo']} del partido {cambio['num']}", "aciertos": int(gana) - int(pierde)}
+                    fila["con_el_cambio"] = {"entraba": cambio["entraria"], "salia": f"{cambio['signo']} del partido {cambio['num']}", "aciertos": int(gana) - int(pierde),
+                                             "lo_usa_tambien_otra_seleccion": bool(cambio.get("lo_usa_tambien_otra_seleccion"))}
                 detalle.append(fila)
             metodos[metodo] = {"selecciones": len(detalle), "aciertos": sum(x["acerto"] for x in detalle),
                                "falsas_alarmas": sum(not x["acerto"] for x in detalle),
                                "esperados_por_cuotas": round(sum(x["p_de_acertar"] or 0 for x in detalle), 4),
                                "cubiertas_en_el_boleto": sum(bool(x["cubierto_en_el_boleto"]) for x in detalle),
                                "aciertos_fuera_del_boleto": sum(x["acerto"] and x["cubierto_en_el_boleto"] is False for x in detalle),
-                               "saldo_de_cubrirlas_al_mismo_precio": sum(x["con_el_cambio"]["aciertos"] for x in detalle if x.get("con_el_cambio")),
+                               # uno a uno, cada cambio por separado: se cuentan, NO se suman (pueden pedir el mismo signo)
+                               "cambios_uno_a_uno": {"ganaban": sum(x["con_el_cambio"]["aciertos"] > 0 for x in detalle if x.get("con_el_cambio")),
+                                                     "perdian": sum(x["con_el_cambio"]["aciertos"] < 0 for x in detalle if x.get("con_el_cambio")),
+                                                     "igual": sum(x["con_el_cambio"]["aciertos"] == 0 for x in detalle if x.get("con_el_cambio")),
+                                                     "nota": "hipoteticos y no sumables"},
+                               # todas a la vez sobre el boleto, al mismo precio: lo unico que se podia jugar
+                               "conjunto": _conjunto_evaluado((d.get("conjuntos") or {}).get(metodo), pronostico.get("boleto"), oficiales),
                                "detalle": detalle}
         base = (metodos.get("cuotas") or {}).get("detalle") or []
         for metodo, v in metodos.items():
@@ -180,14 +200,24 @@ def acumular_pronosticos(jornadas):
             for metodo, v in d["metodos"].items():
                 t = tabla.setdefault(categoria, {}).setdefault(metodo, {
                     "jornadas_con_seleccion": 0, "abstenciones": 0, "selecciones": 0, "aciertos": 0, "falsas_alarmas": 0, "esperados_por_cuotas": 0.0,
-                    "cubiertas_en_el_boleto": 0, "aciertos_fuera_del_boleto": 0, "saldo_de_cubrirlas_al_mismo_precio": 0,
+                    "cubiertas_en_el_boleto": 0, "aciertos_fuera_del_boleto": 0,
+                    "cambios_uno_a_uno": {"ganaban": 0, "perdian": 0, "igual": 0, "nota": "hipoteticos y no sumables"},
+                    "conjuntos": {"jornadas": 0, "ganaban": 0, "perdian": 0, "igual": 0, "saldo_de_aciertos": 0,
+                                  "nota": "un boleto conjunto por jornada, al mismo precio: este saldo si es realizable"},
                     "frente_a_las_cuotas_con_las_mismas": {"selecciones": 0, "aciertos": 0, "aciertos_de_las_cuotas": 0}})
                 if not v["selecciones"]:
                     t["abstenciones"] += 1
                     continue
                 t["jornadas_con_seleccion"] += 1
-                for k in ("selecciones", "aciertos", "falsas_alarmas", "cubiertas_en_el_boleto", "aciertos_fuera_del_boleto", "saldo_de_cubrirlas_al_mismo_precio"):
+                for k in ("selecciones", "aciertos", "falsas_alarmas", "cubiertas_en_el_boleto", "aciertos_fuera_del_boleto"):
                     t[k] += v[k]
+                for k in ("ganaban", "perdian", "igual"):
+                    t["cambios_uno_a_uno"][k] += (v.get("cambios_uno_a_uno") or {}).get(k, 0)
+                if v.get("conjunto"):
+                    dif, c = v["conjunto"]["diferencia"], t["conjuntos"]
+                    c["jornadas"] += 1
+                    c["ganaban" if dif > 0 else "perdian" if dif < 0 else "igual"] += 1
+                    c["saldo_de_aciertos"] += dif
                 t["esperados_por_cuotas"] = round(t["esperados_por_cuotas"] + v["esperados_por_cuotas"], 4)
                 par = v.get("las_cuotas_con_las_mismas_selecciones")
                 if par:

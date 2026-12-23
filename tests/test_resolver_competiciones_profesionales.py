@@ -85,5 +85,60 @@ class ResolverCompeticionesProfesionalesTests(unittest.TestCase):
         )
 
 
+class TorneoTests(unittest.TestCase):
+    """Codex 23/12/2026: Castellon-Albacete y Cadiz-Sporting de la J30 eran de Copa del Rey y
+    contaban como Segunda Division porque los dos equipos son de Segunda."""
+    CATS = {"primera": {"osasuna", "valencia", "athletic", "levante"}, "segunda": {"castellon", "albacete", "cadiz", "sporting gijon", "las palmas"},
+            "mundial": set(), "selecciones": set(),
+            "calendario": {"segunda_division": [{"local": "CD Castellon", "visitante": "Albacete Balompie", "fecha": "2026-09-06", "jugado": True},
+                                                {"local": "Cadiz CF", "visitante": "Real Sporting de Gijon", "fecha": "2026-10-11", "jugado": True},
+                                                {"local": "Albacete Balompie", "visitante": "UD Las Palmas", "fecha": "2027-03-14", "jugado": False}],
+                           "primera_division": [{"local": "Levante UD", "visitante": "Athletic Club", "fecha": "2026-10-21", "jugado": True}]}}
+
+    def _anotar(self, local, visitante, fecha):
+        import resolver_competiciones_profesionales as r
+        return r.anotar_partido({"local": local, "visitante": visitante, "fecha": fecha}, self.CATS)
+
+    def test_si_su_partido_de_liga_ya_se_habia_jugado_es_copa_y_la_etiqueta_del_motor_no_cambia(self):
+        import resolver_competiciones_profesionales as r
+        p = self._anotar("CD Castellon", "Albacete Balompie", "2026-12-16")
+        self.assertEqual(p["competicion_resuelta"], "segunda_division")          # lo que lee el motor, intacto
+        self.assertEqual((p["torneo"]["competicion"], p["torneo"]["partido_de_liga"]), ("copa_del_rey", "2026-09-06"))
+        self.assertEqual(r.competicion_de(p), "copa_del_rey")
+        self.assertEqual(r.competicion_de(self._anotar("Cadiz CF", "Real Sporting de Gijon", "2026-12-17")), "copa_del_rey")
+
+    def test_el_partido_de_liga_en_su_fecha_es_liga(self):
+        import resolver_competiciones_profesionales as r
+        p = self._anotar("Cadiz CF", "Real Sporting de Gijon", "2026-10-12")
+        self.assertNotIn("torneo", p)
+        self.assertEqual(r.competicion_de(p), "segunda_division")
+
+    def test_una_fecha_de_calendario_posterior_no_prueba_nada(self):
+        """Levante-Athletic salio en la quiniela el 16/09 y el calendario lo fecha el 21/10: es un
+        aplazado, no un partido de copa. Y un partido de liga aun sin jugar tampoco prueba nada."""
+        self.assertNotIn("torneo", self._anotar("Levante UD", "Athletic Club", "2026-09-16"))
+        self.assertNotIn("torneo", self._anotar("Albacete Balompie", "UD Las Palmas", "2026-12-01"))
+
+    def test_un_nombre_parecido_no_cuenta_como_el_mismo_partido(self):
+        """Malaga-Barcelona de liga (J29) casaba con el Malaga-Espanyol 'de Barcelona' ya jugado en octubre."""
+        cats = dict(self.CATS, primera={"malaga", "barcelona", "espanyol barcelona"},
+                    calendario={"primera_division": [{"local": "Malaga CF", "visitante": "RCD Espanyol de Barcelona", "fecha": "2026-10-09", "jugado": True},
+                                                     {"local": "Malaga CF", "visitante": "FC Barcelona", "fecha": "2026-12-13", "jugado": True}]})
+        import resolver_competiciones_profesionales as r
+        self.assertNotIn("torneo", r.anotar_partido({"local": "Malaga CF", "visitante": "FC Barcelona", "fecha": "2026-12-12"}, cats))
+
+    def test_uno_de_primera_contra_uno_de_segunda_es_copa(self):
+        import resolver_competiciones_profesionales as r
+        p = self._anotar("Cadiz CF", "Valencia CF", "2026-12-16")
+        self.assertEqual((p["competicion_resuelta"], r.competicion_de(p)), ("liga_extranjera", "copa_del_rey"))
+
+    def test_sin_fecha_o_sin_calendario_no_se_afirma_nada(self):
+        import resolver_competiciones_profesionales as r
+        self.assertNotIn("torneo", self._anotar("CD Castellon", "Albacete Balompie", None))
+        sin = dict(self.CATS, calendario={})
+        self.assertNotIn("torneo", r.anotar_partido({"local": "CD Castellon", "visitante": "Albacete Balompie", "fecha": "2026-12-16"}, sin))
+        self.assertEqual(r.competicion_de({"competicion_resuelta": "liga_f"}), "liga_f")
+
+
 if __name__ == "__main__":
     unittest.main()

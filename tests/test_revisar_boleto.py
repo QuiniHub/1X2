@@ -228,5 +228,53 @@ def rb_clave(nombre):
     return clave_equipo(nombre)
 
 
+class UnaSolaVaraTests(unittest.TestCase):
+    """Codex 23/12/2026, J32 Tottenham-Bournemouth: cuotas reales 43/27/30 y consenso 52/25/23.
+    La lista de fijos lo daba por expuesto y R13, que leia el consenso, no avisaba."""
+    def _prediccion(self):
+        partidos = [{"num": n, "local": f"L{n}", "visitante": f"V{n}", "mercado_losilla": {"1": 60.0, "X": 22.0, "2": 18.0}} for n in range(1, 15)]
+        partidos[4].update(local="Tottenham", visitante="Bournemouth", mercado_losilla={"1": 52.0, "X": 25.0, "2": 23.0})
+        return {"jornada": 32, "partidos": partidos}
+
+    def _cuotas(self):
+        c = [{"1": 0.60, "X": 0.22, "2": 0.18} for _ in range(14)]
+        c[4] = {"1": 0.43, "X": 0.27, "2": 0.30}
+        return c
+
+    def _r13(self, res):
+        return [a for a in res["avisos"] if a["regla"] == "R13_fijo_poco_probable"]
+
+    def test_r13_avisa_con_las_cuotas_reales_y_no_con_el_consenso(self):
+        signos = " ".join(["1"] * 14)
+        sin = rb.revisar(signos, self._prediccion(), fechas={}, europea=False)
+        con = rb.revisar(signos, self._prediccion(), fechas={}, europea=False, probs=self._cuotas(), fuente_probs="cuotas reales de las 10:00")
+        self.assertEqual(self._r13(sin), [])
+        self.assertEqual([a["partido"] for a in self._r13(con)], [5])
+        self.assertIn("43 %", self._r13(con)[0]["mensaje"])
+        self.assertEqual((con["vara"], sin["vara"]), ("cuotas reales de las 10:00", "mercado de la prediccion (consenso de Losilla)"))
+
+    def test_la_regla_y_la_lista_de_fijos_dicen_lo_mismo(self):
+        import intercambios_boleto as ib
+        signos = ["1"] * 14
+        con = rb.revisar(" ".join(signos), self._prediccion(), fechas={}, europea=False, probs=self._cuotas(), fuente_probs="cuotas")
+        lista = ib.fijos_expuestos(signos, self._cuotas())["lista"]
+        self.assertEqual(sorted(a["partido"] for a in self._r13(con)), sorted(f["num"] for f in lista if "signo_poco_probable" in f["riesgos"]))
+
+    def test_el_14_tambien_sale_de_esa_vara_y_la_prediccion_no_se_toca(self):
+        import copy
+        pred = self._prediccion()
+        antes = copy.deepcopy(pred)
+        con = rb.revisar(" ".join(["1"] * 14), pred, fechas={}, europea=False, apuestas=1, probs=self._cuotas(), fuente_probs="cuotas")
+        self.assertAlmostEqual(con["prob_14"], round(0.60 ** 13 * 0.43 * 100, 3), places=3)
+        self.assertEqual(pred, antes)
+
+    def test_una_vara_incompleta_no_se_usa_a_medias(self):
+        cuotas = self._cuotas()
+        cuotas[7] = None
+        res = rb.revisar(" ".join(["1"] * 14), self._prediccion(), fechas={}, europea=False, probs=cuotas, fuente_probs="cuotas")
+        self.assertEqual(res["vara"], "mercado de la prediccion (consenso de Losilla)")
+        self.assertEqual(self._r13(res), [])
+
+
 if __name__ == "__main__":
     unittest.main()

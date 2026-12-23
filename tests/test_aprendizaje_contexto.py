@@ -400,7 +400,29 @@ class PronosticoTest(unittest.TestCase):
         # cubrirlo quitando la X del 2, que salio: se gana uno y se pierde otro
         self.assertEqual(fila["con_el_cambio"]["aciertos"], 0)
         x = ac.evaluar_pronostico(self.PRON, OFICIALES)["categorias"]["x"]["metodos"]["ojeador"]
-        self.assertEqual(x["saldo_de_cubrirlas_al_mismo_precio"], -1)      # la X del 6 no salio y el 2 del 3 si
+        self.assertEqual({k: x["cambios_uno_a_uno"][k] for k in ("ganaban", "perdian", "igual")}, {"ganaban": 0, "perdian": 1, "igual": 0})
+        self.assertNotIn("saldo_de_cubrirlas_al_mismo_precio", x)          # lo individual ya no se suma
+        self.assertIsNone(x["conjunto"])                                   # sin boleto conjunto guardado no se inventa
+
+    def test_tres_cambios_con_el_mismo_donante_no_suman_tres_aciertos(self):
+        """Codex 23/12/2026, J32: tres X del motor pagadas con la misma X del Aston Villa. Si salen
+        los tres empates y gana el Villa, uno a uno 'ganaban' los tres; jugable solo era uno."""
+        boleto = ["1X"] + ["1"] * 13
+        cambio = {"entraria": "X", "num": 1, "signo": "X", "lo_usa_tambien_otra_seleccion": True}
+        pron = {"version": "v", "guardado_en": "x", "boleto": boleto, "categorias": {"x": {
+            "metodos": {"motor": [_sel(n, "X", 0.26, cambio=cambio) for n in (11, 12, 13)]},
+            "conjuntos": {"motor": {"signos": ["1"] * 10 + ["1X"] + ["1"] * 3, "estructura": "0T+1D", "columnas": 2, "coste_eur": 1.5,
+                                    "mismo_coste_que_el_boleto": True, "aplicados": [{}], "no_caben": [{}, {}], "p14": 0.001, "p14_del_boleto": 0.002}}}}}
+        oficiales = ["1"] * 10 + ["X", "X", "X", "1"]
+        m = ac.evaluar_pronostico(pron, oficiales)["categorias"]["x"]["metodos"]["motor"]
+        self.assertEqual((m["aciertos"], m["cambios_uno_a_uno"]["ganaban"]), (3, 3))
+        self.assertTrue(all(f["con_el_cambio"]["lo_usa_tambien_otra_seleccion"] for f in m["detalle"]))
+        c = m["conjunto"]
+        self.assertEqual((c["aciertos_del_boleto"], c["aciertos_del_conjunto"], c["diferencia"], c["cambios_aplicados"], c["no_cabian"]), (11, 12, 1, 1, 2))
+        j = {"pronostico": ac.evaluar_pronostico(pron, oficiales)}
+        t = ac.acumular_pronosticos([j, j])["por_pregunta"]["x"]["motor"]
+        self.assertEqual(t["conjuntos"]["saldo_de_aciertos"], 2)           # y no 6
+        self.assertEqual((t["cambios_uno_a_uno"]["ganaban"], t["conjuntos"]["ganaban"]), (6, 2))
 
     def test_sin_referencia_de_las_cuotas_no_se_inventa_la_comparacion(self):
         e = ac.evaluar_pronostico(self.PRON, OFICIALES)["categorias"]["x_fija"]["metodos"]["ojeador"]

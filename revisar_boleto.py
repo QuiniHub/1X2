@@ -219,7 +219,8 @@ def detalle_jornada(prediccion):
     for p in datos.get("partidos") or []:
         if isinstance(p.get("num"), int):
             horas[p["num"]] = str(p.get("hora") or "")
-            comps[p["num"]] = p.get("competicion_resuelta") or ""
+            # el torneo que se jugaba: un Castellon-Albacete de Copa no es 'Segunda en sabado' (23/12/2026)
+            comps[p["num"]] = (p.get("torneo") or {}).get("competicion") or p.get("competicion_resuelta") or ""
     return horas, comps
 
 
@@ -252,10 +253,19 @@ def aviso(regla, severidad, mensaje, sugerencia="", partido=None):
 
 def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bote=None,
             elige8=False, sorpresas_extra=None, fechas=None, europea=None, calendario=None,
-            horas=None, competiciones=None, elige8_partidos=None):
+            horas=None, competiciones=None, elige8_partidos=None, probs=None, fuente_probs=None):
+    """probs: 14 ternas (0-1) con las que se mide TODO el boleto: cada regla, el 14, el 13 o mas
+    y los intercambios. Sin ellas, el mercado de la prediccion. Revision de Codex del 23/12/2026
+    (J32, reproducida): R13 leia el consenso (Tottenham 52 %) y la lista de fijos las cuotas
+    reales (43 %); la lista lo daba por expuesto y la regla callaba. Una sola vara por boleto."""
     reglas = reglas if reglas is not None else cargar_reglas()
     signos = normalizar_signos(signos)
     partidos = {p["num"]: p for p in prediccion.get("partidos", []) if isinstance(p.get("num"), int) and p["num"] <= 14}
+    vara = "mercado de la prediccion (consenso de Losilla)"
+    if probs is not None and len(probs) == 14 and all(q and all(isinstance(q.get(s), (int, float)) for s in SIGNOS) for q in probs):
+        # la terna de referencia ocupa el sitio del mercado: asi no queda ninguna regla con otra vara
+        partidos = {k: {**p, "mercado_losilla": {s: probs[k - 1][s] * 100 for s in SIGNOS}} for k, p in partidos.items()}
+        vara = fuente_probs or "probabilidades de referencia"
     if fechas is None or europea is None:
         f2, e2 = contexto_jornada(prediccion)
         fechas = f2 if fechas is None else fechas
@@ -535,7 +545,7 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
     orden = {"alta": 0, "media": 1, "baja": 2}
     avisos.sort(key=lambda a: (orden.get(a["severidad"], 9), a.get("partido") or 0))
     return {
-        "estado": "ok", "signos": signos, "apuestas": apuestas, "coste_eur": round(coste, 2),
+        "estado": "ok", "signos": signos, "apuestas": apuestas, "coste_eur": round(coste, 2), "vara": vara,
         "elige8_apuestas": apuestas_e8, "elige8_coste_exacto": bool(elige8_partidos) or not elige8,
         "avisos": avisos,
         "prob_13_o_mas": (lambda q: round(q["p13_mas"] * 100, 2) if q else None)(prob_13_o_mas(signos, partidos) if apuestas == columnas and len(partidos) == 14 else None),
@@ -632,7 +642,12 @@ def main(argv=None):
         return
     signos = args.signos or boleto_del_motor(prediccion)
     apuestas = args.apuestas or ((prediccion.get("coste") or {}).get("apuestas") if publicar else None)
-    res = revisar(signos, prediccion, apuestas=apuestas, presupuesto=args.presupuesto, bote=args.bote,
+    try:        # la misma vara que la tarjeta 'A por 14', los intercambios y los fijos: las cuotas reales
+        import decisiones_boleto as db
+        cuotas, fuente_cuotas = db.cuotas_reales(prediccion)
+    except Exception as exc:
+        cuotas, fuente_cuotas = None, f"consenso (sin cuotas reales: {type(exc).__name__})"
+    res = revisar(signos, prediccion, probs=cuotas, fuente_probs=fuente_cuotas, apuestas=apuestas, presupuesto=args.presupuesto, bote=args.bote,
                   elige8=args.elige8 or (publicar and bool((prediccion.get("configuracion") or {}).get("elige8"))),
                   sorpresas_extra=extra,
                   elige8_partidos=([int(x) for x in args.elige8_partidos.replace(",", " ").split()]
@@ -641,16 +656,17 @@ def main(argv=None):
     res["origen"] = "boleto del motor" if publicar else "boleto revisado a mano"
     res["generado_en"] = datetime.now(timezone.utc).isoformat()
     print(f"Revisor de boleto J{res['jornada']} ({res['origen']}): {' '.join(res['signos'])} | {res['apuestas']} apuestas, {res['coste_eur']:.2f} EUR")
+    print(f"  Probabilidades de todo el boleto: {res['vara']}" + ("" if cuotas else f" [{fuente_cuotas}]"))
     if not res["avisos"]:
         print("  Sin avisos: el boleto cumple las reglas aprendidas.")
     for a in res["avisos"]:
         print(f"  [{a['severidad'].upper()}] {a['regla']}: {a['mensaje']}" + (f" -> {a['sugerencia']}" if a["sugerencia"] else ""))
     if res.get("prob_13_o_mas") is not None:
-        print(f"  14 segun el mercado: {res['prob_14']:.3f} %  |  13 o mas: {res['prob_13_o_mas']:.2f} %")
+        print(f"  14: {res['prob_14']:.3f} %  |  13 o mas: {res['prob_13_o_mas']:.2f} %")
     partidos_cli = {p["num"]: p for p in prediccion.get("partidos", []) if isinstance(p.get("num"), int) and p["num"] <= 14}
     for c in args.cubrir:
         num, sig = c.split(":")
-        print("  Intercambio: " + _texto_cambio(cambio_mismo_precio(res["signos"], partidos_cli, int(num), sig.strip().upper())))
+        print("  Intercambio: " + _texto_cambio(cambio_mismo_precio(res["signos"], partidos_cli, int(num), sig.strip().upper(), cuotas)))
     if not publicar and res.get("prob_14") is not None:
         _imprimir_fijos(res["signos"], prediccion)
     if not publicar and args.intercambios > 0 and res.get("prob_14") is not None:

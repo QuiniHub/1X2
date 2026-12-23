@@ -598,7 +598,7 @@ def construir_marcador():
         if not reg.get("fijos"):
             vara, fuente_vara = cuotas_de_captura(ruta.parent.name, reg.get("jornada"), _hora(reg.get("guardado_en")))
         jugada = jugadas.get((ruta.parent.name, reg.get("jornada")))
-        competiciones = {p["num"]: p.get("competicion_resuelta") for p in partidos}
+        competiciones = {p["num"]: (p.get("torneo") or {}).get("competicion") or p.get("competicion_resuelta") for p in partidos}
         evaluaciones.append({**evaluar(reg, oficiales, competiciones, vara, fuente_vara), "temporada": ruta.parent.name,
                              "guardado_en": reg.get("guardado_en"),
                              "sellado": lo_sellado(reg, jugada, oficiales),
@@ -705,7 +705,7 @@ def _observar(args):
         obs = op.construir(partido, args.que_se_vio, args.fuente, datetime.now(timezone.utc), corte, inicio, equipo=args.equipo,
                            tipo=args.tipo, rotacion=args.rotacion, signos=args.signos, observado_en=visto, cuotas=terna,
                            fuente_cuotas=fuente, historica=args.historica, evidencia=args.evidencia,
-                           pronostico=args.pronostico, confianza=args.confianza)
+                           pronostico=args.pronostico, confianza=args.confianza, disponibles=args.disponible)
     except ValueError as exc:
         print(f"NO SE GUARDA: {exc}.")
         return 1
@@ -840,6 +840,8 @@ def main(argv=None):
     o.add_argument("--pronostico", choices=op.PRONOSTICOS, default=None,
                    help="la seleccion del ojeador para el pronostico de sorpresas: x (hasta 3), sorpresa (hasta 3), favorito_dudoso, x_fija o profunda")
     o.add_argument("--confianza", choices=op.CONFIANZAS, default=None, help="obligatoria con --pronostico")
+    o.add_argument("--disponible", action="append", default=[],
+                   help="jugador que la fuente confirma disponible (una vez por jugador; con --equipo): corrige una ausencia vista antes")
     i = sub.add_parser("intercambios", help="todos los intercambios al mismo precio de un boleto, con lo que se vio de cada partido")
     i.add_argument("signos")
     i.add_argument("--elige8", default="", help="los 8 partidos del Elige 8, para avisar si el cambio mueve su coste")

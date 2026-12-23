@@ -63,11 +63,44 @@ def _terna(cuotas):
 
 PRONOSTICOS = ("x", "sorpresa", "favorito_dudoso", "x_fija", "profunda")
 CONFIANZAS = ("alta", "media", "baja")
+# Condiciones de cada pregunta del pronostico de sorpresas: las MISMAS para las cuotas, el motor,
+# el contexto y el ojeador, y siempre medidas con las cuotas (Codex, 23/12/2026: el ojeador podia
+# dar como sorpresa el signo favorito y como 'favorito seguro' un equipo al 43 %).
+UMBRAL_CON_DUENO = 0.45          # partido con dueno: su signo mas probable llega al 45 %
+UMBRAL_SEGURO = 0.55             # favorito aparentemente seguro
+UMBRAL_PROFUNDA = 0.20           # sorpresa profunda: un signo por debajo del 20 %
+
+
+def elegible(pronostico, signo, q):
+    """(True, None) si ese signo de ese partido vale para esa pregunta; si no, (False, motivo).
+    q: la terna de las cuotas (0-1). signo: 1, X o 2; en 'favorito_dudoso' no se usa."""
+    if not q or any(not isinstance(q.get(s), (int, float)) for s in ("1", "X", "2")):
+        return False, "sin cuotas para comprobarlo"
+    mas = max(("1", "X", "2"), key=lambda s: q[s])
+    equipo = "1" if q["1"] >= q["2"] else "2"
+    pc = lambda v: f"{round(v * 100)} %"
+    if pronostico in ("x", "x_fija") and signo != "X":
+        return False, "esa pregunta es de la X"
+    if pronostico == "sorpresa":
+        if q[mas] < UMBRAL_CON_DUENO:
+            return False, f"el partido no tiene dueno (su signo mas probable esta al {pc(q[mas])}, hace falta el 45 %)"
+        if signo == mas:
+            return False, f"el {signo} es el signo favorito ({pc(q[mas])}): no es una sorpresa"
+    if pronostico == "favorito_dudoso" and q[equipo] < UMBRAL_SEGURO:
+        return False, f"el favorito esta al {pc(q[equipo])}: no es un favorito aparentemente seguro (hace falta el 55 %)"
+    if pronostico == "x_fija" and q[mas] >= UMBRAL_CON_DUENO:
+        return False, f"el partido tiene dueno (el {mas} al {pc(q[mas])}): una X fija solo se plantea donde ningun signo llega al 45 %"
+    if pronostico == "profunda":
+        if signo not in ("1", "X", "2"):
+            return False, "hace falta un signo concreto"
+        if q[signo] >= UMBRAL_PROFUNDA:
+            return False, f"el {signo} esta al {pc(q[signo])}: no es una sorpresa profunda (por debajo del 20 %)"
+    return True, None
 
 
 def construir(partido, que_se_vio, fuente, ahora, corte, inicio, equipo=None, tipo="lectura_de_futbol", rotacion=None,
               signos="", observado_en=None, cuotas=None, fuente_cuotas=None, historica=False, evidencia=None,
-              pronostico=None, confianza=None):
+              pronostico=None, confianza=None, disponibles=None):
     """Una observacion validada. 'observado_en' es la hora de la fuente o en que se vio (por
     defecto, ahora); 'registrado_en' la pone siempre el reloj. cuotas: terna 0-1 o None."""
     que_se_vio, fuente = str(que_se_vio or "").strip(), str(fuente or "").strip()
@@ -101,8 +134,19 @@ def construir(partido, que_se_vio, fuente, ahora, corte, inicio, equipo=None, ti
             raise ValueError("ese pronostico es de la X: --signos X")
         if pronostico in ("sorpresa", "profunda") and len(pedidos) != 1:
             raise ValueError("ese pronostico es de UN signo concreto")
+        if cuotas:        # con las cuotas del momento se comprueba ya; el contexto lo vuelve a mirar al guardar la foto
+            vale, motivo = elegible(pronostico, pedidos[0] if pedidos else None, cuotas)
+            if not vale:
+                raise ValueError(f"no vale como '{pronostico}': {motivo}")
     elif confianza is not None:
         raise ValueError("la confianza solo va con un pronostico")
+    # 23/12/2026 (Codex, caso Josh Campbell): un jugador que la fuente confirma DISPONIBLE. Se guarda
+    # aparte del texto para que el contexto pueda enfrentarlo a una ausencia vista en un partido anterior.
+    disponibles = [str(n).strip() for n in (disponibles or []) if str(n).strip()]
+    if disponibles and equipo not in ("local", "visitante"):
+        raise ValueError("un jugador disponible necesita su equipo (local o visitante)")
+    if disponibles and historica:
+        raise ValueError("una disponibilidad reconstruida despues no corrige nada")
     visto = observado_en or ahora
     if not historica and visto > ahora:
         raise ValueError("la hora en que se vio es posterior a la de ahora")
@@ -122,9 +166,13 @@ def construir(partido, que_se_vio, fuente, ahora, corte, inicio, equipo=None, ti
         obs["evidencia"] = str(evidencia).strip()
     if pronostico:
         obs["pronostico"], obs["confianza"] = pronostico, confianza
+    if disponibles:
+        obs["disponibles"] = disponibles
     clave = [obs[k] for k in ("num", "equipo", "tipo", "rotacion", "que_se_vio", "fuente", "signos_sugeridos")] + [historica]
     if pronostico:
         clave.append(pronostico)                    # las observaciones de antes conservan su identificador
+    if disponibles:
+        clave.append(disponibles)
     obs["id"] = f"P{obs['num']}-" + hashlib.sha256(json.dumps(clave, ensure_ascii=False).encode("utf-8")).hexdigest()[:8]
     return obs
 

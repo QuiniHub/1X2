@@ -46,7 +46,9 @@ MINIMO_DE_LIGA = 3         # con menos partidos de liga con alineacion no se dic
 PARTE_HABITUAL = 0.6       # titular en el 60 % o mas: 3 de 5, 3 de 4, 2 de 3
 VENTANAS = (7, 14)
 REPETIR_DIAS = 3           # un partido reciente sin alineacion se vuelve a pedir estos dias
-VERSION = 2                # 2: cada jugador lleva linea, goles, asistencias y expulsion
+VERSION = 3                # 2: cada jugador lleva linea, goles, asistencias y expulsion; 3: cronica de goles ('cr')
+TRAMOS = (15, 30, 45, 60, 75, 90)      # goles por cuartos de hora; el descuento cuenta en su tramo (45+2 -> 31-45)
+MINIMO_DE_GUION = 3        # con menos partidos de liga con cronica valida no se resume nada
 LINEAS = (("Goalkeeper", "porteria"), ("Defender", "defensa"), ("Back", "defensa"), ("Midfielder", "medio"),
           ("Forward", "ataque"), ("Striker", "ataque"), ("Winger", "ataque"))
 ACUMULACION = 2            # ausencias de habituales en una misma linea para avisar
@@ -102,6 +104,109 @@ def alineacion_de(resumen):
         if nombre and sum(j["t"] for j in jugadores) == 11:
             equipos[nombre] = jugadores
     return {"duracion": duracion, "equipos": equipos}
+
+
+def _reloj(texto):
+    """"45'+2'" -> (45, 2); "83'" -> (83, 0); sin minuto -> None."""
+    numeros = re.findall(r"\d+", str(texto or ""))
+    return (int(numeros[0]), int(numeros[1]) if len(numeros) > 1 else 0) if numeros else None
+
+
+def cronica_de(resumen):
+    """Resumen de ESPN -> la cronica del marcador, validada contra el resultado oficial:
+    {estado, final: [local, visitante], descanso, goles: [{m, x, per, lado, pp, pen}], rojas: [{m, lado}]}.
+    'm' es el minuto y 'x' el descuento (45+2 -> m 45, x 2); 'per' el periodo (1, 2; 3 y 4 son la
+    prorroga); 'lado', el equipo al que SUBE el gol ('local' o 'visitante'); 'pp' gol en propia
+    puerta; 'pen' de penalti. La tanda de penaltis no son goles del partido y no se cuenta.
+    estado 'ok' solo si la cuenta de goles da el marcador oficial; si no, 'incompleta' con su
+    motivo y sin lista de goles: un dato a medias se trata como desconocido (Codex, 23/12/2026)."""
+    comp = (((resumen or {}).get("header") or {}).get("competitions") or [{}])[0]
+    lados, final = {}, {}
+    for c in comp.get("competitors") or []:
+        lado = {"home": "local", "away": "visitante"}.get(c.get("homeAway"))
+        try:
+            lados[str((c.get("team") or {}).get("id"))], final[lado] = lado, int(c.get("score"))
+        except (TypeError, ValueError):
+            return {"estado": "incompleta", "motivo": "sin marcador oficial"}
+    if set(final) != {"local", "visitante"}:
+        return {"estado": "incompleta", "motivo": "sin los dos equipos"}
+    oficial = [final["local"], final["visitante"]]
+    eventos = (resumen or {}).get("keyEvents") or []
+    if not eventos:
+        return {"estado": "incompleta", "motivo": "la fuente no da los sucesos del partido", "final": oficial}
+    goles, rojas = [], []
+    for e in eventos:
+        tipo = str((e.get("type") or {}).get("text") or "")
+        lado, reloj = lados.get(str((e.get("team") or {}).get("id"))), _reloj((e.get("clock") or {}).get("displayValue"))
+        periodo = (e.get("period") or {}).get("number")
+        if e.get("scoringPlay") and not e.get("shootout") and (periodo or 0) < 5:
+            if not lado or not reloj:
+                return {"estado": "incompleta", "motivo": "hay un gol sin minuto o sin equipo", "final": oficial}
+            propia = bool(e.get("ownGoal")) or "own goal" in tipo.lower()
+            goles.append({"m": reloj[0], "x": reloj[1], "per": periodo, "lado": lado, **({"pp": 1} if propia else {}),
+                          **({"pen": 1} if "penalty" in tipo.lower() else {})})
+        elif "red card" in tipo.lower() and lado and reloj:
+            rojas.append({"m": reloj[0], "lado": lado})
+    cuenta = lambda filas: [sum(g["lado"] == "local" for g in filas), sum(g["lado"] == "visitante" for g in filas)]
+    if cuenta(goles) != oficial:
+        # la fuente puede apuntar el gol en propia puerta al equipo del que lo marca: se prueba del otro lado
+        otro = {"local": "visitante", "visitante": "local"}
+        vuelta = [{**g, "lado": otro[g["lado"]]} if g.get("pp") else g for g in goles]
+        if cuenta(vuelta) != oficial:
+            return {"estado": "incompleta", "motivo": f"los goles de la cronica ({cuenta(goles)[0]}-{cuenta(goles)[1]}) no dan el marcador oficial "
+                                                      f"({oficial[0]}-{oficial[1]})", "final": oficial}
+        goles = vuelta
+    goles.sort(key=lambda g: (g["per"] or 0, g["m"], g["x"]))
+    return {"estado": "ok", "final": oficial, "descanso": cuenta([g for g in goles if g["per"] == 1]), "goles": goles, "rojas": rojas}
+
+
+def guion_de(partidos):
+    """Como se le dan los partidos de LIGA a un equipo, con las cronicas validas que hay.
+    'partidos': [{casa, cr}] ya jugados. Cuentas, no porcentajes: son pocos partidos.
+    El gol que abre el marcador decide 'marco primero' y 'encajo primero'; 'remonto' es ganar
+    habiendo encajado primero, 'rescato el empate' es empatar asi, y 'ventaja desperdiciada' es
+    marcar primero y no ganar."""
+    validos = [p for p in partidos if (p.get("cr") or {}).get("estado") == "ok"]
+    if len(validos) < MINIMO_DE_GUION:
+        return {"estado": "datos_insuficientes", "partidos_con_cronica": len(validos), "partidos": len(partidos),
+                "motivo": f"hay cronica valida de {len(validos)} de {len(partidos)} partidos de liga; hacen falta {MINIMO_DE_GUION}"}
+    g = {k: 0 for k in ("marco_primero", "encajo_primero", "sin_goles", "gano_marcando_primero", "ventajas_desperdiciadas",
+                        "remonto", "rescato_el_empate", "perdio_encajando_primero", "empate_al_descanso", "empate_al_final",
+                        "ganaba_al_descanso", "ganaba_al_descanso_y_no_gano", "perdia_al_descanso", "perdia_al_descanso_y_puntuo",
+                        "goles_a_favor_desde_el_80", "goles_en_contra_desde_el_80")}
+    tramos = {"a_favor": [0] * len(TRAMOS), "en_contra": [0] * len(TRAMOS)}
+    for p in validos:
+        cr, mio = p["cr"], "local" if p["casa"] else "visitante"
+        a, b = (cr["final"][0], cr["final"][1]) if p["casa"] else (cr["final"][1], cr["final"][0])
+        da, db = (cr["descanso"][0], cr["descanso"][1]) if p["casa"] else (cr["descanso"][1], cr["descanso"][0])
+        reglamentarios = [x for x in cr["goles"] if (x["per"] or 0) <= 2]
+        if (cr["goles"] and len(reglamentarios) != len(cr["goles"])):     # con prorroga, el resultado a los 90 minutos
+            a, b = sum(x["lado"] == mio for x in reglamentarios), sum(x["lado"] != mio for x in reglamentarios)
+        if not reglamentarios:
+            g["sin_goles"] += 1
+        else:
+            primero = reglamentarios[0]["lado"] == mio
+            g["marco_primero" if primero else "encajo_primero"] += 1
+            if primero:
+                g["gano_marcando_primero" if a > b else "ventajas_desperdiciadas"] += 1
+            else:
+                g["remonto" if a > b else "rescato_el_empate" if a == b else "perdio_encajando_primero"] += 1
+        g["empate_al_final"] += a == b
+        g["empate_al_descanso"] += da == db
+        if da > db:
+            g["ganaba_al_descanso"] += 1
+            g["ganaba_al_descanso_y_no_gano"] += a <= b
+        if da < db:
+            g["perdia_al_descanso"] += 1
+            g["perdia_al_descanso_y_puntuo"] += a >= b
+        for x in reglamentarios:
+            favor = x["lado"] == mio
+            tramos["a_favor" if favor else "en_contra"][next(i for i, tope in enumerate(TRAMOS) if x["m"] <= tope or tope == TRAMOS[-1])] += 1
+            if x["m"] > 80:
+                g["goles_a_favor_desde_el_80" if favor else "goles_en_contra_desde_el_80"] += 1
+    return {"estado": "ok", "partidos": len(validos), "sin_cronica": len(partidos) - len(validos), **g,
+            "goles_por_tramo": {"tramos": [f"{(TRAMOS[i - 1] + 1) if i else 1}-{t}" for i, t in enumerate(TRAMOS)], **tramos},
+            "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"}
 
 
 def convocatoria_de(resumen):
@@ -221,8 +326,8 @@ def actualizar(forma, hoy=None, directorio=None, pedir=ae._pedir, pausa=ae.PAUSA
         if resumen["resumenes_pedidos"] >= maximo:
             break
         try:
-            a = alineacion_de(pedir(f"{ae.BASE}/site/v2/sports/soccer/{p['codigo']}/summary", {"event": ident}))
-            guardados[ident] = {"v": VERSION, "codigo": p["codigo"], "fecha": p["fecha"], **a}
+            crudo = pedir(f"{ae.BASE}/site/v2/sports/soccer/{p['codigo']}/summary", {"event": ident})
+            guardados[ident] = {"v": VERSION, "codigo": p["codigo"], "fecha": p["fecha"], **alineacion_de(crudo), "cr": cronica_de(crudo)}
             resumen["resumenes_pedidos"] += 1
         except Exception as e:
             resumen["fallos"] += 1
@@ -341,11 +446,13 @@ def enriquecer(forma, datos):
             partidos = []
             for p in partidos_de_ficha(ficha):
                 g = guardados.get(buscar_evento(marcadores, p) or "") or {}
-                partidos.append({**p, "jugadores": (g.get("equipos") or {}).get(p["equipo"]), "duracion": g.get("duracion")})
+                partidos.append({**p, "jugadores": (g.get("equipos") or {}).get(p["equipo"]), "duracion": g.get("duracion"), "cr": g.get("cr")})
             if not ficha.get("nombre_espn"):
                 ficha["rotacion"] = {"estado": "datos_insuficientes", "motivo": "no se sabe como llama ESPN a este equipo"}
             else:
                 ficha["rotacion"] = rotacion(partidos, f.get("fecha"))
+            # como se le dan los partidos de liga: quien marca primero, remontadas, goles por tramos (23/12/2026)
+            ficha["guion"] = guion_de([p for p in partidos if p["liga"]])
             bien, mal = bien + (ficha["rotacion"]["estado"] == "ok"), mal + (ficha["rotacion"]["estado"] != "ok")
     forma.setdefault("fuentes", {})["alineaciones"] = FUENTE
     return bien, mal

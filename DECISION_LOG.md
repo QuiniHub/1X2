@@ -2711,3 +2711,76 @@ se ejecutó en el navegador con el mismo guion y da lo mismo que Python.
 
 **Lo que NO es:** ninguna mejora predictiva está demostrada. Con tres jornadas de registro los
 marcadores nuevos solo describen.
+
+## 2026-12-23 (tarde) — Revisión de Codex del commit `fe94f0319b`: seis incidencias reproducidas y corregidas
+
+Ninguna toca el motor ni el presupuesto. Cada una se reprodujo antes con datos reales y lleva su
+prueba de regresión.
+
+**1. Una sola vara para todo el boleto (`revisar_boleto.py`).** R13 leía el consenso de Losilla
+(`mercado_losilla`) y la lista de fijos expuestos, las cuotas reales. Reproducido en la J32:
+Tottenham–Bournemouth valía 52 % en el consenso y 43 % en las cuotas, así que R13 no saltaba y la
+lista de fijos sí lo señalaba. Ahora `revisar()` recibe la terna de referencia (cuotas de la
+captura fechada) y todas las reglas, el 14, el 13 o más y los intercambios salen de ella; la
+salida dice qué vara es y a qué hora se tomó. Con el boleto de referencia de la J32: antes 14 =
+0,281 % (consenso) y sin aviso; ahora 0,097 % (cuotas) y R13 en Tottenham (43 %) y Manchester
+United (44 %). Si falta la terna de algún partido se usa el consenso para todo y se dice.
+
+**2. Un signo solo se sacrifica una vez (`contexto_partidos.py`, `aprendizaje_contexto.py`).**
+Las tres X del motor en la J32 (Falkirk, St. Johnstone y Dundee) proponían quitar la misma X del
+Aston Villa, y al cierre se habrían sumado tres ganancias que no se pueden jugar a la vez.
+Ahora hay dos cosas distintas: `signo_sacrificado` (cada cambio por separado, marcado como
+hipotético y con `lo_usa_tambien_otra_seleccion`) y `conjuntos` (el boleto que cubre a la vez
+todas las selecciones de un método, con estructura, columnas, coste y 14 recalculados). En la J32
+el conjunto del motor queda en 1T+3D, 24 columnas, 18 € y 14 = 0,071 % frente a 0,097 % del
+boleto. El acumulado ya no suma `saldo_de_cubrirlas_al_mismo_precio`: cuenta los cambios uno a
+uno como «hipotéticos y no sumables» y, aparte, el saldo de aciertos del conjunto.
+
+**3. Las mismas condiciones para cuotas, motor, contexto y ojeador (`observaciones_partido.py`).**
+Se aceptaba como «sorpresa» del ojeador el signo favorito y como «favorito aparentemente seguro»
+uno al 43 %. `elegible()` es ahora la única puerta, medida siempre con las cuotas: X y X fija
+exigen el signo X; sorpresa, partido con dueño (≥45 %) y signo distinto del favorito; favorito
+dudoso, favorito ≥55 %; X fija, partido sin dueño; profunda, signo por debajo del 20 %. Lo que
+no cumple se rechaza al guardarlo y, si las cuotas se movieron después, queda en
+`descartadas_del_ojeador` con su motivo. Cada método da como mucho una selección por partido (el
+motor nombraba la X y el 2 del mismo encuentro). Versión del pronóstico `2026-12-23.2`.
+
+**4. Los minutos de los goles sí están gratis en ESPN (`alineaciones_equipos.py`).** Lo que se
+escribió el mismo día («ninguna fuente gratuita da el minuto de cada gol») era falso y no se
+había comprobado. `cronica_de()` lee `keyEvents` del resumen: minuto, descuento, periodo, equipo
+al que sube el gol, penalti y propia puerta, más las expulsiones. Solo da `ok` si la cuenta de
+goles coincide con el marcador oficial; si no, `incompleta` con su motivo y sin lista de goles.
+La tanda de penaltis no cuenta; la prórroga va en los periodos 3 y 4; el gol anulado no viene
+como gol; el autogol sube al equipo beneficiado lo apunte la fuente a quien lo apunte.
+Comprobado con los cinco partidos que citó Codex y con uno de Primera y otro de Segunda: los
+siete cuadran. `guion_de()` resume los partidos de liga de cada equipo (marcó o encajó primero,
+remontadas, ventajas desperdiciadas, descanso, goles por cuartos de hora y desde el 80) y va en
+la ficha y en la foto pre-cierre. Solo se guarda: no es una hipótesis ni mueve nada. El registro
+por partido pasa a la versión 3, así que el pipeline volverá a pedir los resúmenes guardados
+(220 por pasada).
+
+**5. Copa del Rey con equipos de la misma división (`resolver_competiciones_profesionales.py`).**
+Castellón–Albacete y Cádiz–Sporting de la J30 figuraban como `segunda_division`.
+`competicion_resuelta` no se toca (es lo que lee el motor); se añade `torneo` cuando hay prueba
+de que se jugaba otra cosa: el partido de liga con ese mismo local ya se había jugado más de
+cuatro días antes, o son uno de Primera y otro de Segunda. El revisor y la evaluación de
+decisiones usan el torneo. Repaso de toda la 26/27: solo salen los dos de la J30 y
+Granada–Athletic (J30). Dos falsos positivos evitados en el camino: Levante–Athletic (J7), que
+el calendario fecha un mes después por estar aplazado, y Málaga–Barcelona (J29), que casaba con
+el Málaga–Espanyol «de Barcelona». Las fotos pre-cierre no se modifican. Los partidos de Copa
+contra equipos de fuera de Primera y Segunda siguen como `liga_extranjera`, igual que antes.
+
+**6. Una ausencia desmentida deja de contar (`contexto_partidos.py`, `decisiones_boleto.py`).**
+Josh Campbell (St. Johnstone) no jugó en Hibernian porque está cedido por ese club; estaba
+anotado, pero el contexto seguía tratándolo como posible baja. `observar` acepta
+`--disponible "Nombre"` (con `--equipo`). Si esa observación es anterior al cierre y posterior al
+partido en el que faltó, la ausencia sale de la cuenta (titulares equivalentes, líneas) y el
+partido lleva `contradicciones` con las dos evidencias, su fuente y su hora; la portada lo
+enseña en la ficha. Cambia qué cuenta como ausencia, así que las hipótesis pasan a la versión
+`2026-12-23.1` (ninguna jornada evaluada todavía).
+
+**Portada.** La ventana del pronóstico enseña el boleto conjunto de cada método y las
+selecciones descartadas; la ficha del partido, la ausencia desmentida.
+
+**Sin resolver.** La cuenta de pruebas de Codex (1.766 con 4 omitidas) y la de este equipo no
+coinciden por el entorno (aquí no hay Node y se omiten 6); no se ha investigado más.

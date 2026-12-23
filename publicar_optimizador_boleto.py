@@ -279,7 +279,11 @@ def probabilidades_de_referencia(datos, ahora=None, directorio_capturas=None, di
             total = lambda t: sum(float(t[s]) for s in ("1", "X", "2"))
             return ([{s: float(ternas[p["num"]]["terna"][s]) / total(ternas[p["num"]]["terna"]) for s in ("1", "X", "2")}
                      for p in partidos],
-                    "cuotas (columna real de Losilla, captura fechada)")
+                    # la hora de la captura MAS ANTIGUA de las 14: ninguna terna es anterior a esa (Codex, 23/12/2026)
+                    "cuotas (columna real de Losilla, captura fechada"
+                    + (lambda horas: f"; ternas tomadas entre {horas[0][:16]} y {horas[-1][:16]} UTC" if horas and horas[0][:16] != horas[-1][:16]
+                       else (f"; tomadas a las {horas[0][:16]} UTC" if horas else ""))(sorted(str(ternas[p["num"]].get("capturado_en") or "") for p in partidos if ternas[p["num"]].get("capturado_en")))
+                    + ")")
     except Exception:
         faltan = []
     sin = (" Sin cuotas validas en " + ", ".join(f"P{n}" for n in faltan[:14]) + ".") if faltan else ""

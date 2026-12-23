@@ -159,6 +159,14 @@ class OrdenObservarTests(unittest.TestCase):
         self.assertEqual((guardadas[0]["momento"], guardadas[0]["cuotas"], guardadas[0]["fuente_cuotas"]),
                          ("antes_del_cierre", {"1": 19.0, "X": 22.0, "2": 59.0}, "consenso (mercado_losilla)"))
 
+    def test_la_orden_guarda_al_jugador_confirmado_disponible(self):
+        """23/12/2026: la orden aceptaba --disponible y no lo pasaba; el contexto no veia la contradiccion."""
+        futuro = datetime(2099, 12, 15, 20, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            codigo, texto, guardadas = self._lanzar(tmp, futuro, "3", "vuelve", "--fuente", "prensa", "--equipo", "local", "--tipo", "baja",
+                                                    "--disponible", "Josh Campbell", "--disponible", "Otro Jugador")
+        self.assertEqual((codigo, guardadas[0]["disponibles"]), (0, ["Josh Campbell", "Otro Jugador"]), texto)
+
     def test_ya_jugado_se_niega_salvo_como_historica(self):
         pasado = datetime(2020, 12, 15, 20, 0, tzinfo=timezone.utc)
         with tempfile.TemporaryDirectory() as tmp:
@@ -190,6 +198,28 @@ class PronosticoDelOjeadorTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self._obs(**mal)
         self.assertEqual(self._obs(pronostico="favorito_dudoso", confianza="baja", signos="")["signos_sugeridos"], [])
+
+    def test_se_comprueba_con_las_cuotas_del_momento(self):
+        """Codex 23/12/2026. Cuotas de la prueba: 19 / 22 / 59."""
+        for mal in (dict(pronostico="sorpresa", confianza="alta", signos="2"),      # el 2 es el favorito
+                    dict(pronostico="x_fija", confianza="alta"),                    # el partido tiene dueno
+                    dict(pronostico="profunda", confianza="alta", signos="X")):     # la X esta al 22 %
+            with self.assertRaises(ValueError):
+                self._obs(**mal)
+        self.assertEqual(self._obs(pronostico="profunda", confianza="baja", signos="1")["pronostico"], "profunda")
+        self.assertEqual(self._obs(pronostico="sorpresa", confianza="baja", signos="X")["pronostico"], "sorpresa")
+        with self.assertRaises(ValueError):                                          # favorito al 43 %: no es 'aparentemente seguro'
+            self._obs(pronostico="favorito_dudoso", confianza="media", signos="", cuotas={"1": 0.43, "X": 0.27, "2": 0.30})
+        self.assertEqual(op.elegible("sorpresa", "1", {"1": 0.43, "X": 0.28, "2": 0.29})[0], False)
+
+    def test_un_jugador_confirmado_disponible_se_guarda_aparte_del_texto(self):
+        """Codex 23/12/2026, caso Josh Campbell: para que el contexto lo enfrente a una ausencia anterior."""
+        o = self._obs(equipo="local", tipo="baja", disponibles=["Josh Campbell", " "])
+        self.assertEqual(o["disponibles"], ["Josh Campbell"])
+        self.assertNotEqual(o["id"], self._obs(equipo="local", tipo="baja")["id"])
+        self.assertNotIn("disponibles", self._obs(equipo="local", tipo="baja"))
+        with self.assertRaises(ValueError):                                          # sin equipo no se sabe de quien es
+            self._obs(disponibles=["Josh Campbell"])
 
     def test_un_pronostico_no_se_puede_guardar_despues(self):
         with self.assertRaises(ValueError):

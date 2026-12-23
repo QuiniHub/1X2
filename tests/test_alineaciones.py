@@ -254,5 +254,96 @@ class RotacionTest(unittest.TestCase):
         self.assertNotIn("ultima_prediccion", fuente)
 
 
+def _suceso(minuto, equipo, tipo="Goal", gol=True, periodo=None, tanda=False):
+    base = int(str(minuto).split("'")[0] or 0)
+    return {"type": {"text": tipo}, "clock": {"displayValue": minuto}, "team": {"id": equipo}, "scoringPlay": gol,
+            "period": {"number": periodo or (1 if base <= 45 else 2)}, "shootout": tanda}
+
+
+def _cronica(local, visitante, sucesos, estado="STATUS_FULL_TIME"):
+    return {"header": {"competitions": [{"status": {"type": {"name": estado}},
+                                         "competitors": [{"homeAway": "home", "score": str(local), "team": {"id": "10", "displayName": "Casa"}},
+                                                         {"homeAway": "away", "score": str(visitante), "team": {"id": "20", "displayName": "Fuera"}}]}]},
+            "keyEvents": sucesos}
+
+
+class CronicaTests(unittest.TestCase):
+    """23/12/2026: minuto y equipo de cada gol (keyEvents de ESPN), validados contra el marcador."""
+    def test_goles_con_minuto_descuento_y_resultado_al_descanso(self):
+        c = al.cronica_de(_cronica(2, 1, [_suceso("", None, "Kickoff", False), _suceso("37'", "10"), _suceso("45'+2'", "20"),
+                                          _suceso("48'", "10", "Yellow Card", False), _suceso("83'", "10", "Goal - Header"),
+                                          _suceso("88'", "20", "Red Card", False)]))
+        self.assertEqual((c["estado"], c["final"], c["descanso"]), ("ok", [2, 1], [1, 1]))
+        self.assertEqual([(g["m"], g["x"], g["per"], g["lado"]) for g in c["goles"]], [(37, 0, 1, "local"), (45, 2, 1, "visitante"), (83, 0, 2, "local")])
+        self.assertEqual(c["rojas"], [{"m": 88, "lado": "visitante"}])
+
+    def test_la_cuenta_tiene_que_dar_el_marcador_oficial(self):
+        falta_uno = al.cronica_de(_cronica(2, 1, [_suceso("37'", "10"), _suceso("55'", "20")]))
+        self.assertEqual(falta_uno["estado"], "incompleta")
+        self.assertNotIn("goles", falta_uno)                      # a medias es desconocido: no se guarda la lista
+        self.assertIn("2-1", falta_uno["motivo"])
+        self.assertEqual(al.cronica_de(_cronica(1, 0, []))["estado"], "incompleta")          # sin sucesos no se sabe ni si fue 0-0
+        self.assertEqual(al.cronica_de({})["estado"], "incompleta")
+        sin_minuto = al.cronica_de(_cronica(1, 0, [{"type": {"text": "Goal"}, "team": {"id": "10"}, "scoringPlay": True, "period": {"number": 1}}]))
+        self.assertEqual(sin_minuto["estado"], "incompleta")
+        cero = al.cronica_de(_cronica(0, 0, [_suceso("", None, "Kickoff", False), _suceso("90'+5'", None, "End Regular Time", False)]))
+        self.assertEqual((cero["estado"], cero["goles"], cero["descanso"]), ("ok", [], [0, 0]))
+
+    def test_gol_en_propia_puerta_sube_a_quien_beneficia_lo_apunte_la_fuente_a_quien_lo_apunte(self):
+        al_beneficiado = al.cronica_de(_cronica(1, 0, [_suceso("23'", "10", "Own Goal")]))
+        al_autor = al.cronica_de(_cronica(1, 0, [_suceso("23'", "20", "Own Goal")]))
+        for c in (al_beneficiado, al_autor):
+            self.assertEqual((c["estado"], c["goles"][0]["lado"], c["goles"][0]["pp"]), ("ok", "local", 1))
+
+    def test_penalti_prorroga_y_tanda(self):
+        c = al.cronica_de(_cronica(2, 2, [_suceso("10'", "10", "Penalty - Scored"), _suceso("80'", "20"), _suceso("100'", "10", periodo=3),
+                                          _suceso("118'", "20", periodo=4), _suceso("120'", "10", "Penalty - Scored", periodo=5, tanda=True),
+                                          _suceso("120'", "20", "Penalty - Scored", periodo=5, tanda=True)], "STATUS_FINAL_PEN"))
+        self.assertEqual((c["estado"], c["final"], len(c["goles"])), ("ok", [2, 2], 4))       # la tanda no son goles del partido
+        self.assertEqual(c["goles"][0].get("pen"), 1)
+        self.assertEqual([g["per"] for g in c["goles"]], [1, 2, 3, 4])
+
+    def test_un_gol_anulado_no_es_un_gol(self):
+        c = al.cronica_de(_cronica(1, 0, [_suceso("12'", "20", "VAR - Goal Disallowed", False), _suceso("60'", "10")]))
+        self.assertEqual((c["estado"], len(c["goles"])), ("ok", 1))
+
+
+class GuionTests(unittest.TestCase):
+    def _p(self, casa, final, descanso, goles):
+        return {"casa": casa, "liga": True, "cr": {"estado": "ok", "final": final, "descanso": descanso,
+                                                  "goles": [{"m": m, "x": 0, "per": 1 if m <= 45 else 2, "lado": lado} for m, lado in goles], "rojas": []}}
+
+    def test_quien_marca_primero_remontadas_y_ventajas_desperdiciadas(self):
+        partidos = [self._p(True, [2, 1], [0, 1], [(10, "visitante"), (60, "local"), (85, "local")]),      # remonta
+                    self._p(True, [1, 1], [1, 0], [(20, "local"), (88, "visitante")]),                      # ventaja desperdiciada
+                    self._p(False, [1, 1], [1, 0], [(30, "local"), (70, "visitante")]),                     # fuera: rescata el empate
+                    self._p(False, [0, 0], [0, 0], []),
+                    self._p(True, [0, 2], [0, 0], [(50, "visitante"), (81, "visitante")])]
+        g = al.guion_de(partidos)
+        self.assertEqual((g["estado"], g["partidos"]), ("ok", 5))
+        self.assertEqual((g["marco_primero"], g["encajo_primero"], g["sin_goles"]), (1, 3, 1))
+        self.assertEqual((g["remonto"], g["rescato_el_empate"], g["perdio_encajando_primero"], g["ventajas_desperdiciadas"], g["gano_marcando_primero"]), (1, 1, 1, 1, 0))
+        self.assertEqual((g["empate_al_final"], g["empate_al_descanso"]), (3, 2))
+        self.assertEqual((g["ganaba_al_descanso"], g["ganaba_al_descanso_y_no_gano"], g["perdia_al_descanso"], g["perdia_al_descanso_y_puntuo"]), (1, 1, 2, 2))
+        self.assertEqual((g["goles_a_favor_desde_el_80"], g["goles_en_contra_desde_el_80"]), (1, 2))
+        self.assertEqual(g["goles_por_tramo"]["tramos"], ["1-15", "16-30", "31-45", "46-60", "61-75", "76-90"])
+        self.assertEqual(g["goles_por_tramo"]["a_favor"], [0, 1, 0, 1, 1, 1])
+        self.assertEqual(sum(g["goles_por_tramo"]["en_contra"]), 5)
+
+    def test_las_cronicas_incompletas_no_cuentan_y_con_pocas_no_se_resume(self):
+        mala = {"casa": True, "liga": True, "cr": {"estado": "incompleta", "motivo": "x"}}
+        buena = self._p(True, [1, 0], [1, 0], [(5, "local")])
+        self.assertEqual(al.guion_de([buena, buena, mala, {"casa": True, "liga": True, "cr": None}])["estado"], "datos_insuficientes")
+        g = al.guion_de([buena, buena, buena, mala])
+        self.assertEqual((g["partidos"], g["sin_cronica"], g["gano_marcando_primero"]), (3, 1, 3))
+
+    def test_con_prorroga_cuenta_el_resultado_a_los_90_minutos(self):
+        copa = {"casa": True, "liga": True, "cr": {"estado": "ok", "final": [2, 1], "descanso": [0, 1],
+                                                  "goles": [{"m": 10, "x": 0, "per": 1, "lado": "visitante"}, {"m": 70, "x": 0, "per": 2, "lado": "local"},
+                                                            {"m": 105, "x": 0, "per": 3, "lado": "local"}], "rojas": []}}
+        g = al.guion_de([copa, copa, copa])
+        self.assertEqual((g["rescato_el_empate"], g["remonto"], g["empate_al_final"]), (3, 0, 3))
+
+
 if __name__ == "__main__":
     unittest.main()

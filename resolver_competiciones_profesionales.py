@@ -145,6 +145,62 @@ def equipos_clasificacion(data, clave):
     return salida
 
 
+DIAS_DE_MARGEN_DE_LIGA = 4
+
+
+def calendario_de_liga(ruta):
+    """[{local, visitante, fecha, jugado}] de un calendario de liga del repo."""
+    jornadas = (cargar_json(ruta, {}) or {}).get("jornadas")
+    return [{"local": p.get("local"), "visitante": p.get("visitante"), "fecha": str(p.get("fecha") or "")[:10],
+             "jugado": str(p.get("estado") or "").lower() == "jugado"}
+            for jornada in (jornadas if isinstance(jornadas, list) else []) for p in jornada.get("partidos") or []
+            if p.get("local") and p.get("visitante")]
+
+
+def _dia(texto):
+    try:
+        return datetime.strptime(str(texto or "")[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def torneo_de(partido, competicion, cats):
+    """El torneo REAL de un partido entre equipos espanoles, o None si no hay prueba.
+    'competicion_resuelta' dice de que division son los equipos (es lo que usa el motor y no se
+    toca); esto dice que se jugaba. Solo se afirma 'copa' con prueba positiva:
+    - dos equipos de la misma division cuyo partido de liga, con ese mismo local, YA se habia
+      jugado mas de 4 dias antes: en una liga cada equipo recibe al otro una sola vez;
+    - uno de Primera contra uno de Segunda: solo se cruzan en la Copa.
+    Si el partido de liga esta fechado DESPUES no se afirma nada: puede ser un partido adelantado o
+    una fecha del calendario sin actualizar (pasa con los aplazados por Europa).
+    Codex, 23/12/2026: Castellon-Albacete y Cadiz-Sporting de la J30 eran de Copa del Rey y
+    contaban como Segunda Division."""
+    import cronologia_jornadas as cj
+    local, visitante = normalizar(partido.get("local")), normalizar(partido.get("visitante"))
+    if competicion in ("primera_division", "segunda_division"):
+        dia = _dia(partido.get("fecha"))
+        if not dia:
+            return None
+        parecidos = [f for f in (cats.get("calendario") or {}).get(competicion) or []
+                     if cj.mismo_equipo(f["local"], partido.get("local")) and cj.mismo_equipo(f["visitante"], partido.get("visitante"))]
+        # con cualquier partido de liga parecido en esa fecha, es el de liga ('Barcelona' casa tambien con 'Espanyol de Barcelona')
+        if any(_dia(f["fecha"]) and abs((dia - _dia(f["fecha"])).days) <= DIAS_DE_MARGEN_DE_LIGA for f in parecidos):
+            return None
+        exactos = [f for f in parecidos if (normalizar(f["local"]), normalizar(f["visitante"])) == (local, visitante)]
+        if exactos and all(f["jugado"] and _dia(f["fecha"]) and (dia - _dia(f["fecha"])).days > DIAS_DE_MARGEN_DE_LIGA for f in exactos):
+            return {"competicion": "copa_del_rey", "partido_de_liga": exactos[0]["fecha"],
+                    "motivo": f"su partido de liga con ese local ya se habia jugado el {exactos[0]['fecha']}: este es de copa"}
+        return None
+    if (local in cats["primera"] and visitante in cats["segunda"]) or (local in cats["segunda"] and visitante in cats["primera"]):
+        return {"competicion": "copa_del_rey", "motivo": "un equipo de Primera y otro de Segunda solo se cruzan en la Copa"}
+    return None
+
+
+def competicion_de(partido):
+    """La competicion que se JUGABA: el torneo corregido si lo hay; si no, la resuelta."""
+    return ((partido or {}).get("torneo") or {}).get("competicion") or (partido or {}).get("competicion_resuelta")
+
+
 def catalogos():
     clasificaciones = cargar_json(ROOT / "clasificaciones.json", {})
     mundial = cargar_json(MEMORIA / "mundial_2026_forma.json", {"equipos": {}})
@@ -155,6 +211,8 @@ def catalogos():
         "segunda": equipos_clasificacion(clasificaciones, "segunda"),
         "mundial": equipos_mundial,
         "selecciones": selecciones,
+        "calendario": {"primera_division": calendario_de_liga(ROOT / "data" / "calendario_primera.json"),
+                       "segunda_division": calendario_de_liga(ROOT / "data" / "calendario_segunda.json")},
     }
 
 
@@ -212,6 +270,11 @@ def anotar_partido(partido, cats):
     salida["competicion_resuelta"] = info["competicion"]
     salida["modelo_datos_recomendado"] = info["modelo_recomendado"]
     salida["resolucion_competicion"] = info
+    torneo = torneo_de(partido, info["competicion"], cats)
+    if torneo and torneo["competicion"] != info["competicion"]:
+        salida["torneo"] = torneo            # solo cuando corrige algo; 'competicion_resuelta' queda como estaba
+    else:
+        salida.pop("torneo", None)
     return salida
 
 

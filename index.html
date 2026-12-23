@@ -876,7 +876,13 @@ function formaHtml(num) {
   const nose = ((E.contexto || {})[String(num)] || {}).desconocido || [];
   const fuente = String(((f.local || {}).fuente || (f.visitante || {}).fuente || '')).startsWith('clasificacion') ? 'clasificación oficial y calendario; copas de ESPN' : 'ESPN';
   const tipos = (((E.contexto || {})[String(num)] || {}).tipo_de_sorpresa || []).map(s => `<span class="senal" title="Hipótesis en observación desde el 23/12/2026: si el favorito cae, apuntaría al ${esc(s.apunta_a)}. Sin medir todavía.">${esc(s.texto)} → ${esc(s.apunta_a)}</span>`);
+  // ausencia vista en el último partido que una fuente posterior desmiente: las dos evidencias, a la vista (23/12/2026)
+  const desmentidas = (((E.contexto || {})[String(num)] || {}).contradicciones || []).map(c =>
+    `<span class="senal" title="${esc(c.disponibilidad.que_se_vio || '')} · Fuente: ${esc(c.disponibilidad.fuente || '')} · visto el ${fechaCorta(c.disponibilidad.observado_en)} UTC">` +
+    `${esc(c.equipo)}: ${esc(c.jugador)} no jugó la última de liga (${esc(String((c.ausencia.partido || {}).fecha || '').slice(8, 10) + '/' + String((c.ausencia.partido || {}).fecha || '').slice(5, 7))}, ESPN), ` +
+    `pero una fuente posterior lo da por disponible: no cuenta como ausencia</span>`);
   return (sen.length ? `<div class="senales" title="Situaciones llamativas. Solo informan: no está medido que mejoren a las cuotas.">${sen.join('')}</div>` : '') +
+    (desmentidas.length ? `<div class="senales" title="Dos datos que se contradicen: se enseñan los dos, con su fuente y su hora.">${desmentidas.join('')}</div>` : '') +
     (tipos.length ? `<div class="senales" title="Si el favorito cae, ¿empate o derrota? Hipótesis en observación: no mueven el boleto.">${tipos.join('')}</div>` : '') +
     '<div class="forma">' + lados.map((x, k) => {
     const nom = esc(p[k ? 'visitante' : 'local'] || '');
@@ -1054,7 +1060,23 @@ function ventanaPronostico() {
           `<td class="n"><b>${f.acierta_si === 'no_sale_el_signo' ? 'no ' + esc(f.signo) : esc(f.signo)}</b> ${pc(f.p_de_acertar)}</td>` +
           `<td>${esc(f.motivo || '')}${m === 'ojeador' && f.fuente ? `<small>${esc(f.fuente)}</small>` : ''}</td>` +
           `<td>${cubre(f) ? '<span class="tag">Cubierto</span>' : '<span class="tag amber">Fuera</span>'}</td></tr>`).join('') + '</table>' : '') +
-        ((d.abstenciones || []).length ? `<small class="muted">Se abstienen: ${d.abstenciones.map(m => METODOS[m] || m).join(', ')}.</small>` : ''); }).join(''));
+        ((d.abstenciones || []).length ? `<small class="muted">Se abstienen: ${d.abstenciones.map(m => METODOS[m] || m).join(', ')}.</small>` : '') +
+        conjuntosHtml(d) + descartadasHtml(d); }).join(''));
+}
+/* Cubrir a la vez todas las selecciones de un método, al mismo precio: el único cambio que se podría jugar de verdad.
+   Los cambios uno a uno no se suman, porque varias selecciones pueden pedir el mismo signo. */
+function conjuntosHtml(d) {
+  const filas = Object.keys(METODOS).map(m => ({m, c: (d.conjuntos || {})[m]})).filter(x => x.c && ((x.c.aplicados || []).length || (x.c.no_caben || []).length));
+  if (!filas.length) return '';
+  const cambio = a => `entra ${esc(a.entra.signo)} del ${a.entra.num} y sale ${esc(a.sale.signo)} del ${a.sale.num}`;
+  return `<div class="muted" style="font-size:13.5px;margin-top:6px"><b>Cubrirlas todas a la vez, sin gastar más</b> (un signo solo sale una vez):` + filas.map(({m, c}) =>
+    `<br>${METODOS[m]}: ${(c.aplicados || []).map(cambio).join('; ') || 'ningún cambio cabe'}` +
+    ((c.no_caben || []).length ? ` · no caben ${c.no_caben.length}` : '') +
+    ((c.aplicados || []).length ? ` → ${esc(c.estructura)}, ${c.columnas} col, ${eur(c.coste_eur)} · 14: ${pct(c.p14, 3)} (el boleto, ${pct(c.p14_del_boleto, 3)})` : '')).join('') + '</div>';
+}
+function descartadasHtml(d) {
+  const l = d.descartadas_del_ojeador || [];
+  return l.length ? `<small class="muted" style="display:block;margin-top:4px">No valen como selección del ojeador: ${l.map(x => `${x.num}. ${esc(((E.partidos[x.num - 1] || {}).local || '') + ' - ' + ((E.partidos[x.num - 1] || {}).visitante || ''))} ${esc(x.signo || '')} (${esc(x.motivo || '')})`).join('; ')}.</small>` : '';
 }
 function ventanaMarco(titulo, pestana) {
   abrirCapa(`<div class="cab"><b>${esc(titulo)}</b><button data-cerrar="1">Cerrar</button></div><iframe title="${esc(titulo)}" src="clasica.html"></iframe>`, true);

@@ -253,6 +253,9 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
     **Antes, cada hecho que se ve en el ojeo se guarda como observación, vaya o no al boleto**
     (16/12/2026): `python decisiones_boleto.py observar 3 "qué se vio" --fuente "..."
     --equipo visitante --tipo rotacion --rotacion anunciada --signos 1X --hora <ISO con zona>`.
+    Si una fuente confirma que un jugador que faltó el último partido SÍ está disponible, se guarda
+    con `--equipo local --tipo baja --disponible "Nombre Apellido"` (23/12/2026): el contexto deja
+    de contarlo como ausencia y enseña las dos evidencias.
     Estados: `anunciada`, `confirmada_en_el_once`, `continuidad_confirmada`, `desconocida`.
     Guardar también la continuidad y lo que no sugiere ningún signo: sin esos casos no hay
     con qué comparar. Las selecciones propias para el pronóstico de sorpresas se guardan igual,
