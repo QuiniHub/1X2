@@ -1,0 +1,2109 @@
+{
+ "version": "2026-12-23.1",
+ "ejecutado_en": "2026-12-23T12:36:01+00:00",
+ "prerregistro": {
+  "sha256": "a7fbda8a7925bd6b8307af328c253c2a3a51a9a6ea3076b4af68c22aeaa5da6b",
+  "registrado_en": "2026-12-23T12:35:33+00:00"
+ },
+ "aviso": "'observado' es lo que paso; 'previsto' es una probabilidad estimada antes del partido. Ningun resultado de aqui cambia el motor ni el boleto.",
+ "datos": {
+  "esp.1|2023_2024": {
+   "de_liga": 380,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.1|2024_2025": {
+   "de_liga": 380,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.1|2025_2026": {
+   "de_liga": 380,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.1|2026_2027": {
+   "de_liga": 172,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.2|2023_2024": {
+   "de_liga": 462,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.2|2024_2025": {
+   "de_liga": 462,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 1
+  },
+  "esp.2|2025_2026": {
+   "de_liga": 462,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.2|2026_2027": {
+   "de_liga": 209,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  }
+ },
+ "pruebas": {
+  "H1|casa|esp.1": {
+   "filas": 404,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 131,
+     "prueba": 129,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 260,
+     "prueba": 112,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.1223,
+     "mejora_de_log_loss": -0.0016
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 372,
+     "prueba": 32,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 112,
+   "observado": 0.3125,
+   "previsto_por_el_mercado": 0.4059,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.58925,
+    "mercado_recalibrado": 0.56932,
+    "con_el_rasgo": 0.57092
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.20192,
+    "mercado_recalibrado": 0.19608,
+    "con_el_rasgo": 0.19691
+   },
+   "mejora_de_log_loss": -0.0016,
+   "p_sin_corregir": 0.6611338866113389,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 0,
+   "tercio_alto_del_rasgo": {
+    "partidos": 31,
+    "observado": 0.4839,
+    "previsto_por_el_mercado": 0.4945,
+    "previsto_por_el_modelo": 0.5341
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.1271,
+     "observado": 0.1071
+    },
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.3285,
+     "observado": 0.1786
+    },
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.4638,
+     "observado": 0.5357
+    },
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.5738,
+     "observado": 0.4286
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H1|casa|esp.2": {
+   "filas": 500,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 144,
+     "prueba": 157,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 301,
+     "prueba": 155,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.3472,
+     "mejora_de_log_loss": 0.00917
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 456,
+     "prueba": 44,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 155,
+   "observado": 0.4258,
+   "previsto_por_el_mercado": 0.4668,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.66975,
+    "mercado_recalibrado": 0.66424,
+    "con_el_rasgo": 0.65507
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.23832,
+    "mercado_recalibrado": 0.23552,
+    "con_el_rasgo": 0.23153
+   },
+   "mejora_de_log_loss": 0.00917,
+   "p_sin_corregir": 0.25077492250774924,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 73,
+    "observado": 0.3836,
+    "previsto_por_el_mercado": 0.4706,
+    "previsto_por_el_modelo": 0.3547
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 38,
+     "previsto_por_el_modelo": 0.2781,
+     "observado": 0.3158
+    },
+    {
+     "partidos": 39,
+     "previsto_por_el_modelo": 0.3635,
+     "observado": 0.3333
+    },
+    {
+     "partidos": 39,
+     "previsto_por_el_modelo": 0.4591,
+     "observado": 0.4359
+    },
+    {
+     "partidos": 39,
+     "previsto_por_el_modelo": 0.5683,
+     "observado": 0.6154
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H1|fuera|esp.1": {
+   "filas": 135,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 42,
+     "prueba": 45,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 87,
+     "prueba": 33,
+     "evaluado": false
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 120,
+     "prueba": 15,
+     "evaluado": false
+    }
+   ],
+   "evaluable": false,
+   "veredicto": "no evaluable: faltan partidos en algun pliegue"
+  },
+  "H1|fuera|esp.2": {
+   "filas": 44,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 6,
+     "prueba": 19,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 25,
+     "prueba": 13,
+     "evaluado": false
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 38,
+     "prueba": 6,
+     "evaluado": false
+    }
+   ],
+   "evaluable": false,
+   "veredicto": "no evaluable: faltan partidos en algun pliegue"
+  },
+  "H2|fuera|esp.1": {
+   "filas": 835,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 262,
+     "prueba": 268,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0636,
+     "mejora_de_log_loss": 0.00044
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 530,
+     "prueba": 259,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0642,
+     "mejora_de_log_loss": 0.00081
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 789,
+     "prueba": 46,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 527,
+   "observado": 0.5218,
+   "previsto_por_el_mercado": 0.5483,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.60978,
+    "mercado_recalibrado": 0.61349,
+    "con_el_rasgo": 0.61287
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.2105,
+    "mercado_recalibrado": 0.21054,
+    "con_el_rasgo": 0.21023
+   },
+   "mejora_de_log_loss": 0.00062,
+   "p_sin_corregir": 0.2696730326967303,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 188,
+    "observado": 0.6223,
+    "previsto_por_el_mercado": 0.6311,
+    "previsto_por_el_modelo": 0.6777
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 131,
+     "previsto_por_el_modelo": 0.2375,
+     "observado": 0.1908
+    },
+    {
+     "partidos": 132,
+     "previsto_por_el_modelo": 0.496,
+     "observado": 0.5379
+    },
+    {
+     "partidos": 132,
+     "previsto_por_el_modelo": 0.6498,
+     "observado": 0.5909
+    },
+    {
+     "partidos": 132,
+     "previsto_por_el_modelo": 0.8367,
+     "observado": 0.7652
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "H2|fuera|esp.2": {
+   "filas": 1079,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 335,
+     "prueba": 334,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0811,
+     "mejora_de_log_loss": 0.00174
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 669,
+     "prueba": 332,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1149,
+     "mejora_de_log_loss": -0.00072
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 1001,
+     "prueba": 78,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0916,
+     "mejora_de_log_loss": 0.00057
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 744,
+   "observado": 0.5269,
+   "previsto_por_el_mercado": 0.5535,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.64946,
+    "mercado_recalibrado": 0.65121,
+    "con_el_rasgo": 0.65069
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.22898,
+    "mercado_recalibrado": 0.22966,
+    "con_el_rasgo": 0.22933
+   },
+   "mejora_de_log_loss": 0.00052,
+   "p_sin_corregir": 0.3942605739426057,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 328,
+    "observado": 0.5518,
+    "previsto_por_el_mercado": 0.5843,
+    "previsto_por_el_modelo": 0.5378
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 186,
+     "previsto_por_el_modelo": 0.4098,
+     "observado": 0.3172
+    },
+    {
+     "partidos": 186,
+     "previsto_por_el_modelo": 0.5026,
+     "observado": 0.5
+    },
+    {
+     "partidos": 186,
+     "previsto_por_el_modelo": 0.5636,
+     "observado": 0.5484
+    },
+    {
+     "partidos": 186,
+     "previsto_por_el_modelo": 0.6565,
+     "observado": 0.7419
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "H3|casa|esp.1": {
+   "filas": 912,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 280,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0046,
+     "mejora_de_log_loss": 3e-05
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 560,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0322,
+     "mejora_de_log_loss": -0.00011
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 840,
+     "prueba": 72,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0158,
+     "mejora_de_log_loss": 0.00011
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 632,
+   "observado": 0.5427,
+   "previsto_por_el_mercado": 0.5539,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.59956,
+    "mercado_recalibrado": 0.60172,
+    "con_el_rasgo": 0.60174
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.2063,
+    "mercado_recalibrado": 0.20631,
+    "con_el_rasgo": 0.20637
+   },
+   "mejora_de_log_loss": -2e-05,
+   "p_sin_corregir": 0.5185481451854814,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 223,
+    "observado": 0.6188,
+    "previsto_por_el_mercado": 0.6254,
+    "previsto_por_el_modelo": 0.6535
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.2448,
+     "observado": 0.2278
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.5025,
+     "observado": 0.5443
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.6593,
+     "observado": 0.6013
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.8424,
+     "observado": 0.7975
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "H3|casa|esp.2": {
+   "filas": 1155,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 352,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0369,
+     "mejora_de_log_loss": -0.00129
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 704,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0472,
+     "mejora_de_log_loss": 0.00092
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 1056,
+     "prueba": 99,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0701,
+     "mejora_de_log_loss": 0.00257
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 803,
+   "observado": 0.5268,
+   "previsto_por_el_mercado": 0.5572,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.64964,
+    "mercado_recalibrado": 0.64911,
+    "con_el_rasgo": 0.64895
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.22903,
+    "mercado_recalibrado": 0.22863,
+    "con_el_rasgo": 0.2286
+   },
+   "mejora_de_log_loss": 0.00016,
+   "p_sin_corregir": 0.42895710428957107,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 327,
+    "observado": 0.5933,
+    "previsto_por_el_mercado": 0.5836,
+    "previsto_por_el_modelo": 0.5606
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 200,
+     "previsto_por_el_modelo": 0.3994,
+     "observado": 0.32
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.5005,
+     "observado": 0.4975
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.5666,
+     "observado": 0.5622
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.6602,
+     "observado": 0.7264
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "H3|fuera|esp.1": {
+   "filas": 912,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 280,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0052,
+     "mejora_de_log_loss": -0.00018
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 560,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1311,
+     "mejora_de_log_loss": -0.00595
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 840,
+     "prueba": 72,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0006,
+     "mejora_de_log_loss": -4e-05
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 632,
+   "observado": 0.6978,
+   "previsto_por_el_mercado": 0.7024,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.54212,
+    "mercado_recalibrado": 0.54509,
+    "con_el_rasgo": 0.54781
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.18104,
+    "mercado_recalibrado": 0.18153,
+    "con_el_rasgo": 0.18236
+   },
+   "mejora_de_log_loss": -0.00272,
+   "p_sin_corregir": 0.9564043595640436,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 0,
+   "tercio_alto_del_rasgo": {
+    "partidos": 276,
+    "observado": 0.7572,
+    "previsto_por_el_mercado": 0.7552,
+    "previsto_por_el_modelo": 0.7615
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.4296,
+     "observado": 0.4241
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.679,
+     "observado": 0.7278
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.794,
+     "observado": 0.7532
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.9159,
+     "observado": 0.8861
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H3|fuera|esp.2": {
+   "filas": 1155,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 352,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.3351,
+     "mejora_de_log_loss": -0.01053
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 704,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1723,
+     "mejora_de_log_loss": -0.00463
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 1056,
+     "prueba": 99,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1022,
+     "mejora_de_log_loss": 0.00545
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 803,
+   "observado": 0.731,
+   "previsto_por_el_mercado": 0.7207,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.54245,
+    "mercado_recalibrado": 0.54703,
+    "con_el_rasgo": 0.55301
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.18065,
+    "mercado_recalibrado": 0.18301,
+    "con_el_rasgo": 0.18514
+   },
+   "mejora_de_log_loss": -0.00598,
+   "p_sin_corregir": 0.9313068693130687,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 269,
+    "observado": 0.7621,
+    "previsto_por_el_mercado": 0.751,
+    "previsto_por_el_modelo": 0.75
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 200,
+     "previsto_por_el_modelo": 0.6363,
+     "observado": 0.54
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.747,
+     "observado": 0.7761
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.8096,
+     "observado": 0.7562
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.8689,
+     "observado": 0.8507
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H4|casa|esp.1": {
+   "filas": 757,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 236,
+     "prueba": 235,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.3247,
+     "mejora_de_log_loss": -0.00594
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 471,
+     "prueba": 241,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.1601,
+     "mejora_de_log_loss": 0.00392
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 712,
+     "prueba": 45,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 476,
+   "observado": 0.4601,
+   "previsto_por_el_mercado": 0.4315,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.61637,
+    "mercado_recalibrado": 0.62009,
+    "con_el_rasgo": 0.62104
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.21371,
+    "mercado_recalibrado": 0.21419,
+    "con_el_rasgo": 0.21477
+   },
+   "mejora_de_log_loss": -0.00095,
+   "p_sin_corregir": 0.5906409359064093,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 142,
+    "observado": 0.5845,
+    "previsto_por_el_mercado": 0.5085,
+    "previsto_por_el_modelo": 0.5425
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 119,
+     "previsto_por_el_modelo": 0.1538,
+     "observado": 0.2269
+    },
+    {
+     "partidos": 119,
+     "previsto_por_el_modelo": 0.312,
+     "observado": 0.4118
+    },
+    {
+     "partidos": 119,
+     "previsto_por_el_modelo": 0.4405,
+     "observado": 0.4538
+    },
+    {
+     "partidos": 119,
+     "previsto_por_el_modelo": 0.6933,
+     "observado": 0.7479
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H4|casa|esp.2": {
+   "filas": 996,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 300,
+     "prueba": 314,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0294,
+     "mejora_de_log_loss": 0.00063
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 614,
+     "prueba": 318,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.1009,
+     "mejora_de_log_loss": 0.00116
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 932,
+     "prueba": 64,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.1039,
+     "mejora_de_log_loss": -2e-05
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 696,
+   "observado": 0.4713,
+   "previsto_por_el_mercado": 0.4413,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.65134,
+    "mercado_recalibrado": 0.65195,
+    "con_el_rasgo": 0.65114
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.22998,
+    "mercado_recalibrado": 0.23005,
+    "con_el_rasgo": 0.22964
+   },
+   "mejora_de_log_loss": 0.00081,
+   "p_sin_corregir": 0.2886711328867113,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 283,
+    "observado": 0.5336,
+    "previsto_por_el_mercado": 0.4706,
+    "previsto_por_el_modelo": 0.5072
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 174,
+     "previsto_por_el_modelo": 0.3446,
+     "observado": 0.2644
+    },
+    {
+     "partidos": 174,
+     "previsto_por_el_modelo": 0.4337,
+     "observado": 0.4368
+    },
+    {
+     "partidos": 174,
+     "previsto_por_el_modelo": 0.493,
+     "observado": 0.5115
+    },
+    {
+     "partidos": 174,
+     "previsto_por_el_modelo": 0.5921,
+     "observado": 0.6724
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "H4|fuera|esp.1": {
+   "filas": 835,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 262,
+     "prueba": 268,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.1226,
+     "mejora_de_log_loss": 0.00136
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 530,
+     "prueba": 259,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.112,
+     "mejora_de_log_loss": 0.00011
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 789,
+     "prueba": 46,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 527,
+   "observado": 0.2789,
+   "previsto_por_el_mercado": 0.2893,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.52426,
+    "mercado_recalibrado": 0.526,
+    "con_el_rasgo": 0.52526
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.17359,
+    "mercado_recalibrado": 0.17388,
+    "con_el_rasgo": 0.17351
+   },
+   "mejora_de_log_loss": 0.00074,
+   "p_sin_corregir": 0.3317668233176682,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 357,
+    "observado": 0.2941,
+    "previsto_por_el_mercado": 0.2924,
+    "previsto_por_el_modelo": 0.3004
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 131,
+     "previsto_por_el_modelo": 0.089,
+     "observado": 0.0916
+    },
+    {
+     "partidos": 132,
+     "previsto_por_el_modelo": 0.2071,
+     "observado": 0.2576
+    },
+    {
+     "partidos": 132,
+     "previsto_por_el_modelo": 0.3149,
+     "observado": 0.2121
+    },
+    {
+     "partidos": 132,
+     "previsto_por_el_modelo": 0.5595,
+     "observado": 0.553
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "H4|fuera|esp.2": {
+   "filas": 1079,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 335,
+     "prueba": 334,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0738,
+     "mejora_de_log_loss": -0.00311
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 669,
+     "prueba": 332,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0676,
+     "mejora_de_log_loss": -0.00124
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 1001,
+     "prueba": 78,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0293,
+     "mejora_de_log_loss": 0.00043
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 744,
+   "observado": 0.2715,
+   "previsto_por_el_mercado": 0.2759,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.54478,
+    "mercado_recalibrado": 0.54986,
+    "con_el_rasgo": 0.55176
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.18178,
+    "mercado_recalibrado": 0.18429,
+    "con_el_rasgo": 0.1849
+   },
+   "mejora_de_log_loss": -0.0019,
+   "p_sin_corregir": 0.9307069293070693,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 287,
+    "observado": 0.2648,
+    "previsto_por_el_mercado": 0.3035,
+    "previsto_por_el_modelo": 0.2649
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 186,
+     "previsto_por_el_modelo": 0.1444,
+     "observado": 0.1237
+    },
+    {
+     "partidos": 186,
+     "previsto_por_el_modelo": 0.2038,
+     "observado": 0.2473
+    },
+    {
+     "partidos": 186,
+     "previsto_por_el_modelo": 0.2543,
+     "observado": 0.2366
+    },
+    {
+     "partidos": 186,
+     "previsto_por_el_modelo": 0.3587,
+     "observado": 0.4785
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H5|casa|esp.1": {
+   "filas": 912,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 280,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.2242,
+     "mejora_de_log_loss": -0.0083
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 560,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0716,
+     "mejora_de_log_loss": -0.00054
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 840,
+     "prueba": 72,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0458,
+     "mejora_de_log_loss": 0.00513
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 632,
+   "observado": 0.5427,
+   "previsto_por_el_mercado": 0.5539,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.59956,
+    "mercado_recalibrado": 0.60172,
+    "con_el_rasgo": 0.60505
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.2063,
+    "mercado_recalibrado": 0.20631,
+    "con_el_rasgo": 0.20718
+   },
+   "mejora_de_log_loss": -0.00333,
+   "p_sin_corregir": 0.8879112088791121,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 184,
+    "observado": 0.5761,
+    "previsto_por_el_mercado": 0.6006,
+    "previsto_por_el_modelo": 0.6479
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.2346,
+     "observado": 0.2342
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.4999,
+     "observado": 0.5443
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.6566,
+     "observado": 0.6076
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.8442,
+     "observado": 0.7848
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H5|casa|esp.2": {
+   "filas": 1155,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 352,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0224,
+     "mejora_de_log_loss": -0.00017
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 704,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0144,
+     "mejora_de_log_loss": -0.00056
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 1056,
+     "prueba": 99,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0447,
+     "mejora_de_log_loss": 0.00331
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 803,
+   "observado": 0.5268,
+   "previsto_por_el_mercado": 0.5572,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.64964,
+    "mercado_recalibrado": 0.64911,
+    "con_el_rasgo": 0.64903
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.22903,
+    "mercado_recalibrado": 0.22863,
+    "con_el_rasgo": 0.2286
+   },
+   "mejora_de_log_loss": 8e-05,
+   "p_sin_corregir": 0.43185681431856815,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 354,
+    "observado": 0.5226,
+    "previsto_por_el_mercado": 0.565,
+    "previsto_por_el_modelo": 0.5329
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 200,
+     "previsto_por_el_modelo": 0.3981,
+     "observado": 0.325
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.497,
+     "observado": 0.4925
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.5621,
+     "observado": 0.5622
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.657,
+     "observado": 0.7264
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H5|fuera|esp.1": {
+   "filas": 912,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 280,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0746,
+     "mejora_de_log_loss": 0.00251
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 560,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.1681,
+     "mejora_de_log_loss": 0.00227
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 840,
+     "prueba": 72,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.157,
+     "mejora_de_log_loss": -3e-05
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 632,
+   "observado": 0.6978,
+   "previsto_por_el_mercado": 0.7024,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.54212,
+    "mercado_recalibrado": 0.54509,
+    "con_el_rasgo": 0.54298
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.18104,
+    "mercado_recalibrado": 0.18153,
+    "con_el_rasgo": 0.18084
+   },
+   "mejora_de_log_loss": 0.00211,
+   "p_sin_corregir": 0.14628537146285372,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 320,
+    "observado": 0.7438,
+    "previsto_por_el_mercado": 0.7268,
+    "previsto_por_el_modelo": 0.754
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.4398,
+     "observado": 0.4177
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.6875,
+     "observado": 0.7342
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.8013,
+     "observado": 0.7532
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.9171,
+     "observado": 0.8861
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "H5|fuera|esp.2": {
+   "filas": 1155,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 352,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0821,
+     "mejora_de_log_loss": -0.00152
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 704,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0337,
+     "mejora_de_log_loss": -0.00065
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 1056,
+     "prueba": 99,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0016,
+     "mejora_de_log_loss": -1e-05
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 803,
+   "observado": 0.731,
+   "previsto_por_el_mercado": 0.7207,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.54245,
+    "mercado_recalibrado": 0.54703,
+    "con_el_rasgo": 0.54799
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.18065,
+    "mercado_recalibrado": 0.18301,
+    "con_el_rasgo": 0.18344
+   },
+   "mejora_de_log_loss": -0.00095,
+   "p_sin_corregir": 0.8238176182381762,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 0,
+   "tercio_alto_del_rasgo": {
+    "partidos": 382,
+    "observado": 0.7513,
+    "previsto_por_el_mercado": 0.7303,
+    "previsto_por_el_modelo": 0.7824
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 200,
+     "previsto_por_el_modelo": 0.644,
+     "observado": 0.55
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.7534,
+     "observado": 0.7164
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.8022,
+     "observado": 0.8109
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.8579,
+     "observado": 0.8458
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H6|partido|esp.1": {
+   "filas": 892,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 274,
+     "prueba": 275,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1519,
+     "mejora_de_log_loss": -0.00061
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 549,
+     "prueba": 275,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1111,
+     "mejora_de_log_loss": -0.00571
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 824,
+     "prueba": 68,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0035,
+     "mejora_de_log_loss": -0.00013
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 618,
+   "observado": 0.2395,
+   "previsto_por_el_mercado": 0.2562,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.53245,
+    "mercado_recalibrado": 0.52984,
+    "con_el_rasgo": 0.53267
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.17626,
+    "mercado_recalibrado": 0.17579,
+    "con_el_rasgo": 0.17705
+   },
+   "mejora_de_log_loss": -0.00283,
+   "p_sin_corregir": 0.8999100089991001,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 0,
+   "tercio_alto_del_rasgo": {
+    "partidos": 141,
+    "observado": 0.2908,
+    "previsto_por_el_mercado": 0.272,
+    "previsto_por_el_modelo": 0.2641
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 154,
+     "previsto_por_el_modelo": 0.1582,
+     "observado": 0.1039
+    },
+    {
+     "partidos": 155,
+     "previsto_por_el_modelo": 0.2633,
+     "observado": 0.2387
+    },
+    {
+     "partidos": 154,
+     "previsto_por_el_modelo": 0.307,
+     "observado": 0.3377
+    },
+    {
+     "partidos": 155,
+     "previsto_por_el_modelo": 0.3583,
+     "observado": 0.2774
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H6|partido|esp.2": {
+   "filas": 1125,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 346,
+     "prueba": 344,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.077,
+     "mejora_de_log_loss": -0.00331
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 690,
+     "prueba": 345,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0316,
+     "mejora_de_log_loss": 0.00016
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 1035,
+     "prueba": 90,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0346,
+     "mejora_de_log_loss": 0.00165
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 779,
+   "observado": 0.2632,
+   "previsto_por_el_mercado": 0.2783,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.57266,
+    "mercado_recalibrado": 0.57404,
+    "con_el_rasgo": 0.57524
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.19254,
+    "mercado_recalibrado": 0.19316,
+    "con_el_rasgo": 0.1937
+   },
+   "mejora_de_log_loss": -0.0012,
+   "p_sin_corregir": 0.9031096890310969,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 292,
+    "observado": 0.2774,
+    "previsto_por_el_mercado": 0.2862,
+    "previsto_por_el_modelo": 0.3076
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 194,
+     "previsto_por_el_modelo": 0.2288,
+     "observado": 0.201
+    },
+    {
+     "partidos": 195,
+     "previsto_por_el_modelo": 0.2806,
+     "observado": 0.2615
+    },
+    {
+     "partidos": 195,
+     "previsto_por_el_modelo": 0.3071,
+     "observado": 0.3231
+    },
+    {
+     "partidos": 195,
+     "previsto_por_el_modelo": 0.3493,
+     "observado": 0.2667
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "H7|casa|esp.1": {
+   "filas": 371,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 116,
+     "prueba": 121,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 237,
+     "prueba": 113,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1707,
+     "mejora_de_log_loss": -0.00323
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 350,
+     "prueba": 21,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 113,
+   "observado": 0.7345,
+   "previsto_por_el_mercado": 0.6262,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.57519,
+    "mercado_recalibrado": 0.59513,
+    "con_el_rasgo": 0.59836
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.19375,
+    "mercado_recalibrado": 0.20261,
+    "con_el_rasgo": 0.20338
+   },
+   "mejora_de_log_loss": -0.00323,
+   "p_sin_corregir": 0.632936706329367,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 0,
+   "tercio_alto_del_rasgo": {
+    "partidos": 56,
+    "observado": 0.6964,
+    "previsto_por_el_mercado": 0.6227,
+    "previsto_por_el_modelo": 0.5338
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.368,
+     "observado": 0.5357
+    },
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.5624,
+     "observado": 0.6429
+    },
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.6429,
+     "observado": 0.8214
+    },
+    {
+     "partidos": 29,
+     "previsto_por_el_modelo": 0.7258,
+     "observado": 0.931
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H7|casa|esp.2": {
+   "filas": 483,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 144,
+     "prueba": 160,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 304,
+     "prueba": 145,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.2893,
+     "mejora_de_log_loss": 0.00594
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 449,
+     "prueba": 34,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 145,
+   "observado": 0.6276,
+   "previsto_por_el_mercado": 0.6606,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.63723,
+    "mercado_recalibrado": 0.64668,
+    "con_el_rasgo": 0.64074
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.22344,
+    "mercado_recalibrado": 0.22672,
+    "con_el_rasgo": 0.22331
+   },
+   "mejora_de_log_loss": 0.00594,
+   "p_sin_corregir": 0.30186981301869814,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 43,
+    "observado": 0.7442,
+    "previsto_por_el_mercado": 0.6572,
+    "previsto_por_el_modelo": 0.7584
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 36,
+     "previsto_por_el_modelo": 0.5226,
+     "observado": 0.4444
+    },
+    {
+     "partidos": 36,
+     "previsto_por_el_modelo": 0.6587,
+     "observado": 0.6389
+    },
+    {
+     "partidos": 36,
+     "previsto_por_el_modelo": 0.755,
+     "observado": 0.6111
+    },
+    {
+     "partidos": 37,
+     "previsto_por_el_modelo": 0.8439,
+     "observado": 0.8108
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H7|fuera|esp.1": {
+   "filas": 351,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 112,
+     "prueba": 111,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 223,
+     "prueba": 110,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.1149,
+     "mejora_de_log_loss": 0.00547
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 333,
+     "prueba": 18,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 110,
+   "observado": 0.4091,
+   "previsto_por_el_mercado": 0.4415,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.58966,
+    "mercado_recalibrado": 0.56545,
+    "con_el_rasgo": 0.55999
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.20173,
+    "mercado_recalibrado": 0.19312,
+    "con_el_rasgo": 0.19126
+   },
+   "mejora_de_log_loss": 0.00547,
+   "p_sin_corregir": 0.14728527147285272,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 56,
+    "observado": 0.4643,
+    "previsto_por_el_mercado": 0.4444,
+    "previsto_por_el_modelo": 0.458
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 27,
+     "previsto_por_el_modelo": 0.1627,
+     "observado": 0.1111
+    },
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.3873,
+     "observado": 0.2857
+    },
+    {
+     "partidos": 27,
+     "previsto_por_el_modelo": 0.5165,
+     "observado": 0.5556
+    },
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.665,
+     "observado": 0.6786
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H7|fuera|esp.2": {
+   "filas": 445,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 147,
+     "prueba": 129,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 276,
+     "prueba": 142,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0516,
+     "mejora_de_log_loss": -0.00342
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 418,
+     "prueba": 27,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 142,
+   "observado": 0.4085,
+   "previsto_por_el_mercado": 0.4877,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.66771,
+    "mercado_recalibrado": 0.6598,
+    "con_el_rasgo": 0.66321
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.23739,
+    "mercado_recalibrado": 0.2334,
+    "con_el_rasgo": 0.23508
+   },
+   "mejora_de_log_loss": -0.00342,
+   "p_sin_corregir": 0.9208079192080791,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 0,
+   "tercio_alto_del_rasgo": {
+    "partidos": 79,
+    "observado": 0.4304,
+    "previsto_por_el_mercado": 0.5023,
+    "previsto_por_el_modelo": 0.4985
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 35,
+     "previsto_por_el_modelo": 0.3213,
+     "observado": 0.2857
+    },
+    {
+     "partidos": 36,
+     "previsto_por_el_modelo": 0.4371,
+     "observado": 0.3333
+    },
+    {
+     "partidos": 35,
+     "previsto_por_el_modelo": 0.5134,
+     "observado": 0.4857
+    },
+    {
+     "partidos": 36,
+     "previsto_por_el_modelo": 0.6033,
+     "observado": 0.5278
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H8|casa|esp.1": {
+   "filas": 282,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 88,
+     "prueba": 92,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 180,
+     "prueba": 86,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.1622,
+     "mejora_de_log_loss": 0.00669
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 266,
+     "prueba": 16,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 86,
+   "observado": 0.2907,
+   "previsto_por_el_mercado": 0.3826,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.56158,
+    "mercado_recalibrado": 0.53513,
+    "con_el_rasgo": 0.52844
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.18914,
+    "mercado_recalibrado": 0.18104,
+    "con_el_rasgo": 0.17808
+   },
+   "mejora_de_log_loss": 0.00669,
+   "p_sin_corregir": 0.1723827617238276,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 27,
+    "observado": 0.4815,
+    "previsto_por_el_mercado": 0.4618,
+    "previsto_por_el_modelo": 0.51
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 21,
+     "previsto_por_el_modelo": 0.1067,
+     "observado": 0.0476
+    },
+    {
+     "partidos": 22,
+     "previsto_por_el_modelo": 0.2712,
+     "observado": 0.1818
+    },
+    {
+     "partidos": 21,
+     "previsto_por_el_modelo": 0.4482,
+     "observado": 0.4286
+    },
+    {
+     "partidos": 22,
+     "previsto_por_el_modelo": 0.5634,
+     "observado": 0.5
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H8|casa|esp.2": {
+   "filas": 339,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 103,
+     "prueba": 102,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 205,
+     "prueba": 113,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1667,
+     "mejora_de_log_loss": -0.00709
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 318,
+     "prueba": 21,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 113,
+   "observado": 0.4248,
+   "previsto_por_el_mercado": 0.4603,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.67077,
+    "mercado_recalibrado": 0.67565,
+    "con_el_rasgo": 0.68274
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.23875,
+    "mercado_recalibrado": 0.23893,
+    "con_el_rasgo": 0.2429
+   },
+   "mejora_de_log_loss": -0.00709,
+   "p_sin_corregir": 0.8201179882011799,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 0,
+   "tercio_alto_del_rasgo": {
+    "partidos": 60,
+    "observado": 0.4667,
+    "previsto_por_el_mercado": 0.4762,
+    "previsto_por_el_modelo": 0.4573
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.2621,
+     "observado": 0.2857
+    },
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.4003,
+     "observado": 0.3929
+    },
+    {
+     "partidos": 28,
+     "previsto_por_el_modelo": 0.5147,
+     "observado": 0.5357
+    },
+    {
+     "partidos": 29,
+     "previsto_por_el_modelo": 0.6179,
+     "observado": 0.4828
+    }
+   ],
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "H8|fuera|esp.1": {
+   "filas": 129,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 38,
+     "prueba": 45,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 83,
+     "prueba": 30,
+     "evaluado": false
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 113,
+     "prueba": 16,
+     "evaluado": false
+    }
+   ],
+   "evaluable": false,
+   "veredicto": "no evaluable: faltan partidos en algun pliegue"
+  },
+  "H8|fuera|esp.2": {
+   "filas": 39,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 6,
+     "prueba": 16,
+     "evaluado": false
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 22,
+     "prueba": 12,
+     "evaluado": false
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 34,
+     "prueba": 5,
+     "evaluado": false
+    }
+   ],
+   "evaluable": false,
+   "veredicto": "no evaluable: faltan partidos en algun pliegue"
+  }
+ },
+ "cumplen_el_criterio": [],
+ "efecto_en_el_14": "no se calcula: ninguna hipotesis cumple el criterio y no hay probabilidad ajustada que colocar"
+}

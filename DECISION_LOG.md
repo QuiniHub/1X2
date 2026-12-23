@@ -2887,3 +2887,88 @@ y el 97 % del 14 del matemático según la captura. Con la de las 11:17 da 0,115
 - La alternativa de Codex queda guardada (`A-3f3f3df8`, autor `codex`, sin marcar como
   recomendada): `1X 1 2 2 1 2 2 2 1 1 12 12 1X2 2`, pleno 0-M.
 
+## 2026-12-23 (mediodía) — Crónicas de 2023/24 a 2025/26 importadas y validadas
+
+**Qué se ha importado, sin una sola petición nueva a ESPN** (de los marcadores anuales ya
+descargados en el muestreo): Primera 380 partidos por temporada; Segunda 462 de liga y 6 de
+promoción de ascenso por temporada. En total 2.544 partidos en
+`data/memoria_ia/cronicas/<temporada>/esp.1.json` y `esp.2.json`. Las promociones se guardan
+con su fase (`promotion-semifinals`, `promotion-finals`) y no entran ni en la tabla ni en el
+resumen de liga de ningún equipo.
+
+**Contraste con una fuente independiente** (`validar_cronicas_espana.py`, CSV de
+football-data.co.uk; informe completo en `data/memoria_ia/cronicas/validacion_historica.json`).
+Los equipos se emparejan sin lista de alias, por el nombre que más veces juega el mismo día
+con el mismo resultado: 2.484 de 2.484 partidos de liga emparejados.
+
+| Qué se compara | Resultado |
+|---|---|
+| Marcador final | 2.484 iguales de 2.484 |
+| Fecha | 2.484 el mismo día |
+| Descanso (goles de la crónica hasta el 45 contra HTHG/HTAG) | 2.483 iguales de 2.483 con crónica completa |
+| Expulsiones de jugadores por equipo (contra HR/AR) | 2.457 iguales, 26 distintas, 1 sin dato |
+
+- El descanso es la comprobación indirecta de minuto y equipo goleador: un gol con la parte o
+  el equipo cambiados descuadra el descanso o el final. Lo que NO se puede comprobar así es el
+  minuto exacto dentro de cada parte ni quién marcó.
+- Única crónica incompleta: Racing de Ferrol 1-5 Oviedo (08/12/2024, evento 709476): la
+  fuente trae cuatro de los cinco goles del Oviedo. Cuenta para la tabla con su marcador
+  oficial y no tiene guion.
+- Expulsiones: ESPN incluye las de entrenadores y banquillo, que no traen jugador en el suceso
+  (32 de 657; Getafe–Barcelona del 13/08/2023 trae la de Xavi). Ahora se marcan `sin_jugador`
+  y no cuentan como jugador menos. De las 26 diferencias que quedan, en 22 ESPN tiene una roja
+  más que football-data; no se han revisado una a una.
+- Promociones: 18 partidos, todos con crónica válida; la final Oviedo–Mirandés del 21/06/2025
+  consta con prórroga. No están en los CSV, así que no tienen contraste externo.
+
+## 2026-12-23 (mediodía) — Estudio de comportamientos: ocho hipótesis, ninguna mejora a las cuotas
+
+**Orden seguido.** Las ocho hipótesis de Codex se escribieron con su definición exacta,
+dirección esperada y criterio de éxito en
+`data/memoria_ia/estudios/comportamientos_prerregistro.json` y se subieron en el commit
+`3197bbd566` (12:35 UTC) ANTES de ejecutar el estudio. Hasta entonces el código solo se había
+probado con datos inventados. `estudio_comportamientos.py ejecutar` se niega a correr si el
+prerregistro guardado no coincide con las definiciones del código.
+
+**Método (el registrado).** Partidos de liga de Primera y Segunda de 2023/24 a hoy (2.907 con
+cuotas: media del mercado de football-data, sin margen). Cada rasgo de un equipo sale solo de
+sus partidos de esa temporada con fecha anterior, en la misma sede en la que juega; quién es
+superior lo dice la tabla de antes de cada partido. Regresión logística sobre el logit del
+mercado más el rasgo, comparada con el mercado recalibrado con el mismo entrenamiento; cada
+temporada (2024/25, 2025/26 y 2026/27) se predice entrenando solo con las anteriores.
+Significación por permutación sobre la diferencia de log-loss partido a partido y Holm sobre
+las 28 pruebas previstas (hipótesis × sede × competición).
+
+**Resultado: ninguna cumple el criterio.** De 28 pruebas, 24 se pudieron evaluar. Con el rasgo
+el log-loss mejora en 11 y empeora en 13, que es lo que daría el azar; la p más baja sin
+corregir es 0,146 y todas las p de Holm valen 1.
+
+| Hipótesis | Primera | Segunda |
+|---|---|---|
+| H1 Favoritos que desperdician ventajas (en casa) | no mejora | mejora, pero con el signo contrario al esperado |
+| H1 (fuera) | no evaluable: 135 partidos | no evaluable: 44 |
+| H2 Visitantes que rescatan puntos | +0,0006, p 0,27 | +0,0005, p 0,39 |
+| H3 Encajan primero (casa / fuera) | nada / empeora | nada / empeora |
+| H4 Capacidad de remontada (casa / fuera) | empeora / +0,0007 | +0,0008 / empeora |
+| H5 Encajan desde el 80 (casa / fuera) | empeora / +0,0021, p 0,15 | nada / empeora |
+| H6 Especialistas en 0-0 | empeora | empeora |
+| H7 Bien contra superiores (casa / fuera) | empeora / +0,0055, p 0,15 | +0,0059, p 0,30 / empeora |
+| H8 Favoritos que tropiezan con inferiores (casa) | +0,0067, p 0,17 | empeora |
+| H8 (fuera) | no evaluable: 129 partidos | no evaluable: 39 |
+
+(Las cifras son la mejora de log-loss fuera de muestra frente al mercado recalibrado.)
+
+- La que más se acerca es H5 fuera en Primera (visitantes que encajan desde el 80): signo
+  esperado en los tres pliegues y mejora en dos, pero la diferencia es de 0,002 y no se
+  distingue del azar. No se convierte en nada.
+- Recalibrar las cuotas con temporadas anteriores solo mejora a las cuotas tal cual en 8 de
+  las 24 pruebas: las cuotas ya están bien calibradas en estos subconjuntos.
+- Límite del estudio: con rasgos de la misma temporada y mínimos de partidos, varias pruebas
+  se quedan con un solo pliegue evaluable (86 a 155 partidos). Un efecto pequeño no se vería.
+  Eso no lo convierte en un efecto que exista: es lo que no se ha podido medir.
+- Efecto en el 14 de la estructura de 18 €: no se calcula, como estaba registrado, porque
+  ninguna hipótesis deja una probabilidad ajustada que colocar.
+- Qué se hace: nada entra en el motor ni en las reglas. Estas ocho definiciones no se
+  vuelven a proponer con otra forma sin registrarla antes. Resultados completos, positivos y
+  negativos, en `data/memoria_ia/estudios/comportamientos_resultados.json`.
+
