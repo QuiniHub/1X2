@@ -2899,14 +2899,14 @@ resumen de liga de ningún equipo.
 **Contraste con una fuente independiente** (`validar_cronicas_espana.py`, CSV de
 football-data.co.uk; informe completo en `data/memoria_ia/cronicas/validacion_historica.json`).
 Los equipos se emparejan sin lista de alias, por el nombre que más veces juega el mismo día
-con el mismo resultado: 2.484 de 2.484 partidos de liga emparejados.
+con el mismo resultado: 2.526 de 2.526 partidos de liga emparejados.
 
 | Qué se compara | Resultado |
 |---|---|
-| Marcador final | 2.484 iguales de 2.484 |
-| Fecha | 2.484 el mismo día |
-| Descanso (goles de la crónica hasta el 45 contra HTHG/HTAG) | 2.483 iguales de 2.483 con crónica completa |
-| Expulsiones de jugadores por equipo (contra HR/AR) | 2.457 iguales, 26 distintas, 1 sin dato |
+| Marcador final | 2.526 iguales de 2.526 |
+| Fecha | 2.526 el mismo día |
+| Descanso (goles de la crónica hasta el 45 contra HTHG/HTAG) | 2.525 iguales de 2.525 con crónica completa |
+| Expulsiones de jugadores por equipo (contra HR/AR) | 2.499 iguales. 26 distintas. 1 sin dato |
 
 - El descanso es la comprobación indirecta de minuto y equipo goleador: un gol con la parte o
   el equipo cambiados descuadra el descanso o el final. Lo que NO se puede comprobar así es el
