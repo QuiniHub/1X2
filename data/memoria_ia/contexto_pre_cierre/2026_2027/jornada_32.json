@@ -1,10 +1,10 @@
 {
  "version": 1,
  "jornada": 32,
- "generado_en": "2026-12-23T11:21:44+00:00",
+ "generado_en": "2026-12-23T11:25:46+00:00",
  "que_es": "Lo que se sabia de cada partido antes del cierre, con senales a favor y en contra de cada signo y lo que no se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web.",
- "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada)",
- "hipotesis_version": "2026-12-22.2",
+ "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2026-12-23T11:17 UTC)",
+ "hipotesis_version": "2026-12-23.1",
  "hipotesis": {
   "favorito_en_los_tres_ultimos": {
    "efecto": "contra",
@@ -87,6 +87,10 @@
   {
    "version": "2026-12-22.2",
    "que": "Antes de ningun resultado (la J32 se juega el 26/12): cada CAUSA de cada equipo mueve 3 puntos en total, repartidos entre sus senales; una baja confirmada por la fuente sustituye a la ausencia vista en el ultimo partido."
+  },
+  {
+   "version": "2026-12-23.1",
+   "que": "Antes de ningun resultado (Codex, caso Josh Campbell): la ausencia de un habitual en el ultimo partido de liga deja de contar si una observacion del ojeo, posterior a ese partido y anterior al cierre, lo da por disponible. Se guardan las dos evidencias con su fuente y su hora, y el partido lleva la contradiccion a la vista."
   }
  ],
  "causas": {
@@ -158,7 +162,7 @@
    }
   },
   "no_se_puede_mirar": {
-   "capacidad_de_remontada": "haria falta el minuto de cada gol de cada partido; las fuentes gratuitas que se leen no lo dan de forma fiable",
+   "capacidad_de_remontada": "todavia no: el 23/12/2026 se comprobo que ESPN si da gratis el minuto y el equipo de cada gol (lo que se dijo antes, que ninguna fuente gratuita lo daba, era falso y no se habia comprobado). Desde ese dia se guarda la cronica de cada partido, validada contra el marcador, y cada ficha lleva el 'guion' del equipo; la hipotesis se escribira, antes de mirar resultados, cuando haya partidos bastantes guardados ANTES de jugarse",
    "sorpresa_sin_fragilidad_aparente": "no es una hipotesis: se cuenta al cierre cuantos favoritos caen sin ninguna de estas senales"
   }
  },
@@ -271,6 +275,54 @@
        ]
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 1,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 0,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 2,
+      "goles_a_favor_desde_el_80": 3,
+      "goles_en_contra_desde_el_80": 0,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        3,
+        1,
+        2,
+        1,
+        6
+       ],
+       "en_contra": [
+        2,
+        1,
+        2,
+        1,
+        0,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -341,6 +393,54 @@
        "expulsados": [],
        "expulsados_id": []
       }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 1,
+      "sin_goles": 1,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 2,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 3,
+      "goles_en_contra_desde_el_80": 0,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        0,
+        2,
+        0,
+        1,
+        4
+       ],
+       "en_contra": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
      },
      "resultados_contrastados": "coincide"
     }
@@ -420,7 +520,8 @@
     "Leeds: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Leeds: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 4
+   "observaciones_del_ojeo": 4,
+   "contradicciones": []
   },
   "2": {
    "partido": "Everton - Sunderland",
@@ -510,6 +611,54 @@
        "expulsados": [],
        "expulsados_id": []
       }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 2,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 2,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        2,
+        0,
+        0,
+        3,
+        0
+       ],
+       "en_contra": [
+        1,
+        2,
+        1,
+        2,
+        2,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
      },
      "resultados_contrastados": "coincide"
     },
@@ -616,6 +765,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 2,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        0,
+        2,
+        1,
+        1,
+        1
+       ],
+       "en_contra": [
+        1,
+        1,
+        3,
+        1,
+        1,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     }
    },
@@ -714,7 +911,8 @@
     "Sunderland: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Sunderland: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 1
+   "observaciones_del_ojeo": 1,
+   "contradicciones": []
   },
   "3": {
    "partido": "Fulham - Brighton",
@@ -814,6 +1012,54 @@
        ]
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 4,
+      "sin_goles": 0,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 3,
+      "empate_al_descanso": 3,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 2,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        1
+       ],
+       "en_contra": [
+        2,
+        2,
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -879,6 +1125,54 @@
        "expulsados": [],
        "expulsados_id": []
       }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 1,
+      "sin_goles": 2,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 2,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 0,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        1
+       ],
+       "en_contra": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
      },
      "resultados_contrastados": "coincide"
     }
@@ -974,7 +1268,8 @@
     "Fulham: bajas y sanciones (sin fuente)",
     "Brighton: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 1
+   "observaciones_del_ojeo": 1,
+   "contradicciones": []
   },
   "4": {
    "partido": "Ipswich Town - Brentford",
@@ -1082,6 +1377,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 0,
+      "encajo_primero": 5,
+      "sin_goles": 0,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 4,
+      "empate_al_descanso": 0,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 0,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 5,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 3,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+       ],
+       "en_contra": [
+        4,
+        2,
+        2,
+        1,
+        1,
+        3
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -1142,6 +1485,54 @@
         "275599"
        ]
       }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 2,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 1,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 2,
+      "goles_a_favor_desde_el_80": 4,
+      "goles_en_contra_desde_el_80": 0,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        3,
+        1,
+        1,
+        0,
+        0,
+        4
+       ],
+       "en_contra": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
      },
      "resultados_contrastados": "coincide"
     }
@@ -1264,7 +1655,8 @@
     "Ipswich Town: bajas y sanciones (sin fuente)",
     "Brentford: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 5
+   "observaciones_del_ojeo": 5,
+   "contradicciones": []
   },
   "5": {
    "partido": "Tottenham - Bournemouth",
@@ -1385,6 +1777,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 0,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 3,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        0,
+        2,
+        2,
+        1,
+        0
+       ],
+       "en_contra": [
+        1,
+        2,
+        1,
+        0,
+        1,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -1450,6 +1890,54 @@
        "expulsados": [],
        "expulsados_id": []
       }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 2,
+      "sin_goles": 1,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 3,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        0
+       ],
+       "en_contra": [
+        1,
+        2,
+        0,
+        2,
+        2,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
      },
      "resultados_contrastados": "coincide"
     }
@@ -1523,7 +2011,8 @@
     "Tottenham: bajas y sanciones (sin fuente)",
     "Bournemouth: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 4
+   "observaciones_del_ojeo": 4,
+   "contradicciones": []
   },
   "6": {
    "partido": "Hull City - Liverpool",
@@ -1619,6 +2108,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 2,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        2
+       ],
+       "en_contra": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        3
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -1698,6 +2235,54 @@
        "expulsados": [],
        "expulsados_id": []
       }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 1,
+      "sin_goles": 1,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 3,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 2,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        2
+       ],
+       "en_contra": [
+        0,
+        2,
+        1,
+        1,
+        0,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
      },
      "resultados_contrastados": "coincide"
     }
@@ -1800,7 +2385,8 @@
     "Liverpool: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Liverpool: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 5
+   "observaciones_del_ojeo": 5,
+   "contradicciones": []
   },
   "7": {
    "partido": "Newcastle - Manchester City",
@@ -1896,6 +2482,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 1,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        4,
+        1,
+        1,
+        3,
+        0,
+        1
+       ],
+       "en_contra": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -1962,6 +2596,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 4,
+      "encajo_primero": 1,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 2,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 1,
+      "empate_al_final": 3,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 3,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        4,
+        2,
+        1,
+        2
+       ],
+       "en_contra": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        4
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     }
    },
@@ -2016,7 +2698,8 @@
     "Newcastle: bajas y sanciones (sin fuente)",
     "Manchester City: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 2
+   "observaciones_del_ojeo": 2,
+   "contradicciones": []
   },
   "8": {
    "partido": "Coventry - Chelsea",
@@ -2098,6 +2781,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 4,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 3,
+      "empate_al_descanso": 0,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 4,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        2
+       ],
+       "en_contra": [
+        3,
+        2,
+        3,
+        1,
+        1,
+        3
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -2155,6 +2886,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 5,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        2,
+        0,
+        1,
+        1,
+        6
+       ],
+       "en_contra": [
+        2,
+        0,
+        1,
+        3,
+        2,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     }
    },
@@ -2207,7 +2986,8 @@
     "Coventry: bajas y sanciones (sin fuente)",
     "Chelsea: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 2
+   "observaciones_del_ojeo": 2,
+   "contradicciones": []
   },
   "9": {
    "partido": "Manchester United - Nottingham Forest",
@@ -2303,6 +3083,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 4,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 4,
+      "empate_al_descanso": 0,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 4,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 3,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        2
+       ],
+       "en_contra": [
+        1,
+        2,
+        3,
+        3,
+        0,
+        3
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -2373,6 +3201,54 @@
        "expulsados": [],
        "expulsados_id": []
       }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 1,
+      "sin_goles": 1,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 3,
+      "empate_al_final": 3,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 0,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        0,
+        3,
+        3,
+        1,
+        0
+       ],
+       "en_contra": [
+        1,
+        0,
+        1,
+        1,
+        2,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
      },
      "resultados_contrastados": "coincide"
     }
@@ -2457,7 +3333,8 @@
     "Nottingham Forest: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Nottingham Forest: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 8
+   "observaciones_del_ojeo": 8,
+   "contradicciones": []
   },
   "10": {
    "partido": "Celtic - Motherwell",
@@ -2553,6 +3430,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 4,
+      "encajo_primero": 1,
+      "sin_goles": 0,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 3,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 0,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 3,
+      "goles_en_contra_desde_el_80": 0,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        2,
+        4,
+        3,
+        3,
+        4
+       ],
+       "en_contra": [
+        0,
+        1,
+        0,
+        1,
+        4,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -2636,6 +3561,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        2,
+        2,
+        0,
+        1
+       ],
+       "en_contra": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     }
    },
@@ -2680,7 +3653,8 @@
     "Motherwell: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Motherwell: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 1
+   "observaciones_del_ojeo": 1,
+   "contradicciones": []
   },
   "11": {
    "partido": "Dundee - St. Mirren",
@@ -2776,6 +3750,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 2,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 2,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+       ],
+       "en_contra": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        3
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -2833,6 +3855,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 2,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        1,
+        3,
+        1,
+        0,
+        2
+       ],
+       "en_contra": [
+        0,
+        1,
+        1,
+        2,
+        6,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     }
    },
@@ -2885,7 +3955,8 @@
     "Dundee: bajas y sanciones (sin fuente)",
     "St. Mirren: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 4
+   "observaciones_del_ojeo": 4,
+   "contradicciones": []
   },
   "12": {
    "partido": "Falkirk - Dundee United",
@@ -2981,6 +4052,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 3,
+      "sin_goles": 1,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 2,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 3,
+      "empate_al_final": 3,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 3,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+       ],
+       "en_contra": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        3
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -3051,6 +4170,54 @@
        "expulsados": [],
        "expulsados_id": []
       }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 1,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 0,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 4,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        2
+       ],
+       "en_contra": [
+        0,
+        3,
+        4,
+        2,
+        2,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
      },
      "resultados_contrastados": "coincide"
     }
@@ -3157,7 +4324,8 @@
     "Dundee United: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Dundee United: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 5
+   "observaciones_del_ojeo": 5,
+   "contradicciones": []
   },
   "13": {
    "partido": "St. Johnstone - Aberdeen",
@@ -3231,7 +4399,13 @@
       },
       "descanso_habituales_dias": 8.4,
       "ausencias": {
-       "habituales": [
+       "habituales": [],
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": [],
+       "contradichas": [
         {
          "n": "Josh Campbell",
          "linea": "ataque",
@@ -3243,15 +4417,56 @@
          "partidos_seguidos_sin_jugar": 1,
          "id": "259074"
         }
-       ],
-       "titulares_equivalentes": 0.8,
-       "por_linea": {
-        "ataque": 1
-       },
-       "acumulacion": [],
-       "expulsados": [],
-       "expulsados_id": []
+       ]
       }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 0,
+      "encajo_primero": 5,
+      "sin_goles": 0,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 1,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 3,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 3,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 3,
+      "goles_en_contra_desde_el_80": 3,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        2,
+        2,
+        1,
+        3,
+        4
+       ],
+       "en_contra": [
+        3,
+        0,
+        3,
+        4,
+        1,
+        4
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
      },
      "resultados_contrastados": "coincide"
     },
@@ -3310,6 +4525,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 2,
+      "sin_goles": 1,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 4,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        0
+       ],
+       "en_contra": [
+        1,
+        2,
+        2,
+        0,
+        0,
+        4
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     }
    },
@@ -3347,15 +4610,6 @@
      "apunta_a": "2",
      "certeza": "hecho_comprobado",
      "texto": "El favorito encaja 1,94 goles por partido (35 en 18)"
-    },
-    {
-     "id": "favorito_sin_su_goleador",
-     "lado": "local",
-     "equipo": "St. Johnstone",
-     "efecto": "empate",
-     "apunta_a": "X",
-     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
-     "texto": "Puede faltar su maximo goleador entre los habituales: Josh Campbell (4 goles en los partidos mirados)"
     }
    ],
    "tipos_que_se_pudieron_mirar": [
@@ -3368,11 +4622,38 @@
     "favorito_sin_su_goleador"
    ],
    "desconocido": [
-    "St. Johnstone: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "St. Johnstone: bajas y sanciones (sin fuente)",
     "Aberdeen: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 5
+   "observaciones_del_ojeo": 6,
+   "contradicciones": [
+    {
+     "equipo": "St. Johnstone",
+     "lado": "local",
+     "jugador": "Josh Campbell",
+     "linea": "ataque",
+     "ausencia": {
+      "que": "no jugó el último partido de liga",
+      "partido": {
+       "fecha": "2026-12-19",
+       "competicion": "Premiership de Escocia",
+       "rival": "Hibernian"
+      },
+      "fuente": "ESPN (alineaciones)",
+      "titular": 4,
+      "de": 5,
+      "motivo": "desconocido: ESPN no dice si fue lesion, sancion o descanso"
+     },
+     "disponibilidad": {
+      "que_se_vio": "Josh Campbell esta disponible contra el Aberdeen: no jugo en Hibernian (19/12) porque esta cedido por ese club y no podia enfrentarse a el. No era lesion ni sancion.",
+      "fuente": "Irish News / PA (19/12); Sports Mole (17/12); ya recogido en la observacion P13-83bd7424",
+      "observado_en": "2026-12-23T11:16:59+00:00",
+      "registrado_en": "2026-12-23T11:16:59+00:00",
+      "observacion": "P13-1f69452a"
+     },
+     "lectura": "la ausencia no cuenta como posible baja: una fuente posterior, anterior al cierre, lo da por disponible"
+    }
+   ]
   },
   "14": {
    "partido": "Kilmarnock - Rangers",
@@ -3468,6 +4749,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 3,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 0,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        1,
+        1,
+        3,
+        3
+       ],
+       "en_contra": [
+        0,
+        0,
+        2,
+        2,
+        1,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -3560,6 +4889,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 2,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 0,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 2,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        1,
+        2,
+        5,
+        2,
+        3
+       ],
+       "en_contra": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     }
    },
@@ -3651,7 +5028,8 @@
     "Rangers: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Rangers: bajas y sanciones (sin fuente)"
    ],
-   "observaciones_del_ojeo": 1
+   "observaciones_del_ojeo": 1,
+   "contradicciones": []
   },
   "15": {
    "partido": "Crystal Palace - Arsenal",
@@ -3741,6 +5119,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 4,
+      "encajo_primero": 1,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 3,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 1,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 2,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 6,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        1,
+        4,
+        2,
+        0,
+        2
+       ],
+       "en_contra": [
+        0,
+        0,
+        1,
+        2,
+        0,
+        8
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     },
     "visitante": {
@@ -3812,6 +5238,54 @@
        "expulsados_id": []
       }
      },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 2,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 2,
+      "empate_al_final": 3,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 1,
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        1,
+        2,
+        3,
+        2,
+        1
+       ],
+       "en_contra": [
+        0,
+        0,
+        4,
+        2,
+        0,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
      "resultados_contrastados": "coincide"
     }
    },
@@ -3849,7 +5323,8 @@
     "Arsenal: bajas y sanciones (sin fuente)",
     "cuotas 1X2 del pleno (la referencia no las trae)"
    ],
-   "observaciones_del_ojeo": 0
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
   }
  },
  "resumen": {
@@ -3913,17 +5388,18 @@
   "registrado": null
  },
  "pronostico_de_sorpresas": {
-  "version": "2026-12-23.1",
-  "guardado_en": "2026-12-23T11:21:44+00:00",
+  "version": "2026-12-23.2",
+  "guardado_en": "2026-12-23T11:25:46+00:00",
   "selecciones_por_metodo": 3,
-  "que_es": "Las mismas preguntas contestadas antes del cierre por las cuotas, el motor, el contexto y el ojeador. Quien no tiene seleccion se abstiene. Al cierre se comparan con el MISMO numero de selecciones. Solo se guarda: no cambia el boleto ni el motor.",
+  "que_es": "Las mismas preguntas contestadas antes del cierre por las cuotas, el motor, el contexto y el ojeador, con las mismas condiciones y un partido por seleccion. Quien no tiene seleccion se abstiene. Al cierre se comparan con el MISMO numero de selecciones. Solo se guarda: no cambia el boleto ni el motor.",
   "definiciones": {
-   "x": "las tres X mas probables",
-   "sorpresa": "tres signos que no son el favorito en partidos con dueno (favorito al 45 % o mas)",
+   "x": "las tres X mas probables, de tres partidos distintos",
+   "sorpresa": "tres partidos con dueno (signo mas probable al 45 % o mas) y, de cada uno, un signo que no es el favorito",
    "favorito_dudoso": "el favorito al 55 % o mas que mas dudas da: acierta si NO gana",
-   "x_fija": "la X fija mas defendible, si la hay",
-   "profunda": "un signo por debajo del 20 % en las cuotas que merece mirarse"
+   "x_fija": "la X fija mas defendible entre los partidos donde ningun signo llega al 45 %",
+   "profunda": "hasta tres partidos y, de cada uno, un signo por debajo del 20 % en las cuotas"
   },
+  "sobre_los_cambios": "'signo_sacrificado' es lo que costaria cubrir ESA seleccion sola: hipotetico y no sumable, porque varias pueden pedir el mismo signo. 'conjuntos' es el boleto que cubre a la vez todas las de un metodo, al mismo precio: eso si se podria jugar.",
   "boleto_de_referencia": "solo_cuotas_1T+3D",
   "boleto": [
    "1X2",
@@ -3956,7 +5432,7 @@
        "p_de_acertar": 0.28,
        "motivo": "empate al 28 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -3972,7 +5448,7 @@
        "p_de_acertar": 0.27,
        "motivo": "empate al 27 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -3980,7 +5456,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -3994,7 +5471,7 @@
        "p_de_acertar": 0.27,
        "motivo": "empate al 27 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4002,7 +5479,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       }
      ],
@@ -4018,7 +5496,7 @@
        "p_de_acertar": 0.26,
        "motivo": "empate al 30 % segun el motor",
        "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4026,7 +5504,8 @@
         "num": 1,
         "signo": "X",
         "cuota": 28.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4040,7 +5519,7 @@
        "p_de_acertar": 0.27,
        "motivo": "empate al 26 % segun el motor",
        "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4048,7 +5527,8 @@
         "num": 1,
         "signo": "X",
         "cuota": 28.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4062,7 +5542,7 @@
        "p_de_acertar": 0.25,
        "motivo": "empate al 26 % segun el motor",
        "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4070,7 +5550,8 @@
         "num": 1,
         "signo": "X",
         "cuota": 28.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       }
      ],
@@ -4079,7 +5560,123 @@
     "abstenciones": [
      "ojeador"
     ],
-    "selecciones_como_mucho": 3
+    "selecciones_como_mucho": 3,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {
+     "cuotas": {
+      "signos": [
+       "1X2",
+       "1X",
+       "2",
+       "2",
+       "1X",
+       "2",
+       "2",
+       "2",
+       "1",
+       "1",
+       "1",
+       "12",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 2,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 5,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000856,
+      "p13_mas": 0.00942,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     },
+     "motor": {
+      "signos": [
+       "12",
+       "1",
+       "2",
+       "2",
+       "1",
+       "2",
+       "2",
+       "2",
+       "1",
+       "1",
+       "1X2",
+       "X2",
+       "1X",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 12,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 1,
+         "signo": "X",
+         "cuota": 28.0
+        }
+       },
+       {
+        "entra": {
+         "num": 13,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 12,
+         "signo": "1",
+         "cuota": 36.0
+        }
+       },
+       {
+        "entra": {
+         "num": 11,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.00089,
+      "p13_mas": 0.009492,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     }
+    }
    },
    "sorpresa": {
     "metodos": {
@@ -4093,9 +5690,9 @@
        "probabilidad_del_motor": 0.23,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.29,
-       "motivo": "el 2 al 29 % con el favorito al 45 %",
+       "motivo": "el 2 al 29 % en un partido con favorito al 45 %",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4103,7 +5700,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4115,9 +5713,9 @@
        "probabilidad_del_motor": 0.233,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.27,
-       "motivo": "el X al 27 % con el favorito al 52 %",
+       "motivo": "el X al 27 % en un partido con favorito al 52 %",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4125,7 +5723,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4137,9 +5736,9 @@
        "probabilidad_del_motor": 0.24,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.26,
-       "motivo": "el X al 26 % con el favorito al 50 %",
+       "motivo": "el X al 26 % en un partido con favorito al 50 %",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4147,7 +5746,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       }
      ],
@@ -4163,7 +5763,7 @@
        "p_de_acertar": 0.26,
        "motivo": "el motor da el X al 25 % (cuotas 26 %)",
        "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4171,7 +5771,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4185,7 +5786,7 @@
        "p_de_acertar": 0.26,
        "motivo": "el motor da el X al 24 % (cuotas 26 %)",
        "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4193,7 +5794,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4207,7 +5809,7 @@
        "p_de_acertar": 0.27,
        "motivo": "el motor da el X al 23 % (cuotas 27 %)",
        "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4215,7 +5817,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       }
      ],
@@ -4224,7 +5827,134 @@
     "abstenciones": [
      "ojeador"
     ],
-    "selecciones_como_mucho": 3
+    "selecciones_como_mucho": 3,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {
+     "cuotas": {
+      "signos": [
+       "1X2",
+       "1X",
+       "X2",
+       "2",
+       "1",
+       "2",
+       "2",
+       "2",
+       "12",
+       "1",
+       "1",
+       "2",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 9,
+         "signo": "2"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 2,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 3,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 12,
+         "signo": "1",
+         "cuota": 36.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000675,
+      "p13_mas": 0.007847,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     },
+     "motor": {
+      "signos": [
+       "1X2",
+       "1X",
+       "X2",
+       "2",
+       "1",
+       "2",
+       "2",
+       "2",
+       "1X",
+       "1",
+       "1",
+       "2",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 9,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 3,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 2,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 12,
+         "signo": "1",
+         "cuota": 36.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000648,
+      "p13_mas": 0.007566,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     }
+    }
    },
    "favorito_dudoso": {
     "metodos": {
@@ -4240,7 +5970,7 @@
        "p_de_acertar": 0.44,
        "motivo": "el menos claro de los favoritos por encima del 55 % (56 %)",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4248,7 +5978,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
        }
       }
      ],
@@ -4264,7 +5995,7 @@
        "p_de_acertar": 0.44,
        "motivo": "1 causas en contra en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4272,7 +6003,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
        }
       }
      ],
@@ -4288,7 +6020,7 @@
        "p_de_acertar": 0.23,
        "motivo": "el motor le da 74 % y las cuotas 77 %",
        "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4296,7 +6028,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
        }
       }
      ],
@@ -4305,20 +6038,323 @@
     "abstenciones": [
      "ojeador"
     ],
-    "selecciones_como_mucho": 1
+    "selecciones_como_mucho": 1,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {
+     "cuotas": {
+      "signos": [
+       "12",
+       "1",
+       "2",
+       "1X2",
+       "1",
+       "2",
+       "2",
+       "2",
+       "1",
+       "1",
+       "1",
+       "12",
+       "12",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 4,
+         "signo": "1"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 4,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 1,
+         "signo": "X",
+         "cuota": 28.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000833,
+      "p13_mas": 0.009135,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     },
+     "contexto": {
+      "signos": [
+       "12",
+       "1",
+       "2",
+       "1X2",
+       "1",
+       "2",
+       "2",
+       "2",
+       "1",
+       "1",
+       "1",
+       "12",
+       "12",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 4,
+         "signo": "1"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 4,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 1,
+         "signo": "X",
+         "cuota": 28.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000833,
+      "p13_mas": 0.009135,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     },
+     "motor": {
+      "signos": [
+       "12",
+       "1",
+       "2",
+       "2",
+       "1",
+       "2",
+       "2",
+       "2",
+       "1",
+       "1X2",
+       "1",
+       "12",
+       "12",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 10,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 10,
+         "signo": "2"
+        },
+        "sale": {
+         "num": 1,
+         "signo": "X",
+         "cuota": 28.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000606,
+      "p13_mas": 0.006939,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     }
+    }
    },
    "x_fija": {
     "metodos": {
-     "cuotas": [],
-     "motor": [],
+     "cuotas": [
+      {
+       "num": 1,
+       "partido": "Aston Villa - Leeds",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.25,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.28,
+       "motivo": "la X mas alta (28 %) entre los partidos donde ningun signo llega al 45 %",
+       "fuente": "cuotas",
+       "hora": "2026-12-23T11:25:46+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      }
+     ],
+     "contexto": [
+      {
+       "num": 5,
+       "partido": "Tottenham - Bournemouth",
+       "signo": "X",
+       "metodo": "contexto",
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.248,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.27,
+       "motivo": "1 causas a favor del empate en el contexto guardado",
+       "fuente": "contexto",
+       "hora": "2026-12-23T11:25:46+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 11,
+        "signo": "2",
+        "cuota": 34.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
+     "motor": [
+      {
+       "num": 12,
+       "partido": "Falkirk - Dundee United",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.26,
+       "probabilidad_del_motor": 0.299,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.26,
+       "motivo": "la X mas alta segun el motor (30 %) donde ningun signo llega al 45 %",
+       "fuente": "motor",
+       "hora": "2026-12-23T11:25:46+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 1,
+        "signo": "X",
+        "cuota": 28.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
      "ojeador": []
     },
     "abstenciones": [
-     "cuotas",
-     "motor",
      "ojeador"
     ],
-    "selecciones_como_mucho": 1
+    "selecciones_como_mucho": 1,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {
+     "contexto": {
+      "signos": [
+       "1X2",
+       "1",
+       "2",
+       "2",
+       "1X",
+       "2",
+       "2",
+       "2",
+       "1",
+       "1",
+       "1",
+       "12",
+       "12",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 5,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.001055,
+      "p13_mas": 0.011039,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     },
+     "motor": {
+      "signos": [
+       "12",
+       "1",
+       "2",
+       "2",
+       "1",
+       "2",
+       "2",
+       "2",
+       "1",
+       "1",
+       "12",
+       "1X2",
+       "12",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 12,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 1,
+         "signo": "X",
+         "cuota": 28.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.001154,
+      "p13_mas": 0.011872,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     }
+    }
    },
    "profunda": {
     "metodos": {
@@ -4332,9 +6368,9 @@
        "probabilidad_del_motor": 0.1441,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.17,
-       "motivo": "el signo mas alto por debajo del 20 % (17 %)",
+       "motivo": "de los signos por debajo del 20 %, el mas alto del partido (17 %)",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4342,7 +6378,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4354,9 +6391,9 @@
        "probabilidad_del_motor": 0.146,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.15,
-       "motivo": "el signo mas alto por debajo del 20 % (15 %)",
+       "motivo": "de los signos por debajo del 20 %, el mas alto del partido (15 %)",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4364,7 +6401,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4376,9 +6414,9 @@
        "probabilidad_del_motor": 0.151,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.14,
-       "motivo": "el signo mas alto por debajo del 20 % (14 %)",
+       "motivo": "de los signos por debajo del 20 %, el mas alto del partido (14 %)",
        "fuente": "cuotas",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4386,7 +6424,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       }
      ],
@@ -4402,7 +6441,7 @@
        "p_de_acertar": 0.17,
        "motivo": "1 causas a favor en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4410,7 +6449,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4424,7 +6464,7 @@
        "p_de_acertar": 0.15,
        "motivo": "1 causas a favor en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4432,7 +6472,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       }
      ],
@@ -4448,7 +6489,7 @@
        "p_de_acertar": 0.09,
        "motivo": "el motor da el 2 al 11 % y las cuotas al 9 %",
        "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4456,29 +6497,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
-       }
-      },
-      {
-       "num": 10,
-       "partido": "Celtic - Motherwell",
-       "signo": "X",
-       "metodo": "motor",
-       "probabilidad": 0.14,
-       "probabilidad_del_motor": 0.151,
-       "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.14,
-       "motivo": "el motor da el X al 15 % y las cuotas al 14 %",
-       "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
-       "confianza": null,
-       "cubierto_en_el_boleto": false,
-       "signo_sacrificado": {
-        "entraria": "X",
-        "num": 11,
-        "signo": "2",
-        "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       },
       {
@@ -4492,7 +6512,7 @@
        "p_de_acertar": 0.12,
        "motivo": "el motor da el 1 al 13 % y las cuotas al 12 %",
        "fuente": "motor",
-       "hora": "2026-12-23T11:21:44+00:00",
+       "hora": "2026-12-23T11:25:46+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -4500,7 +6520,8 @@
         "num": 11,
         "signo": "2",
         "cuota": 34.0,
-        "mejora_el_14": false
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
        }
       }
      ],
@@ -4509,11 +6530,178 @@
     "abstenciones": [
      "ojeador"
     ],
-    "selecciones_como_mucho": 3
+    "selecciones_como_mucho": 3,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {
+     "cuotas": {
+      "signos": [
+       "1X2",
+       "1",
+       "2",
+       "2",
+       "1",
+       "12",
+       "2",
+       "2",
+       "1",
+       "1X",
+       "1",
+       "2",
+       "1",
+       "X2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 14,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 6,
+         "signo": "1"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 10,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 12,
+         "signo": "1",
+         "cuota": 36.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000322,
+      "p13_mas": 0.00421,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     },
+     "contexto": {
+      "signos": [
+       "1X2",
+       "1",
+       "2",
+       "2",
+       "1",
+       "12",
+       "2",
+       "2",
+       "1",
+       "1",
+       "1",
+       "12",
+       "1",
+       "X2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 14,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 6,
+         "signo": "1"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000531,
+      "p13_mas": 0.006364,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     },
+     "motor": {
+      "signos": [
+       "1X2",
+       "1",
+       "2",
+       "2",
+       "1",
+       "2",
+       "2",
+       "2",
+       "1",
+       "12",
+       "1",
+       "12",
+       "1",
+       "12"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 10,
+         "signo": "2"
+        },
+        "sale": {
+         "num": 11,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       },
+       {
+        "entra": {
+         "num": 14,
+         "signo": "1"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "2",
+         "cuota": 34.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000452,
+      "p13_mas": 0.005522,
+      "p14_del_boleto": 0.001186,
+      "p13_mas_del_boleto": 0.012157
+     }
+    }
    }
   }
  },
- "foto_tomada_en": "2026-12-23T11:21:44+00:00",
+ "foto_tomada_en": "2026-12-23T11:25:46+00:00",
  "cierre": "2026-12-26T11:30+00:00",
  "cierre_es": "cierre de ventas"
 }
