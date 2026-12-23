@@ -113,6 +113,7 @@ class SancionesDesactualizadasTests(unittest.TestCase):
         p = datos["divisiones"]["primera"]
         self.assertEqual((p["desactualizado"], p["de_otra_jornada"]), (True, False))
         self.assertIn("hace 2 horas (2026-12-23 14:00 UTC)", p["motivo_desactualizado"])
+        self.assertEqual((san._hace(0.2), san._hace(1.4), san._hace(47), san._hace(72)), ("menos de una hora", "1 horas", "47 horas", "3 días"))
         # si ademas es de otra jornada, se dicen las dos cosas
         datos = san.construir({"divisiones": {"primera": hace_poco}, "equipos": self.EQUIPOS}, self._caida, self.AHORA,
                               pendiente=lambda d, n: False, toca=lambda d: 18)

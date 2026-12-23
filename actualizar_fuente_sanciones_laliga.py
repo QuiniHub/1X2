@@ -186,6 +186,8 @@ def _horas_desde(texto, ahora):
 
 
 def _hace(horas):
+    if horas < 1:
+        return "menos de una hora"
     return f"{horas:.0f} horas" if horas < 48 else f"{horas / 24:.0f} días"
 
 
@@ -206,7 +208,7 @@ def vigencia(bloque, ahora, toca=None, en_juego=False):
         cuando = bloque.get("comprobado_en") or bloque.get("leido_en")
         horas = _horas_desde(cuando, ahora)
         motivos.append("la fuente no responde y no consta cuándo fue la última lectura buena" if horas is None else
-                       f"la fuente no responde; la última lectura buena es de hace {_hace(horas)} ({str(cuando)[:16].replace('T', ' ')} UTC)")
+                       f"la fuente no responde; la última lectura buena es de hace {_hace(max(horas, 0))} ({str(cuando)[:16].replace('T', ' ')} UTC)")
     return bool(motivos), ("; ".join(motivos) or None), bool(otra)
 
 
