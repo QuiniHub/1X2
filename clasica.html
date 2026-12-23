@@ -2979,10 +2979,16 @@
       // Auditoria de Codex 23/12/2026: antes se ensenaba un "mercado de referencia" de 0,207 escrito a mano,
       // que no era de estos partidos. La comparacion valida es la de resumen_web.py: misma foto y mismo resultado.
       getJson('data/memoria_ia/resumen_web.json', null).then(r => {
-        const m = r && r.motor_frente_a_cuotas, el = qs('#rpsMismosPartidos');
+        const mm = r && r.motor_frente_al_mercado, m = mm && mm.todas, mr = mm && mm.con_cuotas_reales, el = qs('#rpsMismosPartidos');
         if (!el) return;
-        if (!m || !m.partidos) { el.innerHTML = 'La cifra de arriba es una ventana móvil de las últimas revisiones y <b>no se puede comparar con ninguna referencia externa</b>. No se ha podido leer la comparación con las cuotas en los mismos partidos.'; return; }
-        el.innerHTML = `<b>En los mismos ${m.partidos} partidos de esta temporada</b> (${m.jornadas} jornadas, foto pre-cierre): cuotas, RPS ${Number(m.cuotas.rps).toFixed(4)} y ${m.cuotas.aciertos} aciertos; motor, RPS ${Number(m.motor.rps).toFixed(4)} y ${m.motor.aciertos} aciertos. ${m.cuotas.rps <= m.motor.rps ? 'Las cuotas van por delante.' : 'El motor va por delante.'} La cifra de arriba es otra cosa: una ventana móvil de las últimas revisiones, que no se puede comparar con ninguna referencia externa.`;
+        const otra = 'La cifra de arriba es otra cosa: una ventana móvil de las últimas revisiones, que no se puede comparar con ninguna referencia externa.';
+        if (!m || !m.partidos) { el.innerHTML = 'No se ha podido leer la comparación con el mercado en los mismos partidos. ' + otra; return; }
+        // Tres referencias distintas (revision de Codex 23/12/2026): el consenso de Losilla NO son las cuotas reales.
+        const una = (nombre, s, n) => `${nombre}: ${s.aciertos} de ${n}, RPS ${Number(s.rps).toFixed(4)}`;
+        const s = m.series, jj = (mr && mr.jornadas_incluidas) || [];
+        el.innerHTML = `<b>En los mismos ${m.partidos} partidos de esta temporada</b> (${m.jornadas} jornadas, foto pre-cierre). ${una('Motor', s.motor, m.partidos)}. ${una('Consenso de Losilla (media de sus cuatro columnas)', s.consenso, m.partidos)}. ${una('Serie mixta (consenso y, desde la J' + m.mixta_con_cuotas_reales_desde + ', cuotas reales)', s.mixta, m.partidos)}.` +
+          (mr && mr.partidos ? `<br><b>Solo con cuotas reales archivadas</b> (J${jj[0]}–J${jj[jj.length - 1]}, ${mr.partidos} partidos de ${mr.jornadas} jornadas). ${una('Motor', mr.series.motor, mr.partidos)}. ${una('Consenso', mr.series.consenso, mr.partidos)}. ${una('Cuotas reales', mr.series.cuotas_reales, mr.partidos)}.${mr.muestra_pequena ? ' Muestra pequeña: no permite decir quién es mejor.' : ''}` : '') +
+          `<br>${otra}`;
       }).catch(() => {});
     }
 
@@ -3291,7 +3297,22 @@
       try { localStorage.setItem('premios_confirmados', JSON.stringify(premiosLocales)); } catch {}
     }
 
+    // Criterio unico con Resultados -> Balance de la portada (resumen_web.py; revision de Codex 23/12/2026):
+    // aciertos y premio son los del boleto JUGADO. Si el historial de premios guarda en esa jornada otro
+    // boleto (el del motor: J66 y J67 de la 25/26), su premio no vale y queda pendiente de confirmar.
+    function filaDelBalance(row) {
+      const temp = String(normTemporada(row.temporada) || '').replace('/', '_');
+      const b = ((state.resumenWeb || {}).balance || {})[temp];
+      return b ? (b.jornadas || []).find(f => f.jugada && Number(f.jornada) === Number(row.jornada)) || null : null;
+    }
+
     function rowPrize(row) {
+      const fb = filaDelBalance(row);
+      if (fb && fb.premio_eur != null) return Number(fb.premio_eur);
+      if (fb && fb.premio_origen === 'pendiente_de_confirmar') {
+        const apuntado = premioLocalDe(row);
+        return apuntado ? Number(apuntado.total || apuntado.premio || 0) : 0;
+      }
       const delPipeline = firstNumber(row.premio_eur, row.premio, row.premio_euros, row.cobrado, 0) || 0;
       if (premioDelPipelineManda(row)) return delPipeline;
       const local = premioLocalDe(row);
@@ -3312,7 +3333,8 @@
     }
 
     function historyAciertos(row) {
-      return Number(row.aciertos || 0);
+      const fb = filaDelBalance(row);
+      return Number((fb && fb.aciertos != null ? fb.aciertos : row.aciertos) || 0);
     }
 
     // Inicio de la temporada futbolistica ACTUAL, calculado -no fijo. La
@@ -3521,10 +3543,17 @@
     }
 
     function renderHistory() {
+      if (state.resumenWeb === undefined) {
+        state.resumenWeb = null;
+        getJson('data/memoria_ia/resumen_web.json', null).then(r => { state.resumenWeb = r || null; if (r) renderHistory(); }).catch(() => {});
+      }
       const rows = historyRowsWithIa();
+      const firmeza = r => (filaDelBalance(r) || {}).firmeza || '';
+      const sumaDe = cual => rows.reduce((s, r) => s + (firmeza(r) === cual ? rowPrize(r) + premioElige8Aparte(r) : 0), 0);
+      const pendientesDeConfirmar = rows.filter(r => firmeza(r) === 'pendiente' && !premioLocalDe(r));
       const totalCobrado = rows.reduce((s, r) => s + rowPrize(r) + premioElige8Aparte(r), 0);
       const best = rows.reduce((max, r) => Math.max(max, historyAciertos(r)), 0);
-      qs('#historyMetrics').innerHTML = [metric('Jornadas con IA', rows.length || '-'), metric('Mejor resultado', best ? `${best} aciertos` : '-'), metric('Premios conseguidos', rows.filter(r => rowPrize(r) > 0).length), metric('Total cobrado', eur(totalCobrado))].join('');
+      qs('#historyMetrics').innerHTML = [metric('Jornadas con IA', rows.length || '-'), metric('Mejor resultado', best ? `${best} aciertos` : '-'), metric('Premios conseguidos', rows.filter(r => rowPrize(r) > 0).length), metric(state.resumenWeb && sumaDe('calculado') > 0 ? 'Total de premios (estimado)' : 'Total cobrado', eur(totalCobrado))].join('');
       let acumulado = 0;
       qs('#historyTable').innerHTML = rows.length ? `<table><thead><tr><th>Jornada</th><th>Aciertos</th><th>Premio cobrado</th><th>Acumulado total</th></tr></thead><tbody>${rows.map(r => {
         const premio = rowPrize(r) + premioElige8Aparte(r);
@@ -3533,21 +3562,25 @@
         // declarado, J23) tambien es pendiente: no es un 0,00 EUR definitivo.
         const fuentePremio = String(r.fuente_premio || '');
         const esReducidaPendiente = fuentePremio === 'pendiente_reducida';
-        const pendientePremio = historyAciertos(r) >= 10 && premio === 0 && !premioLocalDe(r) && (!fuentePremio || fuentePremio.startsWith('pendiente'));
+        const fb = filaDelBalance(r);
+        const enConflicto = !!fb && fb.premio_origen === 'pendiente_de_confirmar' && !premioLocalDe(r);
+        const pendientePremio = enConflicto || (historyAciertos(r) >= 10 && premio === 0 && !premioLocalDe(r) && (!fuentePremio || fuentePremio.startsWith('pendiente')));
+        const sinConfirmar = !!fb && fb.firmeza === 'calculado' && premio > 0;
         const e8Premio = rowPremioElige8(r) || premioElige8Aparte(r);
         const e8Label = e8Premio > 0 ? ` <span style="font-size:11px;opacity:0.75">(${eur(e8Premio)} del Elige 8)</span>` : '';
         const desglose = r.desglose_columnas;
         const desgloseTitle = desglose ? Object.entries(desglose.desglose || {}).map(([k,v]) => `${k} ac: ${v.columnas}col×${eur(v.premio_cat)}=${eur(v.subtotal)}`).join(' | ') : '';
         const premioCell = pendientePremio
-          ? `<span style="color:var(--yellow,#f59e0b);cursor:pointer;text-decoration:underline dotted" data-confirm-premio="${escapeHtml(String(r.jornada))}" data-confirm-temporada="${escapeHtml(normTemporada(r.temporada) || '')}" title="${esReducidaPendiente ? 'Boleto reducido: el premio no se puede calcular desde fuera. Haz clic para apuntarlo aqui; para que quede en el historial hay que declararlo (premio_eur) en quinielas_jugadas.json' : 'Haz clic para introducir el premio manualmente'}">${esReducidaPendiente ? '⏳ pendiente (reducida)' : '⏳ confirmar'}</span>`
-          : `<span title="${escapeHtml(desgloseTitle || '')}">${eur(premio)}${e8Label}</span>`;
+          ? `<span style="color:var(--yellow,#f59e0b);cursor:pointer;text-decoration:underline dotted" data-confirm-premio="${escapeHtml(String(r.jornada))}" data-confirm-temporada="${escapeHtml(normTemporada(r.temporada) || '')}" title="${esReducidaPendiente ? 'Boleto reducido: el premio no se puede calcular desde fuera. Haz clic para apuntarlo aqui; para que quede en el historial hay que declararlo (premio_eur) en quinielas_jugadas.json' : enConflicto ? escapeHtml(fb.nota || 'Pendiente de confirmar') : 'Haz clic para introducir el premio manualmente'}">${esReducidaPendiente ? '⏳ pendiente (reducida)' : enConflicto ? '⏳ pendiente de confirmar' : '⏳ confirmar'}</span>`
+          : `<span title="${escapeHtml(desgloseTitle || '')}">${sinConfirmar ? '≈ ' : ''}${eur(premio)}${e8Label}${sinConfirmar ? ' <span style="font-size:11px;color:var(--yellow,#f59e0b);border:1px dashed currentColor;border-radius:5px;padding:0 4px">calculado, sin confirmar</span>' : ''}</span>`;
         return `<tr data-temp="${escapeHtml(normTemporada(r.temporada) || '')}" class="${premio > 0 ? 'prize' : pendientePremio ? 'highlight' : ''}"><td>${escapeHtml(r.jornada)}</td><td>${escapeHtml(historyAciertos(r))}</td><td>${premioCell}</td><td>${eur(acumulado)}</td></tr>`;
       }).reverse().map((fila, i, todas) => {
         // Una linea por temporada: los numeros de jornada se repiten de una temporada a otra (auditoria de Codex 23/12/2026).
         const temp = f => (String(f).match(/data-temp="([^"]*)"/) || [])[1] || '';
         return (i === 0 || temp(fila) !== temp(todas[i - 1]) ? `<tr><td colspan="4" style="font-weight:700;background:rgba(127,127,127,.12)">Temporada ${escapeHtml(temp(fila).replace('_', '/') || 'sin anotar')}</td></tr>` : '') + fila;
       }).join('')}</tbody></table>` : '<div class="empty">Sin jornadas con predicción IA registradas todavía.</div>';
-      qs('#historyBalance').innerHTML = `<div><span>Total premios cobrados (las dos temporadas)</span><strong>${eur(totalCobrado)}</strong></div>` +
+      qs('#historyBalance').innerHTML = `<div><span>Total de premios (las dos temporadas)${state.resumenWeb && sumaDe('calculado') > 0 ? ', estimado' : ''}</span><strong>${eur(totalCobrado)}</strong></div>` +
+        (state.resumenWeb ? `<div style="font-size:12.5px;opacity:.9">Confirmados: <b>${eur(sumaDe('confirmado'))}</b> · Calculados con la tabla oficial, sin confirmar: <b>${eur(sumaDe('calculado'))}</b>${pendientesDeConfirmar.length ? ' · Pendientes de confirmar (no suman): ' + pendientesDeConfirmar.map(r => 'J' + escapeHtml(r.jornada)).join(', ') : ''}</div>` : '') +
         `<div style="font-size:12.5px;opacity:.8">Solo jornadas jugadas: la J22 de la 26/27 no se jugó (parón de selecciones). Lo invertido, el neto y el porcentaje recuperado, por temporada, están en Resultados → Balance de la portada.</div>`;
     }
 

@@ -216,6 +216,12 @@ table.t td.n{white-space:nowrap}
 .kpi small{font-size:12.5px;display:block;line-height:1.35} .sube{color:#0f6b4d}
 ul.notas{margin:8px 0 16px;padding-left:20px;font-size:14px;line-height:1.6;color:#42546e}
 tr.nojug td{color:#7a889e;font-style:italic;background:#f8fafc}
+.reparto{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#eef1f6;margin:2px 0 7px}
+.reparto .ok,.ley .ok{background:#0f8a5f} .reparto .calc,.ley .calc{background:repeating-linear-gradient(45deg,#e7a23a 0 4px,#f6d9a4 4px 8px)}
+.ley{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.5} .ley i{flex:none;width:10px;height:10px;border-radius:3px}
+.sello{display:inline-block;font-size:11.5px;font-weight:620;border-radius:6px;padding:2px 7px;margin-right:4px;white-space:nowrap}
+.sello.ok{background:#e3f5ec;color:#0b6b49} .sello.calc{background:#fdf0d6;color:#8a5a06;border:1px dashed #e0a94a} .sello.pend{background:#eef1f6;color:#52627c;border:1px dashed #a9b4c6}
+td.calc{color:#8a5a06} .tj h4{font-size:14px;margin:14px 0 4px;letter-spacing:-.1px}
 .tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(500px,1fr));gap:16px;margin-top:16px}
 .tj{border:1px solid var(--borde);border-radius:14px;padding:18px 20px;min-width:0} .tj h3{font-size:17px;letter-spacing:-.3px;margin:0 0 8px}
 .tj p{font-size:14.5px;line-height:1.55;margin:7px 0} .tj p.muted{font-size:13px} .tj table.t{margin:8px 0;font-size:13px} .tj .fte{display:block;font-size:11.5px;color:#8a97ab;margin-top:10px;overflow-wrap:anywhere}
@@ -1378,8 +1384,14 @@ const tramoDe = l => { const s = []; for (const n of l) { const u = s[s.length -
 function cifrasDeBalance(b) {
   const m = (b || {}).medible || {};
   if (!m.jornadas) return null;
+  const confirmado = m.confirmado_eur != null ? m.confirmado_eur : (m.recuperado_por_origen || {}).confirmado || 0;
+  const calculado = m.calculado_sin_confirmar_eur != null ? m.calculado_sin_confirmar_eur : (m.recuperado_por_origen || {}).calculado || 0;
+  /* Mientras haya dinero calculado o premios pendientes, el neto es una ESTIMACION; lo firme es lo confirmado. */
+  const estimado = m.estimado != null ? !!m.estimado : calculado > 0;
   return {jornadas: m.jornadas, invertido: m.invertido_eur, recuperado: m.recuperado_eur, neto: m.neto_eur, recuperacion: m.recuperacion,
-          confirmado: (m.recuperado_por_origen || {}).confirmado || 0, calculado: (m.recuperado_por_origen || {}).calculado || 0};
+          confirmado, calculado, estimado, sinConfirmar: m.jornadas_con_premio_sin_confirmar || [],
+          netoConfirmado: Math.round((confirmado - m.invertido_eur) * 100) / 100,
+          recuperacionConfirmada: m.invertido_eur > 0 ? confirmado / m.invertido_eur : null};
 }
 /* PURO:fin */
 async function pintarBalance(v) {
@@ -1391,24 +1403,34 @@ async function pintarBalance(v) {
   const b = r.balance[tempBalance], c = cifrasDeBalance(b), ORIG = r.origenes_de_premio || {};
   const kpi = (et, valor, pie, clase) => `<div class="kpi"><label class="et">${et}</label><div class="v ${clase || ''}">${valor}</div><small>${pie}</small></div>`;
   const sobre = c ? `en ${c.jornadas} ${c.jornadas === 1 ? 'jornada' : 'jornadas'} con coste y premio` : 'sin jornadas con coste y premio anotados';
+  const aprox = c && c.estimado ? '≈ ' : '', signo = x => (x > 0 ? '+' : '') + eur(x);
+  /* Confirmado (verde, liso) y calculado sin confirmar (ambar, rayado): nunca en una sola cifra sin distinguir. */
+  const reparto = c ? `<div class="reparto" title="Confirmado y calculado sin confirmar">${c.recuperado > 0 ? `<i class="ok" style="width:${(100 * c.confirmado / c.recuperado).toFixed(1)}%"></i><i class="calc" style="width:${(100 * c.calculado / c.recuperado).toFixed(1)}%"></i>` : ''}</div>` +
+    `<span class="ley"><i class="ok"></i>${eur(c.confirmado)} confirmados por Marc</span>` +
+    (c.calculado ? `<span class="ley"><i class="calc"></i>${eur(c.calculado)} calculados, sin confirmar (${tramoDe(c.sinConfirmar)})</span>` : '') : 'no se puede comparar';
+  const SELLO = {confirmado: ['ok', 'confirmado'], calculado: ['calc', 'calculado · sin confirmar'], pendiente: ['pend', 'pendiente de confirmar']};
+  const sello = f => { const s = SELLO[f.firmeza] || SELLO.pendiente; return `<span class="sello ${s[0]}">${s[1]}</span>`; };
   const fila = f => !f.jugada ? `<tr class="nojug"><td>J${f.jornada}</td><td colspan="5">${esc(f.motivo)}</td></tr>`
     : `<tr><td>J${f.jornada}</td><td>${f.aciertos == null ? '—' : f.aciertos}</td><td class="n">${oDash(f.coste_eur, eur)}</td>` +
-      `<td class="n">${oDash(f.cobrado_eur, x => (x > 0 ? '<b>' + eur(x) + '</b>' : eur(x)) + (f.elige8_premio_eur ? ` <small>(${eur(f.elige8_premio_eur)} del Elige 8)</small>` : ''))}</td>` +
-      `<td class="n">${f.neto_eur == null ? '—' : `<span class="${f.neto_eur >= 0 ? 'sube' : 'baja'}">${f.neto_eur > 0 ? '+' : ''}${eur(f.neto_eur)}</span>`}</td>` +
-      `<td><small>${esc(ORIG[f.premio_origen] || f.premio_origen || '')}</small></td></tr>`;
+      `<td class="n ${f.firmeza === 'calculado' && f.cobrado_eur > 0 ? 'calc' : ''}">${f.cobrado_eur == null ? '<span class="tag gris">pendiente</span>' : (f.firmeza === 'calculado' && f.cobrado_eur > 0 ? '≈ ' : '') + (f.cobrado_eur > 0 ? '<b>' + eur(f.cobrado_eur) + '</b>' : eur(f.cobrado_eur)) + (f.elige8_premio_eur ? ` <small>(${eur(f.elige8_premio_eur)} del Elige 8)</small>` : '')}</td>` +
+      `<td class="n">${f.neto_eur == null ? '—' : `<span class="${f.neto_eur >= 0 ? 'sube' : 'baja'}">${f.firmeza === 'calculado' && f.cobrado_eur > 0 ? '≈ ' : ''}${signo(f.neto_eur)}</span>`}</td>` +
+      `<td>${sello(f)} <small>${esc(f.nota || ORIG[f.premio_origen] || f.premio_origen || '')}</small></td></tr>`;
+  const pend = b.pendientes_de_confirmar || b.sin_premio || [];
   v.innerHTML = `<div class="line" style="flex-wrap:wrap;gap:10px"><h2>Balance de la temporada ${esc(temporadaLarga(tempBalance))}</h2>` +
     `<div class="seg" style="margin:0">${temporadas.map(t => `<button data-temp="${esc(t)}" class="${t === tempBalance ? 'on' : ''}">${esc(temporadaLarga(t))}</button>`).join('')}</div></div>` +
     `<div class="kpis">` +
       kpi('INVERTIDO', c ? eur(c.invertido) : '—', sobre) +
-      kpi('RECUPERADO', c ? eur(c.recuperado) : '—', c ? `${eur(c.confirmado)} confirmados por Marc${c.calculado ? ' y ' + eur(c.calculado) + ' calculados' : ''}` : 'no se puede comparar') +
-      kpi('BALANCE NETO', c ? (c.neto > 0 ? '+' : '') + eur(c.neto) : '—', c ? (c.neto >= 0 ? 'ganancia' : 'pérdida') : '', c ? (c.neto >= 0 ? 'sube' : 'baja') : '') +
-      kpi('RECUPERACIÓN', c && c.recuperacion != null ? pct(c.recuperacion, 1) : '—', c ? 'de cada euro jugado, lo que ha vuelto' : '') + `</div>` +
+      kpi('RECUPERADO' + (c && c.estimado ? ' (ESTIMADO)' : ''), c ? aprox + eur(c.recuperado) : '—', reparto) +
+      kpi(c && c.estimado ? (c.neto >= 0 ? 'GANANCIA ESTIMADA' : 'PÉRDIDA ESTIMADA') : 'BALANCE NETO', c ? aprox + signo(c.neto) : '—',
+          c ? (c.estimado ? `Estimada: cuenta ${eur(c.calculado)} sin confirmar. Solo con lo confirmado: <b>${signo(c.netoConfirmado)}</b>` : (c.neto >= 0 ? 'ganancia' : 'pérdida') + ', todo confirmado') : '', c ? (c.neto >= 0 ? 'sube' : 'baja') : '') +
+      kpi('RECUPERACIÓN' + (c && c.estimado ? ' (ESTIMADA)' : ''), c && c.recuperacion != null ? aprox + pct(c.recuperacion, 1) : '—',
+          c ? (c.estimado && c.recuperacionConfirmada != null ? `Solo con lo confirmado: <b>${pct(c.recuperacionConfirmada, 1)}</b>` : 'de cada euro jugado, lo que ha vuelto') : '') + `</div>` +
     `<ul class="notas">` +
       `<li>${b.jornadas_jugadas} jornadas jugadas · mejor resultado: ${b.mejor_resultado == null ? '—' : b.mejor_resultado + ' aciertos'}.</li>` +
+      (c && c.estimado ? `<li><b>La cifra es una estimación</b> mientras haya dinero sin verificar. «Calculado» es la tabla oficial de premios aplicada a las columnas del boleto: no es un cobro confirmado. Se confirma anotando el premio real de ${tramoDe(c.sinConfirmar)}.</li>` : '') +
       (b.sin_coste.length ? `<li><b>Sin coste anotado:</b> ${tramoDe(b.sin_coste)}. No entran en la cuenta` + (b.premio_conocido.total_eur != null && c ? `; con sus premios, lo cobrado conocido de la temporada es ${eur(b.premio_conocido.total_eur)}` : b.premio_conocido.total_eur != null ? `; premios conocidos: ${eur(b.premio_conocido.total_eur)} en ${b.premio_conocido.jornadas} jornadas` : '') + '.</li>' : '') +
-      (b.sin_premio.length ? `<li><b>Premio sin anotar:</b> ${tramoDe(b.sin_premio)}. No se cuentan como cero.</li>` : '') +
-      b.no_jugadas.map(n => `<li><b>J${n.jornada}.</b> ${esc(n.motivo)}</li>`).join('') +
-      (c && c.calculado ? `<li>«Calculado» es la tabla oficial de premios aplicada a las columnas del boleto; no es un cobro confirmado.</li>` : '') + `</ul>` +
+      (pend.length ? `<li><b>Premio pendiente de confirmar:</b> ${tramoDe(pend)}. No se cuenta como cero ni como cobrado.</li>` : '') +
+      b.no_jugadas.map(n => `<li><b>J${n.jornada}.</b> ${esc(n.motivo)}</li>`).join('') + `</ul>` +
     `<table class="t"><tr><th>Jornada</th><th>Aciertos</th><th>Coste</th><th>Cobrado</th><th>Neto</th><th>De dónde sale el premio</th></tr>${b.jornadas.slice().reverse().map(fila).join('')}</table>` +
     `<p class="muted" style="font-size:13px">Datos de data/quinielas_jugadas.json y data/premios/historial_premios.json · ${fechaCorta(r.generado_en)} UTC</p>`;
   v.onclick = ev => { if (ev.target.dataset.temp) { tempBalance = ev.target.dataset.temp; pintarBalance(v); } };
@@ -1418,23 +1440,39 @@ async function pintarResumen(v) {
   const r = await resumenWeb();
   if (!r) { v.innerHTML = '<p>No se ha podido leer el resumen (data/memoria_ia/resumen_web.json).</p>'; return; }
   v.dataset.listo = '1';
-  const m = r.motor_frente_a_cuotas || {}, e = r.empates_y_coberturas || {}, a = r.aprendido || {}, d = a.dobles || {}, so = a.sorpresas || {};
+  const mm = r.motor_frente_al_mercado || {}, m = mm.todas || {}, mr = mm.con_cuotas_reales || {}, REF = mm.referencias || {}, e = r.empates_y_coberturas || {}, a = r.aprendido || {}, d = a.dobles || {}, so = a.sorpresas || {};
   const c = cifrasDeBalance((r.balance || {})[r.temporada_actual]), dec = (x, n) => fmt(x, n == null ? 4 : n);
   const tj = (titulo, cuerpo, fuente) => `<div class="tj"><h3>${titulo}</h3>${cuerpo}${fuente ? `<small class="fte">Fuente: ${esc(fuente)}</small>` : ''}</div>`;
   const de = (x, n) => n ? `${x} de ${n} (${fmt(100 * x / n, 0)} %)` : '—';
-  let t1 = '<p>Todavía no hay partidos con las dos probabilidades guardadas.</p>';
+  /* Tres referencias que no son lo mismo: motor, consenso de Losilla (media de sus cuatro columnas) y cuotas reales
+     (solo esa columna, archivada desde la J28). Revision de Codex 23/12/2026: se llamaba «cuotas» al consenso. */
+  const NOMBRE = {motor: 'Motor', consenso: 'Consenso de Losilla', mixta: 'Serie mixta', cuotas_reales: 'Cuotas reales'};
+  const tablaSeries = (s, n, orden) => `<table class="t"><tr><th>Referencia</th><th>Aciertos</th><th>RPS</th></tr>` +
+    orden.filter(k => s[k]).map(k => `<tr><td title="${esc(REF[k] || '')}">${NOMBRE[k]}</td><td>${de(s[k].aciertos, n)}</td><td>${dec(s[k].rps)}</td></tr>`).join('') + '</table>';
+  let t1 = '<p>Todavía no hay partidos con las probabilidades guardadas.</p>';
   if (m.partidos) {
-    const dif = m.motor.aciertos - m.cuotas.aciertos, mejorRps = m.motor.rps < m.cuotas.rps;
-    t1 = `<p><b>${dif > 0 ? 'El motor va por delante' : dif < 0 ? 'Las cuotas van por delante' : 'Van igualados en aciertos'}.</b> En los mismos ${m.partidos} partidos (${m.jornadas} jornadas), ` +
-      `las cuotas aciertan el signo más probable en ${de(m.cuotas.aciertos, m.partidos)} y el motor en ${de(m.motor.aciertos, m.partidos)}. ` +
-      `En calidad de las probabilidades (RPS, menor es mejor): cuotas ${dec(m.cuotas.rps)}, motor ${dec(m.motor.rps)}${mejorRps ? '' : ': también mejor las cuotas'}.</p>` +
-      `<table class="t"><tr><th>Tramo</th><th>Partidos</th><th>Motor</th><th>Cuotas</th><th>RPS motor</th><th>RPS cuotas</th></tr>` +
-      (m.tramos || []).map(x => `<tr><td>J${x.desde}–J${x.hasta}</td><td>${x.partidos}</td><td>${x.motor.aciertos}</td><td>${x.cuotas.aciertos}</td><td>${dec(x.motor.rps)}</td><td>${dec(x.cuotas.rps)}</td></tr>`).join('') + '</table>' +
-      `<p class="muted">Por jornadas: el motor acierta más en ${m.jornadas_gana_el_motor}, las cuotas en ${m.jornadas_ganan_las_cuotas} y empatan en ${m.jornadas_empatan}. ${(m.avisos || []).map(esc).join(' ')}</p>`;
+    const s = m.series, dA = s.motor.aciertos - s.consenso.aciertos, dR = s.consenso.rps - s.motor.rps;
+    const titular = dA < 0 && dR < 0 ? 'En esta muestra el consenso de Losilla va por delante del motor' : dA > 0 && dR > 0 ? 'En esta muestra el motor va por delante del consenso de Losilla' : 'El motor y el consenso de Losilla van parejos';
+    t1 = `<p><b>${titular}.</b> Los mismos ${m.partidos} partidos (${m.jornadas} jornadas), medidos con el mismo resultado:</p>` +
+      tablaSeries(s, m.partidos, ['motor', 'consenso', 'mixta']) +
+      `<p class="muted">El consenso es la media de las cuatro columnas de Losilla (cuotas reales, apostantes, quinielista y técnicos); <b>no son las cuotas reales</b>. ` +
+      (m.mixta_con_cuotas_reales_desde ? `La serie mixta usa el consenso hasta la J${m.mixta_con_cuotas_reales_desde - 1} y las cuotas reales desde la J${m.mixta_con_cuotas_reales_desde} (${m.partidos_de_la_mixta_con_cuotas_reales} partidos). ` : '') +
+      `Por jornadas: el motor acierta más en ${m.jornadas_gana_el_motor}, el consenso en ${m.jornadas_gana_el_consenso} y empatan en ${m.jornadas_empatan}.</p>` +
+      `<table class="t"><tr><th>Tramo</th><th>Partidos</th><th>Motor</th><th>Consenso</th><th>RPS motor</th><th>RPS consenso</th></tr>` +
+      (m.tramos || []).map(x => `<tr><td>J${x.desde}–J${x.hasta}</td><td>${x.partidos}</td><td>${x.series.motor.aciertos}</td><td>${x.series.consenso.aciertos}</td><td>${dec(x.series.motor.rps)}</td><td>${dec(x.series.consenso.rps)}</td></tr>`).join('') + '</table>';
+    if (mr.partidos) {
+      const jj = mr.jornadas_incluidas || [], sin = mr.sincronizacion || [], mins = sin.map(x => x.minutos_de_la_captura_a_la_prediccion).filter(x => x != null);
+      const despues = sin.filter(x => x.captura_posterior_a_la_prediccion).length;
+      t1 += `<h4>Solo donde hay cuotas reales archivadas: J${jj[0]}–J${jj[jj.length - 1]}, ${mr.partidos} partidos de ${mr.jornadas} jornadas</h4>` +
+        tablaSeries(mr.series, mr.partidos, ['motor', 'consenso', 'cuotas_reales']) +
+        `<p>${mr.muestra_pequena ? `<b>Muestra pequeña: con ${mr.partidos} partidos no se puede decir quién es mejor.</b> Un partido arriba o abajo cambia el orden; se irá viendo al sumar jornadas (no antes de ${mr.minimo_para_decir_quien_va_delante} partidos).` : `Muestra de ${mr.partidos} partidos, sin intervalo de confianza.`}</p>` +
+        `<p class="muted">${despues ? `Ojo: en ${despues} ${despues === 1 ? 'jornada' : 'jornadas'} la captura de cuotas es posterior a la predicción del motor.` : `En las ${sin.length} jornadas la captura de cuotas usada es anterior a la predicción del motor${mins.length ? ` (entre ${fmt(Math.min(...mins), 1)} y ${fmt(Math.max(...mins), 1)} minutos antes)` : ''} y al cierre: miraban la misma información.`}</p>`;
+    }
+    t1 += `<p class="muted">${(mm.avisos || []).map(esc).join(' ')}</p>`;
   }
   const t2 = e.partidos ? `<p>En los ${e.partidos} partidos de los boletos jugados (${e.jornadas} jornadas) salieron <b>${e.x_salieron} empates</b>: el boleto cubría ${e.x_cubiertas} y dejó fuera ${e.x_sin_cubrir}.</p>` +
     `<p>De nuestros ${e.fallos} fallos, <b>${de(e.fallos_que_fueron_x, e.fallos)}</b> fueron empates sin cubrir. Jugamos la X en ${e.signos_con_x_jugados} partidos y salió en ${e.x_jugadas_que_salieron}. X fijas: ${e.x_fijas}, acertadas ${e.x_fijas_acertadas}.</p>` +
-    (m.partidos ? `<p class="muted">Las cuotas no se quedan cortas con la X: preveían ${fmt(m.x_previstas_por_cuotas, 1)} empates en ${m.partidos} partidos y salieron ${m.x_salieron}.</p>` : '') : '<p>Sin boletos jugados con resultado.</p>';
+    (m.partidos ? `<p class="muted">El consenso de Losilla no se queda corto con la X: preveía ${fmt(m.x_previstas_por_el_consenso, 1)} empates en ${m.partidos} partidos y salieron ${m.x_salieron}.</p>` : '') : '<p>Sin boletos jugados con resultado.</p>';
   const nf = so.nombradas_fuera_del_boleto || {}, sw = so.sorpresa_nombrada_por_la_web || {}, cx = so.contexto_antes_del_cierre || {};
   const t3 = `<p>${nf.signos != null ? `De los <b>${nf.signos} signos nombrados y dejados fuera</b> del boleto (${nf.jornadas} jornadas registradas), salieron ${nf.salieron} y ${nf.falsas_alarmas} fueron falsas alarmas. Solo por cuotas se esperaban ${fmt(nf.esperados_por_cuotas, 1)}.` : 'Sin signos nombrados registrados.'}</p>` +
     `<p>${sw.jornadas_evaluadas != null ? `La sorpresa que nombra la web: ${sw.aciertos} aciertos en ${sw.jornadas_evaluadas} jornadas (se esperaban ${fmt(sw.esperados, 1)}); ${sw.cubiertas_por_boleto} estaban cubiertas.` : ''}</p>` +
@@ -1454,12 +1492,12 @@ async function pintarResumen(v) {
     (est.length ? `<ul class="notas">${est.map(x => `<li>${esc(x.titulo)}: ${x.pruebas} pruebas, <b>${x.cumplen_el_criterio} mejoran a las cuotas</b>.</li>`).join('')}</ul>` : '') +
     `<p class="muted">${ob.hipotesis || 0} hipótesis siguen en observación con partidos nuevos${ob.veda ? '; no se hacen más estudios sobre los partidos ya usados' : ''}. Las reglas, una a una, en el Laboratorio.</p>` +
     `<p><button class="enlace" data-sub="laboratorio">Ver el Laboratorio</button></p>`;
-  const t7 = (c ? `<p><b>${c.neto >= 0 ? 'Sí' : 'No'}.</b> En las ${c.jornadas} jornadas de esta temporada con coste y premio anotados se han jugado <b>${eur(c.invertido)}</b> y han vuelto <b>${eur(c.recuperado)}</b> (${pct(c.recuperacion, 0)}). Balance: <b class="${c.neto >= 0 ? 'sube' : 'baja'}">${c.neto > 0 ? '+' : ''}${eur(c.neto)}</b>.</p>` +
-      (c.calculado ? `<p class="muted">De lo recuperado, ${eur(c.confirmado)} está confirmado y ${eur(c.calculado)} es calculado con la tabla oficial de premios.</p>` : '')
+  const t7 = (c ? `<p><b>${c.neto >= 0 ? 'Sí' : 'No'}.</b> En las ${c.jornadas} jornadas de esta temporada con coste y premio anotados se han jugado <b>${eur(c.invertido)}</b> y han vuelto ${c.estimado ? 'unos ' : ''}<b>${eur(c.recuperado)}</b> (${pct(c.recuperacion, 0)}). ${c.estimado ? (c.neto >= 0 ? 'Ganancia estimada' : 'Pérdida estimada') : 'Balance'}: <b class="${c.neto >= 0 ? 'sube' : 'baja'}">${c.estimado ? '≈ ' : ''}${c.neto > 0 ? '+' : ''}${eur(c.neto)}</b>.</p>` +
+      (c.estimado ? `<p class="muted">Es una estimación: de lo recuperado, ${eur(c.confirmado)} está confirmado y ${eur(c.calculado)} es calculado con la tabla oficial de premios, sin confirmar. Solo con lo confirmado: ${c.netoConfirmado > 0 ? '+' : ''}${eur(c.netoConfirmado)}.</p>` : '')
       : '<p>No hay jornadas con coste y premio anotados.</p>') + `<p><button class="enlace" data-ir-pest="resultados">Ver el balance jornada a jornada</button></p>`;
   v.innerHTML = `<h2>Qué sabemos hoy, en claro</h2><p class="muted">Temporada ${esc(temporadaLarga(r.temporada_actual))}. Recuentos de lo ya archivado, sin veredictos nuevos. Actualizado ${fechaCorta(r.generado_en)} UTC.</p>` +
     `<div class="tarjetas">` +
-    tj('¿Estamos mejorando frente a las cuotas?', t1, m.fuente) + tj('¿Acertamos los empates?', t2, e.fuente) +
+    tj('¿Estamos mejorando frente al mercado?', t1, mm.fuente) + tj('¿Acertamos los empates?', t2, e.fuente) +
     tj('¿Detectamos las sorpresas?', t3, [nf.fuente, sw.fuente].filter(Boolean).join(' · ')) + tj('¿Colocamos bien los dobles?', t4, d.fuente) +
     tj('¿Quién predice mejor?', t5, (a.autores || {}).fuente) + tj('¿Qué hemos aprendido?', t6, [re.fuente].concat(est.map(x => x.fuente)).filter(Boolean).join(' · ')) +
     tj('¿Hemos ganado dinero?', t7, 'data/quinielas_jugadas.json · data/premios/historial_premios.json') + `</div>`;

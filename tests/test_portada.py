@@ -146,7 +146,9 @@ const salida = {
   exceso: [excesoDe(108.5, 20), excesoDe(19.5, 20), excesoDe(20, 20), excesoDe(30, null), excesoDe(30, NaN)],
   resumen: [resumenDe(TXT_EV, 110), resumenDe(TXT_MU, 110), resumenDe(TXT_SJ, 110), resumenDe('Texto corto.', 110), resumenDe(TXT_SJ, 40), resumenDe(null), resumenDe(TXT_EV)],
   balance: [cifrasDeBalance(null), cifrasDeBalance({medible: {jornadas: 0}}),
-            cifrasDeBalance({medible: {jornadas: 2, invertido_eur: 40, recuperado_eur: 10, neto_eur: -30, recuperacion: 0.25, recuperado_por_origen: {confirmado: 10}}})],
+            cifrasDeBalance({medible: {jornadas: 2, invertido_eur: 40, recuperado_eur: 10, neto_eur: -30, recuperacion: 0.25, recuperado_por_origen: {confirmado: 10}}}),
+            cifrasDeBalance({medible: {jornadas: 3, invertido_eur: 100, recuperado_eur: 40, neto_eur: -60, recuperacion: 0.4, confirmado_eur: 25, calculado_sin_confirmar_eur: 15,
+                                       jornadas_con_premio_sin_confirmar: [5], estimado: true}})],
   presupuestos: ['0', '', '   ', '-5', 'abc', '0.5', '0,74', '0.75', '18', '18,5', 'Infinity', 'NaN', null]
     .map(x => { const r = leerPresupuesto(x); return r.ok ? r.valor : false; }),
   caben_0: estructurasQueCaben(TABLA, 0, null, ocho).length,
@@ -359,8 +361,8 @@ class PortadaCuentasTextoTest(unittest.TestCase):
         self.assertIn("['balance', 'Balance', null]", bloque)
         self.assertIn("['resumen', 'Resumen', null]", bloque)
         self.assertIn("leer('data/memoria_ia/resumen_web.json')", PORTADA)
-        for et in ("INVERTIDO", "RECUPERADO", "BALANCE NETO", "RECUPERACIÓN", "sin anotar", "No se cuentan como cero",
-                   "¿Estamos mejorando frente a las cuotas?", "¿Acertamos los empates?", "¿Detectamos las sorpresas?",
+        for et in ("INVERTIDO", "RECUPERADO", "BALANCE NETO", "RECUPERACIÓN", "sin anotar", "No se cuenta como cero ni como cobrado",
+                   "¿Estamos mejorando frente al mercado?", "¿Acertamos los empates?", "¿Detectamos las sorpresas?",
                    "¿Colocamos bien los dobles?", "¿Quién predice mejor?", "¿Qué hemos aprendido?", "¿Hemos ganado dinero?"):
             self.assertIn(et, PORTADA)
 
@@ -372,6 +374,33 @@ class PortadaCuentasTextoTest(unittest.TestCase):
         self.assertIn('id="rpsMismosPartidos"', CLASICA)
         self.assertIn("getJson('data/memoria_ia/resumen_web.json'", CLASICA)
         self.assertIn("En los mismos ${m.partidos} partidos", CLASICA)
+
+    def test_el_consenso_no_se_llama_cuotas_reales(self):
+        """Revision de Codex del commit 9481daaf4a: 'mercado_losilla' es el consenso (media de las cuatro columnas
+        de Losilla), no la columna de cuotas reales. Las tres referencias se ensenan por separado y con su muestra."""
+        for pagina in (PORTADA, CLASICA):
+            self.assertNotIn("motor_frente_a_cuotas", pagina)
+            self.assertIn("motor_frente_al_mercado", pagina)
+            self.assertIn("con_cuotas_reales", pagina)
+        for trozo in ("Consenso de Losilla", "Serie mixta", "Cuotas reales", "no son las cuotas reales",
+                      "Muestra pequeña: con ${mr.partidos} partidos no se puede decir quién es mejor",
+                      "captura_posterior_a_la_prediccion", "¿Estamos mejorando frente al mercado?"):
+            self.assertIn(trozo, PORTADA)
+        self.assertNotIn("Las cuotas van por delante", PORTADA)
+        self.assertNotIn("Las cuotas van por delante", CLASICA)
+        self.assertIn("Muestra pequeña: no permite decir quién es mejor", CLASICA)
+
+    def test_el_balance_distingue_lo_confirmado_de_lo_calculado(self):
+        """Revision de Codex del commit 9481daaf4a: la perdida es ESTIMADA mientras haya dinero sin verificar."""
+        for trozo in ("PÉRDIDA ESTIMADA", "GANANCIA ESTIMADA", "Solo con lo confirmado", "calculado · sin confirmar",
+                      "pendiente de confirmar", 'class="reparto"', "La cifra es una estimación"):
+            self.assertIn(trozo, PORTADA)
+        # la clasica usa el mismo criterio que el balance nuevo: aciertos y premio del boleto jugado
+        for trozo in ("function filaDelBalance(row)", "calculado, sin confirmar", "pendiente de confirmar",
+                      "Pendientes de confirmar (no suman)"):
+            self.assertIn(trozo, CLASICA)
+        ini = CLASICA.index("function rowPrize(row)")
+        self.assertIn("filaDelBalance(row)", CLASICA[ini:ini + 200])
         self.assertIn("Temporada ${escapeHtml(temp(fila)", CLASICA)             # el historial separa temporadas
 
     def test_los_paneles_no_desbordan_en_escritorio(self):
@@ -585,7 +614,12 @@ class PortadaCuentasNodeTest(unittest.TestCase):
         b = self.s["balance"]
         self.assertEqual(b[:2], [None, None])
         self.assertEqual(b[2], {"jornadas": 2, "invertido": 40, "recuperado": 10, "neto": -30, "recuperacion": 0.25,
-                                "confirmado": 10, "calculado": 0})
+                                "confirmado": 10, "calculado": 0, "estimado": False, "sinConfirmar": [],
+                                "netoConfirmado": -30, "recuperacionConfirmada": 0.25})
+        # con dinero calculado el neto es una estimacion, y lo firme es lo confirmado: 25 - 100
+        self.assertEqual(b[3], {"jornadas": 3, "invertido": 100, "recuperado": 40, "neto": -60, "recuperacion": 0.4,
+                                "confirmado": 25, "calculado": 15, "estimado": True, "sinConfirmar": [5],
+                                "netoConfirmado": -75, "recuperacionConfirmada": 0.25})
 
 
 if __name__ == "__main__":

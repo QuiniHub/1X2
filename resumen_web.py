@@ -10,12 +10,21 @@ Auditoria funcional de Codex (23/12/2026). Tres cosas que la web ensenaba mal o 
    Lo recuperado solo se compara con lo invertido en las jornadas que tienen las DOS cifras.
    Una jornada que no se jugo (la J22 de la 26/27, paron de selecciones) se dice y no cuenta.
 
-2. MOTOR FRENTE A CUOTAS EN LOS MISMOS PARTIDOS. La web comparaba el RPS del motor (una ventana
+2. MOTOR FRENTE AL MERCADO EN LOS MISMOS PARTIDOS. La web comparaba el RPS del motor (una ventana
    movil de 250 revisiones) con un "mercado de referencia" generico de 0,207 escrito a mano, y
-   parecia que el motor ganaba. Aqui las dos probabilidades salen de la MISMA foto pre-cierre de
-   cada partido y se miden con el mismo resultado (estudio_recalibracion.cargar: jornadas cerradas
-   de la temporada, sin las fotos que llevan el mercado de otra jornada). Ojo: la probabilidad
-   publicada del motor ya lleva mezcladas las cuotas, asi que no son dos fuentes independientes.
+   parecia que el motor ganaba. Aqui todas las probabilidades son del mismo partido y se miden con
+   el mismo resultado (jornadas cerradas de la temporada, sin las fotos que llevan el mercado de
+   otra jornada; mismo filtro que estudio_recalibracion.cargar). Son TRES referencias distintas y
+   no se pueden llamar igual (revision de Codex del 23/12/2026: la primera version llamaba
+   "cuotas reales" al consenso):
+   - motor: la probabilidad publicada en la foto pre-cierre. Ya lleva mezclado el consenso.
+   - consenso: 'mercado_losilla' de la misma foto, que es la MEDIA de las cuatro columnas de
+     Losilla (cuotas reales, apostantes LAE, quinielista y tecnicos).
+   - cuotas reales: solo la columna 'real', de la ultima captura fechada anterior al corte
+     (capturas_mercado). Solo existen desde la J28 de la 26/27.
+   - mixta: consenso donde no hay cuotas reales archivadas y cuotas reales donde las hay.
+   De cada jornada con cuotas reales se guarda la hora de la prediccion, la del corte y la de la
+   captura usada, para que se vea si las dos miraban la misma informacion.
 
 3. EMPATES Y COBERTURAS del boleto sellado, partido a partido, y un indice de lo aprendido que
    copia las cifras de los marcadores y estudios que ya existen (cada una con su fichero).
@@ -31,7 +40,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SALIDA = ROOT / "data/memoria_ia/resumen_web.json"
-VERSION = "2026-12-23.1"
+VERSION = "2026-12-23.2"
 S = ("1", "X", "2")
 
 # Jornadas cerradas que no se jugaron y su motivo (el de la J22 esta anotado en jornada_objetivo_quiniela.py).
@@ -42,8 +51,15 @@ ORIGENES = {
     "confirmado": "Premio declarado por Marc",
     "calculado": "Calculado con la tabla oficial de premios y las columnas del boleto; sin confirmar",
     "sin_premio_por_aciertos": "Menos de 10 aciertos y Elige 8 no acertado: sin premio",
+    "pendiente_de_confirmar": "Pendiente de confirmar: lo anotado no es del boleto registrado como jugado",
     "desconocido": "Premio sin anotar",
 }
+# Que tan firme es cada origen. Solo 'confirmado' y el cero seguro por aciertos son dinero verificado.
+FIRMEZA = {"confirmado": "confirmado", "sin_premio_por_aciertos": "confirmado", "calculado": "calculado",
+           "pendiente_de_confirmar": "pendiente", "desconocido": "pendiente"}
+# Con menos partidos que estos no se dice quien va por delante (orientativo: es el mismo listón de
+# 150 partidos que usa el marcador de las X sin dueño; no es una prueba estadistica).
+MINIMO_PARA_DECIR_QUIEN_VA_DELANTE = 150
 
 
 def _leer(ruta, defecto=None):
@@ -58,21 +74,73 @@ def _num(v):
 
 
 # ---------------------------------------------------------------------------- balance
-def premio_de(jugada, fila):
-    """(premio, origen) de una jornada jugada. premio es None si no se conoce: nunca un cero inventado."""
+def aciertos_del_boleto_jugado(jugada, dir_jornadas=None):
+    """(aciertos, elige8_acertado) del boleto registrado como jugado, contados contra los signos
+    oficiales de data/jornadas. None si el fichero de esa jornada no es de la temporada de la jugada
+    (los numeros se repiten cada temporada), si no esta cerrada o si faltan signos."""
+    import cronologia_jornadas as cj
+    try:
+        n = int(jugada.get("jornada"))
+    except (TypeError, ValueError):
+        return None
+    datos = _leer(f"data/jornadas/jornada_{n}.json") if dir_jornadas is None else _leer_de(Path(dir_jornadas) / f"jornada_{n}.json")
+    signos = [str(s).upper() for s in (jugada.get("signos") or [])][:14]
+    if not datos or len(signos) < 14:
+        return None
+    fecha = cj.fecha_real_jornada(datos)
+    if not fecha or cj.temporada_de_fecha(fecha, n) != str(jugada.get("temporada")):
+        return None
+    oficial = {}
+    for p in datos.get("partidos") or []:
+        try:
+            oficial[int(p.get("num"))] = p.get("signo_oficial")
+        except (TypeError, ValueError):
+            continue
+    if any(oficial.get(i) not in S for i in range(1, 15)):
+        return None
+    ocho = [int(x) for x in (jugada.get("elige8") or []) if str(x).isdigit()]
+    return (sum(1 for i in range(1, 15) if oficial[i] in signos[i - 1]),
+            len(ocho) == 8 and all(1 <= i <= 14 and oficial[i] in signos[i - 1] for i in ocho))
+
+
+def _leer_de(ruta):
+    try:
+        return json.loads(Path(ruta).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def premio_de(jugada, fila, fila_ajena=None, recuento=None):
+    """(premio, origen, nota) de una jornada jugada. premio es None si no se conoce: nunca un cero inventado.
+
+    fila: la del historial de premios SI es del boleto jugado. fila_ajena: la del historial cuando es de
+    otro boleto (el del motor); no da el premio del jugado, pero si trae un importe confirmado a mano hay
+    una contradiccion que solo Marc puede resolver. recuento: (aciertos, elige8_acertado) del boleto jugado."""
     v = _num((jugada or {}).get("premio_eur"))
     if v is not None:
-        return v, "confirmado"
+        return v, "confirmado", None
+    if not fila and (fila_ajena or recuento):
+        ajeno = _num((fila_ajena or {}).get("premio_eur")) if str((fila_ajena or {}).get("fuente_premio") or "") == "confirmado_usuario" else None
+        if ajeno:
+            importe = f"{ajeno:.2f}".replace(".", ",")
+            return None, "pendiente_de_confirmar", (
+                f"El historial de premios anota {importe} € como confirmados, pero sobre otro boleto "
+                f"({(fila_ajena or {}).get('aciertos')} aciertos; origen: {(fila_ajena or {}).get('origen_prediccion')}). "
+                + (f"El boleto registrado como jugado tiene {recuento[0]} aciertos. " if recuento else "")
+                + "Falta que Marc confirme qué se cobró.")
+        if recuento and recuento[0] <= 9 and not recuento[1]:
+            return 0.0, "sin_premio_por_aciertos", None
+        return None, "desconocido", None
     fila = fila or {}
     fuente, v = str(fila.get("fuente_premio") or ""), _num(fila.get("premio_eur"))
     if fuente == "confirmado_usuario" and v is not None:
-        return v, "confirmado"
+        return v, "confirmado", None
     if fuente in ("multicolumna_loteriaanta", "escrutinio_versionado") and v is not None:
-        return v, "calculado"
+        return v, "calculado", None
     aciertos = fila.get("aciertos")
     if isinstance(aciertos, int) and aciertos <= 9 and fila.get("elige8_acertado") is not True and fila.get("aciertos_confirmados") is True:
-        return 0.0, "sin_premio_por_aciertos"
-    return None, "desconocido"
+        return 0.0, "sin_premio_por_aciertos", None
+    return None, "desconocido", None
 
 
 def _es_del_boleto_jugado(fila):
@@ -80,27 +148,37 @@ def _es_del_boleto_jugado(fila):
         str((fila or {}).get("origen_prediccion") or "") == "data/quinielas_jugadas.json"
 
 
-def balance_por_temporada(jugadas, historial, no_jugadas=None):
+def balance_por_temporada(jugadas, historial, no_jugadas=None, recontar=None):
     """Una entrada por temporada con sus jornadas jugadas y las cuentas. Las filas del historial de
-    premios que NO son de un boleto jugado (el boleto del motor de una jornada no jugada) no entran."""
+    premios que NO son de un boleto jugado (el boleto del motor) no dan ni aciertos ni premio: en esas
+    jornadas los aciertos se recuentan con el boleto jugado ('recontar(jugada)')."""
     no_jugadas = NO_JUGADAS if no_jugadas is None else no_jugadas
-    por_clave = {(str(h.get("temporada")), int(h.get("jornada"))): h for h in historial
-                 if h.get("temporada") and h.get("jornada") is not None and _es_del_boleto_jugado(h)}
+    recontar = aciertos_del_boleto_jugado if recontar is None else recontar
+    todas = {(str(h.get("temporada")), int(h.get("jornada"))): h for h in historial
+             if h.get("temporada") and h.get("jornada") is not None}
+    por_clave = {k: h for k, h in todas.items() if _es_del_boleto_jugado(h)}
     temporadas = {}
     for j in jugadas:
         t, n = str(j.get("temporada") or ""), j.get("jornada")
         if not t or not isinstance(n, int):
             continue
         h = por_clave.get((t, n))
-        premio, origen = premio_de(j, h)
+        ajena = None if h else todas.get((t, n))
+        recuento = None if h else recontar(j)
+        premio, origen, nota = premio_de(j, h, ajena, recuento)
         e8 = _num(j.get("elige8_premio_eur"))
         cobrado = None if premio is None else round(premio + (e8 or 0.0), 2)
         coste = _num(j.get("importe_total"))
-        temporadas.setdefault(t, []).append({
-            "jornada": n, "jugada": True, "aciertos": (h or {}).get("aciertos", j.get("aciertos_mejor_columna")),
+        fila = {
+            "jornada": n, "jugada": True,
+            "aciertos": h.get("aciertos") if h else (recuento[0] if recuento else j.get("aciertos_mejor_columna")),
             "coste_eur": coste, "premio_eur": premio, "elige8_premio_eur": e8, "cobrado_eur": cobrado,
-            "premio_origen": origen, "neto_eur": None if coste is None or cobrado is None else round(cobrado - coste, 2),
-        })
+            "premio_origen": origen, "firmeza": FIRMEZA[origen],
+            "neto_eur": None if coste is None or cobrado is None else round(cobrado - coste, 2),
+        }
+        if nota:
+            fila["nota"] = nota
+        temporadas.setdefault(t, []).append(fila)
     salida = {}
     for t, filas in temporadas.items():
         filas.sort(key=lambda f: f["jornada"])
@@ -114,6 +192,10 @@ def balance_por_temporada(jugadas, historial, no_jugadas=None):
         por_origen = {}
         for f in medibles:
             por_origen[f["premio_origen"]] = round(por_origen.get(f["premio_origen"], 0.0) + f["cobrado_eur"], 2)
+        confirmado = round(sum(f["cobrado_eur"] for f in medibles if f["firmeza"] == "confirmado"), 2)
+        calculado = round(sum(f["cobrado_eur"] for f in medibles if f["firmeza"] == "calculado"), 2)
+        sin_confirmar = [f["jornada"] for f in medibles if f["firmeza"] == "calculado" and f["cobrado_eur"] > 0]
+        pendientes = [f["jornada"] for f in filas if f["firmeza"] == "pendiente"]
         salida[t] = {
             "jornadas_jugadas": len(filas),
             "no_jugadas": huecos,
@@ -125,7 +207,13 @@ def balance_por_temporada(jugadas, historial, no_jugadas=None):
                 "recuperacion": round(recuperado / invertido, 4) if medibles and invertido > 0 else None,
                 "recuperado_por_origen": por_origen,
                 "con_premio": sum(1 for f in medibles if f["cobrado_eur"] > 0),
+                # Dinero verificado frente a dinero calculado: mientras haya algo sin verificar, el neto es una ESTIMACION.
+                "confirmado_eur": confirmado if medibles else None,
+                "calculado_sin_confirmar_eur": calculado if medibles else None,
+                "jornadas_con_premio_sin_confirmar": sin_confirmar,
+                "estimado": bool(medibles) and (calculado > 0 or bool(pendientes)),
             },
+            "pendientes_de_confirmar": pendientes,
             "coste_anotado": {"jornadas": len(con_coste), "total_eur": round(sum(f["coste_eur"] for f in con_coste), 2) if con_coste else None},
             "premio_conocido": {"jornadas": len(con_premio), "total_eur": round(sum(f["cobrado_eur"] for f in con_premio), 2) if con_premio else None},
             "sin_coste": [f["jornada"] for f in filas if f["coste_eur"] is None],
@@ -148,38 +236,112 @@ def _mejor(p):
     return max(S, key=lambda s: p[s])
 
 
-def comparar_motor_y_cuotas(filas):
-    """filas: [{j, A: probabilidades publicadas, B: cuotas de la misma foto, y: signo oficial}].
-    Las dos se miden en los mismos partidos; por jornada, en el orden en que llegan."""
+def filas_de_mercado():
+    """Una fila por partido medible de la temporada, con el mismo filtro que estudio_recalibracion.cargar()
+    (jornadas cerradas de la 26/27 y fotos que no llevan el mercado de otra jornada), mas el numero del
+    partido y las cuotas reales de la ultima captura fechada anterior al corte, cuando existen.
+    Devuelve (filas, sincronizacion): A motor, B consenso, R cuotas reales o None."""
+    import capturas_mercado as cm
+    import cronologia_jornadas as cj
+    import estudio_recalibracion as er
+    import marcador_meta_14 as mm
+    historico = (_leer("data/memoria_ia/fuente_losilla.json", {}) or {}).get("historico_probabilidades") or {}
+    filas, sincronizacion = [], []
+    for f in sorted((ROOT / "data/backtesting/pre_cierre").glob("jornada_*.json")):
+        snap = _leer_de(f) or {}
+        creado = str(snap.get("creado_en") or "")
+        if creado < "2026-08-01":
+            continue
+        n = int(f.stem.split("_")[1])
+        jor = _leer(f"data/jornadas/jornada_{n}.json") or {}
+        fechas = [str(p.get("fecha") or "") for p in jor.get("partidos") or [] if p.get("fecha")]
+        if jor.get("estado") != "cerrada" or not fechas or min(fechas) < er.INICIO_TEMPORADA:
+            continue
+        partidos = (snap.get("prediccion") or {}).get("partidos") or []
+        if er.mercado_de_otra_jornada(n, partidos, historico):
+            continue
+        nombres = {p["num"]: (p.get("local"), p.get("visitante")) for p in partidos}
+        # La captura vale si en esa casilla esta el mismo partido (al menos un equipo en comun).
+        validar = lambda num, local, visitante: num in nombres and (
+            cj.mismo_equipo(local, nombres[num][0]) or cj.mismo_equipo(visitante, nombres[num][1]))
+        corte = mm.corte_de(snap, jor)
+        temporada = str(snap.get("temporada") or (cm.temporada_de(corte) if corte else ""))
+        ternas = cm.ternas_al_corte(temporada, n, corte, "real", validar=validar) if corte and temporada else {}
+        oficial = {p["num"]: p.get("signo_oficial") for p in jor["partidos"]}
+        usadas = []
+        for p in partidos:
+            m = p.get("mercado_losilla") or {}
+            if p["num"] > 14 or oficial.get(p["num"]) not in S or sum(float(m.get(s) or 0) for s in S) <= 0:
+                continue
+            real = ternas.get(p["num"])
+            if real:
+                usadas.append(real["capturado_en"])
+            filas.append({"j": n, "num": p["num"], "t": creado, "A": er.norm(p["probabilidades"]), "B": er.norm(m),
+                          "R": er.norm(real["terna"]) if real else None, "y": oficial[p["num"]]})
+        if usadas:
+            generada = (snap.get("prediccion") or {}).get("generado_en")
+            hora = lambda x: datetime.fromisoformat(str(x).replace("Z", "+00:00")) if x else None
+            g, c = hora(generada), hora(max(usadas))
+            sincronizacion.append({
+                "jornada": n, "prediccion_generada_en": generada, "corte": corte.isoformat(timespec="seconds"),
+                "captura_mas_antigua": min(usadas), "captura_mas_reciente": max(usadas), "partidos_con_cuotas_reales": len(usadas),
+                # positivo: la captura es anterior a la prediccion (el motor no tenia menos informacion que ella)
+                "minutos_de_la_captura_a_la_prediccion": round((g - c).total_seconds() / 60, 1) if g and c else None,
+                "captura_posterior_a_la_prediccion": bool(g and c and c > g),
+            })
+    return sorted(filas, key=lambda r: (r["t"], r["j"])), sorted(sincronizacion, key=lambda x: x["jornada"])
+
+
+def _cuenta(grupo, clave):
+    return {"aciertos": sum(1 for r in grupo if _mejor(r[clave]) == r["y"]),
+            "rps": round(sum(rps(r[clave], r["y"]) for r in grupo) / len(grupo), 4)}
+
+
+def comparar_series(filas, series):
+    """filas: una por partido; series: {nombre: clave de la fila}. Todas las series se miden en LOS MISMOS
+    partidos (los de 'filas'), por jornada en el orden en que llegan y en tres tramos."""
     if not filas:
-        return {"partidos": 0, "jornadas": 0, "por_jornada": []}
+        return {"partidos": 0, "jornadas": 0, "series": {}, "por_jornada": [], "tramos": []}
     orden, por = [], {}
     for r in filas:
         if r["j"] not in por:
             por[r["j"]] = []
             orden.append(r["j"])
         por[r["j"]].append(r)
-
-    def cuenta(grupo, clave):
-        return {"aciertos": sum(1 for r in grupo if _mejor(r[clave]) == r["y"]),
-                "rps": round(sum(rps(r[clave], r["y"]) for r in grupo) / len(grupo), 4)}
-    motor, cuotas = cuenta(filas, "A"), cuenta(filas, "B")
-    por_jornada = [{"jornada": j, "partidos": len(por[j]), "motor": cuenta(por[j], "A"), "cuotas": cuenta(por[j], "B")} for j in orden]
+    todas = lambda grupo: {nombre: _cuenta(grupo, clave) for nombre, clave in series.items()}
     tramos, paso = [], max(1, -(-len(orden) // 3))
     for i in range(0, len(orden), paso):
         grupo = [r for j in orden[i:i + paso] for r in por[j]]
         tramos.append({"desde": orden[i], "hasta": orden[min(i + paso, len(orden)) - 1], "jornadas": len(orden[i:i + paso]),
-                       "partidos": len(grupo), "motor": cuenta(grupo, "A"), "cuotas": cuenta(grupo, "B")})
-    return {
-        "partidos": len(filas), "jornadas": len(orden), "jornadas_incluidas": orden,
-        "motor": motor, "cuotas": cuotas,
-        "jornadas_gana_el_motor": sum(1 for f in por_jornada if f["motor"]["aciertos"] > f["cuotas"]["aciertos"]),
-        "jornadas_ganan_las_cuotas": sum(1 for f in por_jornada if f["motor"]["aciertos"] < f["cuotas"]["aciertos"]),
-        "jornadas_empatan": sum(1 for f in por_jornada if f["motor"]["aciertos"] == f["cuotas"]["aciertos"]),
-        "tramos": tramos, "por_jornada": por_jornada,
-        "x_previstas_por_cuotas": round(sum(r["B"]["X"] for r in filas), 1),
-        "x_salieron": sum(1 for r in filas if r["y"] == "X"),
-    }
+                       "partidos": len(grupo), "series": todas(grupo)})
+    return {"partidos": len(filas), "jornadas": len(orden), "jornadas_incluidas": orden, "series": todas(filas),
+            "tramos": tramos, "por_jornada": [{"jornada": j, "partidos": len(por[j]), "series": todas(por[j])} for j in orden]}
+
+
+def motor_frente_al_mercado(filas, sincronizacion=None):
+    """Dos comparaciones, cada una sobre sus mismos partidos: todos (motor, consenso y serie mixta) y solo
+    los que tienen cuotas reales archivadas (motor, consenso y cuotas reales)."""
+    con_real = [r for r in filas if r.get("R")]
+    todas = comparar_series([dict(r, M=r.get("R") or r["B"]) for r in filas], {"motor": "A", "consenso": "B", "mixta": "M"})
+    if filas:
+        pj = todas["por_jornada"]
+        dif = lambda f: f["series"]["motor"]["aciertos"] - f["series"]["consenso"]["aciertos"]
+        todas.update({
+            "jornadas_gana_el_motor": sum(1 for f in pj if dif(f) > 0), "jornadas_gana_el_consenso": sum(1 for f in pj if dif(f) < 0),
+            "jornadas_empatan": sum(1 for f in pj if dif(f) == 0),
+            "mixta_con_cuotas_reales_desde": min((r["j"] for r in con_real), default=None),
+            "partidos_de_la_mixta_con_cuotas_reales": len(con_real),
+            "x_previstas_por_el_consenso": round(sum(r["B"]["X"] for r in filas), 1),
+            "x_salieron": sum(1 for r in filas if r["y"] == "X"),
+        })
+    reales = comparar_series(con_real, {"motor": "A", "consenso": "B", "cuotas_reales": "R"})
+    reales.pop("tramos", None)
+    reales.update({
+        "sincronizacion": sincronizacion or [],
+        "muestra_pequena": len(con_real) < MINIMO_PARA_DECIR_QUIEN_VA_DELANTE,
+        "minimo_para_decir_quien_va_delante": MINIMO_PARA_DECIR_QUIEN_VA_DELANTE,
+    })
+    return {"todas": todas, "con_cuotas_reales": reales}
 
 
 # ---------------------------------------------------------------------------- empates y coberturas del sellado
@@ -261,7 +423,6 @@ def lo_aprendido():
 
 # ---------------------------------------------------------------------------- todo junto
 def construir(ahora=None):
-    import estudio_recalibracion as er
     jugadas = (_leer("data/quinielas_jugadas.json", {}) or {}).get("jugadas") or []
     historial = (_leer("data/premios/historial_premios.json", {}) or {}).get("jornadas") or []
     balance = balance_por_temporada(jugadas, historial)
@@ -273,14 +434,19 @@ def construir(ahora=None):
         "temporada_actual": actual,
         "origenes_de_premio": ORIGENES,
         "balance": balance,
-        "motor_frente_a_cuotas": {
-            "que_se_compara": "La probabilidad publicada del motor y las cuotas de Losilla (columna real) de la MISMA foto pre-cierre, "
-                              "partido a partido y con el mismo resultado oficial.",
-            "avisos": ["La probabilidad publicada ya lleva mezcladas las cuotas: no son dos fuentes independientes.",
+        "motor_frente_al_mercado": {
+            "que_se_compara": "Tres referencias del mismo partido, medidas con el mismo resultado oficial.",
+            "referencias": {
+                "motor": "Probabilidad publicada en la foto pre-cierre. Ya lleva mezclado el consenso.",
+                "consenso": "Media de las cuatro columnas de Losilla (cuotas reales, apostantes LAE, quinielista y técnicos), de la misma foto.",
+                "cuotas_reales": "Solo la columna de cuotas reales de Losilla, de la última captura fechada anterior al corte. Archivadas desde la J28.",
+                "mixta": "Consenso donde no hay cuotas reales archivadas y cuotas reales donde las hay.",
+            },
+            "avisos": ["El motor ya lleva mezclado el consenso, y el consenso incluye las cuotas reales: no son fuentes independientes.",
                        "Se excluyen las fotos que llevan el mercado de otra jornada (J9, J15 y J21) y las jornadas sin foto.",
                        "Menor RPS es mejor. Sin intervalo de confianza: es un recuento, no un veredicto."],
-            "fuente": "data/backtesting/pre_cierre y data/jornadas (estudio_recalibracion.cargar)",
-            **comparar_motor_y_cuotas(er.cargar()),
+            "fuente": "data/backtesting/pre_cierre, data/jornadas y data/memoria_ia/capturas_mercado",
+            **motor_frente_al_mercado(*filas_de_mercado()),
         },
         "empates_y_coberturas": {"temporada": actual, "fuente": "data/premios/historial_premios.json (boletos jugados)",
                                  **(empates_y_coberturas(historial, jugadas, actual) if actual else {})},
@@ -293,10 +459,11 @@ def main():
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     b = (datos["balance"].get(datos["temporada_actual"]) or {}).get("medible") or {}
-    m = datos["motor_frente_a_cuotas"]
+    m, r = datos["motor_frente_al_mercado"]["todas"], datos["motor_frente_al_mercado"]["con_cuotas_reales"]
     print(f"Resumen web: balance {datos['temporada_actual']} sobre {b.get('jornadas')} jornadas con coste y premio "
-          f"({b.get('invertido_eur')} EUR invertidos, {b.get('recuperado_eur')} recuperados); "
-          f"motor {(m.get('motor') or {}).get('aciertos')} y cuotas {(m.get('cuotas') or {}).get('aciertos')} aciertos en {m.get('partidos')} partidos.")
+          f"({b.get('invertido_eur')} EUR invertidos, {b.get('recuperado_eur')} recuperados, de ellos {b.get('confirmado_eur')} confirmados); "
+          f"{m.get('partidos')} partidos: " + ", ".join(f"{k} {v['aciertos']} ({v['rps']})" for k, v in (m.get("series") or {}).items())
+          + f"; con cuotas reales {r.get('partidos')} partidos: " + ", ".join(f"{k} {v['aciertos']} ({v['rps']})" for k, v in (r.get("series") or {}).items()) + ".")
 
 
 if __name__ == "__main__":

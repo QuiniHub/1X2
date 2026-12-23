@@ -3213,3 +3213,60 @@ J1 a J4.
 incidencia (texto y, con Node, las cuentas). Batería completa: 1.883 OK, 6 omitidas (las de Node no
 se ejecutan en este PC; las mismas cuentas se comprobaron en el navegador).
 
+### 2026-12-23 (16:20 UTC) — Revisión de Codex del commit 9481daaf4a: el consenso no son las cuotas reales, la J67 y el balance estimado
+
+**Corrección de la entrada anterior.** Donde dice «cuotas RPS 0,1736 y 222 aciertos… van por delante
+las cuotas» debe leerse **consenso de Losilla**. `mercado_losilla` de la foto pre-cierre es la media
+de las cuatro columnas de Losilla (cuotas reales, apostantes LAE, quinielista y técnicos), no la
+columna de cuotas reales. El error era mío en `resumen_web.py`; `estudio_recalibracion.py` siempre lo
+llamó consenso. Ejemplo reproducido (Espanyol F–Sevilla F, J29, resultado 1): consenso 43,25/28,75/28
+y cuotas reales 34/29/37.
+
+**Tres referencias, cada una con su nombre** (`motor_frente_al_mercado` en `resumen_web.json`):
+
+| Mismos 378 partidos (27 jornadas) | Aciertos | RPS |
+|---|---|---|
+| Motor | 218 | 0,1871 |
+| Consenso de Losilla | 222 | 0,1736 |
+| Serie mixta (consenso hasta J27, cuotas reales desde J28) | 221 | 0,1744 |
+
+| Solo con cuotas reales archivadas: J28–J31, 56 partidos | Aciertos | RPS |
+|---|---|---|
+| Motor | 35 | 0,1536 |
+| Consenso de Losilla | 34 | 0,1516 |
+| Cuotas reales | 33 | 0,1569 |
+
+Las cifras coinciden con las de Codex. **Con cuatro jornadas no se declara ganador**: la página dice
+«muestra pequeña» mientras haya menos de 150 partidos con cuotas reales (listón orientativo, el mismo
+del marcador de las X sin dueño; no es una prueba estadística). Las cuotas reales solo existen
+archivadas desde la J28 (`capturas_mercado`), así que no hay forma de alargar hacia atrás esa serie.
+
+**Sincronización.** La captura usada es la última anterior al corte (cierre de ventas o primer
+partido, lo que llegue antes). En las cuatro jornadas es además **anterior a la predicción del
+motor**: 9,1 minutos en la J28, 0,6 en la J29 y la J30, 23,4 en la J31. El motor no tenía menos
+información que las cuotas con las que se compara. Queda guardado por jornada y una prueba avisa si
+alguna captura pasa a ser posterior.
+
+**J67 de la 25/26.** El 27/06/2026 (commit `bea4486b1d`) se anotaron a mano 3,86 € como
+`confirmado_usuario`, pero sobre la fila del boleto **del motor** (11 aciertos,
+`data/predicciones/jornada_67.json`). El boleto registrado como jugado (importado el 13/06/2026, sin
+Elige 8) tiene 7 aciertos contra los signos oficiales. Desde el repositorio no se puede saber qué se
+cobró: **pendiente de confirmar en las dos páginas**, sin sumar ni como cero ni como 3,86 €. La J66
+(misma situación, 0,00 € anotado y 8 aciertos del boleto jugado, Elige 8 fallado) es cero seguro.
+No se ha tocado `historial_premios.json` ni `quinielas_jugadas.json`: se resuelve cuando Marc declare
+`premio_eur` en la jugada.
+
+**Criterio único del historial clásico y del balance nuevo.** La clásica lee de `resumen_web.json`
+los aciertos y el premio de cada jornada jugada: son los del boleto jugado. Su total baja de
+519,68 € a 515,82 € (los 3,86 € pendientes) y las J66 y J67 enseñan 8 y 7 aciertos en vez de los 11
+del boleto del motor.
+
+**Balance.** El dinero confirmado (declarado por Marc, o cero seguro por aciertos) y el calculado
+con la tabla oficial se enseñan por separado, con barra y sello por fila. Mientras haya dinero sin
+verificar la cifra se llama **pérdida estimada** y va con «≈»; al lado, la cifra solo con lo
+confirmado. Hoy, 26/27: 229,86 € confirmados y 187,84 € calculados sin confirmar (J5, J6, J12 y J14);
+pérdida estimada 1.224,55 €, y 1.412,39 € si solo se cuenta lo confirmado.
+
+No se toca el motor, las probabilidades, las reglas ni los boletos históricos. Batería: 1.899 OK,
+6 omitidas.
+
