@@ -243,11 +243,29 @@ def decisiones(predicciones):
             fijas["x_previstas_por_el_modelo"] += adj["X"]
             fijas["x_previstas_por_las_cuotas"] += f["q"]["X"]
     fijas = {k: round(v, 2) if isinstance(v, float) else v for k, v in fijas.items()}
+    # Anadido el 23/12/2026 DESPUES de ver los resultados (no esta en el prerregistro): el doble que sale de
+    # recalibrar la X de las cuotas SIN el rasgo, para separar lo que pone el rasgo de lo que pone la recalibracion.
+    base = {"aciertos": 0, "partidos_en_que_difiere_de_las_cuotas": 0, "solo_acierta_el_recalibrado": 0, "solo_aciertan_las_cuotas": 0,
+            "el_rasgo_cambia_el_doble_del_recalibrado": 0, "ahi_solo_acierta_el_del_rasgo": 0, "ahi_solo_acierta_el_recalibrado": 0}
+    for d in predicciones:
+        f = d["fila"]
+        de_cuotas, de_base, de_modelo = doble_de(f["q"]), doble_de(ajustada(f["q"], d["p_base"])), doble_de(ajustada(f["q"], d["p_modelo"]))
+        ac, ab, am = f["signo"] in de_cuotas, f["signo"] in de_base, f["signo"] in de_modelo
+        base["aciertos"] += ab
+        if de_base != de_cuotas:
+            base["partidos_en_que_difiere_de_las_cuotas"] += 1
+            base["solo_acierta_el_recalibrado"] += ab and not ac
+            base["solo_aciertan_las_cuotas"] += ac and not ab
+        if de_modelo != de_base:
+            base["el_rasgo_cambia_el_doble_del_recalibrado"] += 1
+            base["ahi_solo_acierta_el_del_rasgo"] += am and not ab
+            base["ahi_solo_acierta_el_recalibrado"] += ab and not am
     return {"partidos": len(predicciones),
             "doble": {"aciertos_con_las_cuotas": aciertos_cuotas, "aciertos_con_el_modelo": aciertos_modelo, "partidos_en_que_difieren": distintos,
                       "solo_acierta_el_modelo": solo_modelo, "solo_aciertan_las_cuotas": solo_cuotas,
                       "p_binomial_unilateral": p_binomial_unilateral(solo_modelo, solo_modelo + solo_cuotas)},
-            "x_fija_segun_el_modelo": fijas}
+            "x_fija_segun_el_modelo": fijas,
+            "no_registrado_anadido_despues_de_ver_los_resultados": {"doble_de_las_cuotas_recalibradas_sin_el_rasgo": base}}
 
 
 # ---------------------------------------------------------------------------

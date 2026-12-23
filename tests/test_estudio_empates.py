@@ -129,17 +129,23 @@ class DecisionesTests(unittest.TestCase):
     def test_cuenta_los_dobles_que_cambian_y_las_x_fijas(self):
         q = {"1": 0.40, "X": 0.27, "2": 0.33}
         fila = lambda signo: {"q": q, "signo": signo}
-        predicciones = [{"fila": fila("X"), "p_modelo": 0.34},     # el modelo pasa de 12 a 1X y acierta
-                        {"fila": fila("2"), "p_modelo": 0.34},     # cambia y falla donde las cuotas acertaban
-                        {"fila": fila("1"), "p_modelo": 0.34},     # cambia y aciertan los dos
-                        {"fila": fila("X"), "p_modelo": 0.20},     # no cambia
-                        {"fila": fila("X"), "p_modelo": 0.50}]     # X fija segun el modelo
+        predicciones = [{"fila": fila("X"), "p_modelo": 0.34, "p_base": 0.27},     # el modelo pasa de 12 a 1X y acierta
+                        {"fila": fila("2"), "p_modelo": 0.34, "p_base": 0.34},     # cambia y falla donde las cuotas acertaban
+                        {"fila": fila("1"), "p_modelo": 0.34, "p_base": 0.27},     # cambia y aciertan los dos
+                        {"fila": fila("X"), "p_modelo": 0.20, "p_base": 0.27},     # no cambia
+                        {"fila": fila("X"), "p_modelo": 0.50, "p_base": 0.27}]     # X fija segun el modelo
         d = ee.decisiones(predicciones)
         self.assertEqual(d["doble"]["partidos_en_que_difieren"], 4)
         self.assertEqual((d["doble"]["solo_acierta_el_modelo"], d["doble"]["solo_aciertan_las_cuotas"]), (2, 1))
         self.assertEqual((d["doble"]["aciertos_con_las_cuotas"], d["doble"]["aciertos_con_el_modelo"]), (2, 3))
         self.assertEqual(d["x_fija_segun_el_modelo"]["partidos"], 1)
         self.assertEqual(d["x_fija_segun_el_modelo"]["x_salieron"], 1)
+        # lo anadido despues de ver los resultados va aparte y marcado como no registrado
+        sin_rasgo = d["no_registrado_anadido_despues_de_ver_los_resultados"]["doble_de_las_cuotas_recalibradas_sin_el_rasgo"]
+        self.assertEqual(sin_rasgo["partidos_en_que_difiere_de_las_cuotas"], 1)          # solo el segundo partido
+        self.assertEqual((sin_rasgo["solo_acierta_el_recalibrado"], sin_rasgo["solo_aciertan_las_cuotas"]), (0, 1))
+        self.assertEqual(sin_rasgo["el_rasgo_cambia_el_doble_del_recalibrado"], 3)       # primero, tercero y quinto
+        self.assertEqual((sin_rasgo["ahi_solo_acierta_el_del_rasgo"], sin_rasgo["ahi_solo_acierta_el_recalibrado"]), (2, 0))
 
 
 class DescriptivasTests(unittest.TestCase):

@@ -2972,3 +2972,106 @@ corregir es 0,146 y todas las p de Holm valen 1.
   vuelven a proponer con otra forma sin registrarla antes. Resultados completos, positivos y
   negativos, en `data/memoria_ia/estudios/comportamientos_resultados.json`.
 
+## 2026-12-23 (tarde) — Estudio de empates: cuatro hipótesis nuevas, ninguna mejora a las cuotas; qué se sabe del doble y de la X fija
+
+Revisión de Codex del commit `02c059838c` (reprodujo el estudio de comportamientos con los
+mismos resultados). Cinco puntos.
+
+**1. Recuento de primeras posiciones (commit `a1ee62a0d8`).** `capturas_mercado.estabilidad_del_orden`
+daba el primer puesto solo al primero por orden alfabético cuando dos boletos tenían el mismo
+14. Ahora cada captura guarda `puestos` (grupos de boletos empatados) y el resumen separa
+`primero_en_solitario`, `primero_compartido` y `boletos_identicos`. En la J32, la referencia de
+Claude y el matemático de la web son el mismo boleto: primeros compartidos en las 98 capturas,
+en solitario en ninguna. Prueba de regresión en `tests/test_capturas_mercado.py`.
+
+**2. Inventario de lo ya investigado sobre empates** (entero en `inventario_previo` de
+`data/memoria_ia/estudios/empates_prerregistro.json`).
+
+- Predicen directamente la X: `calibracion_x.py` (por franja del favorito; en sombra),
+  `estudio_recalibracion.py` (NO_DESPLEGAR), `estudio_x_pocos_goles.py` (NO CONFIRMADA),
+  `estudio_x_abajo_contra_arriba.py` (NO CONFIRMADA), `estudio_colocacion_dobles.py` (la X en
+  partidos sin dueño: RUIDO), H6 del estudio de comportamientos (0-0: no demostrada), las dos
+  señales prospectivas «empata mucho» y las tres de la segunda familia que apuntan a la X, el
+  pronóstico prospectivo `x` y `x_fija`, las X fijas de nuestros boletos y la X de Copa.
+  `estudio_equipos_x_y_fiabilidad.py` y `estudio_distribucion_signos.py` solo describen.
+- Solo predicen que el favorito no gana (u otro signo que no es la X): `estudio_ver_sorpresas.py`,
+  `estudio_terceros_espana.py`, `estudio_sobrerreaccion_rachas.py`, `estudio_fijos_y_reducida.py`,
+  H1, H3, H5 y H8 (no gana), H2 y H7 (no pierde) y H4 (gana) del estudio de comportamientos, y
+  doce de las dieciocho señales de la primera familia prospectiva (otras cuatro no apuntan a
+  ningún signo) más las cinco de la segunda familia que apuntan a la victoria del rival.
+- Nadie había comparado los empates de un equipo con los que le daban SUS cuotas, ni había
+  mirado en qué acaba una ventaja perdida o una desventaja (empate o derrota). Eso es lo nuevo.
+
+**3. Predicción en dos etapas: qué había.** La primera etapa (que falle el favorito) está en
+observación en `contexto_partidos.py` desde la J32, comparada con 1 menos la probabilidad del
+favorito. La segunda (empate o victoria del rival, si falla) estaba a medias: la segunda familia
+apunta a un signo y cuenta cómo caen los favoritos, pero compara con la X de las cuotas sin
+condicionar. Faltaba el reparto implícito, X / (1 − favorito). Medido ahora con todos los
+partidos (descripción, no prueba; favorito = 45 % o más):
+
+| | Partidos | Falla (previsto) | De los que fallan, en empate | Reparto implícito de las cuotas |
+|---|---|---|---|---|
+| Primera, favorito en casa | 600 | 215 (242,9) | 125 de 215 = 58,1 % | 56,8 % |
+| Primera, favorito fuera | 194 | 74 (82,5) | 49 de 74 = 66,2 % | 55,0 % |
+| Segunda, favorito en casa | 711 | 310 (334,9) | 177 de 310 = 57,1 % | 56,2 % |
+| Segunda, favorito fuera | 54 | 24 (26,7) | 12 de 24 = 50,0 % | 52,5 % |
+
+Los favoritos fallan menos de lo que dicen las cuotas (en la línea de lo que vio la auditoría del
+11/12 con los favoritos claros de Primera) y, cuando fallan, el reparto entre empate y derrota es el de las cuotas. La única celda que se
+aparta es el favorito visitante de Primera (z 1,94 en 74 fallos, una mirada de cuatro y sin
+corregir): se apunta, no se usa.
+
+**4. Estudio de las cuatro hipótesis nuevas.** Registradas en el commit `224da2826b` ANTES de
+ejecutar (`estudio_empates.py registrar`; `ejecutar` se niega si el prerregistro no coincide).
+Mismos 2.907 partidos, cuotas y método que el estudio de comportamientos; el objetivo de las
+doce pruebas es el empate y la referencia la X de las cuotas sin margen; Holm sobre las doce.
+
+| Hipótesis | Primera | Segunda |
+|---|---|---|
+| E1 Empatan más de lo que dicen sus cuotas (casa) | −0,0005, p 0,66 | −0,0002, p 0,60 |
+| E1 (fuera) | −0,0038, p 0,95 | +0,0000, p 0,48 |
+| E2 Favoritos cuyas ventajas acaban en empate | −0,0011, p 0,71 | +0,0026, p 0,31, signo contrario |
+| E3 Empiezan perdiendo y acaban empatando (casa) | +0,0024, p 0,33, signo contrario | +0,0016, p 0,10 |
+| E3 (fuera) | −0,0013, p 0,72 | +0,0016, p 0,07, signo contrario |
+| E4 Desperdicia ventajas contra rescata empates | +0,0002, p 0,44 | −0,0001, p 0,52 |
+
+(Mejora de log-loss fuera de muestra frente a la X de las cuotas recalibrada.)
+
+- **Ninguna cumple el criterio.** El log-loss mejora en 6 y empeora en 6; la p más baja sin
+  corregir es 0,068 y la de Holm más baja 0,815.
+- La única con el signo esperado y mejora en los tres pliegues es E3 en casa en Segunda, con
+  una mejora de 0,0016 que no se distingue del azar; y donde ese modelo ponía la X como signo
+  más probable salieron 3 X en 20 partidos.
+- En E1 el coeficiente sale negativo en 11 de 12 pliegues: el equipo que viene empatando más de
+  lo que decían sus cuotas NO sigue empatando más. Las dos señales prospectivas «empata mucho»
+  de `contexto_partidos.py` apuntan al lado contrario; se dejan como están, en observación.
+- Estas temporadas ya se habían usado en al menos cuatro estudios: aunque algo hubiera pasado, habría
+  necesitado confirmación con partidos por jugar.
+
+**5. Elegir entre 1X, X2 y 12, y la X fija.**
+
+- *El doble.* En ninguna de las doce pruebas el doble del modelo acierta más que el de las
+  cuotas de forma distinguible del azar (p más baja sin corregir, 0,063). Comprobación añadida
+  DESPUÉS de ver los resultados, marcada como no registrada en el fichero: frente al doble de
+  las cuotas recalibradas sin el rasgo, el rasgo gana 138 partidos y pierde 139 (sumando las
+  doce pruebas, con partidos repetidos). El rasgo no pone nada.
+- *El doble de las cuotas, mirado con todos los partidos.* Donde las cuotas eligen 1X, 1X es el
+  que más acierta de los tres; lo mismo con X2 y con 12, en Primera y en Segunda. Jugando
+  siempre los dos signos más probables: 1.057 de 1.312 en Primera y 1.234 de 1.595 en Segunda.
+- *Indicio sin registrar.* Recalibrar la X con las temporadas anteriores cambia el doble en uno
+  de cada seis partidos de Primera y acierta algo más (34 a 22 en el conjunto mayor, p 0,07 sin
+  corregir, mirado después); en Segunda no (30 a 25, 31 a 29, y peor log-loss). Para estudiarlo
+  habría que registrarlo antes; `estudio_recalibracion.py` ya dio NO_DESPLEGAR con la 26/27.
+- *La X fija.* La X es el signo más probable de las cuotas en 3 de 1.312 partidos de Primera
+  (salió 1) y en 8 de 1.595 de Segunda (salieron 3); la X más alta de las cuotas es 35,9 %. En
+  el quinto de partidos con la X más alta, la X salió el 33,5 % en Primera y el 25,7 % en
+  Segunda, y el signo más probable el 41,4 % y el 46,1 %. Cuando alguno de los doce modelos
+  ponía la X como signo más probable, salieron las X que decían las cuotas, no las del modelo:
+  124, con 127 previstas por las cuotas y 149 por el modelo (partidos repetidos entre pruebas).
+  Con estos datos una X fija no se defiende por probabilidad: siempre cuesta acierto frente
+  al signo más probable, y lo único que puede pagarla es el precio (lo poco que la juegue la
+  masa). Ningún comportamiento medido señala en qué partido ponerla.
+
+**Decisión.** Nada cambia en el motor ni en el boleto. No se fijan porcentajes ni cuotas mínimas
+de empate. Sigue todo en observación con lo que ya se guarda antes de cada cierre. Resultados
+completos, también los negativos: `data/memoria_ia/estudios/empates_resultados.json`.

@@ -1,0 +1,1676 @@
+{
+ "version": "2026-12-23.1",
+ "ejecutado_en": "2026-12-23T12:56:54+00:00",
+ "prerregistro": {
+  "sha256": "4d5c4ae7c84d3dcf293f8168acc7b41e1db565ae3779fd73def3ff9da0c1d297",
+  "registrado_en": "2026-12-23T12:54:46+00:00"
+ },
+ "aviso": "'observado' o 'salio' es lo que paso; 'previsto' es una probabilidad estimada antes del partido. Estas temporadas ya se habian usado en otros estudios: un hallazgo de aqui necesita confirmacion prospectiva. Nada cambia el motor ni el boleto.",
+ "datos": {
+  "esp.1|2023_2024": {
+   "de_liga": 380,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.1|2024_2025": {
+   "de_liga": 380,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.1|2025_2026": {
+   "de_liga": 380,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.1|2026_2027": {
+   "de_liga": 172,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.2|2023_2024": {
+   "de_liga": 462,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.2|2024_2025": {
+   "de_liga": 462,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 1
+  },
+  "esp.2|2025_2026": {
+   "de_liga": 462,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  },
+  "esp.2|2026_2027": {
+   "de_liga": 209,
+   "sin_cuotas": 0,
+   "sin_cronica_valida": 0
+  }
+ },
+ "pruebas": {
+  "E1|casa|esp.1": {
+   "filas": 912,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 280,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0375,
+     "mejora_de_log_loss": 0.00071
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 560,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0864,
+     "mejora_de_log_loss": -0.00243
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 840,
+     "prueba": 72,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0251,
+     "mejora_de_log_loss": 0.00279
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 632,
+   "observado": 0.2437,
+   "previsto_por_el_mercado": 0.2564,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.53647,
+    "mercado_recalibrado": 0.53408,
+    "con_el_rasgo": 0.53453
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.17813,
+    "mercado_recalibrado": 0.17781,
+    "con_el_rasgo": 0.17796
+   },
+   "mejora_de_log_loss": -0.00045,
+   "p_sin_corregir": 0.6587341265873413,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 152,
+    "observado": 0.2237,
+    "previsto_por_el_mercado": 0.2693,
+    "previsto_por_el_modelo": 0.269
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.1586,
+     "observado": 0.1139
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.2588,
+     "observado": 0.2405
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.3031,
+     "observado": 0.3101
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.3507,
+     "observado": 0.3101
+    }
+   ],
+   "decisiones": {
+    "partidos": 632,
+    "doble": {
+     "aciertos_con_las_cuotas": 496,
+     "aciertos_con_el_modelo": 498,
+     "partidos_en_que_difieren": 118,
+     "solo_acierta_el_modelo": 31,
+     "solo_aciertan_las_cuotas": 29,
+     "p_binomial_unilateral": 0.44871091349571524
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 45,
+     "x_salieron": 12,
+     "x_previstas_por_el_modelo": 16.65,
+     "x_previstas_por_las_cuotas": 14.42
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 508,
+      "partidos_en_que_difiere_de_las_cuotas": 112,
+      "solo_acierta_el_recalibrado": 34,
+      "solo_aciertan_las_cuotas": 22,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 34,
+      "ahi_solo_acierta_el_del_rasgo": 3,
+      "ahi_solo_acierta_el_recalibrado": 13
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "E1|casa|esp.2": {
+   "filas": 1155,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 352,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0069,
+     "mejora_de_log_loss": 0.00014
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 704,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0493,
+     "mejora_de_log_loss": 0.00115
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 1056,
+     "prueba": 99,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0846,
+     "mejora_de_log_loss": -0.00601
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 803,
+   "observado": 0.2615,
+   "previsto_por_el_mercado": 0.2785,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.57049,
+    "mercado_recalibrado": 0.5711,
+    "con_el_rasgo": 0.57127
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.19156,
+    "mercado_recalibrado": 0.1919,
+    "con_el_rasgo": 0.19197
+   },
+   "mejora_de_log_loss": -0.00018,
+   "p_sin_corregir": 0.5949405059494051,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 238,
+    "observado": 0.2353,
+    "previsto_por_el_mercado": 0.2779,
+    "previsto_por_el_modelo": 0.2788
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 200,
+     "previsto_por_el_modelo": 0.2207,
+     "observado": 0.205
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.2767,
+     "observado": 0.2239
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.3051,
+     "observado": 0.3383
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.3446,
+     "observado": 0.2786
+    }
+   ],
+   "decisiones": {
+    "partidos": 803,
+    "doble": {
+     "aciertos_con_las_cuotas": 627,
+     "aciertos_con_el_modelo": 628,
+     "partidos_en_que_difieren": 116,
+     "solo_acierta_el_modelo": 32,
+     "solo_aciertan_las_cuotas": 31,
+     "p_binomial_unilateral": 0.5
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 43,
+     "x_salieron": 16,
+     "x_previstas_por_el_modelo": 15.89,
+     "x_previstas_por_las_cuotas": 14.05
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 632,
+      "partidos_en_que_difiere_de_las_cuotas": 108,
+      "solo_acierta_el_recalibrado": 30,
+      "solo_aciertan_las_cuotas": 25,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 54,
+      "ahi_solo_acierta_el_del_rasgo": 11,
+      "ahi_solo_acierta_el_recalibrado": 15
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "E1|fuera|esp.1": {
+   "filas": 912,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 280,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.158,
+     "mejora_de_log_loss": -0.00857
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 560,
+     "prueba": 280,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0076,
+     "mejora_de_log_loss": 5e-05
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 840,
+     "prueba": 72,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0199,
+     "mejora_de_log_loss": -0.0
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 632,
+   "observado": 0.2373,
+   "previsto_por_el_mercado": 0.2555,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.52996,
+    "mercado_recalibrado": 0.52809,
+    "con_el_rasgo": 0.53187
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.17516,
+    "mercado_recalibrado": 0.17488,
+    "con_el_rasgo": 0.17661
+   },
+   "mejora_de_log_loss": -0.00377,
+   "p_sin_corregir": 0.9516048395160484,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 172,
+    "observado": 0.2558,
+    "previsto_por_el_mercado": 0.2543,
+    "previsto_por_el_modelo": 0.2444
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.1605,
+     "observado": 0.1076
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.2573,
+     "observado": 0.2342
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.2994,
+     "observado": 0.3481
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.3554,
+     "observado": 0.2595
+    }
+   ],
+   "decisiones": {
+    "partidos": 632,
+    "doble": {
+     "aciertos_con_las_cuotas": 496,
+     "aciertos_con_el_modelo": 503,
+     "partidos_en_que_difieren": 99,
+     "solo_acierta_el_modelo": 28,
+     "solo_aciertan_las_cuotas": 21,
+     "p_binomial_unilateral": 0.19580145527374526
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 48,
+     "x_salieron": 14,
+     "x_previstas_por_el_modelo": 18.63,
+     "x_previstas_por_las_cuotas": 15.28
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 505,
+      "partidos_en_que_difiere_de_las_cuotas": 101,
+      "solo_acierta_el_recalibrado": 31,
+      "solo_aciertan_las_cuotas": 22,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 26,
+      "ahi_solo_acierta_el_del_rasgo": 7,
+      "ahi_solo_acierta_el_recalibrado": 9
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "E1|fuera|esp.2": {
+   "filas": 1155,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 352,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0303,
+     "mejora_de_log_loss": -0.00068
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 704,
+     "prueba": 352,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.026,
+     "mejora_de_log_loss": 0.00025
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 1056,
+     "prueba": 99,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0391,
+     "mejora_de_log_loss": 0.00167
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 803,
+   "observado": 0.2603,
+   "previsto_por_el_mercado": 0.2782,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.56955,
+    "mercado_recalibrado": 0.57071,
+    "con_el_rasgo": 0.57069
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.19111,
+    "mercado_recalibrado": 0.19164,
+    "con_el_rasgo": 0.19165
+   },
+   "mejora_de_log_loss": 2e-05,
+   "p_sin_corregir": 0.48365163483651635,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 253,
+    "observado": 0.249,
+    "previsto_por_el_mercado": 0.2839,
+    "previsto_por_el_modelo": 0.2948
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 200,
+     "previsto_por_el_modelo": 0.2251,
+     "observado": 0.2
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.2785,
+     "observado": 0.2338
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.305,
+     "observado": 0.3333
+    },
+    {
+     "partidos": 201,
+     "previsto_por_el_modelo": 0.345,
+     "observado": 0.2736
+    }
+   ],
+   "decisiones": {
+    "partidos": 803,
+    "doble": {
+     "aciertos_con_las_cuotas": 625,
+     "aciertos_con_el_modelo": 634,
+     "partidos_en_que_difieren": 100,
+     "solo_acierta_el_modelo": 33,
+     "solo_aciertan_las_cuotas": 24,
+     "p_binomial_unilateral": 0.14462187355451026
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 42,
+     "x_salieron": 14,
+     "x_previstas_por_el_modelo": 15.51,
+     "x_previstas_por_las_cuotas": 13.72
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 627,
+      "partidos_en_que_difiere_de_las_cuotas": 109,
+      "solo_acierta_el_recalibrado": 31,
+      "solo_aciertan_las_cuotas": 29,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 23,
+      "ahi_solo_acierta_el_del_rasgo": 9,
+      "ahi_solo_acierta_el_recalibrado": 2
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "E2|favorito|esp.1": {
+   "filas": 539,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 173,
+     "prueba": 174,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0979,
+     "mejora_de_log_loss": 0.00026
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 347,
+     "prueba": 145,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0729,
+     "mejora_de_log_loss": -0.00279
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 492,
+     "prueba": 47,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 319,
+   "observado": 0.1975,
+   "previsto_por_el_mercado": 0.2306,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.48095,
+    "mercado_recalibrado": 0.47676,
+    "con_el_rasgo": 0.47789
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.15367,
+    "mercado_recalibrado": 0.15373,
+    "con_el_rasgo": 0.15439
+   },
+   "mejora_de_log_loss": -0.00113,
+   "p_sin_corregir": 0.7130286971302869,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 105,
+    "observado": 0.2381,
+    "previsto_por_el_mercado": 0.2453,
+    "previsto_por_el_modelo": 0.2581
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 79,
+     "previsto_por_el_modelo": 0.1103,
+     "observado": 0.0506
+    },
+    {
+     "partidos": 80,
+     "previsto_por_el_modelo": 0.2209,
+     "observado": 0.2625
+    },
+    {
+     "partidos": 80,
+     "previsto_por_el_modelo": 0.2859,
+     "observado": 0.1875
+    },
+    {
+     "partidos": 80,
+     "previsto_por_el_modelo": 0.3649,
+     "observado": 0.2875
+    }
+   ],
+   "decisiones": {
+    "partidos": 319,
+    "doble": {
+     "aciertos_con_las_cuotas": 268,
+     "aciertos_con_el_modelo": 267,
+     "partidos_en_que_difieren": 48,
+     "solo_acierta_el_modelo": 5,
+     "solo_aciertan_las_cuotas": 6,
+     "p_binomial_unilateral": 0.7255859375
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 11,
+     "x_salieron": 4,
+     "x_previstas_por_el_modelo": 4.66,
+     "x_previstas_por_las_cuotas": 3.33
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 269,
+      "partidos_en_que_difiere_de_las_cuotas": 44,
+      "solo_acierta_el_recalibrado": 6,
+      "solo_aciertan_las_cuotas": 5,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 16,
+      "ahi_solo_acierta_el_del_rasgo": 2,
+      "ahi_solo_acierta_el_recalibrado": 4
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "E2|favorito|esp.2": {
+   "filas": 544,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 150,
+     "prueba": 176,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.2386,
+     "mejora_de_log_loss": 0.00848
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 326,
+     "prueba": 168,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.2663,
+     "mejora_de_log_loss": -0.00196
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 494,
+     "prueba": 50,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.2063,
+     "mejora_de_log_loss": -0.00244
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 394,
+   "observado": 0.2234,
+   "previsto_por_el_mercado": 0.259,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.53059,
+    "mercado_recalibrado": 0.532,
+    "con_el_rasgo": 0.52936
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.17334,
+    "mercado_recalibrado": 0.17414,
+    "con_el_rasgo": 0.1735
+   },
+   "mejora_de_log_loss": 0.00264,
+   "p_sin_corregir": 0.3046695330466953,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 183,
+    "observado": 0.1967,
+    "previsto_por_el_mercado": 0.2597,
+    "previsto_por_el_modelo": 0.1942
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 98,
+     "previsto_por_el_modelo": 0.1357,
+     "observado": 0.1224
+    },
+    {
+     "partidos": 99,
+     "previsto_por_el_modelo": 0.2054,
+     "observado": 0.2828
+    },
+    {
+     "partidos": 98,
+     "previsto_por_el_modelo": 0.2581,
+     "observado": 0.2143
+    },
+    {
+     "partidos": 99,
+     "previsto_por_el_modelo": 0.3344,
+     "observado": 0.2727
+    }
+   ],
+   "decisiones": {
+    "partidos": 394,
+    "doble": {
+     "aciertos_con_las_cuotas": 325,
+     "aciertos_con_el_modelo": 315,
+     "partidos_en_que_difieren": 164,
+     "solo_acierta_el_modelo": 25,
+     "solo_aciertan_las_cuotas": 35,
+     "p_binomial_unilateral": 0.9224990479983697
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 7,
+     "x_salieron": 2,
+     "x_previstas_por_el_modelo": 3.01,
+     "x_previstas_por_las_cuotas": 2.16
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 316,
+      "partidos_en_que_difiere_de_las_cuotas": 113,
+      "solo_acierta_el_recalibrado": 17,
+      "solo_aciertan_las_cuotas": 26,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 121,
+      "ahi_solo_acierta_el_del_rasgo": 24,
+      "ahi_solo_acierta_el_recalibrado": 25
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "E3|casa|esp.1": {
+   "filas": 696,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 223,
+     "prueba": 209,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.2036,
+     "mejora_de_log_loss": 0.0093
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 432,
+     "prueba": 226,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.2575,
+     "mejora_de_log_loss": -0.0039
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 658,
+     "prueba": 38,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 435,
+   "observado": 0.2575,
+   "previsto_por_el_mercado": 0.2665,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.55777,
+    "mercado_recalibrado": 0.55855,
+    "con_el_rasgo": 0.55611
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.18696,
+    "mercado_recalibrado": 0.18726,
+    "con_el_rasgo": 0.18593
+   },
+   "mejora_de_log_loss": 0.00244,
+   "p_sin_corregir": 0.33236676332366766,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 202,
+    "observado": 0.2327,
+    "previsto_por_el_mercado": 0.2724,
+    "previsto_por_el_modelo": 0.23
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 108,
+     "previsto_por_el_modelo": 0.1734,
+     "observado": 0.1944
+    },
+    {
+     "partidos": 109,
+     "previsto_por_el_modelo": 0.2366,
+     "observado": 0.2294
+    },
+    {
+     "partidos": 109,
+     "previsto_por_el_modelo": 0.2905,
+     "observado": 0.2294
+    },
+    {
+     "partidos": 109,
+     "previsto_por_el_modelo": 0.3573,
+     "observado": 0.3761
+    }
+   ],
+   "decisiones": {
+    "partidos": 435,
+    "doble": {
+     "aciertos_con_las_cuotas": 330,
+     "aciertos_con_el_modelo": 340,
+     "partidos_en_que_difieren": 116,
+     "solo_acierta_el_modelo": 36,
+     "solo_aciertan_las_cuotas": 26,
+     "p_binomial_unilateral": 0.1264271970940554
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 33,
+     "x_salieron": 13,
+     "x_previstas_por_el_modelo": 12.77,
+     "x_previstas_por_las_cuotas": 10.41
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 338,
+      "partidos_en_que_difiere_de_las_cuotas": 34,
+      "solo_acierta_el_recalibrado": 13,
+      "solo_aciertan_las_cuotas": 5,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 108,
+      "ahi_solo_acierta_el_del_rasgo": 26,
+      "ahi_solo_acierta_el_recalibrado": 24
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "E3|casa|esp.2": {
+   "filas": 916,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 286,
+     "prueba": 283,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.06,
+     "mejora_de_log_loss": 0.00109
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 569,
+     "prueba": 297,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0802,
+     "mejora_de_log_loss": 0.00131
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 866,
+     "prueba": 50,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0745,
+     "mejora_de_log_loss": 0.00602
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 630,
+   "observado": 0.2635,
+   "previsto_por_el_mercado": 0.2785,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.57461,
+    "mercado_recalibrado": 0.57714,
+    "con_el_rasgo": 0.57556
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.19333,
+    "mercado_recalibrado": 0.19438,
+    "con_el_rasgo": 0.19375
+   },
+   "mejora_de_log_loss": 0.00158,
+   "p_sin_corregir": 0.10268973102689731,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 3,
+   "tercio_alto_del_rasgo": {
+    "partidos": 93,
+    "observado": 0.3011,
+    "previsto_por_el_mercado": 0.2753,
+    "previsto_por_el_modelo": 0.3092
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 157,
+     "previsto_por_el_modelo": 0.2406,
+     "observado": 0.2293
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.2806,
+     "observado": 0.2025
+    },
+    {
+     "partidos": 157,
+     "previsto_por_el_modelo": 0.3052,
+     "observado": 0.3312
+    },
+    {
+     "partidos": 158,
+     "previsto_por_el_modelo": 0.3382,
+     "observado": 0.2911
+    }
+   ],
+   "decisiones": {
+    "partidos": 630,
+    "doble": {
+     "aciertos_con_las_cuotas": 500,
+     "aciertos_con_el_modelo": 498,
+     "partidos_en_que_difieren": 77,
+     "solo_acierta_el_modelo": 21,
+     "solo_aciertan_las_cuotas": 23,
+     "p_binomial_unilateral": 0.674206086395543
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 20,
+     "x_salieron": 3,
+     "x_previstas_por_el_modelo": 7.23,
+     "x_previstas_por_las_cuotas": 6.48
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 497,
+      "partidos_en_que_difiere_de_las_cuotas": 100,
+      "solo_acierta_el_recalibrado": 22,
+      "solo_aciertan_las_cuotas": 25,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 57,
+      "ahi_solo_acierta_el_del_rasgo": 12,
+      "ahi_solo_acierta_el_recalibrado": 11
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "E3|fuera|esp.1": {
+   "filas": 797,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 247,
+     "prueba": 265,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1578,
+     "mejora_de_log_loss": -0.00182
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 512,
+     "prueba": 247,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0935,
+     "mejora_de_log_loss": -0.00072
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 759,
+     "prueba": 38,
+     "evaluado": false
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 512,
+   "observado": 0.2422,
+   "previsto_por_el_mercado": 0.2587,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.53442,
+    "mercado_recalibrado": 0.53057,
+    "con_el_rasgo": 0.53186
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.17722,
+    "mercado_recalibrado": 0.1764,
+    "con_el_rasgo": 0.17676
+   },
+   "mejora_de_log_loss": -0.00129,
+   "p_sin_corregir": 0.7201279872012799,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 0,
+   "tercio_alto_del_rasgo": {
+    "partidos": 112,
+    "observado": 0.2321,
+    "previsto_por_el_mercado": 0.2586,
+    "previsto_por_el_modelo": 0.2408
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 128,
+     "previsto_por_el_modelo": 0.1655,
+     "observado": 0.0859
+    },
+    {
+     "partidos": 128,
+     "previsto_por_el_modelo": 0.2615,
+     "observado": 0.2656
+    },
+    {
+     "partidos": 128,
+     "previsto_por_el_modelo": 0.309,
+     "observado": 0.3203
+    },
+    {
+     "partidos": 128,
+     "previsto_por_el_modelo": 0.3552,
+     "observado": 0.2969
+    }
+   ],
+   "decisiones": {
+    "partidos": 512,
+    "doble": {
+     "aciertos_con_las_cuotas": 401,
+     "aciertos_con_el_modelo": 411,
+     "partidos_en_que_difieren": 71,
+     "solo_acierta_el_modelo": 23,
+     "solo_aciertan_las_cuotas": 13,
+     "p_binomial_unilateral": 0.06624908198136836
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 38,
+     "x_salieron": 12,
+     "x_previstas_por_el_modelo": 14.5,
+     "x_previstas_por_las_cuotas": 12.18
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 412,
+      "partidos_en_que_difiere_de_las_cuotas": 79,
+      "solo_acierta_el_recalibrado": 26,
+      "solo_aciertan_las_cuotas": 15,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 52,
+      "ahi_solo_acierta_el_del_rasgo": 10,
+      "ahi_solo_acierta_el_recalibrado": 11
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  },
+  "E3|fuera|esp.2": {
+   "filas": 1028,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 329,
+     "prueba": 323,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0092,
+     "mejora_de_log_loss": 0.00028
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 652,
+     "prueba": 308,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0624,
+     "mejora_de_log_loss": 0.00376
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 960,
+     "prueba": 68,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.1492,
+     "mejora_de_log_loss": -0.00178
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 699,
+   "observado": 0.2561,
+   "previsto_por_el_mercado": 0.2778,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.56572,
+    "mercado_recalibrado": 0.5676,
+    "con_el_rasgo": 0.56599
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.18933,
+    "mercado_recalibrado": 0.19017,
+    "con_el_rasgo": 0.18948
+   },
+   "mejora_de_log_loss": 0.00161,
+   "p_sin_corregir": 0.0678932106789321,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 295,
+    "observado": 0.2407,
+    "previsto_por_el_mercado": 0.2796,
+    "previsto_por_el_modelo": 0.2837
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 174,
+     "previsto_por_el_modelo": 0.2217,
+     "observado": 0.1897
+    },
+    {
+     "partidos": 175,
+     "previsto_por_el_modelo": 0.2802,
+     "observado": 0.2114
+    },
+    {
+     "partidos": 175,
+     "previsto_por_el_modelo": 0.3087,
+     "observado": 0.3371
+    },
+    {
+     "partidos": 175,
+     "previsto_por_el_modelo": 0.349,
+     "observado": 0.2857
+    }
+   ],
+   "decisiones": {
+    "partidos": 699,
+    "doble": {
+     "aciertos_con_las_cuotas": 546,
+     "aciertos_con_el_modelo": 552,
+     "partidos_en_que_difieren": 109,
+     "solo_acierta_el_modelo": 36,
+     "solo_aciertan_las_cuotas": 30,
+     "p_binomial_unilateral": 0.2692913876229732
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 49,
+     "x_salieron": 16,
+     "x_previstas_por_el_modelo": 18.08,
+     "x_previstas_por_las_cuotas": 15.94
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 550,
+      "partidos_en_que_difiere_de_las_cuotas": 93,
+      "solo_acierta_el_recalibrado": 28,
+      "solo_aciertan_las_cuotas": 24,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 48,
+      "ahi_solo_acierta_el_del_rasgo": 12,
+      "ahi_solo_acierta_el_recalibrado": 10
+     }
+    }
+   },
+   "p_de_holm": 0.8147,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "E4|partido|esp.1": {
+   "filas": 827,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 261,
+     "prueba": 259,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0289,
+     "mejora_de_log_loss": 0.00057
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 520,
+     "prueba": 256,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0825,
+     "mejora_de_log_loss": -0.00045
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 776,
+     "prueba": 51,
+     "evaluado": true,
+     "coeficiente_del_rasgo": 0.0592,
+     "mejora_de_log_loss": 0.00121
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 566,
+   "observado": 0.2403,
+   "previsto_por_el_mercado": 0.2553,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.53333,
+    "mercado_recalibrado": 0.53155,
+    "con_el_rasgo": 0.53138
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.17673,
+    "mercado_recalibrado": 0.17649,
+    "con_el_rasgo": 0.17649
+   },
+   "mejora_de_log_loss": 0.00017,
+   "p_sin_corregir": 0.44145585441455854,
+   "signo_esperado_en_todos_los_pliegues": true,
+   "pliegues_con_mejora": 2,
+   "tercio_alto_del_rasgo": {
+    "partidos": 153,
+    "observado": 0.3007,
+    "previsto_por_el_mercado": 0.2699,
+    "previsto_por_el_modelo": 0.2941
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 141,
+     "previsto_por_el_modelo": 0.1598,
+     "observado": 0.0922
+    },
+    {
+     "partidos": 142,
+     "previsto_por_el_modelo": 0.2561,
+     "observado": 0.2676
+    },
+    {
+     "partidos": 141,
+     "previsto_por_el_modelo": 0.2975,
+     "observado": 0.305
+    },
+    {
+     "partidos": 142,
+     "previsto_por_el_modelo": 0.3353,
+     "observado": 0.2958
+    }
+   ],
+   "decisiones": {
+    "partidos": 566,
+    "doble": {
+     "aciertos_con_las_cuotas": 442,
+     "aciertos_con_el_modelo": 453,
+     "partidos_en_que_difieren": 91,
+     "solo_acierta_el_modelo": 27,
+     "solo_aciertan_las_cuotas": 16,
+     "p_binomial_unilateral": 0.06314473719271518
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 18,
+     "x_salieron": 4,
+     "x_previstas_por_el_modelo": 6.52,
+     "x_previstas_por_las_cuotas": 5.8
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 450,
+      "partidos_en_que_difiere_de_las_cuotas": 91,
+      "solo_acierta_el_recalibrado": 28,
+      "solo_aciertan_las_cuotas": 20,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 30,
+      "ahi_solo_acierta_el_del_rasgo": 10,
+      "ahi_solo_acierta_el_recalibrado": 7
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": true,
+    "log_loss": false,
+    "brier": false,
+    "dos_pliegues": true
+   },
+   "veredicto": "no demostrada"
+  },
+  "E4|partido|esp.2": {
+   "filas": 1063,
+   "pliegues": [
+    {
+     "temporada": "2024_2025",
+     "entrenamiento": 328,
+     "prueba": 332,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0869,
+     "mejora_de_log_loss": -0.00026
+    },
+    {
+     "temporada": "2025_2026",
+     "entrenamiento": 660,
+     "prueba": 326,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.0651,
+     "mejora_de_log_loss": -0.00079
+    },
+    {
+     "temporada": "2026_2027",
+     "entrenamiento": 986,
+     "prueba": 77,
+     "evaluado": true,
+     "coeficiente_del_rasgo": -0.044,
+     "mejora_de_log_loss": 0.00368
+    }
+   ],
+   "evaluable": true,
+   "fuera_de_muestra": 735,
+   "observado": 0.2599,
+   "previsto_por_el_mercado": 0.2777,
+   "log_loss": {
+    "mercado_sin_recalibrar": 0.5698,
+    "mercado_recalibrado": 0.57174,
+    "con_el_rasgo": 0.57182
+   },
+   "brier": {
+    "mercado_sin_recalibrar": 0.19119,
+    "mercado_recalibrado": 0.19204,
+    "con_el_rasgo": 0.19203
+   },
+   "mejora_de_log_loss": -8e-05,
+   "p_sin_corregir": 0.5195480451954805,
+   "signo_esperado_en_todos_los_pliegues": false,
+   "pliegues_con_mejora": 1,
+   "tercio_alto_del_rasgo": {
+    "partidos": 153,
+    "observado": 0.2614,
+    "previsto_por_el_mercado": 0.2807,
+    "previsto_por_el_modelo": 0.2809
+   },
+   "calibracion_por_cuartos": [
+    {
+     "partidos": 183,
+     "previsto_por_el_modelo": 0.2335,
+     "observado": 0.2077
+    },
+    {
+     "partidos": 184,
+     "previsto_por_el_modelo": 0.2858,
+     "observado": 0.25
+    },
+    {
+     "partidos": 184,
+     "previsto_por_el_modelo": 0.3116,
+     "observado": 0.2935
+    },
+    {
+     "partidos": 184,
+     "previsto_por_el_modelo": 0.3486,
+     "observado": 0.288
+    }
+   ],
+   "decisiones": {
+    "partidos": 735,
+    "doble": {
+     "aciertos_con_las_cuotas": 576,
+     "aciertos_con_el_modelo": 583,
+     "partidos_en_que_difieren": 118,
+     "solo_acierta_el_modelo": 34,
+     "solo_aciertan_las_cuotas": 27,
+     "p_binomial_unilateral": 0.2213130024732357
+    },
+    "x_fija_segun_el_modelo": {
+     "partidos": 42,
+     "x_salieron": 14,
+     "x_previstas_por_el_modelo": 15.55,
+     "x_previstas_por_las_cuotas": 13.58
+    },
+    "no_registrado_anadido_despues_de_ver_los_resultados": {
+     "doble_de_las_cuotas_recalibradas_sin_el_rasgo": {
+      "aciertos": 579,
+      "partidos_en_que_difiere_de_las_cuotas": 103,
+      "solo_acierta_el_recalibrado": 29,
+      "solo_aciertan_las_cuotas": 26,
+      "el_rasgo_cambia_el_doble_del_recalibrado": 47,
+      "ahi_solo_acierta_el_del_rasgo": 12,
+      "ahi_solo_acierta_el_recalibrado": 8
+     }
+    }
+   },
+   "p_de_holm": 1.0,
+   "criterio": {
+    "signo": false,
+    "log_loss": false,
+    "brier": true,
+    "dos_pliegues": false
+   },
+   "veredicto": "no demostrada"
+  }
+ },
+ "cumplen_el_criterio": [],
+ "descriptivas": {
+  "esp.1": {
+   "D1_dos_etapas": {
+    "favorito_en_casa": {
+     "partidos": 600,
+     "etapa_1_falla": {
+      "observado": 215,
+      "previsto_por_las_cuotas": 242.9,
+      "z": -2.38
+     },
+     "etapa_2_entre_los_que_fallan": {
+      "fallos": 215,
+      "por_empate": 125,
+      "por_victoria_del_rival": 90,
+      "empates_previstos_por_el_reparto_de_las_cuotas": 122.1,
+      "z": 0.41,
+      "parte_de_empate_observada": 0.5814,
+      "parte_de_empate_implicita": 0.5677
+     }
+    },
+    "favorito_fuera": {
+     "partidos": 194,
+     "etapa_1_falla": {
+      "observado": 74,
+      "previsto_por_las_cuotas": 82.5,
+      "z": -1.26
+     },
+     "etapa_2_entre_los_que_fallan": {
+      "fallos": 74,
+      "por_empate": 49,
+      "por_victoria_del_rival": 25,
+      "empates_previstos_por_el_reparto_de_las_cuotas": 40.7,
+      "z": 1.94,
+      "parte_de_empate_observada": 0.6622,
+      "parte_de_empate_implicita": 0.5503
+     }
+    }
+   },
+   "D2_dobles_con_las_cuotas": {
+    "1X": {
+     "partidos_en_que_lo_eligen_las_cuotas": 729,
+     "aciertos": 613,
+     "previstos": 588.8,
+     "z": 2.31,
+     "habria_acertado_cada_doble": {
+      "1X": 613,
+      "X2": 291,
+      "12": 554
+     }
+    },
+    "X2": {
+     "partidos_en_que_lo_eligen_las_cuotas": 227,
+     "aciertos": 190,
+     "previstos": 179.7,
+     "z": 1.71,
+     "habria_acertado_cada_doble": {
+      "1X": 100,
+      "X2": 190,
+      "12": 164
+     }
+    },
+    "12": {
+     "partidos_en_que_lo_eligen_las_cuotas": 356,
+     "aciertos": 254,
+     "previstos": 256.0,
+     "z": -0.24,
+     "habria_acertado_cada_doble": {
+      "1X": 221,
+      "X2": 237,
+      "12": 254
+     }
+    },
+    "siempre_el_de_las_cuotas": {
+     "partidos": 1312,
+     "aciertos": 1057
+    }
+   },
+   "D3_x_fija_con_las_cuotas": {
+    "partidos": 1312,
+    "x_es_el_signo_mas_probable_de_las_cuotas": {
+     "partidos": 3,
+     "x_salieron": 1
+    },
+    "x_maxima_de_las_cuotas": 0.3593,
+    "por_quintos_de_la_x": [
+     {
+      "partidos": 262,
+      "x_de_las_cuotas_entre": [
+       0.069,
+       0.22
+      ],
+      "x_prevista": 0.1705,
+      "x_salio": 0.1221,
+      "z": -2.09,
+      "signo_mas_probable_previsto": 0.7172,
+      "signo_mas_probable_salio": 0.7939
+     },
+     {
+      "partidos": 262,
+      "x_de_las_cuotas_entre": [
+       0.22,
+       0.258
+      ],
+      "x_prevista": 0.2417,
+      "x_salio": 0.2137,
+      "z": -1.06,
+      "signo_mas_probable_previsto": 0.5587,
+      "signo_mas_probable_salio": 0.6336
+     },
+     {
+      "partidos": 263,
+      "x_de_las_cuotas_entre": [
+       0.258,
+       0.28
+      ],
+      "x_prevista": 0.2706,
+      "x_salio": 0.3118,
+      "z": 1.51,
+      "signo_mas_probable_previsto": 0.4691,
+      "signo_mas_probable_salio": 0.4867
+     },
+     {
+      "partidos": 262,
+      "x_de_las_cuotas_entre": [
+       0.28,
+       0.301
+      ],
+      "x_prevista": 0.2898,
+      "x_salio": 0.313,
+      "z": 0.83,
+      "signo_mas_probable_previsto": 0.4287,
+      "signo_mas_probable_salio": 0.4313
+     },
+     {
+      "partidos": 263,
+      "x_de_las_cuotas_entre": [
+       0.301,
+       0.359
+      ],
+      "x_prevista": 0.3138,
+      "x_salio": 0.3346,
+      "z": 0.73,
+      "signo_mas_probable_previsto": 0.4002,
+      "signo_mas_probable_salio": 0.4144
+     }
+    ]
+   }
+  },
+  "esp.2": {
+   "D1_dos_etapas": {
+    "favorito_en_casa": {
+     "partidos": 711,
+     "etapa_1_falla": {
+      "observado": 310,
+      "previsto_por_las_cuotas": 334.9,
+      "z": -1.88
+     },
+     "etapa_2_entre_los_que_fallan": {
+      "fallos": 310,
+      "por_empate": 177,
+      "por_victoria_del_rival": 133,
+      "empates_previstos_por_el_reparto_de_las_cuotas": 174.2,
+      "z": 0.32,
+      "parte_de_empate_observada": 0.571,
+      "parte_de_empate_implicita": 0.562
+     }
+    },
+    "favorito_fuera": {
+     "partidos": 54,
+     "etapa_1_falla": {
+      "observado": 24,
+      "previsto_por_las_cuotas": 26.7,
+      "z": -0.74
+     },
+     "etapa_2_entre_los_que_fallan": {
+      "fallos": 24,
+      "por_empate": 12,
+      "por_victoria_del_rival": 12,
+      "empates_previstos_por_el_reparto_de_las_cuotas": 12.6,
+      "z": -0.24,
+      "parte_de_empate_observada": 0.5,
+      "parte_de_empate_implicita": 0.5249
+     }
+    }
+   },
+   "D2_dobles_con_las_cuotas": {
+    "1X": {
+     "partidos_en_que_lo_eligen_las_cuotas": 1024,
+     "aciertos": 815,
+     "previstos": 790.3,
+     "z": 1.85,
+     "habria_acertado_cada_doble": {
+      "1X": 815,
+      "X2": 488,
+      "12": 745
+     }
+    },
+    "X2": {
+     "partidos_en_que_lo_eligen_las_cuotas": 139,
+     "aciertos": 104,
+     "previstos": 101.8,
+     "z": 0.43,
+     "habria_acertado_cada_doble": {
+      "1X": 76,
+      "X2": 104,
+      "12": 98
+     }
+    },
+    "12": {
+     "partidos_en_que_lo_eligen_las_cuotas": 432,
+     "aciertos": 315,
+     "previstos": 307.3,
+     "z": 0.81,
+     "habria_acertado_cada_doble": {
+      "1X": 278,
+      "X2": 271,
+      "12": 315
+     }
+    },
+    "siempre_el_de_las_cuotas": {
+     "partidos": 1595,
+     "aciertos": 1234
+    }
+   },
+   "D3_x_fija_con_las_cuotas": {
+    "partidos": 1595,
+    "x_es_el_signo_mas_probable_de_las_cuotas": {
+     "partidos": 8,
+     "x_salieron": 3
+    },
+    "x_maxima_de_las_cuotas": 0.3576,
+    "por_quintos_de_la_x": [
+     {
+      "partidos": 319,
+      "x_de_las_cuotas_entre": [
+       0.144,
+       0.263
+      ],
+      "x_prevista": 0.2383,
+      "x_salio": 0.2038,
+      "z": -1.45,
+      "signo_mas_probable_previsto": 0.5703,
+      "signo_mas_probable_salio": 0.6426
+     },
+     {
+      "partidos": 319,
+      "x_de_las_cuotas_entre": [
+       0.263,
+       0.281
+      ],
+      "x_prevista": 0.2728,
+      "x_salio": 0.232,
+      "z": -1.64,
+      "signo_mas_probable_previsto": 0.4799,
+      "signo_mas_probable_salio": 0.5016
+     },
+     {
+      "partidos": 319,
+      "x_de_las_cuotas_entre": [
+       0.281,
+       0.294
+      ],
+      "x_prevista": 0.2875,
+      "x_salio": 0.348,
+      "z": 2.38,
+      "signo_mas_probable_previsto": 0.4396,
+      "signo_mas_probable_salio": 0.4075
+     },
+     {
+      "partidos": 319,
+      "x_de_las_cuotas_entre": [
+       0.294,
+       0.309
+      ],
+      "x_prevista": 0.3013,
+      "x_salio": 0.3292,
+      "z": 1.08,
+      "signo_mas_probable_previsto": 0.4182,
+      "signo_mas_probable_salio": 0.4357
+     },
+     {
+      "partidos": 319,
+      "x_de_las_cuotas_entre": [
+       0.309,
+       0.358
+      ],
+      "x_prevista": 0.3196,
+      "x_salio": 0.2571,
+      "z": -2.4,
+      "signo_mas_probable_previsto": 0.393,
+      "signo_mas_probable_salio": 0.4608
+     }
+    ]
+   }
+  }
+ }
+}
