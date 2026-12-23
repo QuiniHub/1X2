@@ -196,6 +196,9 @@ SCRIPTS_ACTIVOS = [
     # data/memoria_ia/forma_equipos.json, que lee la portada. Solo informa.
     "actualizar_ligas_extranjeras.py",
     "actualizar_ultima_hora.py",
+    # Cronica de goles de TODOS los partidos de Primera y Segunda, salgan o no en La Quiniela
+    # (23/12/2026, Marc). Por meses y sin repetir los cerrados. Solo guarda y resume: no toca el motor.
+    "cronicas_espana.py",
     # Quien falta en cada equipo y que se publico, dentro de la prediccion para que la foto
     # pre-cierre lo guarde (11/12/2026, auditoria externa de mejora predictiva). Solo archivo.
     "publicar_disponibilidad.py",

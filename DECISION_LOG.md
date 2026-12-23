@@ -2795,3 +2795,43 @@ no jugaron ni estaban convocados, y si la fuente no lista el banquillo no se afi
 Hipótesis en la versión `2026-12-23.2`. Las 87 crónicas de goles pedidas de nuevo (Inglaterra,
 Escocia, copas y Conference) cuadran con su marcador.
 
+## 2026-12-23 (tarde) — Primera y Segunda: crónica de todos los partidos (`cronicas_espana.py`)
+
+**Qué pidió Marc:** priorizar Primera y Segunda sobre las británicas; recoger todos sus partidos,
+salgan o no en La Quiniela, con minutos de gol, expulsiones y evolución del marcador; estadísticas
+por equipo en casa y fuera; todo en observación y sin tocar el motor; y un informe de
+disponibilidad por competición y temporada antes de ninguna descarga histórica masiva.
+
+**Disponibilidad comprobada (muestreo de 183 peticiones, sin un solo 429 ni 5xx).** El marcador
+de ESPN trae en `details` el minuto y el equipo de cada gol y de cada roja de TODOS los partidos:
+no hace falta un resumen por partido. Goles que cuadran con el marcador oficial, sobre todos los
+partidos terminados: Primera 380/380 en 2023/24, 2024/25 y 2025/26 y 172/172 en la actual;
+Segunda 468/468, 467/468, 468/468 y 209/209 (incluye los seis de promoción de cada año); Liga F
+239/240, 240/240, 240/240 y 112/112; Copa del Rey 117/126, 114/126, 119/137 y 97/120 (la ronda
+previa solo trae el resultado). Las cifras de Primera y Segunda se repitieron después con el validador de
+`cronicas_espana.py` sobre los mismos marcadores (la única que no cuadra es Racing de Ferrol 1-5
+Oviedo, 2024/25: la fuente trae cuatro de los cinco goles); las de Liga F y Copa son solo del
+muestreo. Los rangos de fechas `AAAAMMDD-AAAAMMDD` devuelven 400; funcionan
+el día, el mes y el año con `limit`. Alineaciones y sustituciones sí piden un resumen por partido:
+unas 2.925 peticiones para tres temporadas y media de Primera y Segunda, 70 minutos. Eso NO se ha
+descargado.
+
+**Qué se ha construido.** `cronicas_espana.py` pide el marcador por meses (un mes cerrado no se
+vuelve a pedir; el mes en curso, cada seis horas como mucho) y guarda en
+`data/memoria_ia/cronicas/<temporada>/esp.1.json` y `esp.2.json` resultado, descanso, goles
+(minuto, descuento, parte, equipo, penalti, propia puerta) y rojas de cada partido, validados
+contra el marcador con la misma `cronica_de` de las alineaciones. Primera carga de la 2026/27:
+diez peticiones, 172 y 209 partidos, los 381 con crónica válida y los 381 resultados iguales a
+los de `calendario_primera.json` y `calendario_segunda.json`. `guiones_espana.json` resume cada
+equipo en total, en casa y fuera: marcó o encajó primero, remontadas, empates rescatados,
+ventajas desperdiciadas, descanso, goles por cuartos de hora y desde el 80, empates por marcador
+(0-0, 1-1, 2-2) y resultados contra rivales que iban por encima o por debajo en puntos por
+partido justo antes de jugar. `resumen_de_equipos(..., hasta=fecha)` solo usa lo anterior a esa
+fecha: es la que hay que usar para estudiar un partido.
+
+**Lo que no está.** Rendimiento con titulares y con suplentes (hacen falta las alineaciones);
+las temporadas anteriores (los marcadores anuales de 2023 a 2026 están descargados en una carpeta
+temporal del muestreo, sin importar al repositorio); y el estudio de si algo de esto detecta
+empates y sorpresas mejor que las cuotas, que se hará fuera de muestra y con hipótesis escritas
+antes de mirar resultados. Nada de esto entra en el motor.
+

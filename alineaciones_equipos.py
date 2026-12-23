@@ -146,7 +146,7 @@ def cronica_de(resumen):
             propia = bool(e.get("ownGoal")) or "own goal" in tipo.lower()
             goles.append({"m": reloj[0], "x": reloj[1], "per": periodo, "lado": lado, **({"pp": 1} if propia else {}),
                           **({"pen": 1} if "penalty" in tipo.lower() else {})})
-        elif "red card" in tipo.lower() and lado and reloj:
+        elif (e.get("redCard") or "red card" in tipo.lower()) and lado and reloj:
             rojas.append({"m": reloj[0], "lado": lado})
     cuenta = lambda filas: [sum(g["lado"] == "local" for g in filas), sum(g["lado"] == "visitante" for g in filas)]
     if cuenta(goles) != oficial:
@@ -175,6 +175,7 @@ def guion_de(partidos):
                         "remonto", "rescato_el_empate", "perdio_encajando_primero", "empate_al_descanso", "empate_al_final",
                         "ganaba_al_descanso", "ganaba_al_descanso_y_no_gano", "perdia_al_descanso", "perdia_al_descanso_y_puntuo",
                         "goles_a_favor_desde_el_80", "goles_en_contra_desde_el_80")}
+    empates = {"0-0": 0, "1-1": 0, "2-2": 0, "otros": 0}
     tramos = {"a_favor": [0] * len(TRAMOS), "en_contra": [0] * len(TRAMOS)}
     for p in validos:
         cr, mio = p["cr"], "local" if p["casa"] else "visitante"
@@ -193,6 +194,8 @@ def guion_de(partidos):
             else:
                 g["remonto" if a > b else "rescato_el_empate" if a == b else "perdio_encajando_primero"] += 1
         g["empate_al_final"] += a == b
+        if a == b:
+            empates[f"{a}-{b}" if a <= 2 else "otros"] += 1
         g["empate_al_descanso"] += da == db
         if da > db:
             g["ganaba_al_descanso"] += 1
@@ -205,7 +208,7 @@ def guion_de(partidos):
             tramos["a_favor" if favor else "en_contra"][next(i for i, tope in enumerate(TRAMOS) if x["m"] <= tope or tope == TRAMOS[-1])] += 1
             if x["m"] > 80:
                 g["goles_a_favor_desde_el_80" if favor else "goles_en_contra_desde_el_80"] += 1
-    return {"estado": "ok", "partidos": len(validos), "sin_cronica": len(partidos) - len(validos), **g,
+    return {"estado": "ok", "partidos": len(validos), "sin_cronica": len(partidos) - len(validos), **g, "empates_por_marcador": empates,
             "goles_por_tramo": {"tramos": [f"{(TRAMOS[i - 1] + 1) if i else 1}-{t}" for i, t in enumerate(TRAMOS)], **tramos},
             "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"}
 
