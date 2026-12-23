@@ -228,6 +228,12 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
    su comprobación en el revisor), no solo una línea en el cuaderno. Origen: Marc,
    27/11/2026, "se anota y no se aplica".
 
+   Desde el 23/12/2026 el revisor lista además los FIJOS del boleto, los expuestos primero
+   (signo por debajo del 45 %, favorito fuera o partido sin dueño), con lo que dejan fuera y
+   el cambio al mismo precio que los protege. La R13 avisa igual de un 1, una X o un 2 fijo
+   por debajo del 45 %: la X fija no tiene riesgo propio (3 de 12 con 3,4 esperadas). Los
+   fijos expuestos se le leen a Marc; no están prohibidos.
+
 10. **El pleno al 15 sale de la tabla de Losilla, no de la intuición.** Marcador más
     probable según `data/memoria_ia/fuente_losilla.json` → `probabilidades.pleno_al_15`
     → `fuentes_detalle.real` (goles 0/1/2/M de cada equipo). Solo se cambia con un
@@ -249,7 +255,10 @@ partido de Primera y Segunda, con `data/calendario_primera.json` y
     --equipo visitante --tipo rotacion --rotacion anunciada --signos 1X --hora <ISO con zona>`.
     Estados: `anunciada`, `confirmada_en_el_once`, `continuidad_confirmada`, `desconocida`.
     Guardar también la continuidad y lo que no sugiere ningún signo: sin esos casos no hay
-    con qué comparar. `registrar` copia las observaciones junto al boleto. El once oficial sale
+    con qué comparar. Las selecciones propias para el pronóstico de sorpresas se guardan igual,
+    añadiendo `--pronostico x|sorpresa|favorito_dudoso|x_fija|profunda --confianza alta|media|baja`
+    (hasta tres X y tres sorpresas; si no se ve nada, no se guarda nada: abstenerse cuenta).
+    `registrar` copia las observaciones junto al boleto. El once oficial sale
     tras el cierre en casi todos los partidos: se puede guardar hasta que empiece cada uno
     (queda como `antes_del_partido`). Después, solo `--historica --evidencia "..."`, que no mide.
 

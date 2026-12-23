@@ -107,10 +107,24 @@ class ReglasTests(unittest.TestCase):
         self.assertIn("R12_segunda_sabado", _ids(_rev("1 1 1 1 1 1 1 1 1 1 1 1 1 1", pred, **kw)))
         self.assertNotIn("R12_segunda_sabado", _ids(_rev("1 1 1X 1 1 1 1 1 1 1 1 1 1 1", pred, **kw)))
 
-    def test_x_fija(self):
-        pred = _pred({})
-        self.assertIn("R13_x_fija", _ids(_rev("1 1 X 1 1 1 1 1 1 1 1 1 1 1", pred)))
-        self.assertNotIn("R13_x_fija", _ids(_rev("1 1 1X 1 1 1 1 1 1 1 1 1 1 1", pred)))
+    def test_fijo_poco_probable_avisa_igual_con_un_1_una_x_o_un_2(self):
+        # 23/12/2026: la regla era 'X fija'. Con la misma probabilidad el riesgo es el mismo
+        # para cualquier signo, asi que el aviso no depende de que el signo sea la X.
+        pred = _pred({3: {"1": 38, "X": 31, "2": 31}, 4: {"1": 31, "X": 38, "2": 31}, 5: {"1": 31, "X": 31, "2": 38}})
+        res = _rev("1 1 1 X 2 1 1 1 1 1 1 1 1 1", pred)
+        avs = [a for a in res["avisos"] if a["regla"] == "R13_fijo_poco_probable"]
+        self.assertEqual([a["partido"] for a in avs], [3, 4, 5])
+        self.assertEqual(len({a["severidad"] for a in avs}), 1)
+        self.assertIn("fijo al X con el 38 %", avs[1]["mensaje"])
+        self.assertIn("Deja fuera el 62 %", avs[0]["mensaje"])
+
+    def test_una_x_fija_probable_no_avisa_y_un_doble_tampoco(self):
+        pred = _pred({3: {"1": 25, "X": 50, "2": 25}, 4: {"1": 38, "X": 31, "2": 31}})
+        self.assertNotIn("R13_fijo_poco_probable", _ids(_rev("1 1 X 1X 1 1 1 1 1 1 1 1 1 1", pred)))
+
+    def test_la_regla_vieja_de_la_x_fija_ya_no_existe(self):
+        self.assertNotIn("R13_x_fija", rb.cargar_reglas())
+        self.assertIn("R13_fijo_poco_probable", rb.cargar_reglas())
 
     def test_reducida_con_bote(self):
         pred = _pred({})

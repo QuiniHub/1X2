@@ -2591,3 +2591,123 @@ confirmada con 22/36. Mirar hasta que salga bien fabrica aciertos falsos.
 - J32: 31 jugadores señalados con su identificador. 1.706 pruebas, 6 omitidas (Node).
 
 **Lo que NO es:** todo sigue en observación; ni el motor ni la portada cambian.
+
+## 2026-12-23 — Auditoría predictiva J1-J31 de Codex: comprobada, y lo que se ha añadido
+
+**Qué pidió Codex (sobre el commit `97bbe607eb`, 31 jornadas cerradas):** comprobar sus cifras,
+revisar lo que ya había y añadir lo que faltara sin duplicar módulos. Referencia: boleto directo
+de 18 € (1 triple, 3 dobles, 10 fijos). El motor no se toca.
+
+**Cifras reproducidas (guiones de solo lectura; todo coincide, con dos definiciones que hay que saber)**
+
+- 27 jornadas con foto válida (378 partidos: fuera J9, J15 y J21, contaminadas, y J26, sin foto):
+  signo principal, mercado 221 (58,5 %) y motor 218 (57,7 %); boleto 1T+3D, 268 y 265. Unos 145/128,
+  empates 24/38, doses 99/99. Primeras 13: 126/120; siguientes 14: 142/145; últimas cuatro 38/41.
+- **Definición 1: el «mercado» de Codex es mixto**: consenso `mercado_losilla` hasta la J27 y cuotas
+  reales desde la J28. Con `mercado_losilla` en toda la serie salen 222 y 271, y motor y mercado
+  **empatan** en las últimas 14 (145–145) y en las últimas cuatro (41–41). La «ventaja reciente del
+  motor» es lo que el consenso de Losilla saca a las cuotas reales en J29 y J30, no un mérito propio:
+  desde la J25 el motor es mercado en un 85 %.
+- 26 jornadas con boleto (364 partidos, sin la J22): 100 fallos = 46 X, 31 doses, 23 unos. 220 fijos
+  (137 aciertos, 83 fallos), 88 dobles (71/17), 56 triples. 44 de las 46 X falladas, en fijos; en 35
+  la X era el segundo signo. Fijos con el favorito por debajo del 45 %: 27, con 6 aciertos.
+- **Definición 2: Segunda son 80 partidos solo si se quitan dos de Copa de la J30** (P4
+  Castellón–Albacete y P9 Cádiz–Sporting) que `competicion_resuelta` etiqueta `segunda_division`.
+  Con las etiquetas del repo son 82. Pendiente: corregir esa etiqueta en origen.
+- Otros matices: las fotos hasta la J21 no son de cierre; los boletos sellados no eran de 18 €
+  (de 0T+3D a 7T+1D, 8,5 fijos de media); dos empates exactos de probabilidad (J18 P14 y J7 P7)
+  mueven una unidad según el desempate.
+- Pruebas de aceptación, exactas: J31 con la captura del 19/12 11:33:57 UTC, 156 intercambios, 10
+  suben el 14, y hacían 12/13/14 aciertos 1/6/3; los tres del 14 meten la X del Tenerife (saliendo
+  la X del Sabadell, la X del Ceuta o el 1 de Osasuna); el mejor matemático hacía 12. J29: uno
+  mejoraba y perdía un acierto. J30: seis mejoraban y uno ganaba un acierto. Marcador 34–32.
+  Descartados: 13 signos nombrados fuera, salieron 3; de diez cambios, 3 ganaban, 2 perdían, 5 igual.
+
+**Los fijos, por tipo de riesgo (220 fijos sellados; esperado = suma de las cuotas)**
+
+| Fijos | Cuántos | Entraron | Esperados |
+|---|---|---|---|
+| Todos | 220 | 137 | 133,3 |
+| El favorito, al 45 % o más | 182 | 128 | 120,2 |
+| El favorito, por debajo del 45 % | 18 | 5 | 7,5 |
+| Favorito fuera, con favorito al 45 % o más | 11 | 3 | 2,9 |
+| Favorito fuera, con favorito por debajo del 45 % | 9 | 1 | 2,8 |
+| Los 27 de Codex (favorito por debajo del 45 %) | 27 | 6 | 10,3 |
+| X fijas | 12 | 3 | 3,4 |
+| Fijos al 1 o al 2 por debajo del 45 % | 26 | 6 | 9,8 |
+
+Lectura: los fijos fallan lo que dicen las cuotas. Los de partidos sin dueño fallan algo más
+(z −1,7: indicio, 27 casos, no supera ninguna corrección). **La X fija no tiene un riesgo propio**:
+3 de 12 con 3,4 esperadas.
+
+**Empates por competición (378 partidos, 86 empates; mercado mixto 87,97; motor 107,35)**
+
+| | Partidos | Empates | Mercado | Motor | Brier X mercado / motor |
+|---|---|---|---|---|---|
+| Primera | 122 | 26 | 28,5 | 36,2 | 0,1595 / 0,1710 |
+| Segunda (80, sin Copa) | 80 | 25 | 21,7 | 26,9 | 0,2170 / 0,2105 |
+| Segunda (82, como está en el repo) | 82 | 25 | 22,2 | 27,3 | 0,2134 / 0,2067 |
+| Liga F | 45 | 7 | 9,9 | 11,7 | 0,1288 / 0,1409 |
+| Ligas extranjeras, Copa y Europa | 128 | 28 | 27,0 | 31,9 | 0,1667 / 0,1742 |
+
+El motor sobrestima la X en todas menos en Segunda, donde queda más cerca que el mercado. Son 80
+partidos y 3 empates de diferencia con el mercado (z 0,8): no se extrapola ni se toca nada.
+
+**Qué había ya** — intercambios al mismo precio y su marcador, alternativas por autor, registro de
+decisiones con lo nombrado fuera, contexto pre-cierre con 18 hipótesis y miradas fijas, observaciones
+del ojeo. No se ha creado ningún módulo.
+
+**Qué se ha añadido**
+
+1. **Fijos expuestos** (`intercambios_boleto.fijos_expuestos`): por cada fijo, probabilidad del signo,
+   lo que deja fuera, segundo signo y distancia, riesgo de empate y de victoria del contrario, contexto
+   a favor y en contra, y la protección al mismo precio (qué signo sale, de qué partido, y cómo quedan
+   el 14 y el 13 o más). Tres riesgos separados: `signo_poco_probable`, `favorito_fuera` y
+   `favorito_debil` (por debajo del 45 %). No prohíbe nada. Sale en la portada (botón «N fijos · M
+   expuestos», ventana «Fijos de este boleto» y línea en la ficha del partido), en el revisor y en
+   `meta_14.fijos`. La cuenta de la portada es la misma de Python (prueba de paridad con la J31).
+2. **R13 ya no es de la X**: `R13_x_fija` pasa a `R13_fijo_poco_probable`. Avisa de cualquier fijo
+   (1, X o 2) cuyo signo no llega al 45 % y deja de avisar de una X que sea el signo más probable.
+3. **Coste real al cierre** (`decisiones_boleto.py`): el registro guarda la hora y las ternas
+   originales (`vara`) y los fijos; al cierre, unos/empates/doses ganados y perdidos frente a solo
+   cuotas, aciertos netos, coberturas sacrificadas, fijos acertados y fallados por tipo de riesgo, el
+   14 antes y después de cada cambio, y lo sellado de verdad (`sellado`: signos cubiertos frente a la
+   mejor columna jugada cuando es reducida, premio, y Quiniela y Elige 8 por separado). Los signos
+   nombrados fuera se cuentan signo a signo: recuperables, sacrificados, saldo, falsas alarmas, lo
+   esperado por cuotas, y por tipo de señal y competición.
+4. **Una intuición, una vez**: el mismo signo pagado quitando signos de tres partidos son tres
+   intercambios y una sola intuición (`intuiciones_distintas`). J31: los 10 que subían el 14 eran 5
+   intuiciones y acertó una.
+5. **Alternativas con la misma captura** (`alternativas_boleto.evaluar`): cada propuesta conserva
+   las cuotas con que se guardó y además se revalora con una captura común (`p14_misma_captura`).
+6. **Segunda familia de hipótesis** (`contexto_partidos.HIPOTESIS_DE_TIPO`, versión `2026-12-23.1`):
+   si el favorito cae, ¿empate o derrota? Ocho hipótesis escritas antes de ver un resultado. Al empate:
+   favorito que marca poco, rival que encaja poco, favorito sin su goleador. A la victoria del rival:
+   favorito sin su portero, con dos o más defensas fuera, que encaja mucho, rival que marca mucho,
+   rival fuerte en su campo. Familia aparte: su propio reparto del 5 % (0,05 / 8 / 3 miradas), las
+   mismas miradas a 30, 60 y 120 y confirmación posterior. No entran en `senales`, no mueven el boleto
+   experimental y `hipotesis_version` de la primera familia no cambia (ningún veredicto se reabre).
+   No se puede mirar con las fuentes que hay: la capacidad de remontada (haría falta el minuto de cada gol).
+7. **Pronóstico de sorpresas** (`contexto_partidos.pronostico_de_sorpresas`, guardado en la foto
+   pre-cierre): tres X, tres sorpresas concretas, el favorito seguro que más duda, la X fija más
+   defendible y las sorpresas profundas, contestadas por las cuotas, el motor, el contexto y el
+   ojeador. El ojeador entra con `decisiones_boleto.py observar ... --pronostico x --confianza media`;
+   si no guarda nada, se abstiene. Cada selección lleva partido, signo, probabilidad, motivo, fuente,
+   hora, confianza, si está cubierta y qué signo habría que quitar. Al cierre
+   (`aprendizaje_contexto.py`): aciertos, falsas alarmas, lo esperado por cuotas y la comparación con
+   las cuotas con el mismo número de selecciones. Solo cuenta lo guardado antes del cierre.
+
+**Qué NO se ha hecho y por qué**
+
+- Ninguna probabilidad del motor cambia. Los diez contrastes de Codex no superan la corrección
+  múltiple y no pasan a regla.
+- No se sube el presupuesto para tapar errores: todo lo nuevo compara al mismo precio.
+- La etiqueta de competición de la Copa en `competicion_resuelta` sigue mal (dos partidos de la J30).
+- Las cifras de fijos de J1-J27 usan el consenso de Losilla, no cuotas reales: solo hay capturas
+  fechadas desde la J28.
+
+**Comprobado:** 1.749 pruebas en verde, 6 omitidas por falta de Node; la cuenta de fijos de la portada
+se ejecutó en el navegador con el mismo guion y da lo mismo que Python.
+
+**Lo que NO es:** ninguna mejora predictiva está demostrada. Con tres jornadas de registro los
+marcadores nuevos solo describen.

@@ -327,6 +327,109 @@ class VeredictoTests(unittest.TestCase):
         self.assertEqual((f["premio_eur"], f["premio_estado"]), (0.0, "confirmado"))       # cero leido del escrutinio
 
 
+class FijosExpuestosTests(unittest.TestCase):
+    """23/12/2026, auditoria J1-J31. La J31 es otra vez la prueba: el sellado tenia UN fijo
+    expuesto (Tenerife al 41 %), fue el unico fallo y su proteccion guardada daba el 14."""
+    def setUp(self):
+        self.bloque = ib.fijos_expuestos(J31_SELLADO, _probs(), {14: [
+            {"id": "empata_mucho_en_su_campo", "equipo": "Tenerife", "texto": "Empata mucho en casa: 4 de 5", "a_favor_de": ["X"], "en_contra_de": ["1", "2"]},
+            {"id": "invicto_en_su_campo", "equipo": "Tenerife", "texto": "Invicto en casa", "a_favor_de": ["1", "X"], "en_contra_de": ["2"]},
+            {"id": "banquillo_nuevo", "equipo": "Oviedo", "texto": "Banquillo nuevo", "a_favor_de": [], "en_contra_de": []}]}, _obs())
+
+    def test_solo_un_fijo_expuesto_y_va_el_primero(self):
+        b = self.bloque
+        self.assertEqual((b["fijos"], b["expuestos"], b["con_favorito_debil"]), (9, 1, 1))
+        self.assertEqual((b["p14_del_boleto"], b["p13_mas_del_boleto"]), (0.002033, 0.019194))
+        f = b["lista"][0]
+        self.assertEqual((f["num"], f["fijo"], f["prob_fijo"], f["prob_descartados"]), (14, "1", 0.41, 0.59))
+        self.assertEqual((f["segundo"], f["diferencia_primero_segundo"]), ({"signo": "X", "prob": 0.3}, 0.11))
+        self.assertEqual(f["riesgos"], ["signo_poco_probable", "favorito_debil"])
+        self.assertEqual([x["num"] for x in b["lista"][1:3]], [6, 13])         # despues, por probabilidad del signo
+
+    def test_el_riesgo_de_empate_y_el_del_contrario_van_separados(self):
+        f = self.bloque["lista"][0]
+        self.assertEqual((f["riesgo_de_empate"], f["riesgo_de_victoria_del_contrario"]), (0.3, 0.29))
+        self.assertEqual(f["fuera"], {"X": 0.3, "2": 0.29})
+
+    def test_contexto_a_favor_y_en_contra_con_el_signo_al_que_apunta(self):
+        f = self.bloque["lista"][0]
+        self.assertEqual([x["id"] for x in f["a_favor"]], ["invicto_en_su_campo"])
+        self.assertEqual([(x["id"], x["apunta_a"]) for x in f["en_contra"]], [("empata_mucho_en_su_campo", ["X"])])
+        self.assertEqual([o["apunta_a"] for o in f["observaciones_en_contra"]], [["X"]])
+        self.assertEqual(len(f["observaciones_a_favor"]), 1)
+
+    def test_la_proteccion_dice_de_donde_sale_y_como_quedan_el_14_y_el_13(self):
+        px, p2 = self.bloque["lista"][0]["proteccion"]
+        self.assertEqual((px["entra"], px["donante"], px["sale"], px["p14_despues"], px["mejora_el_14"]), ("X", 12, "X", 0.00224, True))
+        self.assertEqual((p2["entra"], p2["donante"], p2["sale"], p2["p14_despues"]), ("2", 12, "X", 0.002208))
+        self.assertGreater(px["p13_mas_despues"], self.bloque["p13_mas_del_boleto"])
+        self.assertEqual(px["signos"][13], "1X")
+        self.assertEqual(px["signos"][11], "1")
+
+    def test_el_mismo_riesgo_para_un_1_una_x_o_un_2_con_la_misma_probabilidad(self):
+        probs = [{"1": 0.7, "X": 0.2, "2": 0.1}] * 11 + [{"1": 0.38, "X": 0.31, "2": 0.31}, {"1": 0.31, "X": 0.38, "2": 0.31}, {"1": 0.31, "X": 0.31, "2": 0.38}]
+        lista = ib.fijos_expuestos(["1"] * 11 + ["1", "X", "2"], probs)["lista"][:3]
+        self.assertEqual({tuple(f["riesgos"]) for f in lista}, {("signo_poco_probable", "favorito_debil")})
+        x = next(f for f in lista if f["fijo"] == "X")
+        self.assertIsNone(x["riesgo_de_empate"])
+        self.assertIsNone(x["riesgo_de_victoria_del_contrario"])
+        self.assertEqual(x["fuera"], {"1": 0.31, "2": 0.31})
+
+    def test_favorito_fuera_es_otro_riesgo(self):
+        probs = [{"1": 0.7, "X": 0.2, "2": 0.1}] * 13 + [{"1": 0.5, "X": 0.26, "2": 0.24}]
+        f = ib.fijos_expuestos(["1"] * 13 + ["X"], probs)["lista"][0]
+        self.assertEqual(f["riesgos"], ["signo_poco_probable", "favorito_fuera"])
+        self.assertFalse(f["es_el_favorito"])
+        self.assertEqual(f["proteccion"], [])                    # sin dobles ni triples no hay de donde quitar
+
+    def test_al_cierre_cuenta_los_fijos_y_si_la_proteccion_guardada_lo_salvaba(self):
+        e = ib.evaluar_fijos(self.bloque, J31_OFICIALES)
+        self.assertEqual((e["todos"]["fijos"], e["todos"]["acertados"], e["todos"]["fallados"], e["todos"]["por_empate"]), (9, 8, 1, 1))
+        self.assertEqual((e["expuestos"]["fijos"], e["expuestos"]["fallados"]), (1, 1))
+        self.assertEqual((e["sin_exposicion"]["fijos"], e["sin_exposicion"]["fallados"]), (8, 0))
+        fallo = [d for d in e["detalle"] if not d["acertado"]]
+        self.assertEqual([(d["num"], d["salio"]) for d in fallo], [(14, "X")])
+        self.assertEqual(fallo[0]["proteccion_que_lo_salvaba"], {"donante": 12, "sale": "X", "costaba_otro_acierto": False, "mejoraba_el_14": True})
+        self.assertIsNone(ib.evaluar_fijos(None, J31_OFICIALES))
+
+    def test_el_texto_para_el_chat_nombra_riesgo_y_proteccion(self):
+        texto = ib.texto_fijo(self.bloque["lista"][0], {14: "Tenerife - Real Oviedo", 12: "Sabadell - UD Las Palmas"})
+        self.assertIn("P14 Tenerife - Real Oviedo: fijo 1 al 41 %, fuera el 59 %", texto)
+        self.assertIn("empate 30 %, gana el contrario 29 %", texto)
+        self.assertIn("proteger con el X: sale el X de P12 (Sabadell - UD Las Palmas", texto)
+        self.assertEqual(ib._primera_frase("Colista (20.º de 20). Otra cosa"), "Colista (20.º de 20)")
+
+
+class IntuicionesDistintasTests(unittest.TestCase):
+    def test_los_tres_intercambios_que_daban_el_14_eran_una_sola_intuicion(self):
+        bloque = ib.bloque_para_el_registro(J31_SELLADO, _probs(), [1, 2, 3, 4, 5, 6, 7, 8], _obs())
+        ev = ib.evaluar(bloque, J31_SELLADO, J31_OFICIALES)
+        self.assertEqual(ev["de_los_que_mejoraban_el_14"]["habrian_dado_14"], 3)            # tres filas de la lista...
+        d = ev["intuiciones_distintas"]["de_los_que_mejoraban_el_14"]
+        self.assertEqual((d["signos_que_entran"], d["salieron"], d["no_salieron"], d["con_alguna_forma_de_dar_14"]), (5, 1, 4, 1))   # ...una intuicion
+        tenerife = next(x for x in d["detalle"] if (x["num"], x["signo"]) == (14, "X"))
+        self.assertEqual((tenerife["formas_de_pagarlo"], tenerife["daban_14"], tenerife["salio"]), (3, 3, True))
+        self.assertEqual(ev["intuiciones_distintas"]["de_todos"]["signos_que_entran"], 22)
+
+
+class MismaCapturaTests(unittest.TestCase):
+    def test_las_alternativas_guardan_sus_cuotas_y_se_revaloran_con_una_misma_captura(self):
+        temprana = [{"1": 0.5, "X": 0.3, "2": 0.2}] * 14
+        a = ab.construir(J31_SELLADO, "marc", temprana, ANTES, CORTE, recomendada=True)
+        self.assertEqual(a["cuotas"][0], {"1": 0.5, "X": 0.3, "2": 0.2})                    # las originales, tal cual
+        datos = ab.anadir(None, a, "2026_2027", 31, CORTE, ["a - b"] * 14)
+        datos = ab.anadir(datos, ab.construir(["1"] * 14, "web", _probs(), ANTES, CORTE, recomendada=True), "2026_2027", 31, CORTE, ["a - b"] * 14)
+        sin = ab.evaluar(datos, J31_OFICIALES)
+        self.assertIsNone(sin["misma_captura"])
+        self.assertTrue(all(f["p14_misma_captura"] is None for f in sin["alternativas"]))
+        con = ab.evaluar(datos, J31_OFICIALES, probs_comunes=_probs(), fuente_comun="captura de las 11:33")
+        self.assertEqual(con["misma_captura"], "captura de las 11:33")
+        marc = next(f for f in con["alternativas"] if f["autor"] == "marc")
+        self.assertEqual(marc["p14"], a["p14"])                                              # la original no se pisa
+        self.assertEqual(marc["p14_misma_captura"], 0.002033)
+        self.assertNotEqual(marc["p14"], marc["p14_misma_captura"])
+
+
 class CapturaTests(unittest.TestCase):
     def test_sin_captura_anterior_no_inventa_cuotas(self):
         ternas, motivo = db.cuotas_de_captura("1999_2000", 1, CORTE)

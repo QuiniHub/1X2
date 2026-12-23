@@ -61,8 +61,13 @@ def _terna(cuotas):
     return {s: round(cuotas[s] * 100, 1) for s in S} if cuotas else None
 
 
+PRONOSTICOS = ("x", "sorpresa", "favorito_dudoso", "x_fija", "profunda")
+CONFIANZAS = ("alta", "media", "baja")
+
+
 def construir(partido, que_se_vio, fuente, ahora, corte, inicio, equipo=None, tipo="lectura_de_futbol", rotacion=None,
-              signos="", observado_en=None, cuotas=None, fuente_cuotas=None, historica=False, evidencia=None):
+              signos="", observado_en=None, cuotas=None, fuente_cuotas=None, historica=False, evidencia=None,
+              pronostico=None, confianza=None):
     """Una observacion validada. 'observado_en' es la hora de la fuente o en que se vio (por
     defecto, ahora); 'registrado_en' la pone siempre el reloj. cuotas: terna 0-1 o None."""
     que_se_vio, fuente = str(que_se_vio or "").strip(), str(fuente or "").strip()
@@ -83,6 +88,21 @@ def construir(partido, que_se_vio, fuente, ahora, corte, inicio, equipo=None, ti
         raise ValueError("los signos sugeridos son 1, X y 2")
     if historica and not str(evidencia or "").strip():
         raise ValueError("una observacion historica necesita decir con que evidencia se reconstruye")
+    # 23/12/2026: el pronostico del ojeador (sus tres X, sus tres sorpresas, el favorito que mas
+    # duda, la X fija y las sorpresas profundas) es una observacion mas, con su grado de confianza.
+    if pronostico is not None:
+        if pronostico not in PRONOSTICOS:
+            raise ValueError(f"el pronostico debe ser uno de {PRONOSTICOS}")
+        if confianza not in CONFIANZAS:
+            raise ValueError(f"un pronostico necesita su confianza: {CONFIANZAS}")
+        if historica:
+            raise ValueError("un pronostico guardado despues no es un pronostico")
+        if pronostico in ("x", "x_fija") and pedidos != ["X"]:
+            raise ValueError("ese pronostico es de la X: --signos X")
+        if pronostico in ("sorpresa", "profunda") and len(pedidos) != 1:
+            raise ValueError("ese pronostico es de UN signo concreto")
+    elif confianza is not None:
+        raise ValueError("la confianza solo va con un pronostico")
     visto = observado_en or ahora
     if not historica and visto > ahora:
         raise ValueError("la hora en que se vio es posterior a la de ahora")
@@ -100,7 +120,11 @@ def construir(partido, que_se_vio, fuente, ahora, corte, inicio, equipo=None, ti
     }
     if historica:
         obs["evidencia"] = str(evidencia).strip()
+    if pronostico:
+        obs["pronostico"], obs["confianza"] = pronostico, confianza
     clave = [obs[k] for k in ("num", "equipo", "tipo", "rotacion", "que_se_vio", "fuente", "signos_sugeridos")] + [historica]
+    if pronostico:
+        clave.append(pronostico)                    # las observaciones de antes conservan su identificador
     obs["id"] = f"P{obs['num']}-" + hashlib.sha256(json.dumps(clave, ensure_ascii=False).encode("utf-8")).hexdigest()[:8]
     return obs
 

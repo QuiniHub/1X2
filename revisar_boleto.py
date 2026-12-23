@@ -505,13 +505,26 @@ def revisar(signos, prediccion, reglas=None, apuestas=None, presupuesto=None, bo
                 avisos.append(aviso(r, r["severidad"], f"{nombre(k)}: fijo {signos[k - 1]}. " + "; ".join(senales_eu) + ".",
                                     "revisar el fijo; " + (texto or ""), k))
 
-    # R13 X fija (08/12/2026)
-    r = reglas.get("R13_x_fija")
+    # R13 fijo a un signo poco probable (08/12/2026 como 'X fija'; 23/12/2026: el mismo aviso
+    # para un 1, una X o un 2 con la misma probabilidad. Medido en los 220 fijos sellados: las
+    # X fijas entraron lo que decian sus cuotas; el riesgo es la probabilidad baja del signo,
+    # no que sea un empate. El favorito dejado fuera lo avisa R02; aqui no se repite).
+    r = reglas.get("R13_fijo_poco_probable")
     if r:
+        limite = r["parametros"].get("probabilidad_minima", 0.45)
         for k in range(1, 15):
-            if signos[k - 1] == "X":
-                avisos.append(aviso(r, r["severidad"], f"{nombre(k)}: X fija.",
-                                    "acompañarla con otro signo o asumir en voz alta que es la apuesta de la jornada", k))
+            sig, p = signos[k - 1], partidos.get(k)
+            if len(sig) != 1 or not p:
+                continue
+            q, fuente_q = probs_mercado(p)
+            if fuente_q == "uniforme" or q[sig] >= limite:
+                continue
+            fuera = sorted((s for s in SIGNOS if s != sig), key=lambda s: -q[s])
+            avisos.append(aviso(r, r["severidad"],
+                                f"{nombre(k)}: fijo al {sig} con el {q[sig] * 100:.0f} %. Deja fuera el {(1 - q[sig]) * 100:.0f} % "
+                                f"(el {fuera[0]} al {q[fuera[0]] * 100:.0f} % y el {fuera[1]} al {q[fuera[1]] * 100:.0f} %).",
+                                "acompañarlo con otro signo o asumir en voz alta que es la apuesta de la jornada; "
+                                "la protección al mismo precio está en la lista de fijos expuestos", k))
 
     # R14 reducida con bote (08/12/2026)
     r = reglas.get("R14_reducida_con_bote")
@@ -558,6 +571,31 @@ def _imprimir_intercambios(signos, prediccion, cuantos, elige8=None):
             print("  " + ib.texto(fila, i, nombres).replace("\n", "\n  "))
     except Exception as exc:
         print(f"  (Sin lista de intercambios: {type(exc).__name__})")
+
+
+def _imprimir_fijos(signos, prediccion):
+    """Los fijos expuestos del boleto, con su riesgo separado y la proteccion al mismo precio
+    (23/12/2026). Misma vara que los intercambios. Nunca rompe la revision."""
+    try:
+        import decisiones_boleto as db
+        import intercambios_boleto as ib
+        import observaciones_partido as op
+        cuotas, fuente = db.cuotas_reales(prediccion)
+        partidos, consenso = db.partidos_y_consenso(prediccion)
+        vara = cuotas or consenso
+        if any(v is None for v in vara):
+            return
+        n = prediccion.get("jornada")
+        snap = cargar_json(ROOT / "data" / "backtesting" / "pre_cierre" / f"jornada_{n}.json", {}) or {}
+        vistas = [x for x in op.cargar(snap.get("temporada"), n) if x["momento"] != "historica"] if snap.get("jornada") == n else []
+        bloque = ib.fijos_expuestos(signos, vara, db.senales_del_contexto(n), vistas)
+        print(f"  Fijos ({fuente}): {bloque['fijos']}, de ellos {bloque['expuestos']} expuestos"
+              + (f" ({bloque['con_favorito_debil']} con el favorito por debajo del 45 %)." if bloque["expuestos"] else "."))
+        for f in bloque["lista"]:
+            if f["expuesto"]:
+                print("  " + ib.texto_fijo(f, {k: f"{p.get('local')} - {p.get('visitante')}" for k, p in partidos.items()}).replace("\n", "\n  "))
+    except Exception as exc:
+        print(f"  (Sin lista de fijos expuestos: {type(exc).__name__})")
 
 
 def boleto_del_motor(prediccion):
@@ -613,6 +651,8 @@ def main(argv=None):
     for c in args.cubrir:
         num, sig = c.split(":")
         print("  Intercambio: " + _texto_cambio(cambio_mismo_precio(res["signos"], partidos_cli, int(num), sig.strip().upper())))
+    if not publicar and res.get("prob_14") is not None:
+        _imprimir_fijos(res["signos"], prediccion)
     if not publicar and args.intercambios > 0 and res.get("prob_14") is not None:
         _imprimir_intercambios(res["signos"], prediccion, args.intercambios,
                                [int(x) for x in args.elige8_partidos.replace(",", " ").split()] if args.elige8_partidos else None)

@@ -207,6 +207,143 @@ def bloque_para_el_registro(signos, probs, elige8=None, observaciones=None, cuan
     }
 
 
+def _frase(o):
+    return {"id": o.get("id"), "tipo": o.get("tipo"), "que_se_vio": (o.get("que_se_vio") or "")[:200], "fuente": o.get("fuente")}
+
+
+def fijos_expuestos(signos, probs, senales=None, observaciones=None):
+    """Cada FIJO del boleto, del mas expuesto al menos, con lo que hace falta para decidir si se
+    protege (23/12/2026, auditoria J1-J31: la mayoria de los fallos sellados son fijos; las
+    cifras, reproducidas, estan en DECISION_LOG.md).
+
+    Por fijo: probabilidad del signo jugado y de lo que deja fuera, el segundo signo del partido
+    y la distancia con el primero, y el riesgo SEPARADO por tipo:
+      - 'signo_poco_probable': el signo jugado no llega al 45 % (vale igual para un 1, una X o un 2);
+      - 'favorito_fuera': el signo jugado no es el mas probable del partido;
+      - 'favorito_debil': el mas probable del partido no llega al 45 % (partido sin dueno).
+    El riesgo de empate y el de victoria del contrario van aparte, cada uno con su probabilidad.
+    'proteccion': por cada signo que queda fuera, el intercambio al mismo precio que lo cubre
+    dejando el 14 mas alto (de que partido sale que signo, y como quedan el 14 y el 13 o mas).
+
+    senales: {num: [senal de contexto_partidos]}. observaciones: las guardadas antes del cierre.
+    SOLO INFORMA: no prohibe ningun fijo ni cambia ningun signo."""
+    signos = list(signos)
+    obs = [o for o in observaciones or [] if o.get("momento") != "historica"]
+    base13, base14 = p13_p14(signos, probs)
+    lista = todos(signos, probs, None, obs)["intercambios"]          # ya ordenada por el 14
+    filas = []
+    for k in range(1, 15):
+        fijo, q = signos[k - 1], probs[k - 1]
+        if len(fijo) != 1:
+            continue
+        orden = sorted(S, key=lambda s: -q[s])
+        fuera = [s for s in orden if s != fijo]
+        contrario = {"1": "2", "2": "1"}.get(fijo)
+        riesgos = []
+        if q[fijo] < UMBRAL_FAVORITO_DEBIL:
+            riesgos.append("signo_poco_probable")
+        if orden[0] != fijo:
+            riesgos.append("favorito_fuera")
+        if q[orden[0]] < UMBRAL_FAVORITO_DEBIL:
+            riesgos.append("favorito_debil")
+        del_partido = [s for s in (senales or {}).get(k) or (senales or {}).get(str(k)) or [] if s.get("a_favor_de")]
+        proteccion = []
+        for s in fuera:
+            x = next((x for x in lista if x["entra"]["num"] == k and x["entra"]["signo"] == s), None)
+            if x:
+                proteccion.append({"entra": s, "donante": x["sale"]["num"], "sale": x["sale"]["signo"],
+                                   "cuota_que_sale": x["sale"]["cuota"], "signos": x["signos"],
+                                   "p14_despues": x["p14"], "p13_mas_despues": x["p13_mas"], "mejora_el_14": x["mejora_el_14"],
+                                   "cambio_relativo_del_14": x["cambio_relativo_del_14"],
+                                   "en_contra": [o["id"] for o in x["en_contra"]]})
+        filas.append({
+            "num": k, "fijo": fijo, "prob_fijo": round(q[fijo], 4), "prob_descartados": round(1 - q[fijo], 4),
+            "favorito": {"signo": orden[0], "prob": round(q[orden[0]], 4)},
+            "segundo": {"signo": orden[1], "prob": round(q[orden[1]], 4)},
+            "diferencia_primero_segundo": round(q[orden[0]] - q[orden[1]], 4),
+            "es_el_favorito": orden[0] == fijo,
+            "riesgo_de_empate": round(q["X"], 4) if fijo != "X" else None,
+            "riesgo_de_victoria_del_contrario": round(q[contrario], 4) if contrario else None,
+            "fuera": {s: round(q[s], 4) for s in fuera},
+            "riesgos": riesgos, "expuesto": bool(riesgos),
+            "a_favor": [{"texto": s.get("texto"), "equipo": s.get("equipo"), "id": s.get("id")} for s in del_partido if fijo in s["a_favor_de"]],
+            "en_contra": [{"texto": s.get("texto"), "equipo": s.get("equipo"), "id": s.get("id"),
+                           "apunta_a": [g for g in s["a_favor_de"] if g != fijo]}
+                          for s in del_partido if fijo in (s.get("en_contra_de") or [])],
+            "observaciones_a_favor": [_frase(o) for o in obs if o.get("num") == k and fijo in (o.get("signos_sugeridos") or [])],
+            "observaciones_en_contra": [{**_frase(o), "apunta_a": [g for g in o.get("signos_sugeridos") or [] if g != fijo]}
+                                        for o in obs if o.get("num") == k and any(g != fijo for g in o.get("signos_sugeridos") or [])],
+            "proteccion": proteccion,
+        })
+    filas.sort(key=lambda f: (not f["expuesto"], f["prob_fijo"], f["num"]))
+    return {"que_es": "los fijos del boleto, del mas expuesto al menos; solo informa, no prohibe ninguno",
+            "umbral": UMBRAL_FAVORITO_DEBIL, "p14_del_boleto": round(base14, 6), "p13_mas_del_boleto": round(base13, 6),
+            "fijos": len(filas), "expuestos": sum(f["expuesto"] for f in filas),
+            "con_favorito_debil": sum("favorito_debil" in f["riesgos"] for f in filas), "lista": filas}
+
+
+def _primera_frase(texto):
+    """Hasta el primer punto seguido de espacio o punto y coma ('20.º' no corta la frase)."""
+    import re
+    return re.split(r"\.\s|;", str(texto or ""), maxsplit=1)[0].strip()
+
+
+def texto_fijo(f, partidos=None):
+    """Un fijo expuesto en dos o tres lineas para el chat. partidos: {num: 'Local - Visitante'}."""
+    pc = lambda v: f"{v * 100:.0f} %"
+    que = {"signo_poco_probable": "el signo no llega al 45 %", "favorito_fuera": "el favorito queda fuera",
+           "favorito_debil": "partido sin dueño (favorito por debajo del 45 %)"}
+    t = (f"P{f['num']} {(partidos or {}).get(f['num']) or ''}: fijo {f['fijo']} al {pc(f['prob_fijo'])}, fuera el {pc(f['prob_descartados'])} | "
+         + (f"empate {pc(f['riesgo_de_empate'])}, gana el contrario {pc(f['riesgo_de_victoria_del_contrario'])}" if f["fijo"] != "X"
+            else " y ".join(f"el {s} al {pc(v)}" for s, v in f["fuera"].items()))
+         + f" | primero y segundo a {f['diferencia_primero_segundo'] * 100:.0f} puntos | " + "; ".join(que[r] for r in f["riesgos"]))
+    for x in f["en_contra"][:2]:
+        t += f"\n      en contra: {x['texto']}" + (f" (apunta a {' y '.join(x['apunta_a'])})" if x["apunta_a"] else "")
+    for x in f["observaciones_en_contra"][:2]:
+        t += f"\n      ojeo en contra: {_primera_frase(x['que_se_vio'])} (apunta a {' y '.join(x['apunta_a'])})"
+    for x in f["a_favor"][:1] + f["observaciones_a_favor"][:1]:
+        t += f"\n      a favor: {_primera_frase(x.get('texto') or x.get('que_se_vio'))}"
+    for p in f["proteccion"]:
+        t += (f"\n      proteger con el {p['entra']}: sale el {p['sale']} de P{p['donante']} ({(partidos or {}).get(p['donante']) or ''}, "
+              f"{p['cuota_que_sale']} %) | 14: {p['p14_despues'] * 100:.4f} % | 13 o mas: {p['p13_mas_despues'] * 100:.2f} %"
+              + (" | SUBE el 14" if p["mejora_el_14"] else ""))
+    return t
+
+
+def evaluar_fijos(bloque, oficiales):
+    """Que paso con los fijos guardados antes del cierre: acertados, fallados por empate y por el
+    otro signo, y lo mismo solo para los expuestos. bloque: la salida de fijos_expuestos."""
+    if not bloque or not bloque.get("lista"):
+        return None
+    def cuenta(filas):
+        c = {"fijos": len(filas), "acertados": 0, "fallados": 0, "por_empate": 0, "por_victoria_local": 0, "por_victoria_visitante": 0,
+             "esperados": round(sum(f["prob_fijo"] for f in filas), 2)}
+        for f in filas:
+            o = oficiales[f["num"] - 1]
+            if o == f["fijo"]:
+                c["acertados"] += 1
+            else:
+                c["fallados"] += 1
+                c[{"X": "por_empate", "1": "por_victoria_local", "2": "por_victoria_visitante"}[o]] += 1
+        return c
+    filas = bloque["lista"]
+    detalle = []
+    for f in filas:
+        o = oficiales[f["num"] - 1]
+        salvan = [p for p in f["proteccion"] if p["entra"] == o]
+        detalle.append({"num": f["num"], "fijo": f["fijo"], "prob_fijo": f["prob_fijo"], "riesgos": f["riesgos"], "salio": o,
+                        "acertado": o == f["fijo"],
+                        # la proteccion guardada antes del cierre para el signo que salio, y lo que costaba
+                        "proteccion_que_lo_salvaba": ({"donante": salvan[0]["donante"], "sale": salvan[0]["sale"],
+                                                       "costaba_otro_acierto": oficiales[salvan[0]["donante"] - 1] == salvan[0]["sale"],
+                                                       "mejoraba_el_14": salvan[0]["mejora_el_14"]} if salvan else None)})
+    return {"todos": cuenta(filas), "expuestos": cuenta([f for f in filas if f["expuesto"]]),
+            "con_favorito_debil": cuenta([f for f in filas if "favorito_debil" in f["riesgos"]]),
+            "sin_exposicion": cuenta([f for f in filas if not f["expuesto"]]),
+            "por_riesgo": {r: cuenta([f for f in filas if r in f["riesgos"]]) for r in ("signo_poco_probable", "favorito_fuera", "favorito_debil")},
+            "detalle": detalle}
+
+
 def _aciertos(signos, oficiales):
     return sum(1 for s, o in zip(signos, oficiales) if o in s)
 
@@ -228,15 +365,30 @@ def evaluar(bloque, signos, oficiales):
                         "elige8_diferencia_eur": (r.get("elige8") or {}).get("diferencia_eur")}
     cuenta = {"gana": 0, "pierde": 0, "igual": 0, "habrian_dado_14": 0}
     mejoran = dict(cuenta)
+    # Un mismo signo que entra se puede pagar quitando de varios partidos: son varias filas de
+    # la lista y UNA sola intuicion. Se cuentan tambien asi (23/12/2026: en la J31 los tres
+    # intercambios que daban el 14 eran la misma X, pagada de tres sitios).
+    entran, entran_mejoran = {}, {}
     for k, s, d, f, p14, *_ in bloque.get("todos_en_corto") or []:
         saldo = int(oficiales[k - 1] == s) - int(oficiales[d - 1] == f)
-        for c, vale in ((cuenta, True), (mejoran, p14 > bloque["p14_del_boleto"] * (1 + 1e-9))):
+        for c, grupo, vale in ((cuenta, entran, True), (mejoran, entran_mejoran, p14 > bloque["p14_del_boleto"] * (1 + 1e-9))):
             if vale:
                 c["gana" if saldo > 0 else "pierde" if saldo < 0 else "igual"] += 1
                 c["habrian_dado_14"] += int(base + saldo == 14 and base < 14)
+                g = grupo.setdefault((k, s), {"formas_de_pagarlo": 0, "salio": oficiales[k - 1] == s, "daban_14": 0})
+                g["formas_de_pagarlo"] += 1
+                g["daban_14"] += int(base + saldo == 14 and base < 14)
+    def distintas(grupo):
+        return {"signos_que_entran": len(grupo), "salieron": sum(g["salio"] for g in grupo.values()),
+                "no_salieron": sum(not g["salio"] for g in grupo.values()),
+                "con_alguna_forma_de_dar_14": sum(g["daban_14"] > 0 for g in grupo.values()),
+                "detalle": [{"num": k, "signo": s, **g} for (k, s), g in sorted(grupo.items())]}
     return {"aciertos_del_boleto": base, "recomendaciones": recs,
             "de_todos": {"total": bloque.get("total"), **cuenta},
-            "de_los_que_mejoraban_el_14": {"total": bloque.get("mejoran_el_14"), **mejoran}}
+            "de_los_que_mejoraban_el_14": {"total": bloque.get("mejoran_el_14"), **mejoran},
+            "intuiciones_distintas": {"que_es": "cada signo que entra cuenta una vez, se pague de donde se pague",
+                                      "de_todos": {k: v for k, v in distintas(entran).items() if k != "detalle"},
+                                      "de_los_que_mejoraban_el_14": distintas(entran_mejoran)}}
 
 
 def resumen(evaluaciones):

@@ -110,6 +110,87 @@ class EvaluacionTests(unittest.TestCase):
         self.assertEqual(db._parsear_nota("6:x:motivo con: dos puntos|fuente")[0], (6, "X"))
 
 
+class CosteRealTests(unittest.TestCase):
+    """23/12/2026, auditoria J1-J31: lo que se mide al cierre, por separado."""
+    def setUp(self):
+        pred = _prediccion()
+        self.reg = db.construir_registro(SIGNOS, pred, {(2, "X"): {"motivo": "m", "fuente": "f", "tipo": "baja"}}, [2, 4, 5, 6, 7, 8, 9, 10],
+                                         "M-0", CORTE, AHORA, cuotas=_cuotas(pred), solo_cuotas="1X 12 1 1 1 1 1 1 1 1 1 1 1 1".split())
+
+    def test_el_registro_conserva_la_hora_y_las_cuotas_con_que_se_midio(self):
+        v = self.reg["vara"]
+        self.assertEqual((v["tomada_en"], len(v["ternas"])), ("2026-12-11T20:00:00+00:00", 14))
+        self.assertEqual(v["ternas"][0], {"1": 0.36, "X": 0.3, "2": 0.34})
+        self.assertIn("cuotas", v["fuente"])
+
+    def test_el_registro_guarda_los_fijos_con_su_riesgo(self):
+        f = self.reg["fijos"]
+        self.assertEqual((f["fijos"], f["expuestos"]), (12, 0))                          # P2 al 50 % y el resto al 80 %
+        self.assertEqual(f["lista"][0]["num"], 2)
+        self.assertEqual(f["lista"][0]["proteccion"][0]["donante"], 3)                   # de donde saldria el signo, guardado antes del cierre
+
+    def test_unos_empates_y_doses_acertados_y_fallados(self):
+        ev = db.evaluar(self.reg, ["X", "X", "2"] + ["1"] * 11)
+        b = ev["balance"]
+        self.assertEqual(b["por_signo"]["X"], {"salieron": 2, "acertados": 0, "fallados": 2})
+        self.assertEqual(b["por_signo"]["2"], {"salieron": 1, "acertados": 1, "fallados": 0})
+        self.assertEqual(b["por_signo"]["1"], {"salieron": 11, "acertados": 11, "fallados": 0})
+        self.assertEqual(b["por_casilla"]["fijos"], {"partidos": 12, "acertados": 11, "fallados": 1})
+        self.assertEqual(b["por_casilla"]["dobles"], {"partidos": 2, "acertados": 1, "fallados": 1})
+        self.assertEqual((ev["fijos"]["todos"]["fallados"], ev["fijos"]["todos"]["por_empate"], ev["fijos"]["origen"]), (1, 1, "guardados_con_el_registro"))
+
+    def test_lo_ganado_y_lo_perdido_frente_a_solo_cuotas_signo_a_signo(self):
+        # el real juega 12 en P1 y P3 y 1 en P2; el de solo cuotas, 1X en P1, 12 en P2 y 1 en P3
+        f = db.evaluar(self.reg, ["2", "2", "2"] + ["1"] * 11)["frente_a_solo_cuotas"]
+        self.assertEqual(f["por_signo"]["2"], {"ganados": 2, "perdidos": 1})              # entran y salen: P1 y P3; quitado y sale: P2
+        self.assertEqual(f["por_signo"]["X"], {"ganados": 0, "perdidos": 0})
+        self.assertEqual([(c["num"], c["signo"], c["salio"]) for c in f["coberturas_sacrificadas"]], [(1, "X", False), (2, "2", True)])
+        r = db.resumen([{**db.evaluar(self.reg, ["2", "2", "2"] + ["1"] * 11), "coincide_con_el_sellado": True}])["balance_frente_a_solo_cuotas"]
+        self.assertEqual((r["aciertos_netos"], r["coberturas_sacrificadas"], r["sacrificadas_que_salieron"]), (1, 2, 1))
+
+    def test_la_quiniela_y_el_elige_8_se_cuentan_aparte(self):
+        c = db.evaluar(self.reg, ["1"] * 14)["costes"]
+        self.assertEqual((c["quiniela_eur"], c["elige8_eur"]), (3.0, 0.5))
+
+    def test_lo_nombrado_y_dejado_fuera_signo_a_signo_con_tipo_y_competicion(self):
+        ev = db.evaluar(self.reg, ["1", "X"] + ["1"] * 12, {2: "segunda_division"})
+        fila = next(c for c in ev["cambios"] if (c["num"], c["dejado_fuera"]) == (2, "X"))
+        self.assertEqual((fila["tipo"], fila["cuota"], fila["competicion"]), ("baja", 28.0, "segunda_division"))
+        self.assertEqual((fila["p14_antes"] is not None, fila["p14_despues"] is not None), (True, True))
+        n = db.resumen([ev, db.evaluar(self.reg, ["1"] * 14, {2: "segunda_division"})])["nombrados_fuera"]
+        # dos jornadas, dos signos nombrados en cada una (la X a mano y el 2 de la web): sale uno de cuatro
+        self.assertEqual((n["signos"], n["salieron"], n["falsas_alarmas"], n["esperados_por_cuotas"]), (4, 1, 3, 1.0))
+        self.assertEqual(n["frecuencia_de_falsas_alarmas"], 0.75)
+        self.assertEqual((n["aciertos_recuperables"], n["aciertos_que_se_habrian_sacrificado"], n["saldo_neto"]), (1, 0, 1))
+        self.assertEqual(sorted(n["por_tipo"]), ["baja", "sorpresa_de_la_web"])
+        self.assertEqual(n["por_competicion"]["segunda_division"]["signos"], 4)
+        self.assertEqual([e["salieron"] for e in n["evolucion"]], [1, 0])
+
+    def test_un_registro_antiguo_sin_fijos_se_mide_con_la_captura_que_se_le_pase(self):
+        viejo = {k: v for k, v in self.reg.items() if k not in ("fijos", "vara")}
+        self.assertIsNone(db.evaluar(viejo, ["1"] * 14)["fijos"])
+        ev = db.evaluar(viejo, ["1"] * 14, vara=_cuotas(_prediccion()), fuente_vara="la captura de las 20:00")
+        self.assertEqual((ev["fijos"]["todos"]["fijos"], ev["fijos"]["origen"]), (12, "recalculados con la captura de las 20:00"))
+
+    def test_signos_cubiertos_no_son_aciertos_de_columna_en_una_reducida(self):
+        oficiales = ["1"] * 14
+        directa = db.lo_sellado(self.reg, {"signos": SIGNOS.split(), "modalidad": "selae_multiple_directa_2D_4_apuestas", "aciertos_mejor_columna": 14}, oficiales)
+        self.assertEqual((directa["es_reducida"], directa["signos_cubiertos"], directa["mejor_columna_jugada"]), (False, 14, 14))
+        reducida = db.lo_sellado(self.reg, {"signos": SIGNOS.split(), "modalidad": "losilla_reducida_al_13_2_apuestas", "aciertos_mejor_columna": 13}, oficiales)
+        self.assertEqual((reducida["es_reducida"], reducida["signos_cubiertos"], reducida["mejor_columna_jugada"]), (True, 14, 13))
+        sin = db.lo_sellado(self.reg, {"signos": SIGNOS.split(), "modalidad": "otra"}, oficiales)
+        self.assertEqual((sin["es_reducida"], sin["mejor_columna_jugada"], sin["mejor_columna_estado"]), (None, None, "sin_apuntar"))
+        self.assertIsNone(db.lo_sellado(self.reg, None, oficiales))
+
+    def test_las_senales_del_contexto_solo_valen_si_son_de_la_jornada(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            ruta = Path(d) / "c.json"
+            ruta.write_text(json.dumps({"jornada": 29, "partidos": {"2": {"senales": [{"id": "x"}]}, "15": {"senales": []}}}), encoding="utf-8")
+            self.assertEqual(db.senales_del_contexto(29, ruta)[2], [{"id": "x"}])
+            self.assertEqual(db.senales_del_contexto(30, ruta), {})
+
+
 class InformacionFrenteACuotasTests(unittest.TestCase):
     """12/12/2026: en que se aparta el boleto real del de solo cuotas, y por que motivo."""
     SOLO_CUOTAS = "12 1 12 1 1 1 1 1 1 1 1 1 1 1"

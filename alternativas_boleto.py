@@ -89,6 +89,9 @@ def construir(signos, autor, probs, ahora, corte, motivo=None, recomendada=False
         "triples": sum(1 for s in signos if len(s) == 3), "dobles": sum(1 for s in signos if len(s) == 2),
         "p14": round(p14, 6) if p14 is not None else None, "p13_mas": round(p13, 6) if p13 is not None else None,
         "fuente_probabilidad": fuente_probabilidad, "pleno15": pleno,
+        # Las cuotas con las que se valoro al guardarla, tal cual (23/12/2026): la hora y las
+        # cuotas originales no se pierden aunque despues se revalore con otra captura.
+        "cuotas": [{s: round(q[s], 4) for s in S} for q in probs] if con_probs else None,
         "motivo": (motivo or "").strip() or None, "evidencia": (evidencia or "").strip() or None,
         "referencia_cuotas": ref,
     }
@@ -147,8 +150,12 @@ def premio(columnas, categorias):
     return round(total, 2)
 
 
-def evaluar(datos, oficiales, categorias=None, sellado=None):
-    """Cada alternativa frente al resultado. sellado: los 14 signos del resguardo, si lo hay."""
+def evaluar(datos, oficiales, categorias=None, sellado=None, probs_comunes=None, fuente_comun=None):
+    """Cada alternativa frente al resultado. sellado: los 14 signos del resguardo, si lo hay.
+    probs_comunes: 14 ternas de UNA misma captura (la ultima anterior al cierre) para volver a
+    valorar todas con la misma vara: propuestas guardadas a horas distintas se midieron con
+    cuotas distintas y sus probabilidades de 14 no se pueden comparar entre si."""
+    comunes = bool(probs_comunes) and all(probs_comunes)
     filas = []
     for a in datos.get("alternativas") or []:
         col = columnas_por_aciertos(a["signos"], oficiales)
@@ -160,6 +167,8 @@ def evaluar(datos, oficiales, categorias=None, sellado=None):
             "id": a["id"], "autor": a["autor"], "estrategia": a.get("estrategia"), "recomendada": bool(a.get("recomendada")),
             "momento": a["momento"], "mide": a["momento"] == "antes_del_cierre" and bool(a.get("recomendada")),
             "guardado_en": a["guardado_en"], "signos": a["signos"], "coste_eur": a["coste_eur"], "p14": a.get("p14"),
+            "p14_misma_captura": round(ib.p13_p14(a["signos"], probs_comunes)[1], 6) if comunes else None,
+            "p13_mas_misma_captura": round(ib.p13_p14(a["signos"], probs_comunes)[0], 6) if comunes else None,
             "aciertos": aciertos, "columnas_de_14": col.get(14, 0), "columnas_de_13": col.get(13, 0), "columnas_de_12": col.get(12, 0),
             # None = todavia no hay escrutinio (desconocido); 0.0 = escrutinio leido y no cobra.
             "premio_eur": cobra, "premio_estado": "confirmado" if cobra is not None else "desconocido",
@@ -169,7 +178,11 @@ def evaluar(datos, oficiales, categorias=None, sellado=None):
         })
     filas.sort(key=lambda f: (-f["aciertos"], f["coste_eur"], f["guardado_en"]))
     return {"temporada": datos.get("temporada"), "jornada": datos.get("jornada"), "oficiales": list(oficiales),
-            "premios_sin_pleno": bool(categorias), "alternativas": filas}
+            "premios_sin_pleno": bool(categorias),
+            "misma_captura": fuente_comun if comunes else None,
+            "nota_p14": ("'p14' es la del momento de guardar cada propuesta (cuotas de esa hora); 'p14_misma_captura' las valora todas "
+                         "con la ultima captura anterior al cierre y es la unica comparable entre propuestas."),
+            "alternativas": filas}
 
 
 def resumen(evaluaciones):

@@ -369,5 +369,99 @@ class ConstruirTest(unittest.TestCase):
         self.assertIsNone(ac.intercambios_de({}, "2026_2027", 32))
 
 
+def _sel(num, signo, p, acierta_si="sale_el_signo", cubierto=False, cambio=None, **extra):
+    return {"num": num, "partido": f"Local{num} - Visitante{num}", "signo": signo, "acierta_si": acierta_si, "p_de_acertar": p,
+            "cubierto_en_el_boleto": cubierto, "signo_sacrificado": cambio, **extra}
+
+
+class PronosticoTest(unittest.TestCase):
+    """23/12/2026: aciertos y falsas alarmas del pronostico guardado antes del cierre."""
+    PRON = {"version": "v", "guardado_en": "2026-12-25T10:00:00+00:00", "boleto_de_referencia": "registrado", "categorias": {
+        "x": {"metodos": {"cuotas": [_sel(2, "X", 0.30, cubierto=True), _sel(4, "X", 0.28), _sel(5, "X", 0.27)],
+                          "ojeador": [_sel(2, "X", 0.30, cubierto=True, confianza="alta"),
+                                      _sel(6, "X", 0.2, cambio={"entraria": "X", "num": 3, "signo": "2"})]}},
+        "favorito_dudoso": {"metodos": {"cuotas": [_sel(3, "1", 0.4, "no_sale_el_signo", cambio={"entraria": "2", "num": 2, "signo": "X"})], "ojeador": []}},
+        "x_fija": {"metodos": {"cuotas": [], "ojeador": [_sel(2, "X", 0.30)]}}}}
+
+    def test_cuenta_aciertos_falsas_alarmas_y_lo_que_esperaban_las_cuotas(self):
+        e = ac.evaluar_pronostico(self.PRON, OFICIALES)["categorias"]
+        cuotas, ojo = e["x"]["metodos"]["cuotas"], e["x"]["metodos"]["ojeador"]
+        self.assertEqual((cuotas["selecciones"], cuotas["aciertos"], cuotas["falsas_alarmas"], cuotas["esperados_por_cuotas"]), (3, 1, 2, 0.85))
+        self.assertEqual((ojo["selecciones"], ojo["aciertos"], ojo["falsas_alarmas"]), (2, 1, 1))
+        # el mismo numero de selecciones: las dos primeras de las cuotas, no las tres
+        self.assertEqual(ojo["las_cuotas_con_las_mismas_selecciones"], {"selecciones": 2, "aciertos": 1})
+        self.assertEqual((ojo["cubiertas_en_el_boleto"], ojo["aciertos_fuera_del_boleto"]), (1, 0))
+
+    def test_el_favorito_dudoso_acierta_si_el_favorito_no_gana(self):
+        e = ac.evaluar_pronostico(self.PRON, OFICIALES)["categorias"]["favorito_dudoso"]
+        fila = e["metodos"]["cuotas"]["detalle"][0]
+        self.assertTrue(fila["acerto"])                                    # en el 3 salio el 2
+        self.assertEqual(e["abstenciones"], ["ojeador"])
+        # cubrirlo quitando la X del 2, que salio: se gana uno y se pierde otro
+        self.assertEqual(fila["con_el_cambio"]["aciertos"], 0)
+        x = ac.evaluar_pronostico(self.PRON, OFICIALES)["categorias"]["x"]["metodos"]["ojeador"]
+        self.assertEqual(x["saldo_de_cubrirlas_al_mismo_precio"], -1)      # la X del 6 no salio y el 2 del 3 si
+
+    def test_sin_referencia_de_las_cuotas_no_se_inventa_la_comparacion(self):
+        e = ac.evaluar_pronostico(self.PRON, OFICIALES)["categorias"]["x_fija"]["metodos"]["ojeador"]
+        self.assertIsNone(e["las_cuotas_con_las_mismas_selecciones"])      # las cuotas se abstuvieron
+        self.assertEqual((e["aciertos"], e["esperados_por_cuotas"]), (1, 0.3))
+        self.assertIsNone(ac.evaluar_pronostico(None, OFICIALES))
+
+    def test_el_acumulado_separa_abstenciones_de_fallos(self):
+        j = ac.evaluar_jornada({**contexto(), "pronostico_de_sorpresas": self.PRON}, OFICIALES)
+        sin = ac.evaluar_jornada(contexto(), OFICIALES)
+        self.assertIsNone(sin["pronostico"])
+        t = ac.acumular_pronosticos([j, j, sin])
+        self.assertEqual(t["jornadas_con_pronostico"], 2)
+        ojo = t["por_pregunta"]["x"]["ojeador"]
+        self.assertEqual((ojo["jornadas_con_seleccion"], ojo["selecciones"], ojo["aciertos"], ojo["falsas_alarmas"]), (2, 4, 2, 2))
+        self.assertEqual(ojo["frente_a_las_cuotas_con_las_mismas"], {"selecciones": 4, "aciertos": 2, "aciertos_de_las_cuotas": 2})
+        self.assertEqual((t["por_pregunta"]["favorito_dudoso"]["ojeador"]["abstenciones"], t["por_pregunta"]["favorito_dudoso"]["ojeador"]["selecciones"]), (2, 0))
+
+
+class TiposDeSorpresaTest(unittest.TestCase):
+    """La segunda familia se mide aparte y no toca la exigencia de la primera."""
+    def _jornada(self, n_x, n_2, jornada=32):
+        c = contexto()
+        c["jornada"] = jornada
+        for n in range(1, 15):
+            c["partidos"][str(n)]["tipos_que_se_pudieron_mirar"] = ["favorito_marca_poco", "favorito_encaja_mucho"]
+            c["partidos"][str(n)]["tipo_de_sorpresa"] = (
+                ([{"id": "favorito_marca_poco", "apunta_a": "X", "certeza": "hecho_comprobado"}] if n <= n_x else [])
+                + ([{"id": "favorito_encaja_mucho", "apunta_a": "2", "certeza": "hecho_comprobado"}] if n <= n_2 else []))
+        return {"temporada": "2026_2027", **ac.evaluar_jornada(c, OFICIALES)}
+
+    def test_cada_senal_se_mide_contra_el_signo_al_que_apunta(self):
+        f = self._jornada(3, 3)["partidos"]
+        self.assertEqual([(t["id"], t["salio"], t["esperado"]) for t in f[1]["tipos"]],
+                         [("favorito_marca_poco", True, 0.22), ("favorito_encaja_mucho", False, 0.18)])      # en el 2 salio la X
+        self.assertEqual([t["salio"] for t in f[2]["tipos"]], [False, True])                                 # en el 3 salio el 2
+
+    def test_familia_aparte_con_su_propio_umbral(self):
+        import contexto_partidos as cp
+        jornadas = [self._jornada(3, 14, 32 + k) for k in range(3)]
+        e = ac.evaluar_tipos(jornadas)
+        self.assertEqual((e["hipotesis"], e["jornadas_con_estos_datos"]), (len(cp.HIPOTESIS_DE_TIPO), 3))
+        self.assertAlmostEqual(e["umbral_de_cada_mirada"], round(0.05 / (len(cp.HIPOTESIS_DE_TIPO) * 3), 5))
+        poco = e["por_hipotesis"]["favorito_marca_poco"]
+        self.assertEqual((poco["apariciones"], poco["salio_lo_que_apuntaba"], poco["estado"], poco["apunta_a"]), (9, 3, "pocos_datos", "empate"))
+        self.assertEqual(poco["con_la_senal"], {"partidos": 9, "favorito_gano": 3, "favorito_empato": 3, "favorito_perdio": 3, "esperado_que_ganara": 5.4})
+        self.assertEqual(poco["sin_la_senal_pudiendose_mirar"]["partidos"], 33)
+        mucho = e["por_hipotesis"]["favorito_encaja_mucho"]
+        self.assertEqual((mucho["apariciones"], len(mucho["miradas"]), mucho["miradas"][0]["mirada_a"]), (42, 1, 30))
+        self.assertEqual(e["favoritos_caidos"], {"total": 6, "por_empate": 3, "por_derrota": 3, "sin_ninguna_senal_de_esta_familia": 0,
+                                                 "sin_ninguna_senal_de_ninguna_familia": 0})
+        # la primera familia no se entera: mismo umbral con o sin la segunda
+        direccionales = sorted(i for i, (efecto, _) in cp.HIPOTESIS.items() if efecto != "sin_direccion")
+        self.assertEqual(ac.evaluar_hipotesis(jornadas, direccionales)["umbral_de_cada_mirada"], round(0.05 / (len(direccionales) * 3), 5))
+
+    def test_las_jornadas_anteriores_a_esta_familia_no_cuentan_como_ausencia_de_senal(self):
+        vieja = {"temporada": "2026_2027", **ac.evaluar_jornada(contexto(), OFICIALES)}
+        e = ac.evaluar_tipos([vieja])
+        self.assertEqual(e["jornadas_con_estos_datos"], 0)
+        self.assertEqual(e["por_hipotesis"]["favorito_marca_poco"]["sin_la_senal_pudiendose_mirar"]["partidos"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

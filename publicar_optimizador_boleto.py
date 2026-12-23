@@ -441,7 +441,23 @@ def revision_de_fijos(prediccion, partidos, signos, probs_ref):
                               "p14_antes": round(cambio["p14_antes"], 6), "p14_despues": round(cambio["p14_despues"], 6),
                               "mejora_el_14": cambio["p14_despues"] > cambio["p14_antes"], "signos": cambio["signos"]}
         salida.append(fila)
-    salida.sort(key=lambda r: (-len(r["senales"]), r["prob_fijo"]))
+    # 23/12/2026 (auditoria J1-J31): cada fijo lleva ademas su riesgo separado por tipo y la
+    # proteccion al mismo precio para CADA signo que deja fuera (no solo el de 'signo_a_cubrir'),
+    # con el 14 y el 13 o mas. Las cuentas son las de intercambios_boleto.fijos_expuestos.
+    try:
+        import intercambios_boleto as ib
+        por_num = {f["num"]: f for f in ib.fijos_expuestos([str(s) for s in signos], probs_ref)["lista"]}
+        campos = ("prob_descartados", "favorito", "segundo", "diferencia_primero_segundo", "es_el_favorito", "riesgo_de_empate",
+                  "riesgo_de_victoria_del_contrario", "riesgos", "expuesto")
+        for fila in salida:
+            f = por_num.get(fila["num"])
+            if f:
+                fila.update({c: f[c] for c in campos})
+                fila["proteccion"] = [{k: p[k] for k in ("entra", "donante", "sale", "cuota_que_sale", "p14_despues", "p13_mas_despues", "mejora_el_14")}
+                                      for p in f["proteccion"]]
+    except Exception:
+        pass
+    salida.sort(key=lambda r: (not r.get("expuesto"), -len(r["senales"]), r["prob_fijo"]))
     return salida
 
 

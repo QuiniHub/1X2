@@ -75,6 +75,18 @@ class PortadaTest(unittest.TestCase):
         self.assertIn("no mide", PORTADA)
         self.assertIn("Borrador local", PORTADA)
 
+    def test_los_fijos_expuestos_estan_en_la_portada(self):
+        # 23/12/2026: boton en la columna izquierda, linea en la ficha del partido y ventana con todos.
+        for trozo in ('id="verFijos"', 'id="verFijos2"', "function ventanaFijos()", "function fijoHtml(", "function fijosDe(b, todos)",
+                      "Protegerlo al mismo precio", "ningún fijo queda prohibido", "El aviso es el mismo para un 1, una X o un 2"):
+            self.assertIn(trozo, PORTADA)
+        self.assertIn("fijosDe", bloques_puros())                      # la cuenta es pura: se ejecuta en las pruebas
+
+    def test_el_pronostico_de_sorpresas_y_la_segunda_familia_se_ven_en_la_portada(self):
+        for trozo in ('id="verPronostico"', "function ventanaPronostico()", "E.pronostico = E.contexto ? (ctx.pronostico_de_sorpresas || null) : null",
+                      "tipo_de_sorpresa", "Se abstienen:", "no cambia el boleto ni el motor"):
+            self.assertIn(trozo, PORTADA)
+
     def test_probar_un_cambio_tiene_los_dos_modos_y_sus_botones(self):
         for trozo in ('data-modo-cambio="auto"', 'data-modo-cambio="manual"', 'id="manA"',
                       'id="manB"', 'data-man-s', 'data-man-f', 'id="btnComparar"',
@@ -134,6 +146,10 @@ const salida = {
   caben_36: estructurasQueCaben(TABLA, 36, null, ocho).map(x => [x.k, x.coste, x.total]),
   caben_36_max_38: estructurasQueCaben(TABLA, 36, 38, ocho).map(x => x.k),
   caben_48: estructurasQueCaben(TABLA, 48, null, ocho).map(x => x.k),
+  fijos: fijosDe(sellado, t).map(f => ({num: f.num, fijo: f.fijo, p: f.p, descartados: f.descartados, segundo: f.segundo, diferencia: f.diferencia,
+    empate: f.empate, contrario: f.contrario, riesgos: f.riesgos, expuesto: f.expuesto,
+    proteccion: f.proteccion.map(x => [x.s, x.d, x.f, x.p14, x.mejora])})),
+  fijo_x: fijosDe('1 1 1 1 1 1 1 1 1 1 1 1 1 X'.split(' '), []).filter(f => f.fijo === 'X').map(f => [f.empate, f.contrario, f.riesgos, f.fuera.map(x => x.s)]),
 };
 const TIT = {titulares: [
   {titulo: 'Chelsea - Aston Villa, en directo', url: 'https://ejemplo.test/a', temas: [], ambito: 'otro_equipo', otros: ['Chelsea']},
@@ -292,6 +308,33 @@ class PortadaCuentasNodeTest(unittest.TestCase):
         self.assertEqual(s["primero"], [9, "2", 2, "2"])          # el que hacia 12
         self.assertEqual(s["tercero"], [14, "X", 12, "X"])        # el que daba el 14
         self.assertAlmostEqual(s["tercero_p14"] * 100, 0.2240, places=4)
+
+    def test_los_fijos_expuestos_son_los_de_python_en_la_j31(self):
+        import intercambios_boleto as ib
+        probs = [{g: v / 100 for g, v in zip("1X2", c)} for c in CUOTAS_J31]
+        py = ib.fijos_expuestos("1 1X2 12 1 1 2 1 2 1X 1 X2 1X 1 1".split(), probs)["lista"]
+        js = self.s["fijos"]
+        self.assertEqual([f["num"] for f in js], [f["num"] for f in py])                 # mismo orden: el expuesto primero
+        self.assertEqual([f["riesgos"] for f in js], [f["riesgos"] for f in py])
+        for a, b in zip(js, py):
+            self.assertAlmostEqual(a["p"], b["prob_fijo"], places=4)
+            self.assertAlmostEqual(a["descartados"], b["prob_descartados"], places=4)
+            self.assertEqual(a["segundo"], b["segundo"]["signo"])
+            self.assertAlmostEqual(a["diferencia"], b["diferencia_primero_segundo"], places=4)
+            self.assertAlmostEqual(a["empate"], b["riesgo_de_empate"], places=4)
+            self.assertAlmostEqual(a["contrario"], b["riesgo_de_victoria_del_contrario"], places=4)
+            self.assertEqual([x[:3] for x in a["proteccion"]], [[p["entra"], p["donante"], p["sale"]] for p in b["proteccion"]])
+            for x, p in zip(a["proteccion"], b["proteccion"]):
+                self.assertAlmostEqual(x[3], p["p14_despues"], places=6)
+                self.assertEqual(x[4], p["mejora_el_14"])
+        self.assertEqual((js[0]["num"], js[0]["expuesto"], sum(f["expuesto"] for f in js)), (14, True, 1))    # Tenerife, el unico fallo
+
+    def test_una_x_fija_no_tiene_riesgo_de_empate_sino_los_dos_signos_que_deja_fuera(self):
+        empate, contrario, riesgos, fuera = self.s["fijo_x"][0]
+        self.assertIsNone(empate)
+        self.assertIsNone(contrario)
+        self.assertEqual(riesgos, ["signo_poco_probable", "favorito_fuera", "favorito_debil"])
+        self.assertEqual(fuera, ["1", "2"])
 
     def test_fallo_1_recuperar_sin_elige_8_no_cambia_el_precio(self):
         s = self.s

@@ -94,7 +94,11 @@ def evaluar_partido(num, c, oficial):
             "favorito_gano": oficial == fav, "fallo_por": None if oficial == fav else ("empate" if oficial == "X" else "derrota"),
             "senales": senales, "avisos_contra_el_favorito": sum(s["papel"] == "contra_el_favorito" for s in senales),
             "causas_contra_el_favorito": len({(s["lado"], s["causa"]) for s in senales if s["papel"] == "contra_el_favorito"}),
-            "desconocido": len(c.get("desconocido") or [])}
+            "desconocido": len(c.get("desconocido") or []),
+            # segunda familia (23/12/2026): a que signo apuntaba la caida del favorito
+            "tipos": [{"id": t["id"], "apunta_a": t["apunta_a"], "certeza": t.get("certeza"), "salio": oficial == t["apunta_a"],
+                       "esperado": q[t["apunta_a"]]} for t in c.get("tipo_de_sorpresa") or [] if t.get("apunta_a") in S],
+            "tipos_mirables": list(c.get("tipos_que_se_pudieron_mirar") or [])}
 
 
 def _boleto(signos, oficiales, caidos, cuotas=None):
@@ -124,6 +128,114 @@ def intercambios_de(marcador, temporada, jornada):
     return None
 
 
+def evaluar_pronostico(pronostico, oficiales):
+    """Lo que acerto cada metodo del pronostico de sorpresas guardado antes del cierre. Una
+    seleccion que no acierta es una falsa alarma. Cada metodo se compara con las cuotas con el
+    MISMO numero de selecciones (las primeras k de las cuotas, que van ordenadas), y con lo que
+    las cuotas esperaban de sus propias selecciones. Sin veredicto: solo cuenta."""
+    if not pronostico or not pronostico.get("categorias"):
+        return None
+    categorias = {}
+    for categoria, d in pronostico["categorias"].items():
+        metodos = {}
+        for metodo, filas in (d.get("metodos") or {}).items():
+            detalle = []
+            for f in filas:
+                oficial = oficiales[f["num"] - 1]
+                acerto = (oficial == f["signo"]) if f.get("acierta_si") != "no_sale_el_signo" else (oficial != f["signo"])
+                fila = {k: f.get(k) for k in ("num", "partido", "signo", "acierta_si", "p_de_acertar", "confianza", "fuente", "hora", "cubierto_en_el_boleto")}
+                fila.update(resultado=oficial, acerto=acerto)
+                cambio = f.get("signo_sacrificado")
+                if cambio:        # lo que habria pasado cubriendola al mismo precio
+                    gana, pierde = oficial == cambio["entraria"], oficiales[cambio["num"] - 1] == cambio["signo"]
+                    fila["con_el_cambio"] = {"entraba": cambio["entraria"], "salia": f"{cambio['signo']} del partido {cambio['num']}", "aciertos": int(gana) - int(pierde)}
+                detalle.append(fila)
+            metodos[metodo] = {"selecciones": len(detalle), "aciertos": sum(x["acerto"] for x in detalle),
+                               "falsas_alarmas": sum(not x["acerto"] for x in detalle),
+                               "esperados_por_cuotas": round(sum(x["p_de_acertar"] or 0 for x in detalle), 4),
+                               "cubiertas_en_el_boleto": sum(bool(x["cubierto_en_el_boleto"]) for x in detalle),
+                               "aciertos_fuera_del_boleto": sum(x["acerto"] and x["cubierto_en_el_boleto"] is False for x in detalle),
+                               "saldo_de_cubrirlas_al_mismo_precio": sum(x["con_el_cambio"]["aciertos"] for x in detalle if x.get("con_el_cambio")),
+                               "detalle": detalle}
+        base = (metodos.get("cuotas") or {}).get("detalle") or []
+        for metodo, v in metodos.items():
+            k = v["selecciones"]
+            if metodo != "cuotas" and k:
+                v["las_cuotas_con_las_mismas_selecciones"] = ({"selecciones": k, "aciertos": sum(x["acerto"] for x in base[:k])}
+                                                              if len(base) >= k else None)
+        categorias[categoria] = {"metodos": metodos, "abstenciones": sorted(m for m, v in metodos.items() if not v["selecciones"])}
+    return {"version": pronostico.get("version"), "guardado_en": pronostico.get("guardado_en"),
+            "boleto_de_referencia": pronostico.get("boleto_de_referencia"), "categorias": categorias}
+
+
+def acumular_pronosticos(jornadas):
+    """La cuenta de todas las jornadas, por pregunta y por metodo. Descriptiva."""
+    tabla, con = {}, 0
+    for j in jornadas:
+        p = j.get("pronostico")
+        if not p:
+            continue
+        con += 1
+        for categoria, d in p["categorias"].items():
+            for metodo, v in d["metodos"].items():
+                t = tabla.setdefault(categoria, {}).setdefault(metodo, {
+                    "jornadas_con_seleccion": 0, "abstenciones": 0, "selecciones": 0, "aciertos": 0, "falsas_alarmas": 0, "esperados_por_cuotas": 0.0,
+                    "cubiertas_en_el_boleto": 0, "aciertos_fuera_del_boleto": 0, "saldo_de_cubrirlas_al_mismo_precio": 0,
+                    "frente_a_las_cuotas_con_las_mismas": {"selecciones": 0, "aciertos": 0, "aciertos_de_las_cuotas": 0}})
+                if not v["selecciones"]:
+                    t["abstenciones"] += 1
+                    continue
+                t["jornadas_con_seleccion"] += 1
+                for k in ("selecciones", "aciertos", "falsas_alarmas", "cubiertas_en_el_boleto", "aciertos_fuera_del_boleto", "saldo_de_cubrirlas_al_mismo_precio"):
+                    t[k] += v[k]
+                t["esperados_por_cuotas"] = round(t["esperados_por_cuotas"] + v["esperados_por_cuotas"], 4)
+                par = v.get("las_cuotas_con_las_mismas_selecciones")
+                if par:
+                    c = t["frente_a_las_cuotas_con_las_mismas"]
+                    c["selecciones"] += par["selecciones"]
+                    c["aciertos"] += v["aciertos"]
+                    c["aciertos_de_las_cuotas"] += par["aciertos"]
+    return {"que_es": ("Aciertos y falsas alarmas del pronostico de sorpresas guardado antes de cada cierre, por pregunta y por metodo. "
+                       "Solo cuenta lo guardado antes del cierre; nada reconstruido despues entra aqui."),
+            "aviso": ("Tres selecciones por jornada son muy pocas: harian falta decenas de jornadas para distinguir un metodo de otro. "
+                      "Esto se mira, no da veredictos ni cambia el boleto."),
+            "jornadas_con_pronostico": con, "por_pregunta": tabla}
+
+
+def evaluar_tipos(jornadas):
+    """La segunda familia (como cae un favorito), con las mismas miradas fijadas y la exigencia
+    repartida solo entre SUS hipotesis: no toca el umbral ni los veredictos de la primera."""
+    import contexto_partidos as cp
+    ids = sorted(cp.HIPOTESIS_DE_TIPO)
+    con_datos = [j for j in jornadas if any("tipos_mirables" in f and f["tipos_mirables"] for f in j["partidos"])]
+    tabla = {}
+    for ident in ids:
+        por_jornada = [[(bool(t["salio"]), t["esperado"]) for f in j["partidos"] for t in f.get("tipos") or [] if t["id"] == ident] for j in con_datos]
+        fila = veredicto_de(por_jornada, con_datos, len(ids))
+        con = [f for j in con_datos for f in j["partidos"] if any(t["id"] == ident for t in f.get("tipos") or [])]
+        sin = [f for j in con_datos for f in j["partidos"] if ident in (f.get("tipos_mirables") or []) and f not in con]
+        reparto = lambda filas: {"partidos": len(filas), "favorito_gano": sum(f["favorito_gano"] for f in filas),
+                                 "favorito_empato": sum(f["fallo_por"] == "empate" for f in filas),
+                                 "favorito_perdio": sum(f["fallo_por"] == "derrota" for f in filas),
+                                 "esperado_que_ganara": round(sum(f["p_favorito"] for f in filas), 2)}
+        fila.update(apunta_a=cp.HIPOTESIS_DE_TIPO[ident][0], que=cp.HIPOTESIS_DE_TIPO[ident][1],
+                    con_la_senal=reparto(con), sin_la_senal_pudiendose_mirar=reparto(sin))
+        tabla[ident] = fila
+    caidos = [f for j in con_datos for f in j["partidos"] if not f["favorito_gano"]]
+    return {"version": cp.VERSION_TIPOS, "escrito_el": "2026-12-23", "hipotesis": len(ids), "alfa": ALFA, "miradas_fijadas": list(MIRADAS),
+            "umbral_de_cada_mirada": round(ALFA / (len(ids) * len(MIRADAS)), 5),
+            "que_es": "Si el favorito cae, ¿por empate o por victoria del rival? Cada hipotesis apunta a UN signo y se compara con lo que le daban las cuotas a ese signo.",
+            "familia_aparte": ("Estas hipotesis reparten su propio 5 % entre ellas y sus tres miradas; el umbral y los veredictos de la primera familia no "
+                               "cambian. Entre las dos familias el riesgo de algun indicio falso es de hasta el 10 %: por eso un indicio sigue "
+                               "necesitando confirmarse con jornadas posteriores."),
+            "jornadas_con_estos_datos": len(con_datos),
+            "favoritos_caidos": {"total": len(caidos), "por_empate": sum(f["fallo_por"] == "empate" for f in caidos),
+                                 "por_derrota": sum(f["fallo_por"] == "derrota" for f in caidos),
+                                 "sin_ninguna_senal_de_esta_familia": sum(not f.get("tipos") for f in caidos),
+                                 "sin_ninguna_senal_de_ninguna_familia": sum(not f.get("tipos") and f["avisos_contra_el_favorito"] == 0 for f in caidos)},
+            "no_se_puede_mirar": cp.NO_SE_PUEDE_MIRAR, "por_hipotesis": tabla}
+
+
 def evaluar_jornada(contexto, oficiales, sellado=None, intercambios=None):
     """Lo que paso en una jornada cerrada, visto con el contexto guardado antes del cierre."""
     filas = [f for f in (evaluar_partido(n, (contexto.get("partidos") or {}).get(str(n)) or {}, oficiales[n - 1]) for n in range(1, 15)) if f]
@@ -151,6 +263,7 @@ def evaluar_jornada(contexto, oficiales, sellado=None, intercambios=None):
                     **{k: v for k, v in (_boleto(sellado, oficiales, nums, cuotas) or {}).items() if k != "signos"}}
                    if sellado and len(sellado) == 14 else None,
         "intercambios_al_mismo_precio": intercambios,
+        "pronostico": evaluar_pronostico(contexto.get("pronostico_de_sorpresas"), oficiales),
     }
 
 
@@ -456,6 +569,7 @@ def construir(directorio_fotos=None, directorio_jornadas=None, jugadas=None, aho
         "criterio": CRITERIO, "minimo_de_apariciones": MINIMO_APARICIONES,
         "jornadas_evaluadas": len(evaluadas), "jornadas_con_contexto_sin_cerrar": pendientes,
         "acumulado": acumular(evaluadas), "hipotesis": evaluar_hipotesis(evaluadas, direccionales),
+        "tipos_de_sorpresa": evaluar_tipos(evaluadas), "pronostico_de_sorpresas": acumular_pronosticos(evaluadas),
         "ausencias_despues": resumen_de_seguimientos(seguimientos), "jornadas": evaluadas,
         "retrospectivo": {"jornadas": [], "nota": "Vacio. Aqui irian, aparte, los analisis hechos con datos reconstruidos despues del cierre."},
         "intercambios": "Los intercambios al mismo precio los mide decisiones_boleto.py (marcador_decisiones.json); aqui se copia su saldo por jornada.",

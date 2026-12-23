@@ -155,14 +155,22 @@
       "activa": true
     },
     {
-      "id": "R13_x_fija",
-      "titulo": "X fija: avisar, es una apuesta a un solo signo poco probable",
-      "origen": "Estudio del 08/12/2026 (reports/estudio_fijos_y_reducida.json), aprobado por Marc",
-      "dato": "26/27: de 13 X fijas selladas entraron 3 (23%). Segun los porcentajes de Losilla de esas 13 se esperaban 3,5: la X fija no rinde peor de lo esperado, es que parte de una probabilidad baja (auditoria externa 09/12/2026). Aviso para decidirlo a conciencia, no prueba de defecto.",
-      "comprobacion": "Aviso por cada partido jugado con X fija (sin doble ni triple).",
-      "parametros": {},
+      "id": "R13_fijo_poco_probable",
+      "titulo": "Fijo a un signo poco probable: el mismo aviso para un 1, una X o un 2",
+      "origen": "Estudio del 08/12/2026 (reports/estudio_fijos_y_reducida.json), aprobado por Marc, como 'X fija'. Revisada el 23/12/2026 (auditoria J1-J31 de Codex, reproducida): un 1 o un 2 con la misma probabilidad tiene el mismo riesgo.",
+      "dato": "26/27, 26 jornadas con boleto sellado y foto valida, 220 fijos (mercado: consenso de Losilla hasta la J27 y cuotas reales desde la J28): 12 X fijas, entraron 3 y se esperaban 3,4; 26 fijos al 1 o al 2 por debajo del 45 %, entraron 6 y se esperaban 9,8. No hay evidencia de un riesgo propio del empate: el riesgo es la probabilidad baja del signo. Todos los fijos: 137 aciertos frente a 133,3 esperados. Muestras pequenas: describe, no demuestra.",
+      "comprobacion": "Aviso por cada fijo cuyo signo no llega a `probabilidad_minima` segun el mercado, sea cual sea el signo; dice lo que deja fuera y cuanto vale cada signo descartado. Dejar fuera al favorito lo avisa R02 y no se repite aqui. No prohibe el fijo.",
+      "parametros": {
+        "probabilidad_minima": 0.45
+      },
       "severidad": "media",
-      "activa": true
+      "activa": true,
+      "historial": [
+        {
+          "fecha": "2026-12-23",
+          "cambio": "Antes 'R13_x_fija': avisaba de toda X fija, tuviera la probabilidad que tuviera, y de ningun 1 o 2 fijo con la misma probabilidad."
+        }
+      ]
     },
     {
       "id": "R14_reducida_con_bote",

@@ -100,6 +100,42 @@ CERTEZA_DE = {"ausencias_de_peso": VISTA, "ausencias_en_una_linea": VISTA, "expu
               "bajas_conocidas": CONFIRMADA, "baja_conocida_de_un_habitual": CONFIRMADA}
 
 
+# --- Segunda familia (23/12/2026, auditoria J1-J31 de Codex): COMO cae un favorito -------------
+# Las 18 de arriba dicen si un favorito puede fallar; estas apuntan a UN signo: el empate o la
+# victoria del rival. Son otra familia: no entran en 'senales', no mueven el boleto experimental
+# y se miran aparte (aprendizaje_contexto.py), para no tocar la exigencia de las 14 primeras.
+# Escritas antes de ver un solo resultado con ellas; los umbrales son para mirar, no los usa el motor.
+VERSION_TIPOS = "2026-12-23.1"
+MIN_PARTIDOS_DE_LIGA = 8
+HIPOTESIS_DE_TIPO = {
+    "favorito_marca_poco": ("empate", "El favorito marca un gol o menos por partido en su liga (8 partidos o mas)"),
+    "rival_encaja_poco": ("empate", "El rival encaja un gol o menos por partido en su liga (8 o mas)"),
+    "favorito_sin_su_goleador": ("empate", "El maximo goleador entre los habituales del favorito (3 goles o mas) no jugo el ultimo partido de liga o es baja"),
+    "favorito_sin_su_portero": ("derrota", "El portero habitual del favorito no jugo el ultimo partido de liga o es baja"),
+    "favorito_con_bajas_atras": ("derrota", "Dos o mas defensas habituales del favorito no jugaron el ultimo partido de liga o son baja"),
+    "favorito_encaja_mucho": ("derrota", "El favorito encaja 1,5 goles o mas por partido en su liga (8 o mas)"),
+    "rival_marca_mucho": ("derrota", "El rival marca 1,5 goles o mas por partido en su liga (8 o mas)"),
+    "rival_fuerte_en_su_campo": ("derrota", "El favorito juega fuera y el local suma 2 puntos o mas por partido en su campo (5 o mas)"),
+}
+NO_SE_PUEDE_MIRAR = {
+    "capacidad_de_remontada": "haria falta el minuto de cada gol de cada partido; las fuentes gratuitas que se leen no lo dan de forma fiable",
+    "sorpresa_sin_fragilidad_aparente": "no es una hipotesis: se cuenta al cierre cuantos favoritos caen sin ninguna de estas senales",
+}
+
+# --- Pronostico independiente de sorpresas (23/12/2026) ---------------------------------------
+# Antes de cada cierre, las mismas preguntas contestadas por tres metodos: las cuotas, el motor y
+# el ojeador (lo que el ojeador guarda con 'observar --pronostico'). Siempre SELECCIONES por
+# metodo como mucho; quien no ve nada, se abstiene. Definiciones escritas antes de tener datos.
+VERSION_PRONOSTICO = "2026-12-23.1"
+SELECCIONES = 3
+UMBRAL_CON_DUENO = 0.45          # 'sorpresa concreta': un signo que no es el favorito en un partido con dueno
+UMBRAL_SEGURO = 0.55             # 'favorito aparentemente seguro'
+UMBRAL_PROFUNDA = 0.20           # 'sorpresa profunda': un signo por debajo del 20 % en las cuotas
+PRONOSTICOS = ("x", "sorpresa", "favorito_dudoso", "x_fija", "profunda")
+MAXIMO_POR_PRONOSTICO = {"x": SELECCIONES, "sorpresa": SELECCIONES, "favorito_dudoso": 1, "x_fija": 1, "profunda": SELECCIONES}
+CONFIANZAS = ("alta", "media", "baja")
+
+
 def _json(ruta, defecto=None):
     try:
         return json.loads(Path(ruta).read_text(encoding="utf-8"))
@@ -252,6 +288,179 @@ def senales_de_bajas(bajas, lado, equipo):
     return salida
 
 
+def _faltan(ficha, bajas):
+    """Habituales de un equipo que pueden faltar: [(detalle del habitual, certeza)]. Una baja
+    confirmada por la fuente sustituye a la ausencia vista en el ultimo partido."""
+    ro = (ficha or {}).get("rotacion") or {}
+    vistos = {h.get("n"): (h, VISTA) for h in (ro.get("ausencias") or {}).get("habituales") or []}
+    for f in (bajas or {}).get("jugadores") or []:
+        if f.get("habitual") and f.get("tipo") != "duda":
+            h = habitual_de(f["jugador"], ro.get("habituales_detalle")) or {"n": f["jugador"], "linea": f.get("linea")}
+            vistos[h.get("n")] = (h, CONFIRMADA)
+    return list(vistos.values())
+
+
+def tipos_de_sorpresa(q, fichas, bajas=None):
+    """Las senales de la SEGUNDA familia para un partido: cada una apunta a un signo (el empate o
+    la victoria del rival). Devuelve (senales, mirables): 'mirables' son las hipotesis para las
+    que habia datos; una que no se pudo mirar no es una senal ausente."""
+    fav = favorito_de(q)
+    if not fav:
+        return [], []
+    lado_f, lado_r = ("local", "visitante") if fav["signo"] == "1" else ("visitante", "local")
+    signo_rival = "2" if fav["signo"] == "1" else "1"
+    f, r = (fichas or {}).get(lado_f) or {}, (fichas or {}).get(lado_r) or {}
+    senales, mirables = [], []
+    def mira(ident, hay_datos, cumple, texto, lado, certeza=HECHO):
+        if not hay_datos:
+            return
+        mirables.append(ident)
+        if cumple:
+            efecto = HIPOTESIS_DE_TIPO[ident][0]
+            senales.append({"id": ident, "lado": lado, "equipo": (f if lado == lado_f else r).get("equipo"), "efecto": efecto,
+                            "apunta_a": "X" if efecto == "empate" else signo_rival, "certeza": certeza, "texto": texto})
+    bf, br = (f.get("balance") or {}) if f.get("estado") == "ok" else {}, (r.get("balance") or {}) if r.get("estado") == "ok" else {}
+    liga = lambda b, campo: b.get("pj", 0) >= MIN_PARTIDOS_DE_LIGA and isinstance(b.get(campo), (int, float))
+    por = lambda b, campo: b[campo] / b["pj"]
+    coma = lambda v: f"{v:.2f}".replace(".", ",")
+    mira("favorito_marca_poco", liga(bf, "gf"), liga(bf, "gf") and por(bf, "gf") <= 1.0,
+         f"El favorito marca {coma(por(bf, 'gf'))} goles por partido ({bf.get('gf')} en {bf.get('pj')})" if liga(bf, "gf") else "", lado_f)
+    mira("rival_encaja_poco", liga(br, "gc"), liga(br, "gc") and por(br, "gc") <= 1.0,
+         f"El rival encaja {coma(por(br, 'gc'))} goles por partido ({br.get('gc')} en {br.get('pj')})" if liga(br, "gc") else "", lado_r)
+    mira("favorito_encaja_mucho", liga(bf, "gc"), liga(bf, "gc") and por(bf, "gc") >= 1.5,
+         f"El favorito encaja {coma(por(bf, 'gc'))} goles por partido ({bf.get('gc')} en {bf.get('pj')})" if liga(bf, "gc") else "", lado_f)
+    mira("rival_marca_mucho", liga(br, "gf"), liga(br, "gf") and por(br, "gf") >= 1.5,
+         f"El rival marca {coma(por(br, 'gf'))} goles por partido ({br.get('gf')} en {br.get('pj')})" if liga(br, "gf") else "", lado_r)
+    casa = ((r.get("en_su_campo") or {}).get("balance") or {}) if r.get("estado") == "ok" else {}
+    hay_casa = lado_r == "local" and casa.get("pj", 0) >= 5
+    puntos = (3 * casa.get("g", 0) + casa.get("e", 0)) / casa["pj"] if hay_casa else 0
+    mira("rival_fuerte_en_su_campo", hay_casa, hay_casa and puntos >= 2.0,
+         f"El local suma {coma(puntos)} puntos por partido en su campo ({casa.get('g')}-{casa.get('e')}-{casa.get('p')})" if hay_casa else "", lado_r)
+    ro = (f.get("rotacion") or {}) if f.get("estado") == "ok" else {}
+    detalle = ro.get("habituales_detalle") or []
+    if ro.get("estado") == "ok" and detalle:
+        faltan = _faltan(f, (bajas or {}).get(lado_f))
+        peor = lambda filas: CONFIRMADA if any(c == CONFIRMADA for _, c in filas) else VISTA
+        porteros = [x for x in faltan if x[0].get("linea") == "porteria"]
+        mira("favorito_sin_su_portero", any(h.get("linea") == "porteria" for h in detalle), bool(porteros),
+             "Puede faltar el portero habitual: " + ", ".join(h["n"] for h, _ in porteros), lado_f, peor(porteros) if porteros else HECHO)
+        atras = [x for x in faltan if x[0].get("linea") == "defensa"]
+        mira("favorito_con_bajas_atras", any(h.get("linea") == "defensa" for h in detalle), len(atras) >= 2,
+             "Pueden faltar defensas habituales: " + ", ".join(h["n"] for h, _ in atras), lado_f, peor(atras) if atras else HECHO)
+        goles = sorted((h.get("goles") or 0 for h in detalle), reverse=True)
+        unico = bool(goles) and goles[0] >= 3 and (len(goles) == 1 or goles[0] > goles[1])
+        goleador = next((h for h in detalle if (h.get("goles") or 0) == goles[0]), None) if unico else None
+        falta = [x for x in faltan if goleador and x[0].get("n") == goleador.get("n")]
+        mira("favorito_sin_su_goleador", unico, bool(falta),
+             f"Puede faltar su maximo goleador entre los habituales: {goleador['n']} ({goles[0]} goles en los partidos mirados)" if goleador else "",
+             lado_f, peor(falta) if falta else HECHO)
+    return senales, mirables
+
+
+def _seleccion(partidos, num, signo, metodo, motivo, fuente, hora=None, confianza=None, acierta_si="sale_el_signo"):
+    p = partidos[str(num)]
+    q, motor = p["cuotas"], p.get("motor") or {}
+    return {"num": num, "partido": p["partido"], "signo": signo, "metodo": metodo,
+            "probabilidad": q[signo], "probabilidad_del_motor": motor.get(signo),
+            # lo que tiene que pasar para que la seleccion acierte, y lo probable que era segun las cuotas
+            "acierta_si": acierta_si, "p_de_acertar": round(q[signo] if acierta_si == "sale_el_signo" else 1 - q[signo], 4),
+            "motivo": motivo, "fuente": fuente, "hora": hora, "confianza": confianza}
+
+
+def pronostico_de_sorpresas(partidos, observaciones=None, boleto=None, que_boleto=None, ahora=None):
+    """Las mismas preguntas, contestadas por las cuotas, el motor, el contexto (solo donde tiene
+    algo que decir) y el ojeador, antes del cierre. partidos: los del contexto (con 'cuotas' y
+    'motor'). boleto: 14 signos para decir si cada seleccion esta cubierta y que habria que
+    quitar para cubrirla al mismo precio. Solo se guarda: nada de aqui toca el motor."""
+    nums = [n for n in range(1, 15) if (partidos.get(str(n)) or {}).get("cuotas")]
+    if len(nums) < 14:
+        return None
+    q = {n: partidos[str(n)]["cuotas"] for n in nums}
+    motor = {n: partidos[str(n)].get("motor") for n in nums}
+    con_motor = all(motor[n] for n in nums)
+    fav = {n: max(S, key=lambda s: q[n][s]) for n in nums}                       # el signo mas probable (puede ser la X)
+    equipo = {n: favorito_de(q[n])["signo"] for n in nums}                        # el equipo favorito
+    hora = (ahora or datetime.now(timezone.utc)).replace(microsecond=0).isoformat()
+    sel = lambda n, s, metodo, motivo, **k: _seleccion(partidos, n, s, metodo, motivo, k.pop("fuente", metodo), k.pop("hora", hora), **k)
+    pc = lambda v: f"{round(v * 100)} %"
+    causas_contra = lambda n: len({(s["lado"], s.get("causa")) for s in partidos[str(n)].get("senales") or [] if equipo[n] in (s.get("en_contra_de") or [])})
+    a_favor = lambda n, g: len({(s["lado"], s.get("causa")) for s in partidos[str(n)].get("senales") or [] if g in (s.get("a_favor_de") or [])})
+    salida = {c: {} for c in PRONOSTICOS}
+
+    # 1) las X mas probables
+    salida["x"]["cuotas"] = [sel(n, "X", "cuotas", f"empate al {pc(q[n]['X'])} en las cuotas") for n in sorted(nums, key=lambda n: (-q[n]["X"], n))[:SELECCIONES]]
+    # 2) sorpresas concretas: un signo que no es el favorito, en un partido con dueno
+    candidatos = [(n, s) for n in nums if q[n][fav[n]] >= UMBRAL_CON_DUENO for s in S if s != fav[n]]
+    salida["sorpresa"]["cuotas"] = [sel(n, s, "cuotas", f"el {s} al {pc(q[n][s])} con el favorito al {pc(q[n][fav[n]])}")
+                                    for n, s in sorted(candidatos, key=lambda x: (-q[x[0]][x[1]], x[0]))[:SELECCIONES]]
+    # 3) el favorito aparentemente seguro que mas dudas genera (acierta si NO gana)
+    seguros = [n for n in nums if q[n][equipo[n]] >= UMBRAL_SEGURO]
+    duda = lambda n, metodo, motivo: sel(n, equipo[n], metodo, motivo, acierta_si="no_sale_el_signo")
+    salida["favorito_dudoso"]["cuotas"] = [duda(n, "cuotas", f"el menos claro de los favoritos por encima del 55 % ({pc(q[n][equipo[n]])})")
+                                           for n in sorted(seguros, key=lambda n: (q[n][equipo[n]], n))[:1]]
+    con_causas = sorted((n for n in seguros if causas_contra(n)), key=lambda n: (-causas_contra(n), q[n][equipo[n]], n))
+    salida["favorito_dudoso"]["contexto"] = [duda(n, "contexto", f"{causas_contra(n)} causas en contra en el contexto guardado") for n in con_causas[:1]]
+    # 4) la X fija mas defendible, cuando exista
+    salida["x_fija"]["cuotas"] = [sel(n, "X", "cuotas", "la X es el signo mas probable del partido en las cuotas")
+                                  for n in sorted((n for n in nums if fav[n] == "X"), key=lambda n: (-q[n]["X"], n))[:1]]
+    # 5) sorpresas profundas (por debajo del 20 %)
+    hondas = [(n, s) for n in nums for s in S if q[n][s] < UMBRAL_PROFUNDA]
+    salida["profunda"]["cuotas"] = [sel(n, s, "cuotas", f"el signo mas alto por debajo del 20 % ({pc(q[n][s])})")
+                                    for n, s in sorted(hondas, key=lambda x: (-q[x[0]][x[1]], x[0]))[:SELECCIONES]]
+    con_apoyo = sorted(((n, s) for n, s in hondas if a_favor(n, s)), key=lambda x: (-a_favor(*x), -q[x[0]][x[1]], x[0]))
+    salida["profunda"]["contexto"] = [sel(n, s, "contexto", f"{a_favor(n, s)} causas a favor en el contexto guardado") for n, s in con_apoyo[:SELECCIONES]]
+    if con_motor:
+        salida["x"]["motor"] = [sel(n, "X", "motor", f"empate al {pc(motor[n]['X'])} segun el motor") for n in sorted(nums, key=lambda n: (-motor[n]["X"], n))[:SELECCIONES]]
+        salida["sorpresa"]["motor"] = [sel(n, s, "motor", f"el motor da el {s} al {pc(motor[n][s])} (cuotas {pc(q[n][s])})")
+                                       for n, s in sorted(candidatos, key=lambda x: (-motor[x[0]][x[1]], x[0]))[:SELECCIONES]]
+        menos = sorted((n for n in seguros if motor[n][equipo[n]] < q[n][equipo[n]]), key=lambda n: (motor[n][equipo[n]] - q[n][equipo[n]], n))
+        salida["favorito_dudoso"]["motor"] = [duda(n, "motor", f"el motor le da {pc(motor[n][equipo[n]])} y las cuotas {pc(q[n][equipo[n]])}") for n in menos[:1]]
+        salida["x_fija"]["motor"] = [sel(n, "X", "motor", f"la X es el signo mas probable segun el motor ({pc(motor[n]['X'])})")
+                                     for n in sorted((n for n in nums if max(S, key=lambda s: motor[n][s]) == "X"), key=lambda n: (-motor[n]["X"], n))[:1]]
+        sube = sorted(((n, s) for n, s in hondas if motor[n][s] > q[n][s]), key=lambda x: (-(motor[x[0]][x[1]] - q[x[0]][x[1]]), x[0]))
+        salida["profunda"]["motor"] = [sel(n, s, "motor", f"el motor da el {s} al {pc(motor[n][s])} y las cuotas al {pc(q[n][s])}") for n, s in sube[:SELECCIONES]]
+    # el ojeador: solo lo que guardo, con su confianza; si no guardo nada, se abstiene
+    del_ojeo = sorted((o for o in observaciones or [] if o.get("pronostico") in PRONOSTICOS and o.get("momento") == "antes_del_cierre" and o.get("num") in nums),
+                      key=lambda o: (CONFIANZAS.index(o["confianza"]) if o.get("confianza") in CONFIANZAS else len(CONFIANZAS), str(o.get("observado_en")), o.get("id")))
+    for categoria in PRONOSTICOS:
+        elegidas, vistas = [], set()
+        for o in del_ojeo:
+            if o["pronostico"] != categoria:
+                continue
+            n = o["num"]
+            signo = "X" if categoria in ("x", "x_fija") else equipo[n] if categoria == "favorito_dudoso" else (o.get("signos_sugeridos") or [None])[0]
+            if signo not in S or (n, signo) in vistas:
+                continue
+            if categoria == "profunda" and q[n][signo] >= UMBRAL_PROFUNDA:
+                continue                                  # ya no es profunda con las cuotas de ahora
+            vistas.add((n, signo))
+            elegidas.append({**sel(n, signo, "ojeador", o.get("que_se_vio"), fuente=o.get("fuente"), hora=o.get("observado_en"), confianza=o.get("confianza"),
+                                   acierta_si="no_sale_el_signo" if categoria == "favorito_dudoso" else "sale_el_signo"), "observacion": o.get("id")})
+        salida[categoria]["ojeador"] = elegidas[:MAXIMO_POR_PRONOSTICO[categoria]]
+    # cobertura en el boleto y lo que habria que sacrificar para cubrirla al mismo precio
+    if boleto and len(boleto) == 14:
+        import intercambios_boleto as ib
+        lista = ib.todos(list(boleto), [q[n] for n in nums])["intercambios"]
+        for metodos in salida.values():
+            for filas in metodos.values():
+                for f in filas:
+                    quiere = [f["signo"]] if f["acierta_si"] == "sale_el_signo" else [s for s in S if s != f["signo"]]
+                    f["cubierto_en_el_boleto"] = all(s in boleto[f["num"] - 1] for s in quiere)
+                    falta = next((s for s in quiere if s not in boleto[f["num"] - 1]), None)
+                    x = next((x for x in lista if x["entra"]["num"] == f["num"] and x["entra"]["signo"] == falta), None) if falta else None
+                    f["signo_sacrificado"] = ({"entraria": falta, "num": x["sale"]["num"], "signo": x["sale"]["signo"], "cuota": x["sale"]["cuota"],
+                                               "mejora_el_14": x["mejora_el_14"]} if x else None)
+    return {"version": VERSION_PRONOSTICO, "guardado_en": hora, "selecciones_por_metodo": SELECCIONES,
+            "que_es": ("Las mismas preguntas contestadas antes del cierre por las cuotas, el motor, el contexto y el ojeador. Quien no tiene "
+                       "seleccion se abstiene. Al cierre se comparan con el MISMO numero de selecciones. Solo se guarda: no cambia el boleto ni el motor."),
+            "definiciones": {"x": "las tres X mas probables", "sorpresa": "tres signos que no son el favorito en partidos con dueno (favorito al 45 % o mas)",
+                             "favorito_dudoso": "el favorito al 55 % o mas que mas dudas da: acierta si NO gana",
+                             "x_fija": "la X fija mas defendible, si la hay", "profunda": "un signo por debajo del 20 % en las cuotas que merece mirarse"},
+            "boleto_de_referencia": que_boleto if boleto else None, "boleto": list(boleto) if boleto else None,
+            "categorias": {c: {"metodos": salida[c], "abstenciones": sorted(m for m, filas in salida[c].items() if not filas),
+                               "selecciones_como_mucho": MAXIMO_POR_PRONOSTICO[c]} for c in PRONOSTICOS}}
+
+
 def entrenador_de(ceses, equipo, fecha):
     """El cambio de banquillo de 'equipo' en los DIAS_BANQUILLO dias anteriores a 'fecha', o None."""
     import cronologia_jornadas as cj
@@ -391,6 +600,8 @@ def construir(prediccion, forma, ceses=None, observaciones=None, registro=None, 
         for s, peso in zip(senales, pesos_de(senales)):
             s["peso_en_el_experimental"] = round(peso, 4)
         causas = causas_de(senales)
+        tipos, mirables = tipos_de_sorpresa(q, {lado: ({**f[lado], "equipo": p.get(lado)} if f.get(lado) else None) for lado in ("local", "visitante")},
+                                            bajas) if q else ([], [])
         partidos[str(num)] = {
             "partido": f"{p.get('local')} - {p.get('visitante')}", "local": p.get("local"), "visitante": p.get("visitante"), "fecha": fecha,
             "cuotas": q, "consenso_losilla": mercado, "motor": motor, "favorito": favorito_de(q),
@@ -398,6 +609,8 @@ def construir(prediccion, forma, ceses=None, observaciones=None, registro=None, 
             "bajas": bajas, "banquillo": banquillos, "senales": senales, "causas": causas,
             "balance": {g: {"a_favor": sum(g in s["a_favor_de"] for s in senales), "en_contra": sum(g in s["en_contra_de"] for s in senales)} for g in S},
             "sin_senales": not any(s["a_favor_de"] for s in senales),
+            # segunda familia: a que signo apunta la caida del favorito; no entra en 'senales' ni en el experimental
+            "tipo_de_sorpresa": tipos, "tipos_que_se_pudieron_mirar": mirables,
             "desconocido": desconocido, "observaciones_del_ojeo": sum(1 for o in obs if o.get("num") == num),
         }
         if num <= 14 and q:
@@ -410,6 +623,11 @@ def construir(prediccion, forma, ceses=None, observaciones=None, registro=None, 
         "hipotesis": {k: {"efecto": v[0], "que": v[1]} for k, v in HIPOTESIS.items()},
         "hipotesis_historial": [{"version": v, "que": q} for v, q in HISTORIAL],
         "causas": {c: list(ids) for c, ids in CAUSAS.items()},
+        "tipos_de_sorpresa": {"version": VERSION_TIPOS, "escrito_el": "2026-12-23",
+                              "que_es": ("Segunda familia de hipotesis: si el favorito cae, ¿por empate o por victoria del rival? Cada senal apunta a UN signo. "
+                                         "En observacion: no entran en las senales de arriba, no mueven el boleto experimental y se miran aparte."),
+                              "hipotesis": {k: {"apunta_a": v[0], "que": v[1]} for k, v in HIPOTESIS_DE_TIPO.items()},
+                              "no_se_puede_mirar": NO_SE_PUEDE_MIRAR},
         "certezas": {"ausencia": VISTA, "baja": CONFIRMADA,
                      "nota": "No haber jugado el ultimo partido no es ser baja para este: solo es baja confirmada lo que dice la fuente de bajas."},
         "experimental": {"paso": PASO, "tope": TOPE, "regla": "cada CAUSA de cada equipo mueve PASO de probabilidad en total (repartido entre sus "
@@ -434,6 +652,9 @@ def construir(prediccion, forma, ceses=None, observaciones=None, registro=None, 
                                "por_estructura": boletos_en_sombra(ternas, movidas, estructuras),
                                "registrado": ({"signos": signos, "estructura": estructura_de(signos), "guardado_en": registro.get("guardado_en")}
                                               if signos and len(signos) == 14 else None)}
+        referencia = ((contexto["boletos"]["por_estructura"].get(ESTRUCTURA_DE_REFERENCIA) or {}).get("solo_cuotas") or {}).get("signos")
+        boleto, cual = (signos, "registrado") if signos and len(signos) == 14 else (referencia, f"solo_cuotas_{ESTRUCTURA_DE_REFERENCIA}")
+        contexto["pronostico_de_sorpresas"] = pronostico_de_sorpresas(partidos, obs, boleto, cual, ahora)
     return contexto
 
 

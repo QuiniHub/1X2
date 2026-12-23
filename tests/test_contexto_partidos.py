@@ -276,5 +276,140 @@ class ConstruirTest(unittest.TestCase):
             self.assertEqual(destino.read_bytes(), original)
 
 
+class TiposDeSorpresaTest(unittest.TestCase):
+    """Segunda familia (23/12/2026): si el favorito cae, a que signo apunta. Cada senal, a UNO."""
+    Q1 = {"1": 0.55, "X": 0.25, "2": 0.20}
+
+    def _f(self, gf, gc, pj=16, **extra):
+        f = ficha(**extra)
+        f["balance"].update(pj=pj, gf=gf, gc=gc)
+        return f
+
+    def test_poco_gol_apunta_al_empate_y_defensa_floja_a_la_derrota(self):
+        s, mirables = cp.tipos_de_sorpresa(self.Q1, {"local": self._f(14, 30), "visitante": self._f(26, 14)})
+        self.assertEqual({x["id"]: x["apunta_a"] for x in s},
+                         {"favorito_marca_poco": "X", "rival_encaja_poco": "X", "favorito_encaja_mucho": "2", "rival_marca_mucho": "2"})
+        self.assertTrue(all(x["efecto"] in ("empate", "derrota") for x in s))
+        self.assertEqual(sorted(mirables), ["favorito_encaja_mucho", "favorito_marca_poco", "rival_encaja_poco", "rival_marca_mucho"])
+
+    def test_con_favorito_visitante_la_derrota_es_el_1(self):
+        q = {"1": 0.20, "X": 0.25, "2": 0.55}
+        local = self._f(20, 20, casa=(5, 1, 0))                      # 16 puntos en 6 en su campo
+        s, mirables = cp.tipos_de_sorpresa(q, {"local": local, "visitante": self._f(20, 26)})
+        self.assertEqual({x["id"]: x["apunta_a"] for x in s}, {"favorito_encaja_mucho": "1", "rival_fuerte_en_su_campo": "1"})
+        self.assertIn("rival_fuerte_en_su_campo", mirables)
+        # con el favorito en casa esa hipotesis no se puede mirar: no es una senal ausente
+        self.assertNotIn("rival_fuerte_en_su_campo", cp.tipos_de_sorpresa(self.Q1, {"local": local, "visitante": self._f(20, 20)})[1])
+
+    def test_sin_datos_no_se_mira_y_un_equipo_normal_no_da_nada(self):
+        self.assertEqual(cp.tipos_de_sorpresa(self.Q1, {"local": {"estado": "sin_fuente"}, "visitante": None}), ([], []))
+        self.assertEqual(cp.tipos_de_sorpresa(None, {}), ([], []))
+        pocos = cp.tipos_de_sorpresa(self.Q1, {"local": self._f(2, 9, pj=6), "visitante": self._f(9, 2, pj=6)})
+        self.assertEqual(pocos, ([], []))                            # menos de 8 partidos de liga
+        s, mirables = cp.tipos_de_sorpresa(self.Q1, {"local": self._f(22, 20), "visitante": self._f(20, 22)})
+        self.assertEqual((s, len(mirables)), ([], 4))
+
+    def test_el_goleador_el_portero_y_la_defensa_del_favorito(self):
+        rot = {"estado": "ok", "habituales_detalle": [
+            {"n": "Portero", "linea": "porteria", "goles": 0}, {"n": "Central A", "linea": "defensa", "goles": 1},
+            {"n": "Central B", "linea": "defensa", "goles": 0}, {"n": "Nueve", "linea": "delantera", "goles": 6}, {"n": "Extremo", "linea": "delantera", "goles": 2}],
+            "ausencias": {"habituales": [{"n": "Nueve", "linea": "delantera"}, {"n": "Portero", "linea": "porteria"}, {"n": "Central A", "linea": "defensa"}]}}
+        s, mirables = cp.tipos_de_sorpresa(self.Q1, {"local": self._f(22, 20, rotacion=rot), "visitante": self._f(20, 22)})
+        por = {x["id"]: x for x in s}
+        self.assertEqual(sorted(por), ["favorito_sin_su_goleador", "favorito_sin_su_portero"])     # un solo defensa no es 'bajas atras'
+        self.assertEqual((por["favorito_sin_su_goleador"]["apunta_a"], por["favorito_sin_su_portero"]["apunta_a"]), ("X", "2"))
+        self.assertEqual(por["favorito_sin_su_goleador"]["certeza"], cp.VISTA)                   # ausencia vista, no baja confirmada
+        self.assertIn("favorito_con_bajas_atras", mirables)
+        # las ausencias del RIVAL no cuentan para estas hipotesis
+        s2, _ = cp.tipos_de_sorpresa(self.Q1, {"local": self._f(22, 20), "visitante": self._f(20, 22, rotacion=rot)})
+        self.assertEqual(s2, [])
+
+    def test_son_otra_familia_no_entran_en_las_senales_ni_en_el_experimental(self):
+        self.assertFalse(set(cp.HIPOTESIS_DE_TIPO) & set(cp.HIPOTESIS))
+        forma = _forma()
+        forma["partidos"]["5"]["local"]["balance"].update(gf=10, gc=30)
+        con = cp.construir(_prediccion(), forma, cuotas=ConstruirTest.CUOTAS, fuente_cuotas="p", ahora=ConstruirTest.AHORA)
+        sin = cp.construir(_prediccion(), _forma(), cuotas=ConstruirTest.CUOTAS, fuente_cuotas="p", ahora=ConstruirTest.AHORA)
+        self.assertEqual(sorted(t["id"] for t in con["partidos"]["5"]["tipo_de_sorpresa"]), ["favorito_encaja_mucho", "favorito_marca_poco"])
+        self.assertEqual(con["partidos"]["5"]["senales"], [])
+        self.assertEqual(con["boletos"], sin["boletos"])
+        self.assertEqual(con["hipotesis_version"], sin["hipotesis_version"])
+        self.assertEqual(set(con["tipos_de_sorpresa"]["hipotesis"]), set(cp.HIPOTESIS_DE_TIPO))
+        self.assertIn("capacidad_de_remontada", con["tipos_de_sorpresa"]["no_se_puede_mirar"])
+
+
+class PronosticoDeSorpresasTest(unittest.TestCase):
+    AHORA = datetime(2026, 12, 22, 18, 0, tzinfo=timezone.utc)
+    CUOTAS = ([{"1": 0.60, "X": 0.22, "2": 0.18}, {"1": 0.36, "X": 0.33, "2": 0.31}, {"1": 0.30, "X": 0.30, "2": 0.40}, {"1": 0.80, "X": 0.13, "2": 0.07}]
+              + [{"1": 0.50, "X": 0.27, "2": 0.23}] * 10)
+
+    def _c(self, obs=None, registro=None):
+        return cp.construir(_prediccion(), _forma(), None, {"jornada": 32, "observaciones": obs or []}, registro, self.CUOTAS, "cuotas de prueba", ahora=self.AHORA)
+
+    def _obs(self, num, pronostico, signos, confianza="media", momento="antes_del_cierre", ident=None):
+        return {"id": ident or f"{num}{pronostico}{confianza}", "num": num, "que_se_vio": "lo que se vio", "fuente": "prensa", "observado_en": "2026-12-22T10:00:00+00:00",
+                "momento": momento, "signos_sugeridos": signos, "pronostico": pronostico, "confianza": confianza}
+
+    def test_las_cuotas_contestan_cada_pregunta_y_el_ojeador_se_abstiene_si_no_guardo_nada(self):
+        p = self._c()["pronostico_de_sorpresas"]
+        cat = p["categorias"]
+        self.assertEqual([(f["num"], f["signo"]) for f in cat["x"]["metodos"]["cuotas"]], [(2, "X"), (3, "X"), (5, "X")])
+        # sorpresa concreta: solo en partidos con dueno (favorito al 45 % o mas); el 2 y el 3 no lo tienen
+        self.assertEqual([(f["num"], f["signo"]) for f in cat["sorpresa"]["metodos"]["cuotas"]], [(5, "X"), (6, "X"), (7, "X")])
+        dudoso = cat["favorito_dudoso"]["metodos"]["cuotas"][0]
+        self.assertEqual((dudoso["num"], dudoso["signo"], dudoso["acierta_si"], dudoso["p_de_acertar"]), (1, "1", "no_sale_el_signo", 0.4))
+        self.assertEqual(cat["x_fija"]["metodos"]["cuotas"], [])                         # ninguna X es el signo mas probable
+        self.assertEqual([(f["num"], f["signo"]) for f in cat["profunda"]["metodos"]["cuotas"]], [(1, "2"), (4, "X"), (4, "2")])
+        for c in cat.values():
+            self.assertIn("ojeador", c["abstenciones"])
+            self.assertTrue(all(len(filas) <= c["selecciones_como_mucho"] for filas in c["metodos"].values()))
+        self.assertIn("cuotas", cat["x_fija"]["abstenciones"])
+        self.assertEqual(p["boleto_de_referencia"], "solo_cuotas_1T+3D")
+
+    def test_cada_seleccion_dice_si_esta_cubierta_y_que_signo_habria_que_quitar(self):
+        cat = self._c()["pronostico_de_sorpresas"]["categorias"]
+        boleto = self._c()["pronostico_de_sorpresas"]["boleto"]
+        for f in cat["x"]["metodos"]["cuotas"]:
+            self.assertEqual(f["cubierto_en_el_boleto"], "X" in boleto[f["num"] - 1])
+            if f["cubierto_en_el_boleto"]:
+                self.assertIsNone(f["signo_sacrificado"])
+            else:
+                self.assertEqual(f["signo_sacrificado"]["entraria"], "X")
+                self.assertIn(f["signo_sacrificado"]["signo"], boleto[f["signo_sacrificado"]["num"] - 1])
+        for campo in ("partido", "signo", "probabilidad", "motivo", "fuente", "hora", "confianza"):
+            self.assertIn(campo, cat["x"]["metodos"]["cuotas"][0])
+
+    def test_el_ojeador_entra_con_su_confianza_y_solo_con_lo_guardado_antes_del_cierre(self):
+        obs = [self._obs(7, "x", ["X"], "baja"), self._obs(8, "x", ["X"], "alta"), self._obs(9, "x", ["X"], "media"), self._obs(10, "x", ["X"], "baja", ident="z"),
+               self._obs(11, "x", ["X"], "alta", momento="antes_del_partido"), self._obs(12, "x", ["X"], "alta", momento="historica"),
+               self._obs(1, "favorito_dudoso", []), self._obs(2, "x_fija", ["X"], "alta"),
+               self._obs(1, "profunda", ["2"]), self._obs(5, "profunda", ["2"]),        # el 2 del partido 5 esta al 23 %: no es profunda
+               {"id": "sin", "num": 6, "que_se_vio": "sin pronostico", "momento": "antes_del_cierre", "signos_sugeridos": ["X"]}]
+        cat = self._c(obs)["pronostico_de_sorpresas"]["categorias"]
+        ojo = cat["x"]["metodos"]["ojeador"]
+        self.assertEqual([(f["num"], f["confianza"]) for f in ojo], [(8, "alta"), (9, "media"), (7, "baja")])   # tres como mucho, por confianza
+        self.assertEqual((ojo[0]["fuente"], ojo[0]["hora"], ojo[0]["motivo"]), ("prensa", "2026-12-22T10:00:00+00:00", "lo que se vio"))
+        dudoso = cat["favorito_dudoso"]["metodos"]["ojeador"][0]
+        self.assertEqual((dudoso["num"], dudoso["signo"], dudoso["acierta_si"]), (1, "1", "no_sale_el_signo"))
+        self.assertEqual([(f["num"], f["signo"]) for f in cat["x_fija"]["metodos"]["ojeador"]], [(2, "X")])
+        self.assertEqual([(f["num"], f["signo"]) for f in cat["profunda"]["metodos"]["ojeador"]], [(1, "2")])
+        self.assertNotIn("ojeador", cat["x"]["abstenciones"])
+        self.assertIn("ojeador", cat["sorpresa"]["abstenciones"])
+
+    def test_no_cambia_la_prediccion_ni_los_boletos(self):
+        pred = _prediccion()
+        antes = copy.deepcopy(pred)
+        con = cp.construir(pred, _forma(), None, {"jornada": 32, "observaciones": [self._obs(8, "x", ["X"], "alta")]}, None, self.CUOTAS, "p", ahora=self.AHORA)
+        self.assertEqual(pred, antes)
+        self.assertEqual(con["boletos"], self._c()["boletos"])
+
+    def test_con_boleto_registrado_la_cobertura_se_mide_sobre_ese(self):
+        signos = ["1", "1X2", "12", "1", "1X", "1X", "1", "1", "1", "1", "1", "1", "1", "1"]
+        p = self._c(registro={"jornada": 32, "boleto": {"signos": signos}, "guardado_en": "2026-12-22T12:00:00+00:00"})["pronostico_de_sorpresas"]
+        self.assertEqual((p["boleto_de_referencia"], p["boleto"]), ("registrado", signos))
+        x = {f["num"]: f["cubierto_en_el_boleto"] for f in p["categorias"]["x"]["metodos"]["cuotas"]}
+        self.assertEqual(x, {2: True, 3: False, 5: True})
+
+
 if __name__ == "__main__":
     unittest.main()

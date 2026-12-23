@@ -113,6 +113,8 @@ table.goles td.on{background:#235fe5;color:#fff;font-weight:700} table.goles td.
 .note small{display:block;font-size:12.5px;color:#7a889e;margin-top:3px}
 .bar{display:flex;gap:4px;height:10px;border-radius:6px;overflow:hidden;margin:13px 0}
 .box{background:#f2f6fd;padding:15px 17px;border-radius:12px;margin:14px 0}
+.expu{color:#b56a00}
+table.fijos td{vertical-align:top} table.fijos td small{display:block;color:#7a889e;font-size:12.5px} table.fijos td>div{margin:2px 0} table.fijos .tag{display:inline-block;margin-top:4px}
 .pick{color:#1854cc;font-weight:700}
 .alert{display:block;text-align:left;width:100%;background:#fff;padding:11px 0;color:#213553;font-size:16px;border-radius:0}
 .alert small{display:block;margin-top:5px;font-weight:420;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 52px)}
@@ -333,6 +335,29 @@ function intercambios(b, ocho) {
   return filas;
 }
 function mover(b, a, s, d, f) { const n = b.slice(); n[a - 1] = ordenar(b[a - 1] + s); n[d - 1] = b[d - 1].replace(f, ''); return n; }
+/* Los FIJOS del boleto, del mas expuesto al menos (la cuenta de intercambios_boleto.fijos_expuestos).
+   El riesgo va separado por tipo y es el mismo para un 1, una X o un 2 con la misma probabilidad:
+   'signo_poco_probable' (el signo jugado no llega al 45 %), 'favorito_fuera' (no es el mas probable
+   del partido) y 'favorito_debil' (el mas probable no llega al 45 %). proteccion: por cada signo que
+   queda fuera, el intercambio al mismo precio que deja el 14 mas alto. todos = intercambios(b, ocho).
+   SOLO INFORMA: no prohibe ningun fijo. */
+const UMBRAL_FIJO = 0.45;
+function fijosDe(b, todos) {
+  const filas = [];
+  b.forEach((x, i) => {
+    if (x.length !== 1) return;
+    const q = E.p[i], orden = [...S].sort((a, z) => q[z] - q[a]), fuera = orden.filter(s => s !== x);
+    const contrario = x === '1' ? '2' : x === '2' ? '1' : null, riesgos = [];
+    if (q[x] < UMBRAL_FIJO) riesgos.push('signo_poco_probable');
+    if (orden[0] !== x) riesgos.push('favorito_fuera');
+    if (q[orden[0]] < UMBRAL_FIJO) riesgos.push('favorito_debil');
+    filas.push({num: i + 1, fijo: x, p: q[x], descartados: 1 - q[x], favorito: orden[0], segundo: orden[1], pSegundo: q[orden[1]],
+      diferencia: q[orden[0]] - q[orden[1]], empate: x === 'X' ? null : q.X, contrario: contrario ? q[contrario] : null,
+      fuera: fuera.map(s => ({s, p: q[s]})), riesgos, expuesto: riesgos.length > 0,
+      proteccion: fuera.map(s => (todos || []).find(t => t.k === i + 1 && t.s === s)).filter(Boolean)});
+  });
+  return filas.sort((a, z) => (z.expuesto - a.expuesto) || (a.p - z.p) || (a.num - z.num));
+}
 /* Una variante guardada se recupera EXACTA: sus signos, su Elige 8 (aunque este vacio) y su pleno.
    Solo las propuestas que no traen Elige 8 ni pleno (soloSignos: las del repositorio y la referencia
    de la web) dejan los del boleto que hay en pantalla. */
@@ -571,6 +596,7 @@ async function cargar() {
   // Clasificacion y ultimos partidos (ligas extranjeras): solo si el fichero es de esta jornada y no se mira una pasada.
   E.forma = forma && forma.jornada === E.jornada && !E.historica ? (forma.partidos || {}) : {};
   E.contexto = ctx && ctx.jornada === E.jornada && !E.historica ? (ctx.partidos || {}) : null;
+  E.pronostico = E.contexto ? (ctx.pronostico_de_sorpresas || null) : null;
   E.formaEn = forma && forma.generado_en;
   // Un fichero de otra jornada con el mismo numero (otra temporada) cuenta como que todavia no existe.
   const deEsta = r => r.estado === 'ok' && (!r.datos || r.datos.jornada !== E.jornada) ? {estado: 'ausente', datos: null} : r;
@@ -668,7 +694,9 @@ function pintar() {
   const av = avisosDe(bet), pend = av.filter(a => !a.cubierto);
   $('avisos').innerHTML = (pend.slice(0, 3).map(a => `<button class="alert" data-ir="${a.num}"><b>${a.signo}</b>${nombre(a.num)}<small>${esc(a.texto)}</small></button>`).join('') ||
     '<div class="note">Nada pendiente con estas cuotas y observaciones.</div>') +
-    `<button class="enlace" id="verAvisos">Ver los ${pend.length} avisos y los del revisor</button>`;
+    `<button class="enlace" id="verAvisos">Ver los ${pend.length} avisos y los del revisor</button>` +
+    (fj => `<button class="enlace" id="verFijos" style="display:block;text-align:left" title="Cada fijo con lo que deja fuera, su riesgo y cómo protegerlo sin gastar más">${fj.length} fijos · ${(n => n ? `<b class="expu">${n} ${n === 1 ? 'expuesto' : 'expuestos'}</b>` : 'ninguno expuesto')(fj.filter(f => f.expuesto).length)} · ver todos</button>`)(fijosDe(bet, todos)) +
+    (E.pronostico ? '<button class="enlace" id="verPronostico" style="display:block;text-align:left" title="Las X y las sorpresas que nombran las cuotas, el motor y el ojeador antes del cierre">Pronóstico de sorpresas</button>' : '');
   // Centro
   $('tabla').classList.toggle('comparando', !!comparar);
   const df = comparar ? diferenciasDe(copia(), comparar) : null;
@@ -705,6 +733,7 @@ function pintar() {
   let h = `<article id="ficha"><div class="line"><label class="et">PARTIDO ${p.num}${competicion(p.num) ? '　·　' + competicion(p.num) : ''}</label><span class="tag${bet[i].includes('X') ? '' : ' amber'}">${bet[i].includes('X') ? 'X cubierta' : 'X sin cubrir'}</span></div>` +
     `<h2 class="nombre">${nombre(p.num)}</h2><div class="line">${[...S].map((s, k) => `<b>${['Local', 'Empate', 'Visitante'][k]}　${fmt(q[s] * 100, 0)} %</b>`).join('')}</div>` +
     `<div class="bar">${[...S].map((s, k) => `<div style="flex:${q[s]};background:${['#235fe5', '#f2ac33', '#637994'][k]}"></div>`).join('')}</div>` +
+    fijoHtml(i + 1, todos) +
     formaHtml(p.num) +
     `<small style="font-size:13px">${esc(E.fuente)}${E.capturaEn ? ', ' + fechaCorta(E.capturaEn) + ' UTC' : ''}${masa ? `　·　Apostado en LAE: ${[...S].map(s => fmt(masa[s], 0)).join(' / ')}` : ''}</small><hr>` +
     `<h2>Notas del ojeador</h2>` +
@@ -787,6 +816,8 @@ document.addEventListener('click', ev => {
   if (t.dataset.llevar) { const [k, s, d, f] = t.dataset.llevar.split(':'); modoCambio = 'manual'; manA = +k; manS = s; manB = +d; manF = f; cerrarCapa(); return enfocar(+k - 1); }
   if (t.id === 'verIntercambios') return ventanaIntercambios();
   if (t.id === 'verAvisos') return ventanaAvisos();
+  if (t.id === 'verFijos' || t.id === 'verFijos2') return ventanaFijos();
+  if (t.id === 'verPronostico') return ventanaPronostico();
   if (t.id === 'quitarComparar') { comparar = null; return pintar(); }
   if (t.dataset.aplicar) { const x = E._todos[+t.dataset.aplicar]; cerrarCapa(); return poner({bet: x.signos, e8, pleno}, true); }
   if (t.dataset.cerrar || t.classList.contains('velo')) return cerrarCapa();
@@ -844,7 +875,9 @@ function formaHtml(num) {
   const sen = senalesDelPartido(num).map(s => `<span class="senal" title="${s.favor ? 'Hipótesis en observación: favorece ' + esc(s.favor.split('').join(', ')) + (s.contra ? ' y perjudica ' + esc(s.contra.split('').join(', ')) : '') : 'Se apunta sin apostar por ningún signo'}">${s.equipo ? esc(s.equipo) + ': ' : ''}${esc(s.texto)}${s.favor ? ` <b>▸ ${esc(s.favor)}</b>` : ''}</span>`);
   const nose = ((E.contexto || {})[String(num)] || {}).desconocido || [];
   const fuente = String(((f.local || {}).fuente || (f.visitante || {}).fuente || '')).startsWith('clasificacion') ? 'clasificación oficial y calendario; copas de ESPN' : 'ESPN';
+  const tipos = (((E.contexto || {})[String(num)] || {}).tipo_de_sorpresa || []).map(s => `<span class="senal" title="Hipótesis en observación desde el 23/12/2026: si el favorito cae, apuntaría al ${esc(s.apunta_a)}. Sin medir todavía.">${esc(s.texto)} → ${esc(s.apunta_a)}</span>`);
   return (sen.length ? `<div class="senales" title="Situaciones llamativas. Solo informan: no está medido que mejoren a las cuotas.">${sen.join('')}</div>` : '') +
+    (tipos.length ? `<div class="senales" title="Si el favorito cae, ¿empate o derrota? Hipótesis en observación: no mueven el boleto.">${tipos.join('')}</div>` : '') +
     '<div class="forma">' + lados.map((x, k) => {
     const nom = esc(p[k ? 'visitante' : 'local'] || '');
     if (!x) return `<b>${nom}</b><span class="pp">sin datos de liga</span><span></span><span></span>`;
@@ -961,6 +994,67 @@ function ventanaAvisos() {
     `<h3 style="margin-top:22px">Avisos del revisor sobre el boleto de la web</h3><p class="muted" style="font-size:14px">Son los del revisor de Python para el boleto del motor publicado, no para este borrador. El boleto que se selle sigue pasando por el revisor completo antes del cierre.</p>` +
     `<table class="t"><tr><th>Regla</th><th>Gravedad</th><th>Mensaje</th><th>Sugerencia</th></tr>` +
     (E.avisosWeb.map(a => `<tr><td>${esc(a.regla)}</td><td>${esc(a.severidad)}</td><td>${esc(a.mensaje)}</td><td>${esc(a.sugerencia || '')}</td></tr>`).join('') || '<tr><td colspan="4">Sin avisos publicados.</td></tr>') + '</table>');
+}
+const RIESGO_FIJO = {signo_poco_probable: 'El signo no llega al 45 %', favorito_fuera: 'El favorito queda fuera', favorito_debil: 'Partido sin dueño (favorito por debajo del 45 %)'};
+/* Lo que dice el contexto guardado y el ojeo de un fijo: a favor del signo jugado y en contra, con el signo al que apunta. */
+function contextoDeFijo(f) {
+  const sen = senalesDelPartido(f.num), obs = E.obs.filter(o => o.num === f.num && (o.signos_sugeridos || []).length);
+  const frase = o => String(o.que_se_vio || '').split(/\.\s|;/)[0];
+  return {
+    favor: sen.filter(s => s.favor.includes(f.fijo)).map(s => s.texto).concat(obs.filter(o => o.signos_sugeridos.includes(f.fijo)).map(frase)),
+    contra: sen.filter(s => s.contra.includes(f.fijo)).map(s => ({texto: s.texto, apunta: [...s.favor].filter(g => g !== f.fijo).join(' y ')}))
+      .concat(obs.filter(o => o.signos_sugeridos.some(g => g !== f.fijo)).map(o => ({texto: frase(o), apunta: o.signos_sugeridos.filter(g => g !== f.fijo).join(' y ')}))),
+  };
+}
+/* La linea del fijo en la ficha del partido: lo que deja fuera y por donde le puede entrar el fallo. */
+function fijoHtml(num, todos) {
+  const f = fijosDe(bet, todos).find(x => x.num === num);
+  if (!f) return '';
+  const c = contextoDeFijo(f);
+  return `<div class="note${f.expuesto ? ' aviso-nota' : ''}" id="fijoNota"><b>Fijo al ${f.fijo} (${fmt(f.p * 100, 0)} %)</b>　·　fuera el ${fmt(f.descartados * 100, 0)} %: ` +
+    (f.fijo === 'X' ? f.fuera.map(x => `el ${x.s} ${fmt(x.p * 100, 0)} %`).join(' y ') : `empate ${fmt(f.empate * 100, 0)} %, gana el contrario ${fmt(f.contrario * 100, 0)} %`) +
+    (f.riesgos.length ? `<small>${f.riesgos.map(r => esc(RIESGO_FIJO[r])).join(' · ')}</small>` : '') +
+    `<small>A favor: ${c.favor.length} · en contra: ${c.contra.length}　<button class="enlace" id="verFijos2">ver los fijos del boleto</button></small></div>`;
+}
+function ventanaFijos() {
+  const m = medidas(bet, e8), filas = fijosDe(bet, E._todos || intercambios(bet, e8)), expu = filas.filter(f => f.expuesto);
+  const pc = v => fmt(v * 100, 0) + ' %';
+  const lista = (xs, vacio) => xs.length ? xs.map(x => `<div>${x}</div>`).join('') : `<span class="muted">${vacio}</span>`;
+  abrirCapa(`<div class="line"><h3>Fijos de este boleto</h3><button data-cerrar="1">Cerrar</button></div>` +
+    `<p class="muted" style="font-size:14px">${filas.length} fijos; ${expu.length} ${expu.length === 1 ? 'expuesto' : 'expuestos'} (${filas.filter(f => f.riesgos.includes('favorito_debil')).length} en partidos sin dueño, con el favorito por debajo del 45 %). ` +
+    `Ahora: 14 ${pct(m.p14, 3)} · 13 o más ${pct(m.p13, 2)}. El aviso es el mismo para un 1, una X o un 2 con la misma probabilidad. Solo informa: ningún fijo queda prohibido. ` +
+    `Hasta la J31, en los 220 fijos sellados de esta temporada con foto válida entraron 137 y las cuotas esperaban 133; de los 27 con el favorito por debajo del 45 % entraron 6 y se esperaban 10 (pocos casos: es un indicio, no una regla).</p>` +
+    `<table class="t fijos"><tr><th>Fijo</th><th>Lo que deja fuera</th><th>Lo que se sabe</th><th>Protegerlo al mismo precio</th></tr>` +
+    (filas.map(f => { const c = contextoDeFijo(f); return `<tr class="${f.expuesto ? 'cand' : ''}">` +
+      `<td><button class="enlace" data-ir="${f.num}" title="Ver el partido">${f.num}. ${nombre(f.num)}</button><div><b>Fijo al ${f.fijo}</b> · ${pc(f.p)}</div>` +
+        `${f.riesgos.map(r => `<span class="tag amber">${esc(RIESGO_FIJO[r])}</span>`).join(' ')}</td>` +
+      `<td><b>${pc(f.descartados)}</b><div>${f.fijo === 'X' ? f.fuera.map(x => `el ${x.s}: ${pc(x.p)}`).join(' · ') : `Empate: ${pc(f.empate)} · gana el contrario: ${pc(f.contrario)}`}</div>` +
+        `<small>2.º signo del partido: el ${f.segundo} (${pc(f.pSegundo)}), a ${fmt(f.diferencia * 100, 0)} puntos del 1.º</small></td>` +
+      `<td><small>A favor del ${f.fijo}</small>${lista(c.favor.map(esc), 'nada anotado')}<small style="margin-top:6px">En contra</small>` +
+        `${lista(c.contra.map(x => esc(x.texto) + (x.apunta ? ` <small style="display:inline">(apunta al ${esc(x.apunta)})</small>` : '')), 'nada anotado')}</td>` +
+      `<td>${lista(f.proteccion.map(x => `Con el <b>${x.s}</b>: sale el ${x.f} de ${nombre(x.d)} (${pc(E.p[x.d - 1][x.f])})<small>14: <span class="${x.mejora ? 'pick' : 'baja'}">${pct(x.p14, 3)}</span> · 13 o más: <span class="${x.p13 > m.p13 ? 'pick' : 'baja'}">${pct(x.p13, 2)}</span>` +
+          `${x.cambiaE8 ? ' · cambia el Elige 8' : ''}${x.enContra.length ? ` · ${x.enContra.length} en contra de quitarlo` : ''}　<button class="mini" data-llevar="${x.k}:${x.s}:${x.d}:${x.f}">Probar</button></small>`), 'No hay doble ni triple del que quitar un signo.')}</td></tr>`; }).join('') ||
+      '<tr><td colspan="4">Este boleto no tiene fijos.</td></tr>') + '</table>');
+}
+/* El pronostico de sorpresas guardado antes del cierre (contexto_partidos.py). La cobertura se
+   dice sobre el boleto que hay en pantalla, no sobre el que se uso al guardarlo. */
+const PREGUNTAS = {x: 'Las X más probables', sorpresa: 'Sorpresas concretas (un signo que no es el favorito, en partidos con dueño)',
+  favorito_dudoso: 'El favorito aparentemente seguro que más dudas da', x_fija: 'La X fija más defendible', profunda: 'Sorpresas profundas (por debajo del 20 %)'};
+const METODOS = {cuotas: 'Cuotas', motor: 'Motor', contexto: 'Contexto', ojeador: 'Ojeador'};
+function ventanaPronostico() {
+  const p = E.pronostico, pc = v => v == null ? '—' : fmt(v * 100, 0) + ' %';
+  const cubre = f => (f.acierta_si === 'no_sale_el_signo' ? [...S].filter(s => s !== f.signo) : [f.signo]).every(s => (bet[f.num - 1] || '').includes(s));
+  abrirCapa(`<div class="line"><h3>Pronóstico de sorpresas</h3><button data-cerrar="1">Cerrar</button></div>` +
+    `<p class="muted" style="font-size:14px">Guardado el ${fechaCorta(p.guardado_en)} UTC, antes del cierre. Las mismas preguntas contestadas por cada método, con el mismo número de selecciones como mucho; ` +
+    `quien no ve nada se abstiene. Al cerrar la jornada se cuentan aciertos y falsas alarmas de cada uno. Solo informa: no cambia el boleto ni el motor.</p>` +
+    Object.keys(PREGUNTAS).filter(c => (p.categorias || {})[c]).map(c => { const d = p.categorias[c], filas = Object.keys(METODOS).flatMap(m => (d.metodos[m] || []).map(f => ({m, f})));
+      return `<h4 style="margin:14px 0 4px">${PREGUNTAS[c]}</h4>` +
+        (filas.length ? `<table class="t fijos"><tr><th>Método</th><th>Partido</th><th>Signo</th><th>Motivo</th><th>En este boleto</th></tr>` + filas.map(({m, f}) =>
+          `<tr><td>${METODOS[m]}${f.confianza ? `<small>confianza ${esc(f.confianza)}</small>` : ''}</td><td><button class="enlace" data-ir="${f.num}">${f.num}. ${esc(f.partido)}</button></td>` +
+          `<td class="n"><b>${f.acierta_si === 'no_sale_el_signo' ? 'no ' + esc(f.signo) : esc(f.signo)}</b> ${pc(f.p_de_acertar)}</td>` +
+          `<td>${esc(f.motivo || '')}${m === 'ojeador' && f.fuente ? `<small>${esc(f.fuente)}</small>` : ''}</td>` +
+          `<td>${cubre(f) ? '<span class="tag">Cubierto</span>' : '<span class="tag amber">Fuera</span>'}</td></tr>`).join('') + '</table>' : '') +
+        ((d.abstenciones || []).length ? `<small class="muted">Se abstienen: ${d.abstenciones.map(m => METODOS[m] || m).join(', ')}.</small>` : ''); }).join(''));
 }
 function ventanaMarco(titulo, pestana) {
   abrirCapa(`<div class="cab"><b>${esc(titulo)}</b><button data-cerrar="1">Cerrar</button></div><iframe title="${esc(titulo)}" src="clasica.html"></iframe>`, true);

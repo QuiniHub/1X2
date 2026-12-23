@@ -176,8 +176,21 @@ def _bajas(prediccion, num, lado):
     return ficha.get("bajas_seguras") if ficha.get("fuente_bajas") not in (None, "sin_fuente") else None
 
 
+def _ternas(vara):
+    """Las 14 ternas tal como se usaron, para que el registro conserve sus cuotas originales."""
+    return [{s: round(q[s], 4) for s in S} if q else None for q in vara]
+
+
+def senales_del_contexto(jornada, ruta=None):
+    """{num: [senales]} de contexto_partidos.json si es de esa jornada; {} si no."""
+    datos = _json(ruta or DATA / "memoria_ia" / "contexto_partidos.json", {}) or {}
+    if datos.get("jornada") != jornada:
+        return {}
+    return {int(n): p.get("senales") or [] for n, p in (datos.get("partidos") or {}).items() if str(n).isdigit()}
+
+
 def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, corte=None, ahora=None,
-                       cuotas=None, origen="acordado_en_chat", solo_cuotas=None, observaciones=None):
+                       cuotas=None, origen="acordado_en_chat", solo_cuotas=None, observaciones=None, senales=None):
     """notas: {(num, signo): {"motivo", "fuente", "tipo"}} para lo nombrado a mano, este
     dentro o fuera del boleto. solo_cuotas: 14 signos del boleto de referencia con la misma
     estructura (por defecto, el de la tabla publicada). observaciones: las de
@@ -280,30 +293,64 @@ def construir_registro(signos, prediccion, notas=None, elige8=None, pleno=None, 
         # se vio de cada partido y el boleto que recomienda cada estrategia. Se congela aqui.
         "intercambios": (ib.bloque_para_el_registro(signos, vara, elige8 if elige8 and len(elige8) == 8 else None, vistas)
                          if all(v is not None for v in vara) else None),
+        # 23/12/2026 (auditoria J1-J31): las cuotas con las que se midio todo lo de arriba, tal cual,
+        # y los fijos del boleto con su riesgo y su proteccion al mismo precio. Se congelan aqui.
+        "vara": {"fuente": fuente, "tomada_en": ahora.replace(microsecond=0).isoformat(), "ternas": _ternas(vara)},
+        "fijos": ib.fijos_expuestos(signos, vara, senales, vistas) if all(v is not None for v in vara) else None,
     }
 
 
-def evaluar(registro, oficiales):
-    """Que habria hecho cada cambio con el boleto real. oficiales: 14 signos."""
+def balance_por_signo(signos, oficiales):
+    """De los unos, las X y los doses que salieron, cuantos cubria el boleto y cuantos no, y
+    aparte los fijos, los dobles y los triples."""
+    por_signo = {s: {"salieron": 0, "acertados": 0, "fallados": 0} for s in S}
+    por_casilla = {t: {"partidos": 0, "acertados": 0, "fallados": 0} for t in ("fijos", "dobles", "triples")}
+    for sig, o in zip(signos, oficiales):
+        bien = o in sig
+        por_signo[o]["salieron"] += 1
+        por_signo[o]["acertados" if bien else "fallados"] += 1
+        c = por_casilla[("fijos", "dobles", "triples")[len(sig) - 1]]
+        c["partidos"] += 1
+        c["acertados" if bien else "fallados"] += 1
+    return {"por_signo": por_signo, "por_casilla": por_casilla}
+
+
+def evaluar(registro, oficiales, competiciones=None, vara=None, fuente_vara=None):
+    """Que habria hecho cada cambio con el boleto real. oficiales: 14 signos. competiciones:
+    {num: nombre}. vara: 14 ternas para los registros anteriores al 23/12/2026, que no las
+    guardaban (salen de la captura fechada anterior al registro, nunca de despues)."""
     signos = registro["boleto"]["signos"]
     aciertos = sum(1 for s, o in zip(signos, oficiales) if o in s)
+    tipos = {(n["num"], n["signo"]): n.get("tipo") for n in registro.get("notas") or []}
     filas = []
     for d in registro.get("dejados_fuera") or []:
         salio = oficiales[d["num"] - 1] == d["dejado_fuera"]
-        fila = {"num": d["num"], "partido": d["partido"], "dejado_fuera": d["dejado_fuera"], "nombrado": d["nombrado"], "salio": salio}
+        fila = {"num": d["num"], "partido": d["partido"], "dejado_fuera": d["dejado_fuera"], "nombrado": d["nombrado"], "salio": salio,
+                "cuota": (d.get("cuotas") or {}).get(d["dejado_fuera"]),
+                "tipo": tipos.get((d["num"], d["dejado_fuera"])) or ("sorpresa_de_la_web" if d["nombrado"] else None),
+                "competicion": (competiciones or {}).get(d["num"])}
         c = d.get("cambio_mismo_precio")
         if c:
             pierde = oficiales[c["donante"] - 1] == c["sale"]
             con_cambio = sum(1 for s, o in zip(c["signos"], oficiales) if o in s)
             fila.update({"donante": c["donante"], "sale": c["sale"], "gana_un_acierto": salio, "pierde_un_acierto": pierde,
+                         "p14_antes": c.get("p14_antes"), "p14_despues": c.get("p14_despues"),
                          "saldo": int(salio) - int(pierde), "aciertos_con_cambio": con_cambio,
                          "habria_dado_14": con_cambio == 14 and aciertos < 14,
                          "habria_quitado_el_14": aciertos == 14 and con_cambio < 14})
         filas.append(fila)
     nombrados = [f for f in filas if f["nombrado"]]
+    fijos, origen_fijos = registro.get("fijos"), "guardados_con_el_registro"
+    if not fijos and vara and all(vara):
+        fijos, origen_fijos = ib.fijos_expuestos(signos, vara), f"recalculados con {fuente_vara}"
     return {
         "jornada": registro.get("jornada"), "antes_del_cierre": registro.get("antes_del_cierre"),
         "aciertos_del_boleto": aciertos, "oficiales": list(oficiales),
+        "balance": balance_por_signo(signos, oficiales),
+        "fijos": ({**ib.evaluar_fijos(fijos, oficiales), "origen": origen_fijos} if fijos else None),
+        "costes": {"quiniela_eur": registro["boleto"].get("coste_eur"), "elige8_eur": (registro.get("elige8") or {}).get("coste_eur"),
+                   "nota": "se miden aparte: el Elige 8 no entra en la comparacion de la Quiniela"},
+        "p14_del_boleto": registro["boleto"].get("p14"), "p14_solo_cuotas": (registro.get("solo_cuotas") or {}).get("p14"),
         "nombrados_que_salieron": [f"P{f['num']} {f['dejado_fuera']}" for f in nombrados if f["salio"]],
         "vistas_y_no_pagadas": sum(1 for f in nombrados if f["salio"]),
         "salieron_sin_nombrar": [f"P{f['num']} {f['dejado_fuera']}" for f in filas if f["salio"] and not f["nombrado"]],
@@ -325,8 +372,16 @@ def _frente_a_solo_cuotas(registro, oficiales, aciertos):
             return None
         k = sum(1 for n in ficha["partidos"] if oficiales[n - 1] in signos[n - 1])
         return {"partidos": ficha["partidos"], "coste_eur": ficha.get("coste_eur"), "aciertos": k, "ocho_de_ocho": k == 8}
+    # Lo que el boleto real gano y perdio por apartarse de las cuotas, signo a signo: un signo
+    # que ENTRA y sale es un acierto ganado; uno que se QUITO para pagarlo y sale, uno perdido.
+    por_signo = {s: {"ganados": 0, "perdidos": 0} for s in S}
+    for f in filas:
+        if f["salio"]:
+            por_signo[f["signo"]]["ganados" if f["sentido"] == "entra" else "perdidos"] += 1
     return {"aciertos_real": aciertos, "aciertos_solo_cuotas": de_ref, "saldo": aciertos - de_ref,
             "catorce_real": aciertos == 14, "catorce_solo_cuotas": de_ref == 14, "signos": filas,
+            "por_signo": por_signo,
+            "coberturas_sacrificadas": [{k: f[k] for k in ("num", "partido", "signo", "cuota", "salio")} for f in filas if f["sentido"] == "sale"],
             "elige8_real": e8(registro["boleto"]["signos"], registro.get("elige8")),
             "elige8_web": e8(ref, (registro.get("solo_cuotas") or {}).get("elige8"))}
 
@@ -383,6 +438,68 @@ def resumen_informacion(evaluaciones):
             "por_tipo": por_tipo, "criterio": CRITERIO_INFORMACION, "estado": estado}
 
 
+def _z(salieron, probabilidades):
+    var = sum(p * (1 - p) for p in probabilidades)
+    return round((salieron - sum(probabilidades)) / var ** 0.5, 2) if var > 0 else None
+
+
+def resumen_nombrados(validas):
+    """Lo que nombramos y dejamos fuera, SIGNO A SIGNO (23/12/2026): cuantos salieron y cuantos
+    eran falsas alarmas, frente a lo que decian sus cuotas, y que habria pasado al cubrirlos
+    al mismo precio. Por tipo de senal y por competicion. Solo descripcion: el veredicto sobre
+    los cambios nombrados sigue siendo el de CRITERIO, con la unidad en el partido."""
+    def tabla(filas):
+        con_cuota = [f for f in filas if f.get("cuota") is not None]
+        con_cambio = [f for f in filas if "saldo" in f]
+        return {"signos": len(filas), "salieron": sum(f["salio"] for f in filas), "falsas_alarmas": sum(not f["salio"] for f in filas),
+                "frecuencia_de_falsas_alarmas": round(sum(not f["salio"] for f in filas) / len(filas), 3) if filas else None,
+                "esperados_por_cuotas": round(sum(f["cuota"] for f in con_cuota) / 100, 2),
+                "z_frente_a_cuotas": _z(sum(f["salio"] for f in con_cuota), [f["cuota"] / 100 for f in con_cuota]),
+                "con_cambio_al_mismo_precio": len(con_cambio),
+                "aciertos_recuperables": sum(f["saldo"] > 0 for f in con_cambio),
+                "aciertos_que_se_habrian_sacrificado": sum(f["saldo"] < 0 for f in con_cambio),
+                "sin_efecto": sum(f["saldo"] == 0 for f in con_cambio),
+                "saldo_neto": sum(f["saldo"] for f in con_cambio)}
+    filas = [{**c, "jornada": e.get("jornada")} for e in validas for c in e["cambios"] if c["nombrado"]]
+    def por(campo):
+        claves = sorted({str(f.get(campo) or "sin_dato") for f in filas})
+        return {k: tabla([f for f in filas if str(f.get(campo) or "sin_dato") == k]) for k in claves}
+    return {**tabla(filas), "por_tipo": por("tipo"), "por_competicion": por("competicion"),
+            "evolucion": [{"jornada": e.get("jornada"), **{k: v for k, v in tabla([c for c in e["cambios"] if c["nombrado"]]).items()
+                                                            if k in ("signos", "salieron", "falsas_alarmas", "esperados_por_cuotas", "saldo_neto")}}
+                          for e in validas],
+            "nota": ("Signo a signo: dos signos nombrados del mismo partido son dos filas (el veredicto de 'cambios_nombrados' los junta). "
+                     "Un cambio por signo: el que el registro guardo antes del cierre.")}
+
+
+def resumen_fijos(validas):
+    """Los fijos de los boletos registrados: cuantos cayeron, y cuantos de los expuestos."""
+    claves = ("todos", "expuestos", "con_favorito_debil", "sin_exposicion")
+    total = {k: {} for k in claves}
+    usadas = [e for e in validas if e.get("fijos")]
+    for e in usadas:
+        for k in claves:
+            for campo, v in e["fijos"][k].items():
+                total[k][campo] = round(total[k].get(campo, 0) + v, 2)
+    return {"jornadas": len(usadas), **total,
+            "nota": "expuesto = el signo jugado no llega al 45 %, no es el favorito o el favorito no llega al 45 %. Solo descripcion."}
+
+
+def resumen_por_signo(validas):
+    usadas = [e for e in validas if e.get("frente_a_solo_cuotas")]
+    tabla = {s: {"ganados": 0, "perdidos": 0, "neto": 0} for s in S}
+    for e in usadas:
+        for s, v in (e["frente_a_solo_cuotas"].get("por_signo") or {}).items():
+            tabla[s]["ganados"] += v["ganados"]
+            tabla[s]["perdidos"] += v["perdidos"]
+            tabla[s]["neto"] += v["ganados"] - v["perdidos"]
+    return {"jornadas": len(usadas), "por_signo": tabla,
+            "aciertos_netos": sum(v["neto"] for v in tabla.values()),
+            "coberturas_sacrificadas": sum(len(e["frente_a_solo_cuotas"].get("coberturas_sacrificadas") or []) for e in usadas),
+            "sacrificadas_que_salieron": sum(sum(c["salio"] for c in e["frente_a_solo_cuotas"].get("coberturas_sacrificadas") or []) for e in usadas),
+            "nota": "frente al boleto de solo cuotas con la misma estructura: signo que entra y sale = ganado; signo quitado que sale = perdido"}
+
+
 def resumen(evaluaciones):
     """Solo cuentan los registros hechos antes del cierre (y que coinciden con el sellado).
     La unidad es el partido: dos signos nombrados del mismo partido son un solo cambio
@@ -403,6 +520,9 @@ def resumen(evaluaciones):
     decisivos = nombrados["ganan"] + nombrados["pierden"]
     return {
         "jornadas": len(validas),
+        "nombrados_fuera": resumen_nombrados(validas),
+        "fijos": resumen_fijos(validas),
+        "balance_frente_a_solo_cuotas": resumen_por_signo(validas),
         "descartadas_por_no_coincidir_con_el_sellado": sum(1 for e in evaluaciones if e.get("coincide_con_el_sellado") is False),
         "vistas_y_no_pagadas": sum(e["vistas_y_no_pagadas"] for e in validas),
         "cambios_nombrados": nombrados,
@@ -424,6 +544,32 @@ def coincide_con_el_sellado(registro, jugada):
         return rb.normalizar_signos(jugada["signos"][:14]) == registro["boleto"]["signos"]
     except Exception:
         return False
+
+
+def lo_sellado(registro, jugada, oficiales):
+    """Signos cubiertos frente a aciertos reales. En un boleto directo coinciden; en una
+    reducida no: se juegan menos columnas de las que dan los signos, y lo que cuenta es la
+    mejor columna que de verdad se jugo (se apunta al cierre en quinielas_jugadas.json)."""
+    if not jugada:
+        return None
+    import re
+    try:
+        signos = rb.normalizar_signos(jugada["signos"][:14])
+    except Exception:
+        return None
+    columnas = 1
+    for s in signos:
+        columnas *= len(s)
+    m = re.search(r"(\d+)_apuestas", str(jugada.get("modalidad") or ""))
+    apuestas = int(m.group(1)) if m else None
+    mejor = jugada.get("aciertos_mejor_columna")
+    return {"modalidad": jugada.get("modalidad"), "columnas_de_los_signos": columnas, "apuestas_jugadas": apuestas,
+            "es_reducida": None if apuestas is None else apuestas < columnas,
+            "signos_cubiertos": sum(1 for s, o in zip(signos, oficiales) if o in s),
+            "mejor_columna_jugada": mejor if isinstance(mejor, int) else None,
+            "mejor_columna_estado": "apuntada_al_cierre" if isinstance(mejor, int) else "sin_apuntar",
+            "premio_eur": jugada.get("premio_eur"), "importe_total_eur": jugada.get("importe_total"),
+            "elige8_aciertos": jugada.get("elige8_aciertos"), "elige8_premio_eur": jugada.get("elige8_premio_eur")}
 
 
 def ruta_registro(temporada, jornada):
@@ -448,8 +594,15 @@ def construir_marcador():
         propios = {d["num"]: d["partido"] for d in reg.get("dejados_fuera") or []}
         if any(not all(cj.mismo_equipo(a, b) for a, b in zip(propios[n].split(" - "), nombres[n - 1].split(" - "))) for n in propios):
             continue
-        evaluaciones.append({**evaluar(reg, oficiales), "temporada": ruta.parent.name, "guardado_en": reg.get("guardado_en"),
-                             "coincide_con_el_sellado": coincide_con_el_sellado(reg, jugadas.get((ruta.parent.name, reg.get("jornada"))))})
+        vara, fuente_vara = None, None
+        if not reg.get("fijos"):
+            vara, fuente_vara = cuotas_de_captura(ruta.parent.name, reg.get("jornada"), _hora(reg.get("guardado_en")))
+        jugada = jugadas.get((ruta.parent.name, reg.get("jornada")))
+        competiciones = {p["num"]: p.get("competicion_resuelta") for p in partidos}
+        evaluaciones.append({**evaluar(reg, oficiales, competiciones, vara, fuente_vara), "temporada": ruta.parent.name,
+                             "guardado_en": reg.get("guardado_en"),
+                             "sellado": lo_sellado(reg, jugada, oficiales),
+                             "coincide_con_el_sellado": coincide_con_el_sellado(reg, jugada)})
     return {"version": "1.1", "actualizado_en": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             "aviso": "Solo medida: que habria pasado al cubrir lo que el boleto real dejo fuera, al mismo precio.",
             "resumen": resumen(evaluaciones), "jornadas": evaluaciones,
@@ -495,7 +648,9 @@ def marcador_de_alternativas(jugadas=None, directorio=None):
             sellado = rb.normalizar_signos(jugada["signos"][:14]) if jugada else None
         except Exception:
             sellado = None
-        evaluaciones.append(ab.evaluar(datos, oficiales, _categorias(ruta.parent.name, datos.get("jornada")), sellado))
+        comun, fuente_comun = cuotas_de_captura(ruta.parent.name, datos.get("jornada"), _hora(datos.get("corte_utc")))
+        evaluaciones.append(ab.evaluar(datos, oficiales, _categorias(ruta.parent.name, datos.get("jornada")), sellado,
+                                       probs_comunes=comun, fuente_comun=fuente_comun))
     return {"aviso": "Solo cuenta en el historico la recomendada de cada autor guardada antes del cierre. Premios sin el pleno.",
             "resumen": ab.resumen(evaluaciones), "jornadas": evaluaciones}
 
@@ -549,14 +704,17 @@ def _observar(args):
     try:
         obs = op.construir(partido, args.que_se_vio, args.fuente, datetime.now(timezone.utc), corte, inicio, equipo=args.equipo,
                            tipo=args.tipo, rotacion=args.rotacion, signos=args.signos, observado_en=visto, cuotas=terna,
-                           fuente_cuotas=fuente, historica=args.historica, evidencia=args.evidencia)
+                           fuente_cuotas=fuente, historica=args.historica, evidencia=args.evidencia,
+                           pronostico=args.pronostico, confianza=args.confianza)
     except ValueError as exc:
         print(f"NO SE GUARDA: {exc}.")
         return 1
     nueva = op.guardar(obs, temporada, n, corte)
     print(f"J{n} {obs['id']} [{obs['momento']}] {obs['partido']}: {obs['que_se_vio']}"
           + (f" | rotacion {obs['rotacion']} ({obs['nombre_equipo'] or obs['equipo']})" if obs["rotacion"] else "")
-          + f" | sugiere {' y '.join(obs['signos_sugeridos']) or 'nada'}" + ("" if nueva else " | YA ESTABA: no se repite"))
+          + f" | sugiere {' y '.join(obs['signos_sugeridos']) or 'nada'}"
+          + (f" | PRONOSTICO {obs['pronostico']} (confianza {obs['confianza']})" if obs.get("pronostico") else "")
+          + ("" if nueva else " | YA ESTABA: no se repite"))
     return 0
 
 
@@ -679,6 +837,9 @@ def main(argv=None):
     o.add_argument("--hora", default=None, help="cuando se publico o se vio, con zona horaria (por defecto, ahora)")
     o.add_argument("--historica", action="store_true", help="reconstruida despues; no mide")
     o.add_argument("--evidencia", default=None, help="obligatoria con --historica")
+    o.add_argument("--pronostico", choices=op.PRONOSTICOS, default=None,
+                   help="la seleccion del ojeador para el pronostico de sorpresas: x (hasta 3), sorpresa (hasta 3), favorito_dudoso, x_fija o profunda")
+    o.add_argument("--confianza", choices=op.CONFIANZAS, default=None, help="obligatoria con --pronostico")
     i = sub.add_parser("intercambios", help="todos los intercambios al mismo precio de un boleto, con lo que se vio de cada partido")
     i.add_argument("signos")
     i.add_argument("--elige8", default="", help="los 8 partidos del Elige 8, para avisar si el cambio mueve su coste")
@@ -715,7 +876,7 @@ def main(argv=None):
         notas = _parsear_notas(args.nota)
         vistas = [x for x in op.cargar(snap.get("temporada"), n) if x["momento"] != "historica"]
         reg = construir_registro(args.signos, prediccion, notas, [int(x) for x in args.elige8.split(",") if x.strip()],
-                                 args.pleno, corte, ahora, origen=args.origen, observaciones=vistas)
+                                 args.pleno, corte, ahora, origen=args.origen, observaciones=vistas, senales=senales_del_contexto(n))
         ruta = ruta_registro(snap.get("temporada"), n)
         ruta.parent.mkdir(parents=True, exist_ok=True)
         ruta.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

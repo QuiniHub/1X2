@@ -170,5 +170,31 @@ class OrdenObservarTests(unittest.TestCase):
             self.assertIsNone(guardadas[0]["cuotas"])                 # las de ahora no son las de entonces
 
 
+class PronosticoDelOjeadorTests(unittest.TestCase):
+    """23/12/2026: la seleccion del ojeador para el pronostico de sorpresas es una observacion mas."""
+    def _obs(self, **k):
+        base = dict(partido=P3, que_se_vio="El Sevilla rota y el Cartagena no pierde en casa", fuente="prensa", ahora=AHORA, corte=CORTE, inicio=INICIO,
+                    cuotas=TERNA, signos="X")
+        return op.construir(**{**base, **k})
+
+    def test_se_guarda_con_su_confianza(self):
+        o = self._obs(pronostico="x", confianza="alta")
+        self.assertEqual((o["pronostico"], o["confianza"], o["signos_sugeridos"], o["momento"]), ("x", "alta", ["X"], "antes_del_cierre"))
+        self.assertNotIn("pronostico", self._obs())                      # una observacion normal no cambia
+        self.assertNotEqual(o["id"], self._obs()["id"])
+
+    def test_necesita_confianza_y_el_signo_que_toca(self):
+        for mal in (dict(pronostico="x"), dict(pronostico="x", confianza="segura"), dict(pronostico="otra", confianza="alta"),
+                    dict(pronostico="x", confianza="alta", signos="1"), dict(pronostico="sorpresa", confianza="alta", signos="1X"),
+                    dict(confianza="alta")):
+            with self.assertRaises(ValueError):
+                self._obs(**mal)
+        self.assertEqual(self._obs(pronostico="favorito_dudoso", confianza="baja", signos="")["signos_sugeridos"], [])
+
+    def test_un_pronostico_no_se_puede_guardar_despues(self):
+        with self.assertRaises(ValueError):
+            self._obs(pronostico="x", confianza="alta", ahora=INICIO + timedelta(hours=3), historica=True, evidencia="acta")
+
+
 if __name__ == "__main__":
     unittest.main()
