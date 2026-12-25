@@ -19,7 +19,7 @@
 -->
 <style>
 @font-face{font-family:Inter;src:url(fuentes/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--cab:76px;--sub:91px;--fijo:398px;--extra:0px;--fila:clamp(28px,calc((100vh - var(--fijo) - var(--extra)) / 14),49px);--azul:#215fe8;--marino:#0d203d;--tinta:#142440;--gris:#60708a;--borde:#dfe5ef}
+:root{--cab:76px;--sub:91px;--fijo:398px;--extra:0px;--gen:112px;--fila:clamp(26px,calc((100vh - var(--fijo) - var(--extra) - var(--gen)) / 14),49px);--verde:#12855f;--rojo:#b3261e;--azul:#215fe8;--marino:#0d203d;--tinta:#142440;--gris:#60708a;--borde:#dfe5ef}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:#f1f4f9;color:var(--tinta);font:16px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -44,7 +44,7 @@ small,.muted{color:var(--gris);font-size:15px}
 .sub .der{display:flex;gap:10px;flex:none;position:relative}
 section.tres{display:grid;grid-template-columns:minmax(0,22fr) minmax(0,49fr) minmax(0,29fr);gap:22px;align-items:start}
 section.tres>*{min-width:0}
-#detalle{height:calc(100vh - var(--cab) - var(--sub) - 46px - var(--extra));display:flex;flex-direction:column;gap:12px}
+#detalle{height:calc(100vh - var(--cab) - var(--sub) - 46px - var(--extra) - var(--gen));display:flex;flex-direction:column;gap:12px}
 #detalle article{margin:0}
 #detalle #ficha{flex:1 1 0;min-height:150px;overflow:auto}
 #detalle #ficha{overflow-x:hidden;container-type:inline-size}
@@ -85,7 +85,7 @@ table.cmp th{font-size:11.5px;color:#7a889e;font-weight:650;text-align:right;pad
 table.cmp td{text-align:right;padding:2px 6px;white-space:nowrap}
 table.cmp td:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis;max-width:190px;font-weight:600}
 .franja small{display:block;font-size:12.5px;margin-top:3px;color:#7a5200}
-.match.comparando{--fila:clamp(26px,calc((100vh - var(--fijo) - var(--extra) - 104px) / 14),49px)}
+.match.comparando{--fila:clamp(24px,calc((100vh - var(--fijo) - var(--extra) - var(--gen) - 104px) / 14),49px)}
 .match .cab small{min-width:0;text-align:right}
 .match .cab .tag{white-space:normal;display:inline-block;font-size:12.5px;line-height:1.35}
 .row{display:grid;grid-template-columns:34px 1fr 1fr 78px 78px 78px 65px;gap:7px;padding:0 20px;height:var(--fila);border-bottom:1px solid #edf0f5;font-weight:560;cursor:pointer;align-items:center}
@@ -227,14 +227,67 @@ td.calc{color:#8a5a06} .tj h4{font-size:14px;margin:14px 0 4px;letter-spacing:-.
 .tj p{font-size:14.5px;line-height:1.55;margin:7px 0} .tj p.muted{font-size:13px} .tj table.t{margin:8px 0;font-size:13px} .tj .fte{display:block;font-size:11.5px;color:#8a97ab;margin-top:10px;overflow-wrap:anywhere}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .tarjetas{grid-template-columns:1fr}}
 .aviso-pag{background:#fff2da;color:#7a4300;border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
-.tope{margin-top:12px;font-size:13.5px;font-weight:600;color:#bed0e6;position:relative;z-index:1}
-.tope.pasa{color:#ffd28a}
+.tope{margin-top:8px;font-size:13.5px;font-weight:650;color:#bed0e6;position:relative;z-index:1}
+.tope.pasa{color:#ffb4ab}
 .aviso-fila{color:#995000;font-weight:600}
 .aviso-nota{color:#995000;background:#fff2da;border-radius:8px;padding:8px 10px}
+/* Generador integrado (25/12/2026): la banda de «Mi boleto». Solo elige entre boletos ya publicados. */
+.gen{display:flex;flex-direction:column;justify-content:center;gap:8px;height:calc(var(--gen) - 12px);padding:0 20px;margin:0 0 12px;position:relative;border-left:4px solid var(--verde)}
+.g-fila{display:flex;align-items:center;gap:6px 20px;min-width:0;height:36px}
+.g-tit{font-size:17px;letter-spacing:-.4px;white-space:nowrap;margin-right:4px}
+.g-campo{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.6px;color:#62718b;white-space:nowrap;text-transform:uppercase}
+.g-campo>small{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;min-width:24px}
+.g-inp{display:inline-flex;align-items:center;gap:5px;background:#f2f6fd;border:2px solid transparent;border-radius:9px;padding:0 10px;height:34px}
+.g-inp:focus-within{border-color:#729bf5;background:#fff}
+.g-inp i{font-style:normal;color:#52627c;font-weight:650;font-size:14px}
+.g-inp input{width:66px;border:0;background:none;outline:0;font:700 16px Inter,Arial,sans-serif;color:var(--tinta);text-align:right;padding:0;font-variant-numeric:tabular-nums}
+.g-max .g-inp input{width:78px;font-size:14.5px}
+.g-inp input::placeholder{font-weight:500;color:#8a97ab;font-size:13px}
+.g-campo.apagado{opacity:.5} .g-campo.apagado .g-inp{background:#eef1f6}
+.g-campo.error .g-inp{border-color:var(--rojo);background:#fdeceb}
+.paso{display:inline-flex;align-items:center;background:#f2f6fd;border-radius:9px;height:34px}
+.paso button{width:34px;height:34px;padding:0;font-size:20px;line-height:1;background:none;color:#1852b9;border-radius:9px}
+.paso button:hover:not(:disabled){background:#dfe9fb;box-shadow:none}
+.paso b{min-width:28px;text-align:center;font-size:16.5px;color:var(--tinta);letter-spacing:0}
+.sw{width:46px;height:26px;border-radius:14px;padding:0;background:#c5cedc;position:relative;transition:background .15s;flex:none}
+.sw i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0d203d44;transition:left .15s}
+.sw[aria-checked=true]{background:var(--azul)} .sw[aria-checked=true] i{left:23px}
+.sw:hover{box-shadow:0 0 0 2px #729bf5}
+.g-seg{margin:0;gap:0;background:#eff3f9;border-radius:9px;padding:3px;flex:none}
+.g-seg button{flex:none;padding:6px 13px;font-size:13.5px;border-radius:7px;background:none;white-space:nowrap}
+.g-seg button.on{background:var(--azul);color:#fff}
+.g-campo select{font:600 13.5px Inter,Arial,sans-serif;color:var(--tinta);background:#f2f6fd;border:0;border-radius:9px;padding:0 8px;height:34px;cursor:pointer;text-transform:none;letter-spacing:0;max-width:270px}
+.g-res{flex:1;min-width:0;font-size:14px;color:#42546e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.g-res b{color:var(--tinta)} .g-res .ambar{color:#995000;font-weight:650} .g-res .rojo{color:var(--rojo);font-weight:650}
+#genOtras{white-space:nowrap;flex:none}
+.verde{background:var(--verde);color:#fff;white-space:nowrap;flex:none;padding:9px 22px;font-size:15px;letter-spacing:.2px}
+.verde:hover:not(:disabled){box-shadow:inset 0 0 0 2px #0a5a40}
+.verde:disabled{background:#c5cedc;color:#fff;opacity:1}
+.gen .menu{top:calc(100% - 6px);right:18px}
+.rojo{color:var(--rojo)}
+/* Resumen «Tu quiniela» */
+#resumen{padding:20px 24px} #resumen .grupo+.grupo{border-top:1px solid #ffffff26;margin-top:9px;padding-top:9px}
+section.tres>aside:first-child>article:last-child{padding:20px 24px;margin-bottom:0} #avisos .alert{padding:9px 0} #avisos .alert:nth-of-type(n+3){display:none}
+#resumen .stat{margin:7px 0;font-size:15px} #resumen .stat span{color:#d4e0f0} #resumen .stat b{font-weight:650}
+#resumen .big{margin:8px 0 14px} #resumen .big.pasa{color:#ffb4ab}
+#resumen .corto{display:none}
+#resumen .apag{font-weight:500;color:#9fb2cb} #resumen .falta{font-weight:600;color:#ffd28a}
+#resumen .sub8{display:block;text-align:right;font-size:12.5px;margin-top:-4px}
+#resumen .mal{color:#ffb4ab}
+.match .cab .tit{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+#origen{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding:5px 9px}
+.row>small[data-mio]{border-radius:6px;text-align:center;line-height:22px;height:22px}
+.row>small.mio{background:var(--azul);color:#fff;font-weight:700}
+.row .e8:disabled{color:#d5dbe6;opacity:1;cursor:default}
+.head center.apag{color:#b0bac9}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#112948;color:#fff;border-radius:11px;padding:11px 18px;font-size:14.5px;z-index:35;box-shadow:0 12px 30px #0d203d55;display:flex;gap:14px;align-items:center}
+.toast button{background:none;color:#b4f55c;padding:0;font-size:14.5px}
 [hidden]{display:none!important}
-@media (min-height:1150px){.alert small{-webkit-line-clamp:2}}
+@media (min-height:1150px){.alert small{-webkit-line-clamp:2} #avisos .alert:nth-of-type(3){display:block}}
 @media (max-height:960px){
-  :root{--fijo:310px;--sub:62px}
+  :root{--fijo:310px;--sub:62px;--gen:104px}
+  .gen{gap:6px} .g-fila{height:34px}
+  #avisos .alert:nth-of-type(n+2){display:none} #resumen .stat{margin:5px 0} #resumen .big{margin:4px 0 10px}
   h1{font-size:26px}
   .match .cab{height:50px} .head{height:32px} .pleno{height:48px}
   article{padding:18px;margin-bottom:12px} .big{font-size:36px;margin:6px 0 12px} .stat{margin:10px 0} hr{margin:12px 0}
@@ -242,31 +295,34 @@ td.calc{color:#8a5a06} .tj h4{font-size:14px;margin:14px 0 4px;letter-spacing:-.
   footer{font-size:12.5px}
 }
 @media (max-width:1600px),(max-height:900px){
-  :root{--extra:80px} main{width:97%}
+  main{width:97%}
   section.tres{grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:14px}
-  section.tres>aside:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px}
-  section.tres>aside:first-child>article{margin:0;padding:0 18px;height:66px;overflow:hidden;display:grid;grid-auto-flow:column;grid-template-rows:1fr 1fr;align-items:center;justify-content:start;column-gap:18px}
-  #resumen label.et,#resumen hr,#prob hr,#avisos .alert,#avisos .note,.dark:after{display:none}
-  #resumen .big{grid-row:1/3;font-size:28px;margin:0;letter-spacing:-1px}
-  #resumen .stat,#prob .stat{margin:0;gap:10px;font-size:13.5px;align-self:end} #resumen .stat+.stat,#prob .stat+.stat{align-self:start}
-  #resumen small{font-size:12.5px;align-self:end} #resumen .tope{margin:0;font-size:12.5px;align-self:start}
-  #resumen small:last-child{grid-row:1/3;align-self:center}
-  #prob h2{grid-row:1/3;font-size:13px;letter-spacing:0;color:#62718b;max-width:92px;line-height:1.25}
+  section.tres>aside:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+  section.tres>aside:first-child>article{margin:0;padding:0 18px;height:58px;overflow:hidden;display:flex;align-items:center;gap:20px}
+  #resumen label.et,#resumen .largo,#avisos .alert,#avisos .note,.dark:after{display:none}
+  #resumen .big{font-size:27px;margin:0;letter-spacing:-1px;white-space:nowrap}
+  #resumen .grupo,#resumen .grupo+.grupo{border:0;margin:0;padding:0 0 0 18px;border-left:1px solid #ffffff26}
+  #resumen .corto{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#d4e0f0;white-space:nowrap} #resumen .corto b{color:#fff;font-weight:650}
+  #resumen .tope{display:none}
   section.tres>aside:first-child>article:last-child h2{display:none}
-  section.tres>aside:first-child>article:last-child{grid-template-columns:minmax(0,1fr)}
-  #avisos{grid-row:1/3;display:flex;flex-direction:column;gap:1px;justify-content:center} #avisos .enlace{display:block!important;font-size:12.5px;line-height:1.35;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #avisos{display:flex;flex-direction:column;gap:1px;justify-content:center;min-width:0} #avisos .enlace{display:block!important;font-size:12.5px;line-height:1.35;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .row .kit{display:none}
   .sub .izq .muted{font-size:13px} #datosDe{display:none}
+  :root{--extra:70px;--gen:98px} .gen{padding:0 14px;gap:6px} .g-fila{gap:6px 12px;height:34px} .g-tit{font-size:15.5px} .g-campo{font-size:11.5px;gap:6px;letter-spacing:.3px}
+  .g-seg button{padding:6px 9px;font-size:12.5px} .g-inp input{width:56px;font-size:15px} .g-max .g-inp input{width:70px} .verde{padding:9px 16px} .g-res{font-size:13px}
 }
 @media (max-width:1500px){
   body{font-size:14.5px} header{gap:24px} header nav{gap:24px}
   .row{grid-template-columns:28px 1fr 1fr 62px 62px 62px 52px;padding:0 12px;gap:5px}
   .match.comparando .row{grid-template-columns:28px 1fr 1fr 62px 62px 62px 52px 60px}
   .big{font-size:36px} article{padding:18px}
+  .g-fila{gap:6px 9px} .g-seg button{padding:6px 7px} .g-campo select{max-width:205px} .g-res .opc{display:none}
 }
 @media (max-height:800px){
-  :root{--cab:58px;--fijo:292px} header b.marca{font-size:22px} header b.marca i{font-size:18px;padding:4px 8px} header .avatar{width:32px;height:32px}
+  :root{--cab:58px;--fijo:256px;--sub:50px;--gen:86px;--extra:62px} header b.marca{font-size:22px} header b.marca i{font-size:18px;padding:4px 8px} header .avatar{width:32px;height:32px}
   footer{font-size:12px;padding-bottom:4px}
+  .gen{gap:4px} .g-fila{height:31px} .paso,.g-inp,.g-campo select{height:30px} .paso button{width:30px;height:30px} .verde{padding:7px 16px}
+  section.tres>aside:first-child>article{height:50px} .match .cab{height:44px} .head{height:28px} .pleno{height:42px}
 }
 @media (max-width:1100px){section.tres{grid-template-columns:1fr} :root{--fila:44px} #detalle{height:auto}
   header{height:auto;flex-wrap:wrap;gap:6px 18px;padding:10px 3%} section.tres>aside:first-child{grid-template-columns:1fr} section.tres>aside:first-child>article{height:auto;padding:10px 18px} header nav{height:46px;gap:18px;order:3;width:100%;overflow-x:auto} header nav button{height:46px;white-space:nowrap}
@@ -294,23 +350,46 @@ td.calc{color:#8a5a06} .tj h4{font-size:14px;margin:14px 0 4px;letter-spacing:-.
   <div class="line sub">
     <div class="izq"><h1 id="tituloJornada">Jornada</h1><span class="muted" id="fechas"></span><span class="tag" id="estadoJornada"></span><span class="muted" id="cierre"></span><span class="muted" id="datosDe"></span></div>
     <div class="der">
-      <button id="btnGenerar" aria-haspopup="true">Generar ▾</button>
       <button id="btnVariantes" aria-haspopup="true">Variantes ▾</button>
       <button id="btnDeshacer" title="Ctrl + Z">↶　Deshacer</button>
       <button id="btnRestaurar">Restaurar boleto</button>
-      <div class="menu" id="menuGenerar" hidden></div>
       <div class="menu" id="menuVariantes" hidden></div>
     </div>
   </div>
   <div class="aviso-pag" id="avisoDatos" hidden></div>
+  <article class="gen" id="generador" aria-label="Genera tu quiniela">
+    <div class="g-fila">
+      <b class="g-tit">Genera tu quiniela</b>
+      <div class="seg g-seg" role="radiogroup" aria-label="Cómo quieres generarla">
+        <button role="radio" data-gen-por="presupuesto" title="Tú dices cuánto quieres gastar y la web elige la estructura">Por presupuesto</button>
+        <button role="radio" data-gen-por="estructura" title="Tú dices cuántos dobles y triples y la web decide dónde colocarlos">Por dobles y triples</button>
+      </div>
+      <label class="g-campo" id="gPres" title="Lo que quieres gastar en la Quiniela, sin contar el Elige 8"><span>Presupuesto</span><span class="g-inp"><input id="presupuesto" inputmode="decimal" autocomplete="off" aria-label="Presupuesto de Quiniela en euros"><i>€</i></span></label>
+      <div class="g-campo" id="gDob" title="Partidos con dos signos"><span>Dobles</span><span class="paso"><button data-paso="d:-1" aria-label="Un doble menos">−</button><b id="gD">0</b><button data-paso="d:1" aria-label="Un doble más">+</button></span></div>
+      <div class="g-campo" id="gTri" title="Partidos con los tres signos"><span>Triples</span><span class="paso"><button data-paso="t:-1" aria-label="Un triple menos">−</button><b id="gT">0</b><button data-paso="t:1" aria-label="Un triple más">+</button></span></div>
+      <div class="g-campo" id="gE8" title="Apuesta aparte sobre 8 partidos del boleto. Al activarlo se marcan los 8 que publica la web; puedes cambiarlos en la columna «Elige 8»"><span>Elige 8</span><button role="switch" class="sw" id="e8Sw" aria-checked="false" aria-label="Elige 8"><i></i></button><small id="e8Txt"></small></div>
+      <label class="g-campo g-max" id="gMax" title="Tope de todo el boleto, Quiniela más Elige 8. Es opcional y se guarda en este navegador"><span>Máximo total</span><span class="g-inp"><input id="maxTotal" inputmode="decimal" autocomplete="off" placeholder="sin límite" aria-label="Máximo total con Elige 8 en euros"><i>€</i></span></label>
+    </div>
+    <div class="g-fila">
+      <label class="g-campo" title="El sistema que genera el boleto. No se mezclan entre sí"><span>Método</span><select id="genMetodo" aria-label="Sistema que genera el boleto"><option value="optimizador">Optimizador de cuotas del mercado</option><option value="motor">Motor predictivo</option></select></label>
+      <div class="seg g-seg" role="radiogroup" aria-label="Modalidad">
+        <button role="radio" data-gen-modalidad="auto" title="La web genera el boleto entero">Automática IA</button>
+        <button role="radio" data-gen-modalidad="mixta" title="Conserva los signos que has puesto a mano (número en azul) y completa el resto">Mixta</button>
+        <button role="radio" data-gen-modalidad="manual" title="Tú eliges todos los signos, el Pleno al 15 y el Elige 8 en el boleto">Manual</button>
+      </div>
+      <span class="g-res" id="genResumen" aria-live="polite"></span>
+      <button class="enlace" id="genOtras" aria-haspopup="true">Otras estructuras ▾</button>
+      <button class="verde" id="btnGenerar">Generar quiniela</button>
+      <div class="menu" id="menuGenerar" hidden></div>
+    </div>
+  </article>
   <section class="tres">
     <aside>
       <article class="dark" id="resumen"></article>
-      <article id="prob"></article>
       <article><h2>Signos para revisar</h2><div id="avisos"></div></article>
     </aside>
     <article class="match" id="tabla">
-      <div class="line cab"><h2>Mi quiniela</h2><small id="leyenda"></small></div>
+      <div class="line cab"><div class="tit"><h2>Mi quiniela</h2><span class="tag gris" id="origen" hidden></span></div><small id="leyenda"></small></div>
       <div class="franja" id="franjaComparar" hidden></div>
       <div class="row head" id="cabecera"></div>
       <div id="filas"></div>
@@ -368,17 +447,38 @@ function textoObs(texto, max) {
 /* ------------------------------------------------------------------ estado */
 const E = {partidos: [], p: [], masa: [], obs: [], disp: {}, forma: {}, avisosWeb: [], repo: [], porEstructura: {}};
 let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, enPleno = false, pila = [], base = null, comparar = null, elS = null;
-let presTxt = '36', maxTxt = '';
+/* Lo que acompana al boleto desde el generador integrado (25/12/2026): mios, los partidos cuyo signo ha
+   puesto el usuario a mano (la modalidad mixta los conserva); e8On, el interruptor del Elige 8; origen, que
+   sistema ha generado lo que hay en pantalla. Viajan en copia(): Deshacer y el borrador los devuelven. */
+let mios = [], e8On = false, origen = '';
+let presTxt = '', maxTxt = '';
+/* Preferencias del generador, guardadas en este navegador. e8: null hasta que el usuario toca el interruptor. */
+const gen = {por: 'presupuesto', d: null, t: null, modalidad: 'auto', metodo: 'optimizador', e8: null};
+const METODOS_GEN = {optimizador: 'Optimizador de cuotas', motor: 'Motor predictivo'};
 try { maxTxt = localStorage.getItem('quinihub:maxTotal') || ''; } catch (e) {}
+try {
+  const g = JSON.parse(localStorage.getItem('quinihub:generador') || 'null') || {};
+  if (['presupuesto', 'estructura'].includes(g.por)) gen.por = g.por;
+  if (['auto', 'mixta', 'manual'].includes(g.modalidad)) gen.modalidad = g.modalidad;
+  if (METODOS_GEN[g.metodo]) gen.metodo = g.metodo;
+  if (typeof g.e8 === 'boolean') gen.e8 = g.e8;
+  if (precioDe(g.d, g.t)) { gen.d = g.d; gen.t = g.t; }
+  if (typeof g.pres === 'string') presTxt = g.pres.slice(0, 12);
+} catch (e) {}
+function guardarGen() { try { localStorage.setItem('quinihub:generador', JSON.stringify({...gen, pres: presTxt})); } catch (e) {} }
 const maxTotal = () => { const r = leerPresupuesto(maxTxt); return r.ok ? r.valor : null; };
 let modoCambio = 'auto', manA = null, manB = null, manS = null, manF = null, cmpA = 1, cmpB = 2;
 let preparado = false, verArgs = false, ultimoAplicado = null, panelDer = 'ficha', pendienteDeCargar = null;
 const claveBorrador = () => `quinihub:borrador:${E.temporada}:${E.jornada}`;
 const claveVariantes = () => `quinihub:variantes:${E.temporada}:${E.jornada}`;
-const copia = () => ({bet: bet.slice(), e8: e8.slice(), pleno: pleno.slice()});
+const copia = () => ({bet: bet.slice(), e8: e8.slice(), pleno: pleno.slice(), mios: mios.slice(), e8On, origen});
 function poner(est, guardarEnPila) {
   if (guardarEnPila) pila.push(copia());
   bet = est.bet.slice(); e8 = (est.e8 || []).slice(); pleno = (est.pleno || pleno).slice(); elS = null; manS = null; manF = null;
+  // Un boleto que no dice nada del interruptor lo trae encendido si lleva partidos de Elige 8; apagado, ninguno.
+  e8On = est.e8On != null ? !!est.e8On : e8.length > 0; if (!e8On) e8 = [];
+  mios = (est.mios || []).filter(n => n >= 1 && n <= 14);
+  if (est.origen != null) origen = String(est.origen);
   try { localStorage.setItem(claveBorrador(), JSON.stringify(copia())); } catch (e) {}
   pintar();
 }
@@ -387,13 +487,16 @@ function deshacer() { if (pila.length) { ultimoAplicado = null; poner(pila.pop()
    Con un maximo total escrito, un boleto que lo supera no sustituye al que hay sin preguntarlo antes.
    Auditoria de Codex 23/12/2026: con un maximo de 20 € se cargaba el del motor, de 108,50 €. */
 function cargarBoleto(est, que) {
+  if (est.origen == null) est = {...est, origen: que};
   const m = medidas(est.bet, est.e8 || []), max = maxTotal(), ex = excesoDe(m.total, max);
-  if (!ex) return poner(est, true);
+  // est.aviso (lo pone el generador): el boleto no es el que se pidio y hace falta decirlo antes de cargarlo.
+  if (!ex && !est.aviso) return poner(est, true);
   pendienteDeCargar = est; $('menuGenerar').hidden = true; $('menuVariantes').hidden = true;
-  abrirCapa(`<div class="line"><h3>Ese boleto supera tu máximo</h3></div>` +
-    `<p style="font-size:16px;line-height:1.55">${esc(que)} cuesta <b>${eur(m.total)}</b> (${m.cols} columnas: Quiniela ${eur(m.quiniela)}${(est.e8 || []).length === 8 ? ' y Elige 8 ' + eur(m.elige8) : ''}) ` +
-    `y tu máximo total es <b>${eur(max)}</b>. Lo supera en <b class="baja">${eur(ex)}</b>.</p>` +
-    `<p class="muted" style="font-size:14px">Todavía no se ha cargado nada: el boleto de la pantalla sigue como estaba (${eur(medidas(bet, e8).total)}). El máximo se cambia o se borra en Generar.</p>` +
+  abrirCapa(`<div class="line"><h3>${ex ? 'Ese boleto supera tu máximo' : esc(est.aviso.titulo)}</h3></div>` +
+    (est.aviso ? `<p style="font-size:16px;line-height:1.55">${est.aviso.html}</p>` : '') +
+    (ex ? `<p style="font-size:16px;line-height:1.55">${esc(que)} cuesta <b>${eur(m.total)}</b> (${m.cols} columnas: Quiniela ${eur(m.quiniela)}${(est.e8 || []).length === 8 ? ' y Elige 8 ' + eur(m.elige8) : ''}) ` +
+    `y tu máximo total es <b>${eur(max)}</b>. Lo supera en <b class="rojo">${eur(ex)}</b>.</p>` : '') +
+    `<p class="muted" style="font-size:14px">Todavía no se ha cargado nada: el boleto de la pantalla sigue como estaba (${eur(medidas(bet, e8).total)}).${ex ? ' El máximo se cambia o se borra en el generador.' : ''}</p>` +
     `<div class="botones"><button class="blue" data-cerrar="1" id="noCargar">No cargarlo</button><button id="cargarIgual">Cargarlo de todos modos</button></div>`, false, true);
 }
 
@@ -526,6 +629,79 @@ function estructurasQueCaben(porEstructura, presupuesto, maxTotal, ocho) {
     const m = medidas(signos, ocho || []);
     return {k, t: tr, d, cols: m.cols, coste: m.quiniela, total: m.total, p14: m.p14, signos};
   }).filter(x => x && x.coste <= presupuesto + 1e-9 && (maxTotal == null || x.total <= maxTotal + 1e-9)).sort((a, z) => z.p14 - a.p14);
+}
+/* ---- Generador integrado (25/12/2026). Ninguna de estas funciones calcula probabilidades nuevas ni coloca
+   signos por su cuenta: eligen entre boletos YA publicados (la tabla del optimizador, por_estructura, y el
+   boleto del motor) y hacen las mismas cuentas de siempre (medidas). */
+/* El precio al directo de una estructura: 0,75 € por columna. null si no es posible en 14 partidos. */
+function precioDe(d, t) {
+  if (!Number.isInteger(d) || !Number.isInteger(t) || d < 0 || t < 0 || d + t > 14) return null;
+  const cols = Math.pow(2, d) * Math.pow(3, t);
+  return {d, t, fijos: 14 - d - t, cols, coste: cols * 0.75};
+}
+/* Un toque de + o − en un contador, sin salir de lo posible (los mismos topes que la version clasica). */
+function pasoDe(d, t, cual, delta) {
+  const n = {d, t}, otro = cual === 'd' ? t : d;
+  n[cual] = Math.max(0, Math.min(14 - otro, n[cual] + delta));
+  return n;
+}
+/* Las cifras del resumen «Tu quiniela»: las de medidas() mas fijos, empates cubiertos, apuestas del
+   Elige 8 y lo que queda (o lo que sobra) respecto al maximo total. */
+function cuentasDe(b, ocho, max) {
+  const m = medidas(b, ocho), hayMax = max != null && isFinite(max);
+  return {...m, fijos: b.filter(x => x.length === 1).length, empates: b.filter(x => x.includes('X')).length,
+          apuestas8: ocho.length === 8 ? Math.round(m.elige8 / 0.5) : 0,
+          exceso: excesoDe(m.total, max), disponible: hayMax ? Math.max(0, max - m.total) : null};
+}
+/* Lo que cargaria «Generar quiniela». cfg: {por: 'presupuesto' | 'estructura', metodo: 'optimizador' | 'motor',
+   presupuesto y maxTotal (textos, tal como estan escritos), d, t, ocho (el Elige 8 marcado, o [])}.
+   datos: {porEstructura (la tabla publicada), motor (los 14 signos del boleto del motor)}.
+   - optimizador por presupuesto: la primera de estructurasQueCaben (la de mas 14 dentro de los limites).
+   - optimizador por estructura: la fila de la tabla con ESOS triples y dobles; si no esta, no se sustituye.
+   - motor: publica un unico boleto; se carga si cabe o si es la estructura pedida, y si no se dice por que.
+   Devuelve {ok: true, signos, clave, t, d, cols, coste, elige8, total, p14, p13, exceso, otras} o
+   {ok: false, causa, ...} con los datos para explicarlo. Nunca devuelve un boleto que no sea el pedido. */
+function generarDe(cfg, datos) {
+  const ocho = cfg.ocho || [], mx = leerPresupuesto(cfg.maxTotal), hayMax = !mx.vacio;
+  if (hayMax && !mx.ok) return {ok: false, causa: 'maximo', motivo: mx.motivo};
+  const tope = hayMax ? mx.valor : null, tabla = datos.porEstructura || {};
+  const de = (signos, clave) => { const m = medidas(signos, ocho);
+    return {ok: true, signos: signos.slice(), clave: clave || `${m.triples}T+${m.dobles}D`, t: m.triples, d: m.dobles, cols: m.cols,
+            coste: m.quiniela, elige8: m.elige8, total: m.total, p14: m.p14, p13: m.p13, exceso: excesoDe(m.total, tope), otras: 0}; };
+  const motor = Array.isArray(datos.motor) && datos.motor.length === 14 && datos.motor.every(x => /^[1X2]{1,3}$/.test(x)) ? de(datos.motor) : null;
+  if (cfg.metodo === 'motor' && !motor) return {ok: false, causa: 'sin_motor'};
+  if (cfg.metodo !== 'motor' && !Object.keys(tabla).length) return {ok: false, causa: 'sin_tabla'};
+  if (cfg.por === 'presupuesto') {
+    const pr = leerPresupuesto(cfg.presupuesto);
+    if (!pr.ok) return {ok: false, causa: 'presupuesto', motivo: pr.motivo};
+    if (cfg.metodo === 'motor') {
+      if (motor.coste > pr.valor + 1e-9) return {ok: false, causa: 'motor_no_cabe', cols: motor.cols, coste: motor.coste, presupuesto: pr.valor};
+      if (motor.exceso) return {ok: false, causa: 'motor_supera_maximo', total: motor.total, max: tope};
+      return motor;
+    }
+    const lista = estructurasQueCaben(tabla, pr.valor, tope, ocho);
+    if (!lista.length) return {ok: false, causa: 'ninguna_cabe', presupuesto: pr.valor, max: tope, conElige8: ocho.length === 8};
+    return {...de(lista[0].signos, lista[0].k), otras: lista.length - 1};
+  }
+  const precio = precioDe(cfg.d, cfg.t);
+  if (!precio) return {ok: false, causa: 'imposible'};
+  if (cfg.metodo === 'motor') {
+    if (motor.t !== cfg.t || motor.d !== cfg.d) return {ok: false, causa: 'motor_otra', mt: motor.t, md: motor.d, coste: motor.coste, t: cfg.t, d: cfg.d};
+    return motor;
+  }
+  const clave = `${cfg.t}T+${cfg.d}D`, fila = tabla[clave];
+  const signos = fila && fila.signos ? String(fila.signos).trim().split(/\s+/).map(ordenar) : [];
+  const r = signos.length === 14 && signos.every(x => x) ? de(signos, clave) : null;
+  if (!r || r.t !== cfg.t || r.d !== cfg.d) return {ok: false, causa: 'no_publicada', t: cfg.t, d: cfg.d};
+  return r;
+}
+/* Modalidad mixta: los partidos marcados como del usuario se quedan como estan y el resto sale del boleto
+   generado. Dice que estructura queda y si es la que se pidio (puede no serlo: no se recoloca nada). */
+function mezclaMixta(actual, generado, suyos) {
+  const mios = (suyos || []).filter(n => n >= 1 && n <= 14);
+  const signos = generado.map((x, i) => mios.includes(i + 1) ? actual[i] : x);
+  const clave = b => `${b.filter(x => x.length === 3).length}T+${b.filter(x => x.length === 2).length}D`;
+  return {signos, conservados: mios.length, clave: clave(signos), pedida: clave(generado), igual: clave(signos) === clave(generado)};
 }
 /* Titulares de un partido: primero los que hablan de este partido o de uno de sus equipos; los que
    nombran ademas a un tercero (la cronica de otro partido) van al final y marcados. */
@@ -762,20 +938,30 @@ async function cargar() {
     const q = jor.partidos.find(x => x.num === p.num) || {}; const n = t => String(t || '').toLowerCase().slice(0, 5);
     return n(q.local) === n(p.local) || n(q.visitante) === n(p.visitante); });
   E.jor = mismos ? jor : null;
+  // El Elige 8 que publica la web (los ocho partidos que marca la prediccion): el que se pone al encender el interruptor.
+  const ochoWeb = E.partidos.filter(p => p.en_elige8).map(p => p.num);
+  E.ocho = ochoWeb.length === 8 ? ochoWeb : [];
   // Boleto inicial: el sellado; si no, el registrado; si no, la referencia de la web a por 14.
   const limpio = a => a.slice(0, 14).map(x => ordenar(String(x).toUpperCase()));
   if (E.sellado) base = {bet: limpio(E.sellado.signos), e8: E.sellado.elige8 || [], pleno: String(E.sellado.pleno15 || '1-1').split('-'), nombre: 'el boleto sellado'};
   else if (E.registro) base = {bet: limpio(E.registro.boleto.signos), e8: (E.registro.elige8 || {}).partidos || [], pleno: String(E.registro.boleto.pleno15 || '1-1').split('-'), nombre: 'el boleto registrado'};
   else {
     const m = String(E.plenoInfo.pronostico_marcador || '1-1').split('-');
-    const ocho = E.partidos.filter(p => p.en_elige8).map(p => p.num);
-    base = {bet: limpio(E.ref || E.motor), e8: ocho.length === 8 ? ocho : [], pleno: m.length === 2 ? m : ['1', '1'], nombre: E.ref ? 'la referencia de la web a por 14' : 'el boleto del motor'};
+    // Sin Elige 8 si el usuario lo dejo apagado en este navegador (un boleto sellado o registrado no se toca).
+    base = {deLaWeb: true, bet: limpio(E.ref || E.motor), e8: gen.e8 === false ? [] : E.ocho.slice(), pleno: m.length === 2 ? m : ['1', '1'], nombre: E.ref ? 'la referencia de la web a por 14' : 'el boleto del motor'};
   }
   let borrador = null;
   try { borrador = JSON.parse(localStorage.getItem(claveBorrador()) || 'null'); } catch (e) {}
   const vale = borrador && Array.isArray(borrador.bet) && borrador.bet.length === 14 && borrador.bet.every(x => /^[1X2]{1,3}$/.test(x));
   const ini = vale ? borrador : base;
   bet = ini.bet.slice(); e8 = (ini.e8 || []).slice(); pleno = (ini.pleno || ['1', '1']).slice();
+  mios = vale && Array.isArray(borrador.mios) ? borrador.mios.filter(n => Number.isInteger(n) && n >= 1 && n <= 14) : [];
+  e8On = vale && typeof borrador.e8On === 'boolean' ? borrador.e8On : e8.length > 0; if (!e8On) e8 = [];
+  origen = vale ? (typeof borrador.origen === 'string' && borrador.origen ? borrador.origen : 'Borrador de este navegador') : base.nombre.charAt(0).toUpperCase() + base.nombre.slice(1);
+  // El generador arranca con la estructura de lo que hay en pantalla y el precio de la referencia, salvo lo guardado.
+  const mi = medidas(bet, []);
+  if (gen.d == null) { gen.d = mi.dobles; gen.t = mi.triples; }
+  if (!presTxt) presTxt = String(E.ref ? medidas(limpio(E.ref), []).quiniela : mi.quiniela).replace('.', ',');
   foco = Math.max(0, Math.min(13, (parseInt(qs.get('partido') || '', 10) || 1) - 1));
   if (parseInt(qs.get('partido') || '', 10) === 15) { enPleno = true; cargarPleno(); }
   return true;
@@ -816,12 +1002,24 @@ function pintar() {
   const m = medidas(bet, e8), i = foco, todos = intercambios(bet, e8);
   $('btnDeshacer').disabled = !pila.length;
   // Izquierda
-  $('resumen').innerHTML = `<label class="et">COSTE TOTAL</label><div class="big">${eur(m.total)}</div>` +
-    linea('Quiniela directa', eur(m.quiniela)) +
-    linea('Elige 8', e8.length === 8 ? eur(m.elige8) : `<span style="font-weight:500;color:#bed0e6">elige 8 partidos (llevas ${e8.length})</span>`) +
-    `<hr><small>${m.cols} columnas　·　${m.triples} ${m.triples === 1 ? 'triple' : 'triples'}　·　${m.dobles} ${m.dobles === 1 ? 'doble' : 'dobles'}</small>` +
-    (maxTotal() != null ? `<div class="tope${m.total > maxTotal() + 1e-9 ? ' pasa' : ''}">${m.total > maxTotal() + 1e-9 ? `Supera tu máximo de ${eur(maxTotal())} en ${eur(m.total - maxTotal())}` : `Dentro de tu máximo de ${eur(maxTotal())}`}</div>` : '');
-  $('prob').innerHTML = '<h2>Probabilidad estimada</h2><hr>' + linea('14 aciertos', pct(m.p14, 3)) + linea('13 o más', pct(m.p13, 2));
+  const max = maxTotal(), c = cuentasDe(bet, e8, max), faltan8 = n => n === 1 ? 'falta 1 partido' : `faltan ${n} partidos`;
+  const e8Largo = !e8On ? '<span class="apag">desactivado</span>' : e8.length === 8 ? eur(m.elige8) : `<span class="falta">${faltan8(8 - e8.length)}</span>`;
+  const grupo = (largo, corto) => `<div class="grupo"><div class="largo">${largo}</div><div class="corto">${corto.map(x => `<span>${x}</span>`).join('')}</div></div>`;
+  $('resumen').innerHTML = `<label class="et">TU QUINIELA</label><div class="big${c.exceso ? ' pasa' : ''}" title="Coste total: Quiniela más Elige 8">${eur(m.total)}</div>` +
+    grupo(linea('Quiniela directa', eur(m.quiniela)) + linea('Elige 8', e8Largo) +
+            (e8On && e8.length === 8 ? `<small class="sub8">8 partidos · ${c.apuestas8} ${c.apuestas8 === 1 ? 'apuesta' : 'apuestas'}</small>` : ''),
+          [`Quiniela <b>${eur(m.quiniela)}</b>`, `Elige 8 <b>${!e8On ? 'no' : e8.length === 8 ? eur(m.elige8) + ' · ' + c.apuestas8 + ' ap.' : faltan8(8 - e8.length).replace(/ partidos?/, '')}</b>`]) +
+    grupo(linea('Columnas', c.cols) + linea('Fijos', c.fijos) + linea('Dobles', c.dobles) + linea('Triples', c.triples) + linea('Empates cubiertos', `${c.empates} de 14`),
+          [`<b>${c.cols}</b> col · <b>${c.fijos}</b> fijos · <b>${c.dobles}</b> D · <b>${c.triples}</b> T`, `Empates cubiertos <b>${c.empates}</b>`]) +
+    grupo(linea('Probabilidad de 14', pct(m.p14, 3)) + linea('Probabilidad de 13 o más', pct(m.p13, 2)),
+          [`14 aciertos <b>${pct(m.p14, 3)}</b>`, `13 o más <b>${pct(m.p13, 2)}</b>`]) +
+    grupo(max == null ? linea('Presupuesto máximo', '<span class="apag">sin límite</span>')
+            : linea('Presupuesto máximo', eur(max)) + (c.exceso ? `<div class="tope pasa">Supera tu máximo de ${eur(max)} en ${eur(c.exceso)}</div>` : linea('Disponible', eur(c.disponible))),
+          max == null ? ['Máximo <b>sin límite</b>'] : [`Máximo <b>${eur(max)}</b>`, c.exceso ? `<b class="mal">Te pasas en ${eur(c.exceso)}</b>` : `Disponible <b>${eur(c.disponible)}</b>`]);
+  $('origen').hidden = !origen;
+  $('origen').textContent = origen + (mios.length ? ` · ${mios.length} ${mios.length === 1 ? 'partido' : 'partidos'} a mano` : '');
+  $('origen').title = 'De dónde sale el boleto que hay en pantalla' + (mios.length ? `. A mano: ${mios.slice().sort((a, z) => a - z).join(', ')}` : '');
+  pintarGenerador();
   const av = avisosDe(bet), pend = av.filter(a => !a.cubierto);
   $('avisos').innerHTML = (pend.slice(0, 3).map(a => `<button class="alert" data-ir="${a.num}"><b>${a.signo}</b>${nombre(a.num)}<small title="${esc(a.texto)}">${esc(resumenDe(a.texto, 110).texto)}</small></button>`).join('') ||
     '<div class="note">Nada pendiente con estas cuotas y observaciones.</div>') +
@@ -844,14 +1042,14 @@ function pintar() {
       `Signos distintos: ${df.signos.length}. ` + (df.soloSignos ? 'Esa propuesta solo trae signos: se quedaría con tu Elige 8 y tu pleno.'
         : `Elige 8 ${df.elige8.length ? 'distinto' : 'igual'}. Pleno ${df.pleno ? esc((comparar.pleno || []).join('-')) + ' frente a ' + esc(pleno.join('-')) : 'igual'}.`) + '</small>';
   }
-  $('cabecera').innerHTML = '<div>Nº</div><div>LOCAL</div><div>VISITANTE</div><center>1</center><center>X</center><center>2</center><center>Elige 8</center>' + (comparar ? `<center title="${esc(comparar.nombre)}">Otra</center>` : '');
+  $('cabecera').innerHTML = '<div>Nº</div><div>LOCAL</div><div>VISITANTE</div><center>1</center><center>X</center><center>2</center>' + (e8On ? '<center>Elige 8</center>' : '<center class="apag" title="Elige 8 desactivado: actívalo en el generador">Elige 8</center>') + (comparar ? `<center title="${esc(comparar.nombre)}">Otra</center>` : '');
   $('filas').innerHTML = E.partidos.map((p, n) => {
     const q = E.p[n], otra = comparar ? comparar.bet[n] : null;
     return `<div class="row${n === i && !enPleno ? ' focus' : ''}" data-fila="${n}" tabindex="${n === i && !enPleno ? 0 : -1}" role="row" aria-selected="${n === i && !enPleno}">` +
-      `<small>${p.num}</small>` +
+      `<small data-mio="${p.num}"${mios.includes(p.num) ? ' class="mio" title="Signo puesto a mano: la modalidad mixta lo conserva. Pulsa el número para soltarlo"' : gen.modalidad === 'mixta' ? ' title="Pulsa el número para conservar este partido al generar"' : ''}>${p.num}</small>` +
       ['local', 'visitante'].map((lado, k) => `<span title="${esc(p[lado])}"><i class="kit" style="--a:${colorDe(p[lado])};--b:${k ? '#e2e8ef' : '#f4f6fa'}"></i><em>${esc(p[lado])}${((E.forma[String(p.num)] || {})[lado] || {}).pos ? `<small class="pos" title="Puesto en su liga">${E.forma[String(p.num)][lado].pos}.º</small>` : ''}${(sx => sx.length ? `<i class="ojo" title="${esc(sx.join(' · '))}">●</i>` : '')(senalesDelPartido(p.num).filter(s => s.lado === lado).map(s => s.texto))}</em></span>`).join('') +
       [...S].map(s => `<button data-signo="${s}" class="${bet[n].includes(s) ? 'on' : ''}" aria-pressed="${bet[n].includes(s)}" tabindex="-1" title="${p.num}: ${s}">${fmt(q[s] * 100, 0)} %</button>`).join('') +
-      `<button class="e8${e8.includes(p.num) ? ' si' : ''}" data-e8="${p.num}" tabindex="-1" title="Elige 8" aria-pressed="${e8.includes(p.num)}">${e8.includes(p.num) ? '✔' : '○'}</button>` +
+      `<button class="e8${e8.includes(p.num) ? ' si' : ''}" data-e8="${p.num}" tabindex="-1" title="${e8On ? (e8.includes(p.num) ? 'En tu Elige 8: pulsa para quitarlo' : e8.length < 8 ? 'Añadir a tu Elige 8' : 'Ya tienes 8: quita uno antes') : 'Elige 8 desactivado: actívalo en el generador'}" aria-pressed="${e8.includes(p.num)}"${e8On ? '' : ' disabled'}>${e8.includes(p.num) ? '✔' : e8On ? '○' : '–'}</button>` +
       (comparar ? `<span class="vs${otra !== bet[n] || df.elige8.includes(p.num) ? ' dif' : ''}" style="justify-content:center" title="${df.elige8.includes(p.num) ? 'En la otra, este partido ' + ((comparar.e8 || []).includes(p.num) ? 'sí' : 'no') + ' está en el Elige 8' : ''}">${esc(otra)}${df.elige8.includes(p.num) ? ' ·E8' : ''}</span>` : '') + '</div>';
   }).join('');
   const op = v => ['0', '1', '2', 'M'].map(x => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('');
@@ -947,11 +1145,19 @@ function conmutador(a, b) {
 /* ------------------------------------------------------------------ acciones de Mi boleto */
 function alternar(n, s) {
   const b = bet.slice(); b[n] = ordenar([...S].filter(k => k === s ? !b[n].includes(k) : b[n].includes(k)).join('')) || s;
-  foco = n; poner({bet: b, e8, pleno}, true);
+  foco = n; poner({...copia(), bet: b, mios: mios.includes(n + 1) ? mios : mios.concat(n + 1)}, true);
 }
 function alternarE8(num) {
+  if (!e8On) return;
   const nuevo = e8.includes(num) ? e8.filter(x => x !== num) : (e8.length < 8 ? e8.concat(num).sort((a, z) => a - z) : e8);
-  if (nuevo !== e8) poner({bet, e8: nuevo, pleno}, true);
+  if (nuevo !== e8) poner({...copia(), e8: nuevo}, true);
+}
+/* Marcar o soltar un partido como «mio»: solo cambia que conserva la modalidad mixta, no el boleto. */
+function alternarMio(num) { poner({...copia(), mios: mios.includes(num) ? mios.filter(x => x !== num) : mios.concat(num)}, true); }
+/* El interruptor del Elige 8. Apagado: ningun partido y ningun coste. Encendido: los ocho que publica la web. */
+function conmutarE8() {
+  const on = !e8On; gen.e8 = on; guardarGen();
+  poner({...copia(), e8On: on, e8: on ? E.ocho.slice() : []}, true);
 }
 function enfocarPleno() { enPleno = true; elS = null; cargarPleno(); pintar(); }
 function enfocar(n, conservar) { if (n > 13) return enfocarPleno(); enPleno = false; foco = Math.max(0, n); elS = null; if (!conservar) preparado = false;
@@ -960,20 +1166,22 @@ function enfocar(n, conservar) { if (n > 13) return enfocarPleno(); enPleno = fa
 document.addEventListener('click', ev => {
   const t = ev.target;
   if (t.dataset.vermas) { const o = t.closest('.obs'); o.querySelector('.corto').hidden = t.dataset.vermas === '1'; o.querySelector('.largo').hidden = t.dataset.vermas !== '1'; return; }
-  if (!t.closest('.menu') && !t.closest('#btnGenerar') && !t.closest('#btnVariantes')) { $('menuGenerar').hidden = true; $('menuVariantes').hidden = true; }
+  if (!t.closest('.menu') && !t.closest('#genOtras') && !t.closest('#btnVariantes')) { $('menuGenerar').hidden = true; $('menuVariantes').hidden = true; }
+  if (t.closest('.toast')) { if (t.id === 'toastDeshacer') deshacer(); return quitarToast(); }
   const fila = t.closest('.row[data-fila]');
   if (fila) {
     const n = +fila.dataset.fila;
     if (t.dataset.signo) return alternar(n, t.dataset.signo);
     if (t.dataset.e8) return alternarE8(+t.dataset.e8);
+    if (t.dataset.mio && (mios.includes(+t.dataset.mio) || gen.modalidad === 'mixta')) return alternarMio(+t.dataset.mio);
     return enfocar(n);
   }
   if (t.closest('#pleno')) { if (/SELECT|OPTION/.test(t.tagName)) return; return enfocarPleno(); }
-  if (t.dataset.plenoUsar) return poner({bet, e8, pleno: t.dataset.plenoUsar.split(':')}, true);
+  if (t.dataset.plenoUsar) return poner({...copia(), pleno: t.dataset.plenoUsar.split(':')}, true);
   const ir = t.closest('[data-ir]'); if (ir) { cerrarCapa(); return enfocar(+ir.dataset.ir - 1); }
   if (t.id === 'aplicar' && E._cambio) { const c = E._cambio; preparado = false;
     ultimoAplicado = {bet: c.signos.join(' '), texto: `entra el ${c.s} en ${nombre(c.k)} y sale el ${c.f} de ${nombre(c.d)}`};
-    return poner({bet: c.signos, e8, pleno}, true); }
+    return poner({...copia(), bet: c.signos, mios: [...new Set(mios.concat(c.k, c.d))]}, true); }
   if (t.dataset.panel) { panelDer = t.dataset.panel; return pintar(); }
   if (t.id === 'btnArgs') { verArgs = !verArgs; return pintar(); }
   if (t.dataset.modoCambio) { modoCambio = t.dataset.modoCambio; manA = bet[foco].length < 3 ? foco + 1 : null; manB = manS = manF = null; preparado = false; return pintar(); }
@@ -998,7 +1206,7 @@ document.addEventListener('change', ev => {
   if (ev.target.id === 'manB') { manB = +ev.target.value; manF = null; return pintar(); }
   if (ev.target.id === 'cmpA' || ev.target.id === 'cmpB') { cmpA = +$('cmpA').value; cmpB = +$('cmpB').value; return ventanaComparar(); }
   if (ev.target.id === 'plenoL' || ev.target.id === 'plenoV') { enPleno = true; cargarPleno(); }
-  if (ev.target.id === 'plenoL' || ev.target.id === 'plenoV') poner({bet, e8, pleno: [$('plenoL').value, $('plenoV').value]}, true);
+  if (ev.target.id === 'plenoL' || ev.target.id === 'plenoV') poner({...copia(), pleno: [$('plenoL').value, $('plenoV').value]}, true);
 });
 document.addEventListener('keydown', ev => {
   if ($('pest-boleto').hidden || /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName) || $('capa').firstChild) { if (ev.key === 'Escape') cerrarCapa(); return; }
@@ -1012,7 +1220,9 @@ document.addEventListener('keydown', ev => {
   if (k === 'e') { ev.preventDefault(); return alternarE8(foco + 1); }
 });
 $('btnDeshacer').onclick = deshacer;
-$('btnRestaurar').onclick = () => cargarBoleto(base, base.nombre.charAt(0).toUpperCase() + base.nombre.slice(1));
+// Restaurar devuelve el boleto con el que se abrio la pagina. Si es el de la web (ni sellado ni registrado), su Elige 8
+// sigue al interruptor tal como este ahora: apagado, ninguno; encendido, los ocho que publica la web.
+$('btnRestaurar').onclick = () => cargarBoleto({bet: base.bet, e8: base.deLaWeb ? (gen.e8 === false ? [] : E.ocho.slice()) : base.e8, pleno: base.pleno}, base.nombre.charAt(0).toUpperCase() + base.nombre.slice(1));
 
 /* ------------------------------------------------------------------ ventanas */
 function abrirCapa(html, marco, estrecha) { $('capa').innerHTML = `<div class="velo"><div class="modal${marco ? ' marco' : ''}${estrecha ? ' estrecha' : ''}" role="dialog" aria-modal="true">${html}</div></div>`; }
@@ -1292,14 +1502,126 @@ function filasCarga() {
   return fila('Referencia de la web a por 14', E.ref ? E.ref.map(ordenar) : null, 'ref') + fila('Boleto del motor (pestaña Predicción)', E.motor, 'motor');
 }
 function menuGenerar() {
-  $('menuGenerar').innerHTML = `<h3>Generar un boleto con las cuotas</h3>` +
-    `<div class="fila"><span style="flex:1">Presupuesto de Quiniela</span><input id="presupuesto" inputmode="decimal" value="${esc(presTxt)}" style="width:110px" aria-label="Presupuesto de Quiniela en euros"> €</div>` +
-    `<div class="fila"><span style="flex:1">Máximo total con Elige 8 <small style="font-size:12.5px">(opcional; se guarda en este navegador)</small></span><input id="maxTotal" inputmode="decimal" value="${esc(maxTxt)}" placeholder="sin límite" style="width:110px" aria-label="Máximo total con Elige 8 en euros"> €</div>` +
+  $('menuGenerar').innerHTML = `<h3>Otras estructuras y otros boletos</h3>` +
+    `<p class="muted" style="font-size:13px;margin:0 0 4px">Estructuras de la tabla del optimizador que caben en tu presupuesto de Quiniela${maxTotal() != null ? ' y en tu máximo total' : ''}. La primera es la que carga «Generar quiniela» por presupuesto.</p>` +
     `<div id="listaGenerar">${listaGenerar()}</div>` +
-    `<p class="muted" style="font-size:13px">Cada fila es el boleto que más sube el 14 con esa estructura y solo las cuotas (tabla publicada por el optimizador). Arriba, la que más da dentro de los límites. El total cuenta el Elige 8 que tengas marcado.</p>` +
+    `<p class="muted" style="font-size:13px">Cada fila es el boleto que más sube el 14 con esa estructura y solo las cuotas. El total cuenta el Elige 8 que tengas marcado.</p>` +
     `<div id="filasCarga">${filasCarga()}</div>` +
     `<div class="fila" style="border:0"><span class="sig">Generador clásico, con todos sus controles</span><button data-marco="prediccion">Abrir</button></div>`;
 }
+/* ------------------------------------------------------------------ el generador de la portada */
+const configGen = () => ({por: gen.por, metodo: gen.metodo, presupuesto: presTxt, maxTotal: maxTxt, d: gen.d, t: gen.t, ocho: e8On && e8.length === 8 ? e8 : []});
+/* Lo que cargaria el boton ahora mismo, ya con la modalidad: en mixta, con los partidos del usuario dentro. */
+function previstoGen() {
+  const cfg = configGen(), r = generarDe(cfg, {porEstructura: E.porEstructura, motor: E.motor});
+  if (!r.ok || gen.modalidad !== 'mixta' || !mios.length) return r;
+  const mz = mezclaMixta(bet, r.signos, mios), m = medidas(mz.signos, cfg.ocho), pr = leerPresupuesto(presTxt);
+  return {...r, signos: mz.signos, mixta: mz, pedido: {clave: r.clave, coste: r.coste}, t: m.triples, d: m.dobles, cols: m.cols, coste: m.quiniela,
+          elige8: m.elige8, total: m.total, p14: m.p14, p13: m.p13, exceso: excesoDe(m.total, maxTotal()),
+          pasaPresupuesto: gen.por === 'presupuesto' && pr.ok && m.quiniela > pr.valor + 1e-9 ? m.quiniela - pr.valor : 0};
+}
+const estr = (tr, d) => `${tr}T + ${d}D`;
+function motivoGen(r) {
+  if (r.causa === 'presupuesto') return r.motivo;
+  if (r.causa === 'maximo') return 'Máximo total: ' + r.motivo.replace('Escribe un presupuesto.', 'déjalo vacío si no quieres límite.').replace(/^Ese presupuesto/, 'ese importe').replace(/^Presupuesto insuficiente/, 'importe insuficiente');
+  if (r.causa === 'sin_tabla') return 'La predicción publicada no trae la tabla de estructuras del optimizador.';
+  if (r.causa === 'sin_motor') return 'La predicción publicada no trae el boleto del motor.';
+  if (r.causa === 'ninguna_cabe') return `Ninguna estructura cabe en ${eur(r.presupuesto)} de Quiniela${r.max != null ? ' y ' + eur(r.max) + ' en total' : ''}${r.conElige8 ? ', con tu Elige 8 dentro' : ''}.`;
+  if (r.causa === 'motor_no_cabe') return `El motor publica un solo boleto, de ${r.cols} columnas (${eur(r.coste)}), y no cabe en ${eur(r.presupuesto)}.`;
+  if (r.causa === 'motor_supera_maximo') return `El boleto del motor cuesta ${eur(r.total)} y tu máximo total es ${eur(r.max)}.`;
+  if (r.causa === 'motor_otra') return `El motor publica un solo boleto, de ${estr(r.mt, r.md)} (${eur(r.coste)}): no tiene ${estr(r.t, r.d)}.`;
+  if (r.causa === 'no_publicada') return `El optimizador no publica ${estr(r.t, r.d)}: su tabla no llega a esa estructura. No se sustituye por otra.`;
+  return 'Esa combinación de dobles y triples no cabe en 14 partidos.';
+}
+function pintarGenerador() {
+  const manual = gen.modalidad === 'manual', porPres = gen.por === 'presupuesto', r = previstoGen();
+  const marca = (sel, valor) => document.querySelectorAll(sel).forEach(b => { const on = Object.values(b.dataset)[0] === valor; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  marca('[data-gen-por]', gen.por); marca('[data-gen-modalidad]', gen.modalidad);
+  document.querySelectorAll('[data-gen-por]').forEach(b => { b.disabled = manual; });
+  $('genMetodo').value = gen.metodo; $('genMetodo').disabled = manual;
+  // Presupuesto: en «por presupuesto» lo escribe el usuario; en «por dobles y triples» ensena el precio de esa estructura.
+  const pres = $('presupuesto'), precio = precioDe(gen.d, gen.t), pr = leerPresupuesto(presTxt), mx = leerPresupuesto(maxTxt);
+  pres.disabled = manual || !porPres;
+  const valor = porPres ? presTxt : precio ? fmt(precio.coste) : '';
+  if (document.activeElement !== pres && pres.value !== valor) pres.value = valor;
+  $('gPres').className = 'g-campo' + (manual || !porPres ? ' apagado' : !pr.ok ? ' error' : '');
+  $('gPres').firstElementChild.textContent = porPres ? 'Presupuesto' : 'Precio';
+  if (document.activeElement !== $('maxTotal') && $('maxTotal').value !== maxTxt) $('maxTotal').value = maxTxt;
+  $('gMax').className = 'g-campo g-max' + (!mx.vacio && !mx.ok ? ' error' : '');
+  // Contadores: en «por dobles y triples» los mueve el usuario; en «por presupuesto» ensenan lo que saldria.
+  const d = porPres ? (r.ok ? r.d : null) : gen.d, tr = porPres ? (r.ok ? r.t : null) : gen.t;
+  $('gD').textContent = d == null ? '–' : d; $('gT').textContent = tr == null ? '–' : tr;
+  for (const id of ['gDob', 'gTri']) $(id).classList.toggle('apagado', manual || porPres);
+  document.querySelectorAll('[data-paso]').forEach(b => {
+    const [cual, delta] = b.dataset.paso.split(':'), n = pasoDe(gen.d, gen.t, cual, +delta);
+    b.disabled = manual || porPres || (n.d === gen.d && n.t === gen.t);
+  });
+  $('e8Sw').setAttribute('aria-checked', e8On);
+  $('e8Txt').textContent = e8On ? `${e8.length}/8` : 'no';
+  $('e8Txt').className = e8On && e8.length !== 8 ? 'rojo' : '';
+  // El resumen de lo que saldria, o por que no sale nada.
+  const res = $('genResumen'), btn = $('btnGenerar');
+  let h, titulo = '';
+  if (manual) h = 'Modalidad manual: marca los signos, el Pleno al 15 y el Elige 8 en el boleto.';
+  else if (!r.ok) { titulo = motivoGen(r); h = `<span class="${r.causa === 'presupuesto' || r.causa === 'maximo' || r.causa === 'imposible' ? 'rojo' : 'ambar'}">${esc(titulo)}</span>` +
+    (r.causa === 'motor_otra' ? ` <button class="enlace" data-gen-estructura="${r.md}:${r.mt}">Poner la suya</button>` : ''); }
+  else {
+    h = `<b>${estr(r.t, r.d)}</b><span class="opc"> · ${14 - r.t - r.d} fijos</span> · ${r.cols} ${r.cols === 1 ? 'columna' : 'columnas'} · <b>${eur(r.coste)}</b>` +
+      (r.elige8 ? ` · con Elige 8 <b>${eur(r.total)}</b>` : '') + ` · 14: ${pct(r.p14, 3)}`;
+    if (r.mixta) h = `<span class="${r.mixta.igual && !r.pasaPresupuesto ? '' : 'ambar'}">${r.mixta.conservados === 1 ? 'Con tu partido a mano' : 'Con tus ' + r.mixta.conservados + ' partidos a mano'}${r.mixta.igual ? '' : ', no queda ' + estr(...r.pedido.clave.split('T+').map(x => parseInt(x, 10)))}:</span> ` + h;
+    else if (gen.modalidad === 'mixta') h = 'Sin signos a mano, igual que la automática: ' + h;
+    if (r.exceso) h += ` · <span class="rojo">supera tu máximo en ${eur(r.exceso)}</span>`;
+    if (r.cols === 1) titulo = 'Precio de una columna. La versión clásica cuenta un mínimo de 1,50 €.';
+  }
+  res.innerHTML = h; res.title = titulo || res.textContent;
+  btn.disabled = manual || !r.ok;
+  btn.title = manual ? 'En manual no se genera: el boleto es el que marcas tú' : r.ok ? `Carga este boleto (${METODOS_GEN[gen.metodo]}). Se puede deshacer` : 'Ahora mismo no hay nada que generar: mira el aviso de la izquierda';
+  $('genOtras').hidden = manual;
+  if (!$('menuGenerar').hidden) menuGenerar();
+}
+let relojToast = null;
+function quitarToast() { clearTimeout(relojToast); const x = document.querySelector('.toast'); if (x) x.remove(); }
+function avisar(html) {
+  quitarToast();
+  document.body.insertAdjacentHTML('beforeend', `<div class="toast" role="status">${html}<button id="toastDeshacer">Deshacer</button></div>`);
+  relojToast = setTimeout(quitarToast, 6000);
+}
+/* «Generar quiniela»: carga lo previsto. Pasa por cargarBoleto, asi que un boleto que supera el maximo total
+   o que no es el pedido (mixta) no sustituye al de la pantalla sin preguntarlo antes. */
+function generar() {
+  const r = previstoGen();
+  if (gen.modalidad === 'manual' || !r.ok) return pintarGenerador();
+  const nombreMetodo = METODOS_GEN[gen.metodo];
+  let etiqueta = 'Generado por: ' + nombreMetodo, aviso = null;
+  if (r.mixta) {
+    etiqueta = `Mixta: ${nombreMetodo} + lo tuyo`;
+    const [pt, pd] = r.pedido.clave.split('T+').map(x => parseInt(x, 10));
+    if (!r.mixta.igual || r.pasaPresupuesto) aviso = {titulo: 'El boleto mixto no es el que pediste',
+      html: `Con ${r.mixta.conservados === 1 ? 'tu partido' : 'tus ' + r.mixta.conservados + ' partidos'} a mano dentro, el boleto queda en <b>${estr(r.t, r.d)}</b>, ${r.cols} columnas y <b>${eur(r.coste)}</b> de Quiniela. ` +
+        `Lo pedido era ${estr(pt, pd)} (${eur(r.pedido.coste)})` + (r.pasaPresupuesto ? ` y se pasa de tu presupuesto en <b class="rojo">${eur(r.pasaPresupuesto)}</b>.` : '.') +
+        ` La web no recoloca el resto: solo conserva lo tuyo y completa con el boleto generado.`};
+  }
+  if (gen.por === 'presupuesto') { gen.d = r.d; gen.t = r.t; guardarGen(); }
+  const antes = pila.length;
+  cargarBoleto({...copia(), bet: r.signos, mios: r.mixta ? mios.slice() : [], origen: etiqueta, aviso}, 'El boleto generado');
+  if (pila.length > antes) avisar(`Quiniela generada · ${esc(nombreMetodo)} · ${estr(r.t, r.d)} · ${eur(r.total)}`);
+}
+$('generador').addEventListener('input', ev => {
+  if (ev.target.id === 'presupuesto') { presTxt = ev.target.value.trim(); guardarGen(); return pintarGenerador(); }
+  if (ev.target.id === 'maxTotal') { maxTxt = ev.target.value.trim(); try { maxTxt ? localStorage.setItem('quinihub:maxTotal', maxTxt) : localStorage.removeItem('quinihub:maxTotal'); } catch (e) {} pintar(); }
+});
+$('generador').addEventListener('change', ev => { if (ev.target.id === 'genMetodo') { gen.metodo = ev.target.value; guardarGen(); pintarGenerador(); } });
+$('generador').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'presupuesto') { ev.preventDefault(); generar(); } });
+$('generador').addEventListener('click', ev => {
+  const t = ev.target.closest('button'); if (!t || t.closest('.menu')) return;
+  if (t.dataset.genPor) { gen.por = t.dataset.genPor; guardarGen(); return pintar(); }
+  if (t.dataset.genModalidad) { gen.modalidad = t.dataset.genModalidad; guardarGen(); return pintar(); }
+  if (t.dataset.paso) { const [cual, delta] = t.dataset.paso.split(':'); Object.assign(gen, pasoDe(gen.d, gen.t, cual, +delta)); guardarGen(); return pintarGenerador(); }
+  if (t.dataset.genEstructura) { const [d, tr] = t.dataset.genEstructura.split(':').map(Number); gen.d = d; gen.t = tr; guardarGen(); return pintarGenerador(); }
+  if (t.id === 'e8Sw') return conmutarE8();
+  if (t.id === 'genOtras') { $('menuVariantes').hidden = true; $('menuGenerar').hidden = !$('menuGenerar').hidden; if (!$('menuGenerar').hidden) menuGenerar(); return; }
+  if (t.id === 'btnGenerar') return generar();
+});
 function variantesLocales() { try { return JSON.parse(localStorage.getItem(claveVariantes()) || '[]'); } catch (e) { return []; } }
 function menuVariantes() {
   const loc = variantesLocales(), fila = (etq, clase, nom, est, extra, entero) => {
@@ -1321,19 +1643,14 @@ function menuVariantes() {
     `<div class="fila" style="border:0"><button id="copiarRegistro">Copiar el boleto actual para registrarlo</button><button id="exportar">Exportar borradores (JSON)</button></div>`;
   $('menuVariantes').innerHTML = h;
 }
-$('btnGenerar').onclick = () => { $('menuVariantes').hidden = true; $('menuGenerar').hidden = !$('menuGenerar').hidden; if (!$('menuGenerar').hidden) menuGenerar(); };
 $('btnVariantes').onclick = () => { $('menuGenerar').hidden = true; $('menuVariantes').hidden = !$('menuVariantes').hidden; if (!$('menuVariantes').hidden) menuVariantes(); };
-$('menuGenerar').addEventListener('input', ev => {
-  if (ev.target.id === 'presupuesto') presTxt = ev.target.value;
-  else if (ev.target.id === 'maxTotal') { maxTxt = ev.target.value.trim(); try { maxTxt ? localStorage.setItem('quinihub:maxTotal', maxTxt) : localStorage.removeItem('quinihub:maxTotal'); } catch (e) {} pintar(); }
-  else return;
-  $('listaGenerar').innerHTML = listaGenerar(); $('filasCarga').innerHTML = filasCarga();
-});
 $('menuGenerar').addEventListener('click', ev => {
   const t = ev.target;
-  if (t.dataset.estructura) { const x = E.porEstructura[t.dataset.estructura]; cargarBoleto({bet: String(x.signos).trim().split(/\s+/).map(ordenar), e8, pleno}, 'Esa estructura'); }
-  if (t.dataset.cargar === 'ref') cargarBoleto({bet: E.ref.map(ordenar), e8, pleno}, 'La referencia de la web');
-  if (t.dataset.cargar === 'motor') cargarBoleto({bet: E.motor, e8, pleno}, 'El boleto del motor');
+  // Cargar desde aqui conserva el Elige 8 y el pleno que hay en pantalla, como siempre; lo puesto a mano se suelta.
+  const con = (signos, etiqueta) => ({...copia(), bet: signos, mios: [], origen: etiqueta});
+  if (t.dataset.estructura) { const x = E.porEstructura[t.dataset.estructura]; cargarBoleto(con(String(x.signos).trim().split(/\s+/).map(ordenar), 'Generado por: ' + METODOS_GEN.optimizador), 'Esa estructura'); }
+  if (t.dataset.cargar === 'ref') cargarBoleto(con(E.ref.map(ordenar), 'La referencia de la web a por 14'), 'La referencia de la web');
+  if (t.dataset.cargar === 'motor') cargarBoleto(con(E.motor, 'Generado por: ' + METODOS_GEN.motor), 'El boleto del motor');
   if (t.dataset.marco) ventanaMarco('Generador clásico (pestaña Predicción de la versión clásica)', t.dataset.marco);
 });
 $('menuVariantes').addEventListener('click', ev => {
@@ -1343,7 +1660,7 @@ $('menuVariantes').addEventListener('click', ev => {
     try { localStorage.setItem(claveVariantes(), JSON.stringify(loc)); } catch (e) {} return menuVariantes();
   }
   if (t.dataset.varBorrar) { const loc = variantesLocales(); loc.splice(+t.dataset.varBorrar, 1); localStorage.setItem(claveVariantes(), JSON.stringify(loc)); return menuVariantes(); }
-  if (t.dataset.varCargar) { const v = E._variantes[t.dataset.varCargar]; return cargarBoleto(estadoDeVariante(v, copia()), '«' + v.nombre + '»'); }
+  if (t.dataset.varCargar) { const v = E._variantes[t.dataset.varCargar]; return cargarBoleto(estadoDeVariante(v, copia()), 'La variante «' + v.nombre + '»'); }
   if (t.dataset.varComparar) { comparar = E._variantes[t.dataset.varComparar]; $('menuVariantes').hidden = true; return pintar(); }
   if (t.id === 'copiarRegistro') { const txt = `J${E.jornada}: ${bet.join(' ')} | pleno ${pleno.join('-')} | Elige 8: ${e8.join(',') || 'no'}`; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => t.textContent = 'Copiado: pégaselo a Claude', () => prompt('Copia este texto:', txt)); }
   if (t.id === 'exportar') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({temporada: E.temporada, jornada: E.jornada, aviso: 'Borradores locales: no miden', variantes: variantesLocales()}, null, 2)], {type: 'application/json'})); a.download = `borradores_J${E.jornada}.json`; a.click(); }

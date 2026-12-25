@@ -3392,3 +3392,64 @@ publicado erróneo. Vigilar a mano en el ojeo si un club de estos pares cambia d
 
 Con esto se da por terminado el mantenimiento. Versión 1.0 congelada; siguiente, la J32.
 
+
+## 2026-12-25 — Excepción de interfaz a la congelación: generador integrado en «Mi boleto»
+
+**Qué autorizó Marc (25/12/2026).** Una excepción puntual a la congelación de la versión 1.0
+(J32–J41), «exclusivamente para mejorar la interfaz, la accesibilidad de las funciones existentes y
+la experiencia de usuario»: misma inteligencia predictiva, mejor interfaz. Terminada esta
+intervención la congelación sigue hasta acabar la J41, y **no reinicia ni invalida el seguimiento
+prospectivo de las jornadas J32 a J41**.
+
+**Qué se ha tocado.** Solo `index.html` (la portada) y `tests/test_portada.py`. Nada de Python del
+motor, ni reglas, ni datos, ni `clasica.html`.
+
+**Qué hay nuevo en la portada.**
+- Una banda «Genera tu quiniela» encima de las tres columnas, siempre a la vista: por presupuesto o
+  por dobles y triples (con − y +), interruptor del Elige 8, máximo total, método, modalidad
+  (Automática IA / Mixta / Manual), el resumen de lo que saldría y el botón verde «Generar quiniela».
+- El resumen «Tu quiniela» de la columna izquierda, completo y al momento: total, Quiniela directa,
+  Elige 8, columnas, fijos, dobles, triples, empates cubiertos, 14, 13 o más, máximo y disponible.
+- Una etiqueta junto a «Mi quiniela» que dice de dónde sale el boleto de la pantalla.
+
+**Por qué no cambia ninguna decisión predictiva.** El generador no calcula nada: elige entre boletos
+que el pipeline YA publica.
+- *Optimizador de cuotas*: la tabla `optimizador_boleto.meta_14.por_estructura` de la predicción
+  (82 estructuras en la J32 y en la J31). Por presupuesto devuelve la primera de
+  `estructurasQueCaben`, que es lo que ya hacía el menú «Generar»; por estructura, la fila con esos
+  triples y dobles, que es lo que hace `boletoPor14` en la clásica.
+- *Motor predictivo*: su único boleto publicado (`signo_final` de cada partido). No tiene otras
+  estructuras; si se le pide otra, lo dice y no pone nada.
+- Los métodos no se mezclan. Una estructura que no está en la tabla **no se sustituye por otra**.
+- La modalidad mixta conserva los partidos marcados a mano y completa con el boleto generado, **sin
+  recolocar** el resto (recolocar sería un algoritmo nuevo). Si la estructura que queda no es la
+  pedida o pasa del presupuesto, se pregunta antes de cargarla.
+- Elige 8: se usa el que ya tenía la portada (los ocho `en_elige8` que publica el motor). Apagado:
+  ningún partido y ningún coste. Generar conserva el Elige 8 de la pantalla. La preferencia se
+  recuerda en el navegador (`quinihub:generador`); una variante guardada se recupera con SU Elige 8.
+- «Generar» no toca el Pleno al 15. Todo boleto entero sigue pasando por `cargarBoleto`, así que el
+  máximo total no se supera sin consentimiento.
+
+**Comprobado antes de subir (25/12, navegador local, mismas cuotas en las dos versiones).**
+- Frente a la portada anterior, J32: 152 casos por presupuesto (19 presupuestos × Elige 8 apagado o
+  encendido × máximo vacío/20/40/1) y las 82 estructuras: 0 diferencias en signos, columnas,
+  costes, Elige 8, total, 14, 13 o más, avisos y fijos expuestos. J31 histórica: 126 casos y 82
+  estructuras, 0 diferencias.
+- Frente a `planAssignments()` de la clásica: las 82 estructuras de la J32 y las 82 de la J31 dan
+  los mismos signos. El boleto del motor y su Elige 8, iguales en las tres.
+- La tabla de precios de Marc (de 1 columna a 4D+3T, 432 columnas y 324 €): las 13 filas coinciden.
+- Sin desplazamiento vertical ni horizontal, con los 14 partidos y el Pleno visibles, a 1920×1080,
+  1536×864 y 1366×768.
+- Batería completa: 1.916 pruebas, 0 fallos (6 omitidas: en este PC no hay Node; las cuentas en
+  JavaScript de `tests/test_portada.py` se ejecutaron a mano en el navegador con el mismo guion y
+  dan los valores esperados; en la integración continua corren con Node).
+
+**Diferencias conocidas con la clásica (no son errores; no se han tocado).**
+- Una sola columna: la portada la cuenta a 0,75 €; la clásica aplica un mínimo de 1,50 €.
+- El Elige 8 de la clásica es su propio orden por probabilidad; el de la portada es el publicado por
+  el motor. No se mezclan.
+- El optimizador «a por 13 o más», las reducidas y las estructuras fuera de la tabla siguen solo en
+  el generador clásico («Otras estructuras» → «Generador clásico, con todos sus controles»).
+
+**Vuelta atrás.** Etiqueta `portada-antes-del-generador-2512` (commit `70b5166144`):
+`git checkout portada-antes-del-generador-2512 -- index.html tests/test_portada.py`.

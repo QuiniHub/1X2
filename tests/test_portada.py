@@ -227,6 +227,37 @@ Object.assign(salida, {
         contrasteDe({estado: 'difiere', coinciden: 15, comparados: 16, diferencias: ['2026-08-22 contra X: 1-2 aqui, 1-1 en la segunda fuente']}),
         contrasteDe({estado: 'sin_datos'}), contrasteDe(null)],
 });
+// ---- Generador integrado (25/12/2026): elige entre boletos ya publicados, no calcula nada nuevo.
+const MOTOR = '1 1X 1X2 1 1 2 1X 2 1X2 1 X2 1 1X 1'.split(' ');
+const DAT = {porEstructura: TABLA, motor: MOTOR};
+const gd = (cfg, datos) => { const r = generarDe(Object.assign({por: 'presupuesto', metodo: 'optimizador', presupuesto: '', maxTotal: '', ocho: []}, cfg), datos || DAT);
+  return r.ok ? [r.clave, r.signos.join(' '), r.cols, r.coste, r.elige8, r.total, r.exceso, r.otras] : r.causa; };
+const igualQueAntes = (pres, max, o8) => { const antes = estructurasQueCaben(TABLA, leerPresupuesto(pres).valor, max === '' ? null : leerPresupuesto(max).valor, o8)[0];
+  const r = generarDe({por: 'presupuesto', metodo: 'optimizador', presupuesto: pres, maxTotal: max, ocho: o8}, DAT);
+  return antes ? r.ok && r.signos.join(' ') === antes.signos.join(' ') && r.coste === antes.coste && r.total === antes.total && r.p14 === antes.p14 : !r.ok; };
+Object.assign(salida, {
+  precios: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [3, 1], [5, 0], [2, 2], [4, 1], [1, 3], [6, 0], [3, 2], [4, 3]]
+    .map(([d, t]) => { const p = precioDe(d, t); return [d, t, p.fijos, p.cols, p.coste]; }),
+  precios_imposibles: [precioDe(15, 0), precioDe(8, 7), precioDe(-1, 0), precioDe(1.5, 0), precioDe('3', 1)],
+  pasos: [pasoDe(3, 1, 'd', 1), pasoDe(0, 0, 'd', -1), pasoDe(13, 1, 'd', 1), pasoDe(13, 1, 't', 1), pasoDe(14, 0, 't', 1), pasoDe(2, 3, 't', -1)],
+  cuentas: [cuentasDe(sellado, ocho, 50), cuentasDe(sellado, ocho, 20), cuentasDe(sellado, [], null), cuentasDe(sellado, [1, 2, 3], null)]
+    .map(c => [c.cols, c.fijos, c.dobles, c.triples, c.empates, c.apuestas8, c.quiniela, c.elige8, c.total, c.exceso, c.disponible]),
+  cuentas_iguales_a_medidas: (c => c.p14 === m.p14 && c.p13 === m.p13 && c.total === m.total)(cuentasDe(sellado, ocho, null)),
+  gen_presupuesto: [gd({presupuesto: '36'}), gd({presupuesto: '36', ocho}), gd({presupuesto: '36', ocho, maxTotal: '38'}), gd({presupuesto: '48'}),
+                    gd({presupuesto: '0,5'}), gd({presupuesto: ''}), gd({presupuesto: 'abc'}), gd({presupuesto: '-5'}),
+                    gd({presupuesto: '36', maxTotal: 'xx'}), gd({presupuesto: '36', ocho, maxTotal: '1'}), gd({presupuesto: '36'}, {porEstructura: {}, motor: MOTOR})],
+  gen_igual_que_antes: ['0.75', '6', '18', '36', '48', '1000'].every(p => ['', '20', '38'].every(mx => [[], ocho].every(o => igualQueAntes(p, mx, o)))),
+  gen_estructura: [gd({por: 'estructura', d: 4, t: 1}), gd({por: 'estructura', d: 1, t: 3, ocho}), gd({por: 'estructura', d: 0, t: 0}),
+                   gd({por: 'estructura', d: 3, t: 1}), gd({por: 'estructura', d: 15, t: 0}), gd({por: 'estructura', d: 1.5, t: 0}),
+                   gd({por: 'estructura', d: 4, t: 1, maxTotal: '20'})],
+  gen_motor: [gd({metodo: 'motor', presupuesto: '18'}), gd({metodo: 'motor', presupuesto: '108'}), gd({metodo: 'motor', presupuesto: '108', ocho, maxTotal: '108'}),
+              gd({metodo: 'motor', por: 'estructura', d: 3, t: 1}), gd({metodo: 'motor', por: 'estructura', d: 4, t: 2}),
+              gd({metodo: 'motor', presupuesto: '108'}, {porEstructura: TABLA, motor: null})],
+  gen_no_toca_la_tabla: (() => { const antes = JSON.stringify(TABLA); gd({presupuesto: '48', ocho}); gd({por: 'estructura', d: 4, t: 1}); return JSON.stringify(TABLA) === antes; })(),
+  mixta: [mezclaMixta(sellado, TABLA['3T+1D'].signos.split(' '), [9]), mezclaMixta(sellado, TABLA['3T+1D'].signos.split(' '), [3]),
+          mezclaMixta(sellado, sellado, [1, 2]), mezclaMixta(sellado, TABLA['0T+0D'].signos.split(' '), []), mezclaMixta(sellado, TABLA['0T+0D'].signos.split(' '), [0, 15, 2])]
+    .map(x => [x.signos.join(' '), x.conservados, x.clave, x.pedida, x.igual]),
+});
 """
 
 
@@ -247,7 +278,9 @@ class PortadaCuentasTextoTest(unittest.TestCase):
         for funcion in ("function medidas(", "function intercambios(", "function mover(",
                         "function estadoDeVariante(", "function diferenciasDe(",
                         "function leerPresupuesto(", "function estructurasQueCaben(",
-                        "function excesoDe(", "function resumenDe(", "function cifrasDeBalance("):
+                        "function excesoDe(", "function resumenDe(", "function cifrasDeBalance(",
+                        "function precioDe(", "function pasoDe(", "function cuentasDe(", "function generarDe(",
+                        "function mezclaMixta("):
             self.assertIn(funcion, puro)
         for prohibido in ("document.", "localStorage", "$(", "fetch(", "window."):
             self.assertNotIn(prohibido, puro)
@@ -407,7 +440,60 @@ class PortadaCuentasTextoTest(unittest.TestCase):
         """Codex 23/12: 1920x1080, 1536x864, 1366x768 y 1180x757 sin textos cortados ni desplazamiento horizontal."""
         self.assertIn("@media (max-width:1600px),(max-height:900px)", PORTADA)  # columna izquierda como franja
         self.assertIn("@container (max-width:470px)", PORTADA)                  # la forma se pliega en fichas estrechas
-        self.assertRegex(PORTADA, r"--fila:clamp\(28px")
+        self.assertRegex(PORTADA, r"--fila:clamp\(26px")                        # 25/12: el generador ocupa una banda encima
+        self.assertIn("var(--gen)", PORTADA)                                    # y su altura se descuenta de las 14 filas
+
+    def test_el_generador_esta_en_mi_boleto_con_sus_controles(self):
+        """25/12/2026, excepcion de interfaz a la congelacion: el generador integrado en la portada."""
+        ini = PORTADA.index('id="pest-boleto"')
+        boleto = PORTADA[ini:PORTADA.index('id="pest-analisis"')]
+        for trozo in ('id="generador"', 'data-gen-por="presupuesto"', 'data-gen-por="estructura"', 'id="presupuesto"',
+                      'data-paso="d:-1"', 'data-paso="d:1"', 'data-paso="t:-1"', 'data-paso="t:1"', 'id="gD"', 'id="gT"',
+                      'role="switch" class="sw" id="e8Sw"', 'id="maxTotal"', 'id="genMetodo"', 'data-gen-modalidad="auto"',
+                      'data-gen-modalidad="mixta"', 'data-gen-modalidad="manual"', 'id="genResumen"', 'id="genOtras"',
+                      'id="btnGenerar"', 'id="menuGenerar"', 'id="resumen"', 'id="origen"'):
+            self.assertIn(trozo, boleto)
+        self.assertRegex(boleto, r'<button class="verde" id="btnGenerar"[^>]*>Generar quiniela</button>')
+        for metodo in ('<option value="optimizador">', '<option value="motor">'):
+            self.assertIn(metodo, boleto)
+
+    def test_generar_pasa_por_el_aviso_y_no_calcula_nada_nuevo(self):
+        ini = PORTADA.index("function generar()")
+        cuerpo = PORTADA[ini:PORTADA.index("\nfunction ", ini + 10)]
+        self.assertIn("cargarBoleto(", cuerpo)                                  # maximo total y consentimiento
+        self.assertNotIn("poner(", cuerpo)
+        self.assertIn("El boleto mixto no es el que pediste", cuerpo)
+        self.assertIn("La web no recoloca el resto", cuerpo)
+        # las funciones del generador solo eligen entre boletos publicados: ni azar ni probabilidades propias
+        ini = PORTADA.index("function precioDe(")
+        puras = PORTADA[ini:PORTADA.index("function titularesDe(")]
+        for prohibido in ("Math.random", "E.p", "probabilidad", ".sort("):
+            self.assertNotIn(prohibido, puras)
+        self.assertIn("estructurasQueCaben(tabla, pr.valor, tope, ocho)", puras)
+        self.assertIn("No se sustituye por otra", PORTADA)
+        self.assertIn("El motor publica un solo boleto", PORTADA)
+
+    def test_el_elige_8_es_independiente_y_se_recuerda(self):
+        for trozo in ("function conmutarE8()", "'quinihub:generador'", "function guardarGen()", "if (!e8On) return",
+                      "gen.e8 === false ? [] : E.ocho.slice()", "desactivado"):
+            self.assertIn(trozo, PORTADA)
+        # una variante guardada se recupera con SU Elige 8, este como este el interruptor
+        ini = PORTADA.index("function poner(")
+        cuerpo = PORTADA[ini:PORTADA.index("\nfunction ", ini + 10)]
+        self.assertIn("e8On", cuerpo)
+        self.assertNotIn("gen.e8", cuerpo)
+        ini = PORTADA.index("function conmutarE8()")
+        cuerpo = PORTADA[ini:PORTADA.index("\nfunction ", ini + 10)]
+        self.assertIn("E.ocho", cuerpo)                                         # al encender: los ocho que publica la web
+
+    def test_el_resumen_tu_quiniela_esta_completo(self):
+        ini = PORTADA.index("function pintar()")
+        cuerpo = PORTADA[ini:PORTADA.index("\nfunction ", ini + 10)]
+        for etiqueta in ("TU QUINIELA", "Quiniela directa", "Elige 8", "Columnas", "Fijos", "Dobles", "Triples",
+                         "Empates cubiertos", "Probabilidad de 14", "Probabilidad de 13 o más", "Presupuesto máximo",
+                         "Disponible", "Supera tu máximo de"):
+            self.assertIn(etiqueta, cuerpo)
+        self.assertIn("cuentasDe(bet, e8, max)", cuerpo)
 
 
 class PortadaCuentasNodeTest(unittest.TestCase):
@@ -594,6 +680,63 @@ class PortadaCuentasNodeTest(unittest.TestCase):
         self.assertEqual(d["costes"]["conElige8"], [True, True])
         self.assertEqual((d["costeActual"], d["costeOtra"]), (39, 37.5))
         self.assertEqual(d["p14"], [True, True])
+
+    def test_la_tabla_de_precios_del_generador(self):
+        """Marc 25/12/2026: precios al directo, sin Elige 8. [dobles, triples, fijos, columnas, euros]."""
+        self.assertEqual(self.s["precios"], [
+            [0, 0, 14, 1, 0.75], [1, 0, 13, 2, 1.5], [2, 0, 12, 4, 3], [3, 0, 11, 8, 6], [4, 0, 10, 16, 12],
+            [3, 1, 10, 24, 18], [5, 0, 9, 32, 24], [2, 2, 10, 36, 27], [4, 1, 9, 48, 36], [1, 3, 10, 54, 40.5],
+            [6, 0, 8, 64, 48], [3, 2, 9, 72, 54], [4, 3, 7, 432, 324]])
+        self.assertEqual(self.s["precios_imposibles"], [None] * 5)
+        self.assertEqual(self.s["pasos"], [{"d": 4, "t": 1}, {"d": 0, "t": 0}, {"d": 13, "t": 1}, {"d": 13, "t": 1},
+                                           {"d": 14, "t": 0}, {"d": 2, "t": 2}])
+
+    def test_el_resumen_economico_cuenta_lo_mismo_que_medidas(self):
+        # columnas, fijos, dobles, triples, empates, apuestas del Elige 8, Quiniela, Elige 8, total, exceso, disponible
+        self.assertEqual(self.s["cuentas"], [
+            [48, 9, 4, 1, 4, 6, 36, 3, 39, 0, 11],
+            [48, 9, 4, 1, 4, 6, 36, 3, 39, 19, 0],
+            [48, 9, 4, 1, 4, 0, 36, 0, 36, 0, None],
+            [48, 9, 4, 1, 4, 0, 36, 0, 36, 0, None]])
+        self.assertTrue(self.s["cuentas_iguales_a_medidas"])
+
+    def test_generar_por_presupuesto_da_lo_mismo_que_la_portada_anterior(self):
+        """El generador no elige: devuelve la primera de estructurasQueCaben, como hacia el menu «Generar»."""
+        s, sellado = self.s, "1 1X2 12 1 1 2 1 2 1X 1 X2 1X 1 1"
+        self.assertTrue(s["gen_igual_que_antes"])
+        g = s["gen_presupuesto"]
+        self.assertEqual(g[0], ["1T+4D", sellado, 48, 36, 0, 36, 0, 1])
+        self.assertEqual(g[1], ["1T+4D", sellado, 48, 36, 3, 39, 0, 1])
+        self.assertEqual(g[2][0], "0T+0D")                                      # con maximo total de 38 no cabe la de 39
+        self.assertEqual(g[3][0], "3T+1D")
+        self.assertEqual(g[4:], ["presupuesto", "presupuesto", "presupuesto", "presupuesto", "maximo", "ninguna_cabe", "sin_tabla"])
+        self.assertTrue(s["gen_no_toca_la_tabla"])
+
+    def test_generar_por_estructura_no_sustituye_la_que_no_esta(self):
+        g, sellado = self.s["gen_estructura"], "1 1X2 12 1 1 2 1 2 1X 1 X2 1X 1 1"
+        self.assertEqual(g[0], ["1T+4D", sellado, 48, 36, 0, 36, 0, 0])
+        self.assertEqual(g[1][:6], ["3T+1D", "1 1X2 12 1 1 2 1 2 1X2 1 2 1 1 1X2", 54, 40.5, 3, 43.5])   # Elige 8: 6 apuestas
+        self.assertEqual(g[2][:4], ["0T+0D", "1 1 2 1 1 2 1 2 1 1 2 1 1 1", 1, 0.75])
+        self.assertEqual(g[3:6], ["no_publicada", "imposible", "imposible"])
+        self.assertEqual(g[6][:7], ["1T+4D", sellado, 48, 36, 0, 36, 16])       # la estructura es la pedida; el exceso se avisa aparte
+
+    def test_el_motor_solo_tiene_su_boleto(self):
+        g, motor = self.s["gen_motor"], "1 1X 1X2 1 1 2 1X 2 1X2 1 X2 1 1X 1"
+        self.assertEqual(g[0], "motor_no_cabe")
+        self.assertEqual(g[1], ["2T+4D", motor, 144, 108, 0, 108, 0, 0])
+        self.assertEqual(g[2], "motor_supera_maximo")
+        self.assertEqual(g[3], "motor_otra")
+        self.assertEqual(g[4][:4], ["2T+4D", motor, 144, 108])
+        self.assertEqual(g[5], "sin_motor")
+
+    def test_la_mixta_conserva_lo_marcado_y_no_recoloca(self):
+        x = self.s["mixta"]
+        # el partido 9 a mano (1X) dentro de un boleto 3T+1D que ahi llevaba triple: queda 2T+2D, y se dice
+        self.assertEqual(x[0], ["1 1X2 12 1 1 2 1 2 1X 1 2 1 1 1X2", 1, "2T+2D", "3T+1D", False])
+        self.assertEqual(x[1], ["1 1X2 12 1 1 2 1 2 1X2 1 2 1 1 1X2", 1, "3T+1D", "3T+1D", True])
+        self.assertEqual(x[2][1:], [2, "1T+4D", "1T+4D", True])
+        self.assertEqual(x[3], ["1 1 2 1 1 2 1 2 1 1 2 1 1 1", 0, "0T+0D", "0T+0D", True])
+        self.assertEqual(x[4], ["1 1X2 2 1 1 2 1 2 1 1 2 1 1 1", 1, "1T+0D", "0T+0D", False])   # numeros fuera de 1-14, ignorados
 
     def test_el_exceso_sobre_el_maximo(self):
         self.assertEqual(self.s["exceso"], [88.5, 0, 0, 0, 0])
