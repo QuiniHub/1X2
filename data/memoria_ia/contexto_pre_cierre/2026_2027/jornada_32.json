@@ -1,9 +1,9 @@
 {
  "version": 1,
  "jornada": 32,
- "generado_en": "2026-12-26T09:15:45+00:00",
+ "generado_en": "2026-12-26T09:41:19+00:00",
  "que_es": "Lo que se sabia de cada partido antes del cierre, con senales a favor y en contra de cada signo y lo que no se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web.",
- "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2026-12-26T09:14 UTC)",
+ "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2026-12-26T09:39 UTC)",
  "hipotesis_version": "2026-12-23.2",
  "hipotesis": {
   "favorito_en_los_tres_ultimos": {
@@ -551,23 +551,23 @@
    "visitante": "Sunderland",
    "fecha": "2026-12-26",
    "cuotas": {
-    "1": 0.5,
-    "X": 0.27,
+    "1": 0.49,
+    "X": 0.28,
     "2": 0.23
    },
    "consenso_losilla": {
-    "1": 0.5875,
-    "X": 0.2475,
+    "1": 0.585,
+    "X": 0.25,
     "2": 0.165
    },
    "motor": {
-    "1": 0.591,
-    "X": 0.239,
-    "2": 0.17
+    "1": 0.5886,
+    "X": 0.2412,
+    "2": 0.1702
    },
    "favorito": {
     "signo": "1",
-    "p": 0.5
+    "p": 0.49
    },
    "equipos": {
     "local": {
@@ -2493,23 +2493,23 @@
    "visitante": "Manchester City",
    "fecha": "2026-12-26",
    "cuotas": {
-    "1": 0.28,
+    "1": 0.27,
     "X": 0.25,
-    "2": 0.47
+    "2": 0.48
    },
    "consenso_losilla": {
-    "1": 0.22,
+    "1": 0.2175,
     "X": 0.2425,
-    "2": 0.5375
+    "2": 0.54
    },
    "motor": {
-    "1": 0.218,
+    "1": 0.216,
     "X": 0.241,
-    "2": 0.541
+    "2": 0.543
    },
    "favorito": {
     "signo": "2",
-    "p": 0.47
+    "p": 0.48
    },
    "equipos": {
     "local": {
@@ -4191,23 +4191,23 @@
    "visitante": "Dundee United",
    "fecha": "2026-12-26",
    "cuotas": {
-    "1": 0.37,
+    "1": 0.36,
     "X": 0.26,
-    "2": 0.37
+    "2": 0.38
    },
    "consenso_losilla": {
-    "1": 0.3675,
+    "1": 0.365,
     "X": 0.285,
-    "2": 0.3475
+    "2": 0.35
    },
    "motor": {
-    "1": 0.3586,
+    "1": 0.3566,
     "X": 0.2987,
-    "2": 0.3427
+    "2": 0.3447
    },
    "favorito": {
-    "signo": "1",
-    "p": 0.37
+    "signo": "2",
+    "p": 0.38
    },
    "equipos": {
     "local": {
@@ -4492,6 +4492,18 @@
      ],
      "texto": "Cinco partidos de liga sin ganar",
      "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "motor_y_cuotas_discrepan",
+     "lado": "partido",
+     "equipo": null,
+     "causa": "motor",
+     "certeza": "hecho_comprobado",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "El motor y las cuotas no dan el mismo favorito",
+     "peso_en_el_experimental": 0.0
     }
    ],
    "causas": [
@@ -4503,6 +4515,16 @@
       "cinco_sin_ganar"
      ],
      "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "partido",
+     "equipo": null,
+     "causa": "motor",
+     "senales": [
+      "motor_y_cuotas_discrepan"
+     ],
+     "con_direccion": false,
      "confirmada": true
     }
    ],
@@ -4521,12 +4543,23 @@
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "visitante",
+     "equipo": "Dundee United",
+     "efecto": "derrota",
+     "apunta_a": "1",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 1,67 goles por partido (30 en 18)"
+    }
+   ],
    "tipos_que_se_pudieron_mirar": [
     "favorito_marca_poco",
     "rival_encaja_poco",
     "favorito_encaja_mucho",
     "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
     "favorito_sin_su_portero",
     "favorito_con_bajas_atras"
    ],
@@ -4890,23 +4923,23 @@
    "visitante": "Rangers",
    "fecha": "2026-12-26",
    "cuotas": {
-    "1": 0.11,
+    "1": 0.12,
     "X": 0.17,
-    "2": 0.72
+    "2": 0.71
    },
    "consenso_losilla": {
-    "1": 0.0875,
+    "1": 0.09,
     "X": 0.125,
-    "2": 0.7875
+    "2": 0.785
    },
    "motor": {
-    "1": 0.1289,
-    "X": 0.1638,
-    "2": 0.7073
+    "1": 0.131,
+    "X": 0.164,
+    "2": 0.705
    },
    "favorito": {
     "signo": "2",
-    "p": 0.72
+    "p": 0.71
    },
    "equipos": {
     "local": {
@@ -5593,8 +5626,8 @@
   "partidos": 15,
   "con_senales": 7,
   "sin_senales": 8,
-  "senales": 14,
-  "causas_distintas": 12,
+  "senales": 15,
+  "causas_distintas": 13,
   "senales_de_ausencias_sin_confirmar": 4,
   "senales_de_bajas_confirmadas": 0,
   "con_algo_desconocido": 15
@@ -5620,7 +5653,7 @@
       "12",
       "2"
      ],
-     "p14": 0.001198
+     "p14": 0.001182
     },
     "experimental": {
      "signos": [
@@ -5639,7 +5672,7 @@
       "12",
       "2"
      ],
-     "p14": 0.001182
+     "p14": 0.001166
     },
     "se_apartan_en": [
      5,
@@ -5664,7 +5697,7 @@
       "12",
       "2"
      ],
-     "p14": 0.010437
+     "p14": 0.010293
     },
     "experimental": {
      "signos": [
@@ -5683,7 +5716,7 @@
       "12",
       "2"
      ],
-     "p14": 0.010296
+     "p14": 0.010153
     },
     "se_apartan_en": [
      5,
@@ -5714,7 +5747,7 @@
  },
  "pronostico_de_sorpresas": {
   "version": "2026-12-23.2",
-  "guardado_en": "2026-12-26T09:15:45+00:00",
+  "guardado_en": "2026-12-26T09:41:19+00:00",
   "selecciones_por_metodo": 3,
   "que_es": "Las mismas preguntas contestadas antes del cierre por las cuotas, el motor, el contexto y el ojeador, con las mismas condiciones y un partido por seleccion. Quien no tiene seleccion se abstiene. Al cierre se comparan con el MISMO numero de selecciones. Solo se guarda: no cambia el boleto ni el motor.",
   "definiciones": {
@@ -5747,6 +5780,22 @@
     "metodos": {
      "cuotas": [
       {
+       "num": 2,
+       "partido": "Everton - Sunderland",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.2412,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.28,
+       "motivo": "empate al 28 % en las cuotas",
+       "fuente": "cuotas",
+       "hora": "2026-12-26T09:41:19+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      },
+      {
        "num": 1,
        "partido": "Aston Villa - Leeds",
        "signo": "X",
@@ -5757,23 +5806,7 @@
        "p_de_acertar": 0.27,
        "motivo": "empate al 27 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
-       "confianza": null,
-       "cubierto_en_el_boleto": true,
-       "signo_sacrificado": null
-      },
-      {
-       "num": 2,
-       "partido": "Everton - Sunderland",
-       "signo": "X",
-       "metodo": "cuotas",
-       "probabilidad": 0.27,
-       "probabilidad_del_motor": 0.239,
-       "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.27,
-       "motivo": "empate al 27 % en las cuotas",
-       "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -5789,7 +5822,7 @@
        "p_de_acertar": 0.27,
        "motivo": "empate al 27 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -5807,7 +5840,7 @@
        "p_de_acertar": 0.26,
        "motivo": "empate al 30 % segun el motor",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -5823,7 +5856,7 @@
        "p_de_acertar": 0.25,
        "motivo": "empate al 26 % segun el motor",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -5846,7 +5879,7 @@
        "p_de_acertar": 0.27,
        "motivo": "empate al 26 % segun el motor",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -5970,10 +6003,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.008978,
-      "p13_mas": 0.06223,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.008976,
+      "p13_mas": 0.062223,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      },
      "ojeador": {
       "signos": [
@@ -6010,10 +6043,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.00891,
-      "p13_mas": 0.062467,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.008973,
+      "p13_mas": 0.062688,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      }
     }
    },
@@ -6031,33 +6064,26 @@
        "p_de_acertar": 0.28,
        "motivo": "el 2 al 28 % en un partido con favorito al 45 %",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
       },
       {
-       "num": 7,
-       "partido": "Newcastle - Manchester City",
-       "signo": "1",
+       "num": 2,
+       "partido": "Everton - Sunderland",
+       "signo": "X",
        "metodo": "cuotas",
        "probabilidad": 0.28,
-       "probabilidad_del_motor": 0.218,
+       "probabilidad_del_motor": 0.2412,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.28,
-       "motivo": "el 1 al 28 % en un partido con favorito al 47 %",
+       "motivo": "el X al 28 % en un partido con favorito al 49 %",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
-       "cubierto_en_el_boleto": false,
-       "signo_sacrificado": {
-        "entraria": "1",
-        "num": 12,
-        "signo": "X",
-        "cuota": 26.0,
-        "mejora_el_14": true,
-        "lo_usa_tambien_otra_seleccion": true
-       }
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
       },
       {
        "num": 9,
@@ -6070,7 +6096,7 @@
        "p_de_acertar": 0.28,
        "motivo": "el 2 al 28 % en un partido con favorito al 47 %",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6079,7 +6105,7 @@
         "signo": "X",
         "cuota": 26.0,
         "mejora_el_14": true,
-        "lo_usa_tambien_otra_seleccion": true
+        "lo_usa_tambien_otra_seleccion": false
        }
       }
      ],
@@ -6095,7 +6121,7 @@
        "p_de_acertar": 0.27,
        "motivo": "el motor da el X al 25 % (cuotas 27 %)",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -6111,33 +6137,26 @@
        "p_de_acertar": 0.25,
        "motivo": "el motor da el X al 24 % (cuotas 25 %)",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
       },
       {
-       "num": 3,
-       "partido": "Fulham - Brighton",
+       "num": 2,
+       "partido": "Everton - Sunderland",
        "signo": "X",
        "metodo": "motor",
-       "probabilidad": 0.26,
-       "probabilidad_del_motor": 0.241,
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.2412,
        "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.26,
-       "motivo": "el motor da el X al 24 % (cuotas 26 %)",
+       "p_de_acertar": 0.28,
+       "motivo": "el motor da el X al 24 % (cuotas 28 %)",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
-       "cubierto_en_el_boleto": false,
-       "signo_sacrificado": {
-        "entraria": "X",
-        "num": 7,
-        "signo": "X",
-        "cuota": 25.0,
-        "mejora_el_14": false,
-        "lo_usa_tambien_otra_seleccion": false
-       }
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
       }
      ],
      "ojeador": [
@@ -6170,10 +6189,10 @@
        "partido": "Newcastle - Manchester City",
        "signo": "1",
        "metodo": "ojeador",
-       "probabilidad": 0.28,
-       "probabilidad_del_motor": 0.218,
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.216,
        "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.28,
+       "p_de_acertar": 0.27,
        "motivo": "Sorpresa: gana el Newcastle. Cuatro victorias en cinco con Jaissle y el City lleva cuatro salidas sin ganar; en contra, Burn duda y Wissa sancionado.",
        "fuente": "ojeo propio (Chronicle Live y MEN, 23-24/12)",
        "hora": "2026-12-25T06:55:34+00:00",
@@ -6227,7 +6246,7 @@
        "2",
        "1X",
        "2",
-       "12",
+       "X2",
        "2",
        "1X2",
        "1",
@@ -6241,74 +6260,23 @@
       "coste_eur": 432.0,
       "mismo_coste_que_el_boleto": true,
       "aplicados": [
-       {
-        "entra": {
-         "num": 7,
-         "signo": "1"
-        },
-        "sale": {
-         "num": 12,
-         "signo": "X",
-         "cuota": 26.0
-        }
-       },
        {
         "entra": {
          "num": 9,
          "signo": "2"
         },
         "sale": {
-         "num": 7,
+         "num": 12,
          "signo": "X",
-         "cuota": 25.0
+         "cuota": 26.0
         }
        }
       ],
       "no_caben": [],
-      "p14": 0.009742,
-      "p13_mas": 0.066441,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
-     },
-     "motor": {
-      "signos": [
-       "1X2",
-       "1X",
-       "X2",
-       "2",
-       "1X",
-       "2",
-       "2",
-       "2",
-       "1X",
-       "1",
-       "12",
-       "1X2",
-       "12",
-       "2"
-      ],
-      "estructura": "2T+6D",
-      "columnas": 576,
-      "coste_eur": 432.0,
-      "mismo_coste_que_el_boleto": true,
-      "aplicados": [
-       {
-        "entra": {
-         "num": 3,
-         "signo": "X"
-        },
-        "sale": {
-         "num": 7,
-         "signo": "X",
-         "cuota": 25.0
-        }
-       }
-      ],
-      "no_caben": [],
-      "p14": 0.00891,
-      "p13_mas": 0.062467,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.00935,
+      "p13_mas": 0.064296,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      },
      "ojeador": {
       "signos": [
@@ -6362,15 +6330,15 @@
         "sale": {
          "num": 2,
          "signo": "X",
-         "cuota": 27.0
+         "cuota": 28.0
         }
        }
       ],
       "no_caben": [],
-      "p14": 0.008656,
-      "p13_mas": 0.061021,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.008365,
+      "p13_mas": 0.059475,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      }
     }
    },
@@ -6388,7 +6356,7 @@
        "p_de_acertar": 0.44,
        "motivo": "el menos claro de los favoritos por encima del 55 % (56 %)",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6413,7 +6381,7 @@
        "p_de_acertar": 0.44,
        "motivo": "1 causas en contra en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6438,7 +6406,7 @@
        "p_de_acertar": 0.21,
        "motivo": "el motor le da 76 % y las cuotas 79 %",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6528,10 +6496,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.007849,
-      "p13_mas": 0.056653,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.007905,
+      "p13_mas": 0.056859,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      },
      "contexto": {
       "signos": [
@@ -6579,10 +6547,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.007849,
-      "p13_mas": 0.056653,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.007905,
+      "p13_mas": 0.056859,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      },
      "motor": {
       "signos": [
@@ -6630,10 +6598,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.005564,
-      "p13_mas": 0.043051,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.005603,
+      "p13_mas": 0.043218,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      },
      "ojeador": {
       "signos": [
@@ -6681,10 +6649,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.007711,
-      "p13_mas": 0.0559,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.007766,
+      "p13_mas": 0.056105,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      }
     }
    },
@@ -6702,7 +6670,7 @@
        "p_de_acertar": 0.27,
        "motivo": "la X mas alta (27 %) entre los partidos donde ningun signo llega al 45 %",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -6720,7 +6688,7 @@
        "p_de_acertar": 0.26,
        "motivo": "1 causas a favor del empate en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -6738,7 +6706,7 @@
        "p_de_acertar": 0.26,
        "motivo": "la X mas alta segun el motor (30 %) donde ningun signo llega al 45 %",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -6778,12 +6746,12 @@
        "signo": "X",
        "metodo": "cuotas",
        "probabilidad": 0.17,
-       "probabilidad_del_motor": 0.1638,
+       "probabilidad_del_motor": 0.164,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.17,
        "motivo": "de los signos por debajo del 20 %, el mas alto del partido (17 %)",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6806,7 +6774,7 @@
        "p_de_acertar": 0.15,
        "motivo": "de los signos por debajo del 20 %, el mas alto del partido (15 %)",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6829,7 +6797,7 @@
        "p_de_acertar": 0.13,
        "motivo": "de los signos por debajo del 20 %, el mas alto del partido (13 %)",
        "fuente": "cuotas",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6849,12 +6817,12 @@
        "signo": "X",
        "metodo": "contexto",
        "probabilidad": 0.17,
-       "probabilidad_del_motor": 0.1638,
+       "probabilidad_del_motor": 0.164,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.17,
        "motivo": "1 causas a favor en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6877,7 +6845,7 @@
        "p_de_acertar": 0.15,
        "motivo": "1 causas a favor en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6902,7 +6870,7 @@
        "p_de_acertar": 0.08,
        "motivo": "el motor da el 2 al 10 % y las cuotas al 8 %",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -6919,13 +6887,13 @@
        "partido": "Kilmarnock - Rangers",
        "signo": "1",
        "metodo": "motor",
-       "probabilidad": 0.11,
-       "probabilidad_del_motor": 0.1289,
+       "probabilidad": 0.12,
+       "probabilidad_del_motor": 0.131,
        "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.11,
-       "motivo": "el motor da el 1 al 13 % y las cuotas al 11 %",
+       "p_de_acertar": 0.12,
+       "motivo": "el motor da el 1 al 13 % y las cuotas al 12 %",
        "fuente": "motor",
-       "hora": "2026-12-26T09:15:45+00:00",
+       "hora": "2026-12-26T09:41:19+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -7021,15 +6989,15 @@
         "sale": {
          "num": 2,
          "signo": "X",
-         "cuota": 27.0
+         "cuota": 28.0
         }
        }
       ],
       "no_caben": [],
-      "p14": 0.004487,
-      "p13_mas": 0.037437,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.004441,
+      "p13_mas": 0.037089,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      },
      "contexto": {
       "signos": [
@@ -7077,10 +7045,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.005934,
-      "p13_mas": 0.046406,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.005992,
+      "p13_mas": 0.046672,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      },
      "motor": {
       "signos": [
@@ -7128,10 +7096,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.004922,
-      "p13_mas": 0.039824,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.005027,
+      "p13_mas": 0.040449,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      },
      "ojeador": {
       "signos": [
@@ -7168,16 +7136,16 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.007354,
-      "p13_mas": 0.05403,
-      "p14_del_boleto": 0.009099,
-      "p13_mas_del_boleto": 0.062907
+      "p14": 0.007406,
+      "p13_mas": 0.054229,
+      "p14_del_boleto": 0.009097,
+      "p13_mas_del_boleto": 0.0629
      }
     }
    }
   }
  },
- "foto_tomada_en": "2026-12-26T09:15:45+00:00",
+ "foto_tomada_en": "2026-12-26T09:41:19+00:00",
  "cierre": "2026-12-26T11:30+00:00",
  "cierre_es": "cierre de ventas"
 }
