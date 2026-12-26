@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-26T19:14:31.517656+00:00",
+  "generado_en": "2026-12-26T19:41:17.612288+00:00",
   "fuente": "data/aprendizaje_ia.json",
   "total_revisiones": 250,
   "jornadas": {
     "14": {
-      "revisiones": 3,
+      "revisiones": 1,
       "completa_para_compuerta": false
     },
     "15": {
@@ -77,7 +77,7 @@
       "completa_para_compuerta": true
     },
     "32": {
-      "revisiones": 9,
+      "revisiones": 11,
       "completa_para_compuerta": false
     }
   },
@@ -85,48 +85,6 @@
     {
       "jornada": 14,
       "num": 1,
-      "partido": "Real Madrid (F) - Espanyol (F)",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "3-1",
-      "signo_real": "1",
-      "signos_cubiertos": "1",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_14.json",
-      "probabilidades_usadas": {
-        "1": 67.2,
-        "X": 20.1,
-        "2": 12.7
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ]
-    },
-    {
-      "jornada": 14,
-      "num": 2,
-      "partido": "Eibar (F) - Deportivo (F)",
-      "pronostico": "1",
-      "tipo_pronostico": "FIJO",
-      "resultado": "2-3",
-      "signo_real": "2",
-      "signos_cubiertos": "1",
-      "acierto": false,
-      "motivo_error": "Fijo fallado",
-      "origen": "data/backtesting/pre_cierre/jornada_14.json",
-      "probabilidades_usadas": {
-        "1": 40.5,
-        "X": 31.3,
-        "2": 28.2
-      },
-      "fuentes_utilizadas": [
-        "fallback_posicion+modelo_entrenado"
-      ]
-    },
-    {
-      "jornada": 14,
-      "num": 3,
       "partido": "At. Madrid (F) - Madrid CFF",
       "pronostico": "1",
       "tipo_pronostico": "FIJO",
@@ -5450,6 +5408,28 @@
     {
       "jornada": 32,
       "num": 6,
+      "partido": "Hull City - Liverpool",
+      "pronostico": "2",
+      "tipo_pronostico": "FIJO",
+      "resultado": "1-1",
+      "signo_real": "X",
+      "signos_cubiertos": "2",
+      "acierto": false,
+      "motivo_error": "No cubrio empate",
+      "origen": "data/backtesting/pre_cierre/jornada_32.json",
+      "probabilidades_usadas": {
+        "1": 13.6,
+        "X": 19.2,
+        "2": 67.2
+      },
+      "fuentes_utilizadas": [
+        "contexto_equipos",
+        "fallback_posicion_con_contexto+modelo_entrenado"
+      ]
+    },
+    {
+      "jornada": 32,
+      "num": 7,
       "partido": "Celtic - Motherwell",
       "pronostico": "1",
       "tipo_pronostico": "FIJO",
@@ -5470,7 +5450,7 @@
     },
     {
       "jornada": 32,
-      "num": 7,
+      "num": 8,
       "partido": "Dundee - Saint Mirren FC",
       "pronostico": "12",
       "tipo_pronostico": "DOBLE",
@@ -5492,7 +5472,7 @@
     },
     {
       "jornada": 32,
-      "num": 8,
+      "num": 9,
       "partido": "Falkirk - Dundee United",
       "pronostico": "1X2",
       "tipo_pronostico": "TRIPLE",
@@ -5514,7 +5494,7 @@
     },
     {
       "jornada": 32,
-      "num": 9,
+      "num": 10,
       "partido": "St. Johnstone - Aberdeen",
       "pronostico": "12",
       "tipo_pronostico": "DOBLE",
@@ -5531,6 +5511,28 @@
       },
       "fuentes_utilizadas": [
         "fallback_posicion+modelo_entrenado"
+      ]
+    },
+    {
+      "jornada": 32,
+      "num": 11,
+      "partido": "Kilmarnock - Rangers",
+      "pronostico": "2",
+      "tipo_pronostico": "FIJO",
+      "resultado": "1-4",
+      "signo_real": "2",
+      "signos_cubiertos": "2",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_32.json",
+      "probabilidades_usadas": {
+        "1": 12.9,
+        "X": 16.1,
+        "2": 71.0
+      },
+      "fuentes_utilizadas": [
+        "contexto_equipos",
+        "fallback_posicion_con_contexto+modelo_entrenado"
       ]
     }
   ]
