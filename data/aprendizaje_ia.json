@@ -1,9 +1,9 @@
 {
   "version": "1.2",
-  "precision": 66.91,
-  "jornadas_revisadas": 49,
-  "partidos_revisados": 686,
-  "aciertos": 459,
+  "precision": 66.96,
+  "jornadas_revisadas": 50,
+  "partidos_revisados": 687,
+  "aciertos": 460,
   "fallos": 227,
   "fallos_por_tipo": {
     "Doble insuficiente": 42,
@@ -28,10 +28,10 @@
       "precision": 74.86
     },
     "FIJO": {
-      "total": 411,
-      "aciertos": 230,
+      "total": 412,
+      "aciertos": 231,
       "fallos": 181,
-      "precision": 55.96
+      "precision": 56.07
     },
     "TRIPLE": {
       "total": 92,
@@ -42,10 +42,10 @@
   },
   "precision_por_signo_real": {
     "1": {
-      "total": 294,
-      "aciertos": 230,
+      "total": 295,
+      "aciertos": 231,
       "fallos": 64,
-      "precision": 78.23
+      "precision": 78.31
     },
     "2": {
       "total": 239,
@@ -61,125 +61,6 @@
     }
   },
   "detalle": [
-    {
-      "jornada": 14,
-      "partido": "Real Betis Balompie - FC Barcelona",
-      "pronostico": "X2",
-      "tipo_pronostico": "DOBLE",
-      "resultado": "2-5",
-      "resultado_final": "2-5",
-      "signo_real": "2",
-      "signos_cubiertos": "X2",
-      "signo_omitido": "",
-      "acierto": true,
-      "motivo_error": "",
-      "origen": "data/backtesting/pre_cierre/jornada_14.json",
-      "probabilidades_usadas": {
-        "1": 28.5,
-        "X": 29.8,
-        "2": 41.8
-      },
-      "pesos_modelo": {
-        "forma_reciente": 0.0995,
-        "casa_fuera": 0.0878,
-        "clasificacion": 0.0796,
-        "goles": 0.2069,
-        "empate": 0.1748,
-        "sorpresa": 0.1554,
-        "motivacion_competitiva": 0.0763,
-        "necesidad_descenso_ascenso_europa": 0.0763,
-        "fatiga": 0.0217,
-        "bajas": 0.0217
-      },
-      "fuentes_utilizadas": [
-        "contexto_competitivo",
-        "contexto_equipos",
-        "estadistica_equipos+modelo_entrenado+dixon_coles"
-      ],
-      "clasificacion": {
-        "local": {
-          "equipo": "Real Betis Balompie",
-          "posicion": null,
-          "puntos": null
-        },
-        "visitante": {
-          "equipo": "FC Barcelona",
-          "posicion": null,
-          "puntos": null
-        }
-      },
-      "forma_reciente": {
-        "local": {},
-        "visitante": {}
-      },
-      "cuotas": {},
-      "explicacion_modelo": {
-        "hipotesis_principal": "2 como signo dominante (41.8%).",
-        "hipotesis_alternativa": "X como alternativa (29.8%).",
-        "motivo_fijo_doble_triple": "Doble porque el favorito no tiene margen suficiente para quedar como fijo limpio.",
-        "riesgo_de_sorpresa": {
-          "categoria": "favorito_muy_atacable",
-          "probabilidad": 69.1,
-          "favorito_atacable": true
-        },
-        "justificacion_final": "Decision DOBLE X2: margen 12.0 puntos, indice sorpresa 99.6."
-      },
-      "ajuste_aprendizaje": {
-        "activo": true,
-        "riesgo_extra": 13.24,
-        "lecturas": [
-          "Aprendizaje propio: el historial dejo empates sin cubrir; se refuerza la X en zona de riesgo.",
-          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 54%.",
-          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
-        ]
-      },
-      "ajuste_pesos_dinamicos": {
-        "activo": true,
-        "riesgo_extra": 10.96,
-        "lecturas": [
-          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
-          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
-          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
-          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
-          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
-          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
-        ]
-      },
-      "ajuste_perfiles_autonomos": {
-        "activo": true,
-        "riesgo_extra": 0.0,
-        "lecturas": [
-          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
-          "Perfil local BÃ©lgica: ppp=3.00; perfil visitante FC Barcelona: ppp=2.20."
-        ]
-      },
-      "perfil_autonomo_local": {
-        "equipo": "BÃ©lgica",
-        "partidos_total": 1,
-        "puntos_por_partido": 3.0,
-        "empates_pct": 0.0,
-        "surprise_score_medio": 40.3,
-        "forma_5_ppp": 3.0,
-        "forma_10_ppp": 3.0,
-        "racha_actual": {
-          "tipo": "G",
-          "partidos": 1
-        }
-      },
-      "perfil_autonomo_visitante": {
-        "equipo": "FC Barcelona",
-        "partidos_total": 41,
-        "puntos_por_partido": 2.502,
-        "empates_pct": 7.36,
-        "surprise_score_medio": 30.03,
-        "forma_5_ppp": 2.0,
-        "forma_10_ppp": 2.0,
-        "racha_actual": {
-          "tipo": "E",
-          "partidos": 1
-        }
-      }
-    },
     {
       "jornada": 14,
       "partido": "Valencia CF - Athletic Club",
@@ -28078,6 +27959,125 @@
           "partidos": 1
         }
       }
+    },
+    {
+      "jornada": 32,
+      "partido": "Aston Villa - Leeds",
+      "pronostico": "1",
+      "tipo_pronostico": "FIJO",
+      "resultado": "2-0",
+      "resultado_final": "2-0",
+      "signo_real": "1",
+      "signos_cubiertos": "1",
+      "signo_omitido": "",
+      "acierto": true,
+      "motivo_error": "",
+      "origen": "data/backtesting/pre_cierre/jornada_32.json",
+      "probabilidades_usadas": {
+        "1": 51.8,
+        "X": 25.7,
+        "2": 22.5
+      },
+      "pesos_modelo": {
+        "forma_reciente": 0.0995,
+        "casa_fuera": 0.0878,
+        "clasificacion": 0.0796,
+        "goles": 0.2069,
+        "empate": 0.1748,
+        "sorpresa": 0.1554,
+        "motivacion_competitiva": 0.0763,
+        "necesidad_descenso_ascenso_europa": 0.0763,
+        "fatiga": 0.0217,
+        "bajas": 0.0217
+      },
+      "fuentes_utilizadas": [
+        "contexto_equipos",
+        "fallback_posicion_con_contexto+modelo_entrenado"
+      ],
+      "clasificacion": {
+        "local": {
+          "equipo": "Aston Villa",
+          "posicion": null,
+          "puntos": null
+        },
+        "visitante": {
+          "equipo": "Leeds",
+          "posicion": null,
+          "puntos": null
+        }
+      },
+      "forma_reciente": {
+        "local": {},
+        "visitante": {}
+      },
+      "cuotas": {},
+      "explicacion_modelo": {
+        "hipotesis_principal": "1 como signo dominante (51.8%).",
+        "hipotesis_alternativa": "X como alternativa (25.7%).",
+        "motivo_fijo_doble_triple": "Fijo por mayor probabilidad relativa dentro del presupuesto disponible.",
+        "riesgo_de_sorpresa": {
+          "categoria": "riesgo_controlado",
+          "probabilidad": 56.1,
+          "favorito_atacable": false
+        },
+        "justificacion_final": "Decision FIJO 1: margen 26.1 puntos, indice sorpresa 41.0."
+      },
+      "ajuste_aprendizaje": {
+        "activo": true,
+        "riesgo_extra": 13.65,
+        "lecturas": [
+          "Aprendizaje propio: hay sesgo de empates no cubiertos, pero sin memoria de equipos no se altera el porcentaje; solo sube el riesgo.",
+          "Aprendizaje propio: los fijos fallados obligan a desconfiar de favoritos por debajo de 58%.",
+          "Aprendizaje propio: hubo dobles insuficientes; el tercer signo vivo sube prioridad de triple."
+        ]
+      },
+      "ajuste_pesos_dinamicos": {
+        "activo": true,
+        "riesgo_extra": 10.92,
+        "lecturas": [
+          "Pesos dinamicos: se refuerza ligeramente la X por fallos historicos de empate.",
+          "Pesos dinamicos: se suaviza el favorito por memoria de sorpresas no cubiertas.",
+          "Pesos dinamicos: la clasificacion pura pesa algo menos antes de dejar fijo.",
+          "Pesos dinamicos: la diferencia de goles esta ganando fiabilidad medida.",
+          "Pesos dinamicos: la forma reciente ha fallado mas de lo esperado; el favorito se suaviza.",
+          "Pesos dinamicos: el factor campo se recalibra segun aciertos reales."
+        ]
+      },
+      "ajuste_perfiles_autonomos": {
+        "activo": true,
+        "riesgo_extra": 0.0,
+        "lecturas": [
+          "Memoria autonoma: perfiles persistentes ponderados por actualidad ajustan forma y local/visitante.",
+          "Perfil local Aston Villa: ppp=2.23; perfil visitante Leeds: ppp=1.00.",
+          "Memoria autonoma: tendencia de empate conjunta alta (57.8%)."
+        ]
+      },
+      "perfil_autonomo_local": {
+        "equipo": "Aston Villa",
+        "partidos_total": 7,
+        "puntos_por_partido": 2.236,
+        "empates_pct": 15.55,
+        "surprise_score_medio": 50.08,
+        "forma_5_ppp": 2.0,
+        "forma_10_ppp": 2.286,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      },
+      "perfil_autonomo_visitante": {
+        "equipo": "Leeds",
+        "partidos_total": 1,
+        "puntos_por_partido": 1.0,
+        "empates_pct": 100.0,
+        "surprise_score_medio": 0.0,
+        "forma_5_ppp": 1.0,
+        "forma_10_ppp": 1.0,
+        "racha_actual": {
+          "tipo": "E",
+          "partidos": 1
+        }
+      }
     }
   ],
   "ajustes_recomendados": [
@@ -28101,19 +28101,19 @@
   },
   "ajuste_motor": {
     "version": "1.0",
-    "partidos_base": 686,
+    "partidos_base": 687,
     "muestra": "suficiente",
     "tasas_error": {
-      "fallos_total_pct": 33.09,
+      "fallos_total_pct": 33.04,
       "no_cubrio_empate_sobre_fallos_pct": 31.72,
-      "no_cubrio_empate_sobre_total_pct": 10.5,
+      "no_cubrio_empate_sobre_total_pct": 10.48,
       "fijo_fallado_sobre_fallos_pct": 49.78,
-      "fijo_fallado_sobre_total_pct": 16.47,
-      "doble_insuficiente_sobre_total_pct": 6.12
+      "fijo_fallado_sobre_total_pct": 16.45,
+      "doble_insuficiente_sobre_total_pct": 6.11
     },
-    "boost_empate_zona_riesgo": 5.21,
-    "riesgo_extra_fijo_fragil": 6.53,
-    "riesgo_extra_triple_insuficiente": 1.91,
+    "boost_empate_zona_riesgo": 5.2,
+    "riesgo_extra_fijo_fragil": 6.52,
+    "riesgo_extra_triple_insuficiente": 1.9,
     "min_dobles_auto": 3,
     "min_triples_auto": 1,
     "umbral_fijo_seguro": 58,
