@@ -100,6 +100,33 @@ Límite que se dice tal cual: no abrir las cuotas es comprobable por la hora del
 registro, pero nadie «desconoce» quién es el grande y la prensa del ojeo también habla
 de favoritos. La columna es independiente de las cuotas, no ciega.
 
+**Añadido del 27/12/2026 (tres instrucciones de método, sin programar nada):**
+
+- **Independencia entre los tres.** Marc, Claude y Codex cierran su columna sin conocer
+  la de los otros. Orden: 1) Marc, 2) Claude, 3) Codex, 4) web y cuotas, 5) comparar
+  coincidencias y discrepancias, 6) debatir dónde van fijos, dobles y triples,
+  7) registrar la decisión, 8) evaluar todas las versiones al terminar. En la práctica:
+  - Mi columna se guarda ANTES de que Marc escriba la suya o pegue la de Codex en el
+    chat. Si llegan antes, lo digo: mi columna ya no es independiente y se anota así.
+  - El repositorio es público y Codex lo lee: hasta que las tres columnas estén
+    cerradas NO se sube nada de esa jornada que lleve signos míos (la columna, los
+    `--signos` y los `--pronostico` de las observaciones). Se guarda y se hace el commit
+    en local, con su hora, y se sube cuando Marc diga que las tres están cerradas. Los
+    hechos del ojeo sin signo (bajas, banquillos, calendario) sí se pueden subir.
+- **Convicción de fútbol por signo, de 1 a 5 estrellas,** independiente de las cuotas:
+  5 muy convencido, 4 bastante, 3 pronóstico razonable, 2 muchas dudas, 1 corazonada
+  arriesgada. Va en el `--motivo` de la columna, partido a partido (`1:1(4) 2:X(2) ...`),
+  y al cierre se cuenta el acierto por nivel de estrellas.
+- **La pregunta incómoda,** contestada por cada uno antes del cierre: «¿qué resultado
+  creo que va a producirse aunque casi nadie lo espere, y por qué?». Se guarda con
+  `observar <partido> "..." --pronostico profunda --confianza ...`. Se puede contestar
+  «ninguno» (se anota en el `--motivo` de la columna): no se fabrican sorpresas.
+
+Durante estas jornadas no se piden ni se hacen más desarrollos: lo que se comprueba es
+si la lectura de fútbol aporta algo que las matemáticas no captan, sin gastar más.
+Dato que Codex quiere ver al final: cuántas veces la primera intuición de Marc mejora a
+todas las recomendaciones posteriores.
+
 ## Repositorio
 
 Todo esto vive en `C:\Users\marcr\1X2` (repo QuiniHub/1X2, publicado en
