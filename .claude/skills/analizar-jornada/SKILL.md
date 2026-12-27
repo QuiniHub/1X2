@@ -58,6 +58,48 @@ entrega partido a partido, con los dos equipos, y al final el boleto pasado por
 y se lanza el pipeline (`gh workflow run main.yml`) antes de dar el boleto. Ojo con la
 hora: el reloj del PC de Marc va en hora canaria; Losilla y los partidos, en peninsular.
 
+## J33 a J41: el pronóstico de fútbol va ANTES que las cuotas
+
+Instrucción estratégica de Marc del 27/12/2026 (redactada con Codex). Nace de la J32:
+en Hull–Liverpool (1-1) e Ipswich–Brentford (0-0) había argumentos de fútbol anotados
+desde el 22/12 y se descartaron por las cuotas. Mientras dure, manda sobre el orden de
+trabajo de los Pasos 2 a 4 (la web sigue siendo la estrategia matemática, sin cambios).
+No se toca el motor, no se programa nada y no se gasta más: solo se usan `observar`,
+`alternativa` y `registrar`, que ya existen.
+
+1. **Columna de fútbol antes de las cuotas.** Con el ojeo hecho y SIN abrir las capturas
+   de mercado, la predicción del motor ni la portada, se escribe una columna sencilla de
+   14 signos por fútbol: estado deportivo y anímico, casa y fuera, bajas y su peso,
+   estilos y cruce táctico, necesidad clasificatoria, cambio de entrenador, desgaste y
+   calendario, capacidad de reacción, circunstancias excepcionales e intuición razonada.
+   Se guarda en el momento:
+   `python decisiones_boleto.py alternativa "<14 signos>" --autor claude --estrategia futbol_antes_de_cuotas --motivo "..."`
+2. **Libertad total.** 1, X y 2 valen igual como fijos: X fija contra un gran favorito,
+   victoria visitante inesperada, caída de un favorito. Sin cupo de sorpresas: ni se
+   fuerzan ni se evitan.
+3. **Se le pide a Marc su columna antes de enseñarle la mía o las cuotas**, y se guarda
+   con `--autor marc`. La de Codex, con `--autor codex` cuando Marc la pegue.
+4. **Después se miran las cuotas** y, en cada partido donde la columna de fútbol y las
+   cuotas no coinciden, se guarda el motivo:
+   `python decisiones_boleto.py observar <partido> "..." --fuente "..." --tipo lectura_de_futbol --signos X --pronostico x_fija --confianza media`
+   Las cuotas no borran la columna inicial: queda en el fichero aunque el boleto final
+   lleve otra cosa.
+5. **Decisión final y riesgo asumido:** `registrar` con sus `--nota` y `--fuera`, como
+   siempre. Si se abandona un signo de la columna de fútbol, se dice en voz alta a
+   cambio de qué.
+6. **Cinco estrategias guardadas antes del cierre y comparadas al mismo presupuesto:**
+   web, claude, codex, marc y experimental.
+7. **Al cierre se cuenta a mano** (no hay contador automático ni se programa hasta la
+   J41): aciertos contra las cuotas, intuiciones acertadas que abandonamos, intuiciones
+   equivocadas que las cuotas corrigieron, qué circunstancias avisaban del empate o la
+   sorpresa, aciertos ganados al liberar dobles con fijos atrevidos y falsas alarmas.
+8. **Evaluación al acabar la J41**, sabiendo que nueve jornadas pueden no bastar para
+   demostrar nada.
+
+Límite que se dice tal cual: no abrir las cuotas es comprobable por la hora del
+registro, pero nadie «desconoce» quién es el grande y la prensa del ojeo también habla
+de favoritos. La columna es independiente de las cuotas, no ciega.
+
 ## Repositorio
 
 Todo esto vive en `C:\Users\marcr\1X2` (repo QuiniHub/1X2, publicado en
