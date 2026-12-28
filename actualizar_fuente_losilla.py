@@ -208,6 +208,66 @@ def jornada_y_temporada_activas(estado):
     return jornada, temporada
 
 
+URL_API = "https://api.eduardolosilla.es"
+_RESPALDO_API = {}
+
+
+def descargar_json(url, parametros=None):
+    respuesta = requests.get(url, params=parametros, headers=HEADERS, timeout=TIMEOUT)
+    respuesta.raise_for_status()
+    return respuesta.json()
+
+
+def estado_desde_api():
+    """Respaldo del estado embebido (28/12/2026). Desde el 27/12/2026 la pagina de boletos
+    incrusta el bloque vacio ('{}') y es el navegador quien pide los datos a
+    api.eduardolosilla.es: el lector se quedo sin jornada, sin porcentajes y sin capturas
+    de la J33 aunque Losilla ya los publicaba. Se piden las tres mismas respuestas que pide
+    la pagina y se devuelven con las claves que tenia el estado embebido, para que el resto
+    del lector no cambie. Una sola lectura por ejecucion."""
+    if "estado" in _RESPALDO_API:
+        return _RESPALDO_API["estado"]
+    generales = descargar_json(f"{URL_API}/datosGeneralesJornada")
+    estado = None
+    if isinstance(generales, dict):
+        jornada, temporada = entero(generales.get("jornada")), entero(generales.get("temporada"))
+        if jornada and temporada:
+            estado = {"datosGeneralesQuiniela": generales}
+            for clave, ruta, parametros in (
+                (f"jornada_{jornada}_{temporada}", "/jornada", {"jornada": jornada, "temporada": temporada}),
+                (f"probabilidades_{jornada}_{temporada}", "/probabilidades",
+                 {"num_jornada": jornada, "num_temporada": temporada}),
+            ):
+                try:
+                    bloque = descargar_json(f"{URL_API}{ruta}", parametros)
+                except Exception as exc:
+                    print(f"  API de Losilla {ruta}: no disponible ({type(exc).__name__})")
+                    continue
+                if isinstance(bloque, dict):
+                    estado[clave] = bloque
+    _RESPALDO_API["estado"] = estado
+    return estado
+
+
+def estado_de_la_pagina(html):
+    """El estado embebido de la pagina; si llega sin jornada, el respaldo de la API."""
+    estado = extraer_estado_embebido(html)
+    if jornada_y_temporada_activas(estado)[0]:
+        return estado
+    try:
+        respaldo = estado_desde_api()
+    except Exception as exc:
+        print(f"  Respaldo de la API de Losilla: no disponible ({type(exc).__name__})")
+        respaldo = None
+    if respaldo:
+        print("  Estado embebido vacio: datos leidos de la API de Losilla")
+    return respaldo or estado
+
+
+def leido_de_la_api(estado):
+    return bool(estado) and estado is _RESPALDO_API.get("estado")
+
+
 def partidos_de_jornada_embebida(estado, jornada, temporada):
     bloque = (estado or {}).get(f"jornada_{jornada}_{temporada}") or {}
     equipos = {}
@@ -567,7 +627,7 @@ def extraer_probabilidades_desde_estado(estado):
 
 def extraer_probabilidades():
     html = descargar(URL_BOLETOS)
-    estado = extraer_estado_embebido(html)
+    estado = estado_de_la_pagina(html)
     try:  # hora de cierre de ventas de la jornada anunciada (cierre_ventas.py)
         import cierre_ventas
         print(f"  Cierre de ventas: {cierre_ventas.registrar_desde_estado(estado)}")
@@ -581,7 +641,9 @@ def extraer_probabilidades():
         print(f"  Horas de Losilla: no se pudieron contrastar ({type(exc).__name__})")
     desde_estado = extraer_probabilidades_desde_estado(estado)
     if desde_estado:
-        if CABECERAS_DE_LA_RESPUESTA.get(URL_BOLETOS):
+        if leido_de_la_api(estado):  # las cabeceras de la pagina no fechan lo leido de la API
+            desde_estado.setdefault("origen", {})["lectura"] = "api"
+        elif CABECERAS_DE_LA_RESPUESTA.get(URL_BOLETOS):
             desde_estado.setdefault("origen", {})["respuesta"] = dict(CABECERAS_DE_LA_RESPUESTA[URL_BOLETOS])
         return desde_estado
 
@@ -663,7 +725,7 @@ def extraer_probabilidades():
 
 def extraer_cuotas():
     html = descargar(URL_CUOTAS)
-    estado = extraer_estado_embebido(html)
+    estado = estado_de_la_pagina(html)
     jornada_embebida, temporada_embebida = jornada_y_temporada_activas(estado)
     equipos_embebidos = (
         partidos_de_jornada_embebida(estado, jornada_embebida, temporada_embebida)

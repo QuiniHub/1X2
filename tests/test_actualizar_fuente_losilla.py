@@ -167,12 +167,62 @@ class PromediarFuentesLosillaTests(unittest.TestCase):
         self.assertEqual(set(p2["fuentes_detalle"].keys()), {"quinielista"})
 
 
+def _api_caida(url, parametros=None):
+    raise ConnectionError("sin red en las pruebas")
+
+
 class ExtraerProbabilidadesConMockTests(unittest.TestCase):
     def setUp(self):
         self._original_descargar = afl.descargar
+        self._original_descargar_json = afl.descargar_json
+        afl.descargar_json = _api_caida
+        afl._RESPALDO_API.clear()
 
     def tearDown(self):
         afl.descargar = self._original_descargar
+        afl.descargar_json = self._original_descargar_json
+        afl._RESPALDO_API.clear()
+
+    def _api_de_prueba(self):
+        import json
+        estado = json.loads(ESTADO_JSON)
+        self.peticiones = []
+
+        def api(url, parametros=None):
+            self.peticiones.append((url, parametros))
+            if url.endswith("/datosGeneralesJornada"):
+                return estado["datosGeneralesQuiniela"]
+            if url.endswith("/jornada"):
+                return estado["jornada_73_2026"]
+            if url.endswith("/probabilidades"):
+                return estado["probabilidades_73_2026"]
+            raise AssertionError(url)
+
+        return api
+
+    def test_estado_embebido_vacio_lee_la_api(self):
+        """27/12/2026: la pagina incrusta '{}' y los datos solo estan en la API."""
+        afl.descargar = lambda url: _html_con_estado("{}")
+        afl.descargar_json = self._api_de_prueba()
+        resultado = afl.extraer_probabilidades()
+        self.assertEqual(resultado["jornada"], 73)
+        self.assertEqual(len(resultado["partidos_1x2"]), 2)
+        self.assertIsNotNone(resultado["pleno_al_15"])
+        self.assertEqual(resultado["origen"]["lectura"], "api")
+        self.assertEqual(self.peticiones[1][1], {"jornada": 73, "temporada": 2026})
+        self.assertEqual(self.peticiones[2][1], {"num_jornada": 73, "num_temporada": 2026})
+        afl.extraer_cuotas()
+        self.assertEqual(len(self.peticiones), 3)  # una sola lectura de la API por ejecucion
+
+    def test_con_estado_embebido_no_se_llama_a_la_api(self):
+        afl.descargar = lambda url: _html_con_estado(ESTADO_JSON)
+        resultado = afl.extraer_probabilidades()
+        self.assertEqual(resultado["jornada"], 73)
+        self.assertNotIn("lectura", resultado.get("origen") or {})
+
+    def test_estado_vacio_y_api_caida_no_rompe(self):
+        afl.descargar = lambda url: _html_con_estado("{}")
+        self.assertIsNone(afl.extraer_probabilidades())
 
     def test_usa_el_estado_embebido_cuando_esta_disponible(self):
         afl.descargar = lambda url: _html_con_estado(ESTADO_JSON)
@@ -221,9 +271,14 @@ class FusionarCuotasTests(unittest.TestCase):
 class ExtraerCuotasJornadaTests(unittest.TestCase):
     def setUp(self):
         self._original_descargar = afl.descargar
+        self._original_descargar_json = afl.descargar_json
+        afl.descargar_json = _api_caida
+        afl._RESPALDO_API.clear()
 
     def tearDown(self):
         afl.descargar = self._original_descargar
+        afl.descargar_json = self._original_descargar_json
+        afl._RESPALDO_API.clear()
 
     def test_usa_la_jornada_del_estado_embebido_no_el_max_del_texto(self):
         afl.descargar = lambda url: _html_con_estado(ESTADO_JSON)

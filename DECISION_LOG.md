@@ -3453,3 +3453,32 @@ que el pipeline YA publica.
 
 **Vuelta atrás.** Etiqueta `portada-antes-del-generador-2512` (commit `70b5166144`):
 `git checkout portada-antes-del-generador-2512 -- index.html tests/test_portada.py`.
+
+## 2026-12-28 — Arreglo imprescindible: Losilla dejó de incrustar los datos en su página
+
+**Qué pasaba.** Captura de Marc (28/12, 17:54 canaria): la portada de la J33 con 0 % en todos los
+signos, «14 aciertos 0,000 %» y «13 o más NaN %». Losilla ya publicaba los porcentajes de la J33.
+
+**Causa (comprobada el 28/12 a las 18:00 UTC).** La página `/quiniela/boletos` sigue trayendo el
+bloque `<script id="eduardo-losilla-state">`, pero vacío (`{}`), también en un navegador normal;
+el navegador pide los datos a `api.eduardolosilla.es` (`datosGeneralesJornada`, `jornada`,
+`probabilidades`). El lector solo miraba el bloque incrustado: desde el 27/12 por la tarde
+`fuente_losilla.json` decía «Sin datos nuevos para probabilidades; se conserva el dato previo»
+(seguía en la J32), no había captura de mercado de la J33 y la predicción salía con
+`mercado_losilla` a cero.
+
+**Qué se ha cambiado.** `actualizar_fuente_losilla.py`: si el bloque incrustado llega sin jornada,
+`estado_de_la_pagina()` pide esas tres respuestas a la API y las devuelve con las mismas claves que
+tenía el bloque (`estado_desde_api()`), una vez por ejecución. El resto del lector, el motor, las
+reglas y la portada no se tocan. Lo leído así lleva `origen.lectura = "api"`. Si la API falla, todo
+queda como antes. Mismas cabeceras de cliente que ya usaba este lector.
+
+**Comprobado.** Con Losilla de verdad: jornada 33, 14 partidos con las cuatro tablas, pleno, horas
+de los 15 partidos y cierre del sábado 2/01 a las 12:00 UTC. Pruebas: tres nuevas en
+`tests/test_actualizar_fuente_losilla.py` (bloque vacío lee la API, con bloque no se llama, API
+caída no rompe); 126 pruebas de los módulos de fuentes en verde y sin salir a la red.
+
+**No tocado, anotado para la J41.** (1) Del 26/12 23:18 al 27/12 14:07 UTC el fallo fue otro:
+`ValueError: could not convert string to float: '-'` (alguna tabla de Losilla traía guiones al
+abrir la jornada y `_promediar` no los salta). (2) La portada, sin captura de cuotas, pinta 0 % y
+NaN y deja generar un boleto sobre ceros en vez de decir «sin cuotas todavía».
