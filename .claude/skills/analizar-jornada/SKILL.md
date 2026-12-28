@@ -122,6 +122,52 @@ de favoritos. La columna es independiente de las cuotas, no ciega.
   `observar <partido> "..." --pronostico profunda --confianza ...`. Se puede contestar
   «ninguno» (se anota en el `--motivo` de la columna): no se fabrican sorpresas.
 
+**Las diez preguntas de fútbol (28/12/2026).** Antes de poner el signo de la columna, en
+CADA uno de los 14 partidos y no solo en los que huelen a sorpresa:
+
+1. ¿Quién necesita más ganar?
+2. ¿A quién le sirve empatar?
+3. ¿Qué ambiente hay en cada vestuario?
+4. ¿Cómo llega de ánimo cada equipo?
+5. ¿Qué entrenador puede plantear mejor este cruce?
+6. ¿Qué estilo de juego puede neutralizar al favorito?
+7. ¿Cuánto pesa de verdad cada ausencia?
+8. ¿Qué partido juega después cada equipo?
+9. ¿Cómo sería el partido si marca primero el menos favorito?
+10. ¿Qué estamos pasando por alto porque todos dan por ganador al mismo?
+
+Tres cautelas, para que esto no sea contar cuentos:
+- Cada respuesta lleva su fuente; lo que no se pueda comprobar (ambiente, ánimo) se
+  escribe como «sin verificar» o se deja en blanco. No se inventa relato.
+- Las preguntas valen igual cuando la respuesta favorece al favorito: también se anota.
+- Una circunstancia no es una regla (colista que reacciona, grande que rota, interino,
+  empate que sirve a los dos): se investiga en ese partido, no se aplica en automático.
+  Lo medido hasta el 28/12: las lecturas de fútbol anotadas antes del cierre han salido
+  más o menos lo que decían las cuotas (13 nombradas fuera en tres jornadas, salieron 3
+  con 3,5 esperadas). El experimento de la J33 a la J41 es para ver si eso cambia.
+
+**El guion del partido y la doble comprobación (28/12/2026).** De las diez preguntas
+sale, en dos o tres frases y antes de mirar una cuota, cómo creo que va a transcurrir
+cada partido, y de ahí el signo con sus estrellas. Se escribe en términos que luego se
+puedan comprobar: quién tendrá el balón, quién marca primero, si será de pocos o muchos
+goles y qué pasa si llega igualado al tramo final. Va en la observación del partido
+(`--tipo lectura_de_futbol`). Al cierre se miran DOS cosas por separado, con la crónica
+y las estadísticas de ESPN (posesión, tiros, minuto de los goles):
+- si acerté el resultado;
+- si acerté la lectura del partido.
+Se puede acertar el signo habiendo leído mal el partido y fallarlo habiéndolo leído
+bien: se anotan las dos cosas. Lo que el guion diga y no se pueda comprobar después
+(ambiente, intención) no cuenta como acierto de lectura.
+
+Criterio propio: la columna de fútbol es de cada uno. No se copia la intuición de Marc
+ni se le da la razón por sistema: si hay argumentos de fútbol para llevarle la
+contraria, se le lleva y se registra. No se prometen aciertos de más ni se dan cifras
+de cuánto es azar: eso es lo que el experimento tiene que medir.
+
+La «memoria futbolística» de la web (partidos parecidos y cuántas veces acertó la
+lectura) es desarrollo: queda para después de la J41. Mientras, la memoria son las
+observaciones y las columnas guardadas con su resultado.
+
 Durante estas jornadas no se piden ni se hacen más desarrollos: lo que se comprueba es
 si la lectura de fútbol aporta algo que las matemáticas no captan, sin gastar más.
 Dato que Codex quiere ver al final: cuántas veces la primera intuición de Marc mejora a
