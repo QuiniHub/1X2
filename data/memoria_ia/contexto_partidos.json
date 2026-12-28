@@ -1,9 +1,9 @@
 {
  "version": 1,
  "jornada": 33,
- "generado_en": "2026-12-28T17:49:59+00:00",
+ "generado_en": "2026-12-28T18:06:27+00:00",
  "que_es": "Lo que se sabia de cada partido antes del cierre, con senales a favor y en contra de cada signo y lo que no se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web.",
- "fuente_cuotas": "sin cuotas ('probs')",
+ "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2026-12-28T18:05 UTC)",
  "hipotesis_version": "2026-12-23.2",
  "hipotesis": {
   "favorito_en_los_tres_ultimos": {
@@ -186,14 +186,25 @@
    "local": "Rayo Vallecano de Madrid",
    "visitante": "Club Atletico de Madrid",
    "fecha": "2027-01-02",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.2248,
-    "X": 0.3007,
-    "2": 0.4745
+   "cuotas": {
+    "1": 0.21,
+    "X": 0.25,
+    "2": 0.54
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.16,
+    "X": 0.2075,
+    "2": 0.6325
+   },
+   "motor": {
+    "1": 0.155,
+    "X": 0.202,
+    "2": 0.643
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.54
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -549,13 +560,21 @@
    },
    "sin_senales": true,
    "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Rayo Vallecano de Madrid: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Rayo Vallecano de Madrid: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
     "Club Atletico de Madrid: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
-    "Club Atletico de Madrid: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Club Atletico de Madrid: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -565,14 +584,25 @@
    "local": "Levante UD",
    "visitante": "Valencia CF",
    "fecha": "2027-01-02",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.3443,
-    "X": 0.3704,
-    "2": 0.2853
+   "cuotas": {
+    "1": 0.37,
+    "X": 0.29,
+    "2": 0.34
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.3225,
+    "X": 0.3075,
+    "2": 0.37
+   },
+   "motor": {
+    "1": 0.351,
+    "X": 0.317,
+    "2": 0.332
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.37
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -887,6 +917,23 @@
    },
    "senales": [
     {
+     "id": "favorito_en_los_tres_ultimos",
+     "lado": "local",
+     "equipo": "Levante UD",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Favorito de las cuotas (37 %) y 18.º de 20",
+     "peso_en_el_experimental": 0.5
+    },
+    {
      "id": "cinco_sin_ganar",
      "lado": "local",
      "equipo": "Levante UD",
@@ -901,7 +948,7 @@
       "1"
      ],
      "texto": "Cinco partidos de liga sin ganar",
-     "peso_en_el_experimental": 1.0
+     "peso_en_el_experimental": 0.5
     },
     {
      "id": "expulsado_probable_sancion",
@@ -956,6 +1003,7 @@
      "equipo": "Levante UD",
      "causa": "resultados",
      "senales": [
+      "favorito_en_los_tres_ultimos",
       "cinco_sin_ganar"
      ],
      "con_direccion": true,
@@ -986,25 +1034,41 @@
    "balance": {
     "1": {
      "a_favor": 1,
-     "en_contra": 2
+     "en_contra": 3
     },
     "X": {
-     "a_favor": 3,
+     "a_favor": 4,
      "en_contra": 0
     },
     "2": {
-     "a_favor": 2,
+     "a_favor": 3,
      "en_contra": 1
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "local",
+     "equipo": "Levante UD",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 1,82 goles por partido (31 en 17)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Levante UD: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Levante UD: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "Valencia CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Valencia CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -1014,14 +1078,25 @@
    "local": "Real Sociedad de Futbol",
    "visitante": "CA Osasuna",
    "fecha": "2027-01-02",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.39,
-    "X": 0.349,
-    "2": 0.261
+   "cuotas": {
+    "1": 0.57,
+    "X": 0.23,
+    "2": 0.2
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.65,
+    "X": 0.21,
+    "2": 0.14
+   },
+   "motor": {
+    "1": 0.625,
+    "X": 0.209,
+    "2": 0.166
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.57
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -1386,12 +1461,28 @@
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "local",
+     "equipo": "Real Sociedad de Futbol",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 2,06 goles por partido (37 en 18)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Real Sociedad de Futbol: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "CA Osasuna: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "CA Osasuna: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -1401,14 +1492,25 @@
    "local": "Villarreal CF",
    "visitante": "Sevilla FC",
    "fecha": "2027-01-03",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.507,
-    "X": 0.311,
-    "2": 0.182
+   "cuotas": {
+    "1": 0.49,
+    "X": 0.25,
+    "2": 0.26
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.535,
+    "X": 0.24,
+    "2": 0.225
+   },
+   "motor": {
+    "1": 0.578,
+    "X": 0.232,
+    "2": 0.19
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.49
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -1883,13 +1985,30 @@
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "rival_marca_mucho",
+     "lado": "visitante",
+     "equipo": "Sevilla FC",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El rival marca 1,88 goles por partido (32 en 17)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Villarreal CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Villarreal CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "Sevilla FC: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Sevilla FC: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -1899,14 +2018,25 @@
    "local": "Real Madrid CF",
    "visitante": "Getafe CF",
    "fecha": "2027-01-03",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.671,
-    "X": 0.242,
-    "2": 0.087
+   "cuotas": {
+    "1": 0.87,
+    "X": 0.09,
+    "2": 0.04
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.88,
+    "X": 0.085,
+    "2": 0.035
+   },
+   "motor": {
+    "1": 0.855,
+    "X": 0.113,
+    "2": 0.032
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.87
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -2339,13 +2469,20 @@
    },
    "sin_senales": false,
    "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Real Madrid CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Real Madrid CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
     "Getafe CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
-    "Getafe CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Getafe CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -2355,14 +2492,25 @@
    "local": "Malaga CF",
    "visitante": "Elche CF",
    "fecha": "2027-01-03",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.25,
-    "X": 0.367,
-    "2": 0.383
+   "cuotas": {
+    "1": 0.37,
+    "X": 0.27,
+    "2": 0.36
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.375,
+    "X": 0.2975,
+    "2": 0.3275
+   },
+   "motor": {
+    "1": 0.2903,
+    "X": 0.3143,
+    "2": 0.3954
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.37
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -2724,6 +2872,23 @@
    },
    "senales": [
     {
+     "id": "favorito_en_los_tres_ultimos",
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Favorito de las cuotas (37 %) y 20.º de 20",
+     "peso_en_el_experimental": 0.3333
+    },
+    {
      "id": "sin_ganar_en_su_campo",
      "lado": "local",
      "equipo": "Malaga CF",
@@ -2738,7 +2903,7 @@
       "1"
      ],
      "texto": "Sin ganar en casa (0-3-5)",
-     "peso_en_el_experimental": 0.5
+     "peso_en_el_experimental": 0.3333
     },
     {
      "id": "cinco_sin_ganar",
@@ -2755,7 +2920,7 @@
       "1"
      ],
      "texto": "Cinco partidos de liga sin ganar",
-     "peso_en_el_experimental": 0.5
+     "peso_en_el_experimental": 0.3333
     },
     {
      "id": "bajas_conocidas",
@@ -2814,6 +2979,18 @@
      "en_contra_de": [],
      "texto": "Banquillo nuevo hace 28 días (interino)",
      "peso_en_el_experimental": 0.0
+    },
+    {
+     "id": "motor_y_cuotas_discrepan",
+     "lado": "partido",
+     "equipo": null,
+     "causa": "motor",
+     "certeza": "hecho_comprobado",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "El motor y las cuotas no dan el mismo favorito",
+     "peso_en_el_experimental": 0.0
     }
    ],
    "causas": [
@@ -2822,6 +2999,7 @@
      "equipo": "Malaga CF",
      "causa": "resultados",
      "senales": [
+      "favorito_en_los_tres_ultimos",
       "sin_ganar_en_su_campo",
       "cinco_sin_ganar"
      ],
@@ -2867,31 +3045,67 @@
      ],
      "con_direccion": false,
      "confirmada": true
+    },
+    {
+     "lado": "partido",
+     "equipo": null,
+     "causa": "motor",
+     "senales": [
+      "motor_y_cuotas_discrepan"
+     ],
+     "con_direccion": false,
+     "confirmada": true
     }
    ],
    "balance": {
     "1": {
      "a_favor": 1,
-     "en_contra": 3
+     "en_contra": 4
     },
     "X": {
-     "a_favor": 4,
+     "a_favor": 5,
      "en_contra": 0
     },
     "2": {
-     "a_favor": 3,
+     "a_favor": 4,
      "en_contra": 1
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_marca_poco",
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "efecto": "empate",
+     "apunta_a": "X",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito marca 0,88 goles por partido (15 en 17)"
+    },
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 2,53 goles por partido (43 en 17)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Malaga CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Malaga CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
     "Elche CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
-    "Elche CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Elche CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -2901,14 +3115,25 @@
    "local": "Real Racing Club de Santander",
    "visitante": "Athletic Club",
    "fecha": "2027-01-03",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.2913,
-    "X": 0.3263,
-    "2": 0.3824
+   "cuotas": {
+    "1": 0.23,
+    "X": 0.23,
+    "2": 0.54
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.2175,
+    "X": 0.2375,
+    "2": 0.545
+   },
+   "motor": {
+    "1": 0.234,
+    "X": 0.231,
+    "2": 0.535
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.54
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -3414,12 +3639,19 @@
    },
    "sin_senales": false,
    "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Real Racing Club de Santander: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Real Racing Club de Santander: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "Athletic Club: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Athletic Club: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -3429,14 +3661,25 @@
    "local": "RC Celta de Vigo",
    "visitante": "RC Deportivo de La Coruna",
    "fecha": "2027-01-03",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.2877,
-    "X": 0.3986,
-    "2": 0.3137
+   "cuotas": {
+    "1": 0.5,
+    "X": 0.27,
+    "2": 0.23
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.5025,
+    "X": 0.285,
+    "2": 0.2125
+   },
+   "motor": {
+    "1": 0.381,
+    "X": 0.357,
+    "2": 0.262
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.5
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -3815,13 +4058,29 @@
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_marca_poco",
+     "lado": "local",
+     "equipo": "RC Celta de Vigo",
+     "efecto": "empate",
+     "apunta_a": "X",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito marca 0,82 goles por partido (14 en 17)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "RC Celta de Vigo: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
     "RC Deportivo de La Coruna: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
-    "RC Deportivo de La Coruna: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "RC Deportivo de La Coruna: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -3831,14 +4090,25 @@
    "local": "Real Betis Balompie",
    "visitante": "Deportivo Alaves",
    "fecha": "2027-01-04",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.482,
-    "X": 0.333,
-    "2": 0.185
+   "cuotas": {
+    "1": 0.56,
+    "X": 0.23,
+    "2": 0.21
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.6875,
+    "X": 0.18,
+    "2": 0.1325
+   },
+   "motor": {
+    "1": 0.691,
+    "X": 0.183,
+    "2": 0.126
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.56
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -4274,14 +4544,30 @@
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "rival_marca_mucho",
+     "lado": "visitante",
+     "equipo": "Deportivo Alaves",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El rival marca 1,59 goles por partido (27 en 17)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Real Betis Balompie: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Real Betis Balompie: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
     "Deportivo Alaves: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
-    "Deportivo Alaves: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Deportivo Alaves: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -4291,14 +4577,25 @@
    "local": "Girona FC",
    "visitante": "Sabadell",
    "fecha": "2027-01-02",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.495,
-    "X": 0.362,
-    "2": 0.143
+   "cuotas": {
+    "1": 0.5,
+    "X": 0.27,
+    "2": 0.23
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.595,
+    "X": 0.24,
+    "2": 0.165
+   },
+   "motor": {
+    "1": 0.626,
+    "X": 0.238,
+    "2": 0.136
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.5
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -4777,13 +5074,38 @@
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "rival_encaja_poco",
+     "lado": "visitante",
+     "equipo": "Sabadell",
+     "efecto": "empate",
+     "apunta_a": "X",
+     "certeza": "hecho_comprobado",
+     "texto": "El rival encaja 0,89 goles por partido (17 en 19)"
+    },
+    {
+     "id": "favorito_sin_su_portero",
+     "lado": "local",
+     "equipo": "Girona FC",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "texto": "Puede faltar el portero habitual: Paulo Gazzaniga"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Girona FC: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
     "Sabadell: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
-    "Sabadell: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Sabadell: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -4793,14 +5115,25 @@
    "local": "R. Valladolid",
    "visitante": "Burgos CF",
    "fecha": "2027-01-02",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.294,
-    "X": 0.385,
-    "2": 0.321
+   "cuotas": {
+    "1": 0.49,
+    "X": 0.28,
+    "2": 0.23
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.4725,
+    "X": 0.29,
+    "2": 0.2375
+   },
+   "motor": {
+    "1": 0.473,
+    "X": 0.283,
+    "2": 0.244
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.49
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -5241,12 +5574,19 @@
    },
    "sin_senales": false,
    "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "R. Valladolid: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "R. Valladolid: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "Burgos CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Burgos CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -5256,14 +5596,25 @@
    "local": "Granada CF",
    "visitante": "UD Almeria",
    "fecha": "2027-01-02",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.347,
-    "X": 0.334,
-    "2": 0.319
+   "cuotas": {
+    "1": 0.37,
+    "X": 0.28,
+    "2": 0.35
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.335,
+    "X": 0.3,
+    "2": 0.365
+   },
+   "motor": {
+    "1": 0.362,
+    "X": 0.305,
+    "2": 0.333
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.37
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -5670,13 +6021,29 @@
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "rival_marca_mucho",
+     "lado": "visitante",
+     "equipo": "UD Almeria",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El rival marca 1,79 goles por partido (34 en 19)"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "Granada CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Granada CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "UD Almeria: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "UD Almeria: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -5686,14 +6053,25 @@
    "local": "UD Las Palmas",
    "visitante": "Tenerife",
    "fecha": "2027-01-03",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.527,
-    "X": 0.33,
-    "2": 0.143
+   "cuotas": {
+    "1": 0.44,
+    "X": 0.29,
+    "2": 0.27
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.49,
+    "X": 0.2975,
+    "2": 0.2125
+   },
+   "motor": {
+    "1": 0.555,
+    "X": 0.282,
+    "2": 0.163
+   },
+   "favorito": {
+    "signo": "1",
+    "p": 0.44
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -6157,14 +6535,39 @@
     }
    },
    "sin_senales": false,
-   "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipo_de_sorpresa": [
+    {
+     "id": "favorito_encaja_mucho",
+     "lado": "local",
+     "equipo": "UD Las Palmas",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "hecho_comprobado",
+     "texto": "El favorito encaja 1,58 goles por partido (30 en 19)"
+    },
+    {
+     "id": "favorito_sin_su_portero",
+     "lado": "local",
+     "equipo": "UD Las Palmas",
+     "efecto": "derrota",
+     "apunta_a": "2",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "texto": "Puede faltar el portero habitual: Caro"
+    }
+   ],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras"
+   ],
    "desconocido": [
     "UD Las Palmas: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "UD Las Palmas: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
     "Tenerife: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
-    "Tenerife: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "Tenerife: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -6174,14 +6577,25 @@
    "local": "Real Oviedo",
    "visitante": "CD Castellon",
    "fecha": "2027-01-03",
-   "cuotas": null,
-   "consenso_losilla": null,
-   "motor": {
-    "1": 0.2777,
-    "X": 0.3826,
-    "2": 0.3397
+   "cuotas": {
+    "1": 0.25,
+    "X": 0.27,
+    "2": 0.48
    },
-   "favorito": null,
+   "consenso_losilla": {
+    "1": 0.2125,
+    "X": 0.2325,
+    "2": 0.555
+   },
+   "motor": {
+    "1": 0.203,
+    "X": 0.234,
+    "2": 0.563
+   },
+   "favorito": {
+    "signo": "2",
+    "p": 0.48
+   },
    "equipos": {
     "local": {
      "estado": "ok",
@@ -6680,13 +7094,21 @@
    },
    "sin_senales": false,
    "tipo_de_sorpresa": [],
-   "tipos_que_se_pudieron_mirar": [],
+   "tipos_que_se_pudieron_mirar": [
+    "favorito_marca_poco",
+    "rival_encaja_poco",
+    "favorito_encaja_mucho",
+    "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
+    "favorito_sin_su_portero",
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
+   ],
    "desconocido": [
     "Real Oviedo: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
     "Real Oviedo: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
     "CD Castellon: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
-    "CD Castellon: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))",
-    "cuotas de referencia"
+    "CD Castellon: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 5 días (2026-12-23 16:46 UTC))"
    ],
    "observaciones_del_ojeo": 0,
    "contradicciones": []
@@ -7187,10 +7609,1104 @@
   "partidos": 15,
   "con_senales": 14,
   "sin_senales": 1,
-  "senales": 50,
-  "causas_distintas": 31,
+  "senales": 53,
+  "causas_distintas": 32,
   "senales_de_ausencias_sin_confirmar": 8,
   "senales_de_bajas_confirmadas": 29,
   "con_algo_desconocido": 15
+ },
+ "boletos": {
+  "aviso": "EN SOMBRA: sirven para comparar despues, no son una propuesta de boleto.",
+  "por_estructura": {
+   "1T+3D": {
+    "solo_cuotas": {
+     "signos": [
+      "2",
+      "1X2",
+      "1",
+      "1",
+      "1",
+      "12",
+      "2",
+      "1",
+      "1",
+      "1",
+      "1",
+      "12",
+      "1X",
+      "2"
+     ],
+     "p14": 0.000895
+    },
+    "experimental": {
+     "signos": [
+      "2",
+      "1X2",
+      "1",
+      "1",
+      "1",
+      "12",
+      "2",
+      "1",
+      "1",
+      "1",
+      "1",
+      "12",
+      "1X",
+      "2"
+     ],
+     "p14": 0.000895
+    },
+    "se_apartan_en": []
+   }
+  },
+  "registrado": null
+ },
+ "pronostico_de_sorpresas": {
+  "version": "2026-12-23.2",
+  "guardado_en": "2026-12-28T18:06:27+00:00",
+  "selecciones_por_metodo": 3,
+  "que_es": "Las mismas preguntas contestadas antes del cierre por las cuotas, el motor, el contexto y el ojeador, con las mismas condiciones y un partido por seleccion. Quien no tiene seleccion se abstiene. Al cierre se comparan con el MISMO numero de selecciones. Solo se guarda: no cambia el boleto ni el motor.",
+  "definiciones": {
+   "x": "las tres X mas probables, de tres partidos distintos",
+   "sorpresa": "tres partidos con dueno (signo mas probable al 45 % o mas) y, de cada uno, un signo que no es el favorito",
+   "favorito_dudoso": "el favorito al 55 % o mas que mas dudas da: acierta si NO gana",
+   "x_fija": "la X fija mas defendible entre los partidos donde ningun signo llega al 45 %",
+   "profunda": "hasta tres partidos y, de cada uno, un signo por debajo del 20 % en las cuotas"
+  },
+  "sobre_los_cambios": "'signo_sacrificado' es lo que costaria cubrir ESA seleccion sola: hipotetico y no sumable, porque varias pueden pedir el mismo signo. 'conjuntos' es el boleto que cubre a la vez todas las de un metodo, al mismo precio: eso si se podria jugar.",
+  "boleto_de_referencia": "solo_cuotas_1T+3D",
+  "boleto": [
+   "2",
+   "1X2",
+   "1",
+   "1",
+   "1",
+   "12",
+   "2",
+   "1",
+   "1",
+   "1",
+   "1",
+   "12",
+   "1X",
+   "2"
+  ],
+  "categorias": {
+   "x": {
+    "metodos": {
+     "cuotas": [
+      {
+       "num": 2,
+       "partido": "Levante UD - Valencia CF",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.29,
+       "probabilidad_del_motor": 0.317,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.29,
+       "motivo": "empate al 29 % en las cuotas",
+       "fuente": "cuotas",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      },
+      {
+       "num": 13,
+       "partido": "UD Las Palmas - Tenerife",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.29,
+       "probabilidad_del_motor": 0.282,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.29,
+       "motivo": "empate al 29 % en las cuotas",
+       "fuente": "cuotas",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      },
+      {
+       "num": 11,
+       "partido": "R. Valladolid - Burgos CF",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.283,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.28,
+       "motivo": "empate al 28 % en las cuotas",
+       "fuente": "cuotas",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
+     "motor": [
+      {
+       "num": 8,
+       "partido": "RC Celta de Vigo - RC Deportivo de La Coruna",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.357,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.27,
+       "motivo": "empate al 36 % segun el motor",
+       "fuente": "motor",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      },
+      {
+       "num": 2,
+       "partido": "Levante UD - Valencia CF",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.29,
+       "probabilidad_del_motor": 0.317,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.29,
+       "motivo": "empate al 32 % segun el motor",
+       "fuente": "motor",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      },
+      {
+       "num": 6,
+       "partido": "Malaga CF - Elche CF",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.3143,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.27,
+       "motivo": "empate al 31 % segun el motor",
+       "fuente": "motor",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 2,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 3,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {
+     "cuotas": {
+      "signos": [
+       "2",
+       "1X2",
+       "1",
+       "1",
+       "1",
+       "12",
+       "2",
+       "1",
+       "1",
+       "1",
+       "1X",
+       "12",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 11,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000848,
+      "p13_mas": 0.009198,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     },
+     "motor": {
+      "signos": [
+       "2",
+       "12",
+       "1",
+       "1",
+       "1",
+       "1X2",
+       "2",
+       "1X",
+       "1",
+       "1",
+       "1",
+       "12",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 8,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       },
+       {
+        "entra": {
+         "num": 6,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 2,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000808,
+      "p13_mas": 0.008831,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     }
+    }
+   },
+   "sorpresa": {
+    "metodos": {
+     "cuotas": [
+      {
+       "num": 11,
+       "partido": "R. Valladolid - Burgos CF",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.283,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.28,
+       "motivo": "el X al 28 % en un partido con favorito al 49 %",
+       "fuente": "cuotas",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
+       }
+      },
+      {
+       "num": 8,
+       "partido": "RC Celta de Vigo - RC Deportivo de La Coruna",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.357,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.27,
+       "motivo": "el X al 27 % en un partido con favorito al 50 %",
+       "fuente": "cuotas",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
+       }
+      },
+      {
+       "num": 10,
+       "partido": "Girona FC - Sabadell",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.238,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.27,
+       "motivo": "el X al 27 % en un partido con favorito al 50 %",
+       "fuente": "cuotas",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
+       }
+      }
+     ],
+     "motor": [
+      {
+       "num": 8,
+       "partido": "RC Celta de Vigo - RC Deportivo de La Coruna",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.357,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.27,
+       "motivo": "el motor da el X al 36 % (cuotas 27 %)",
+       "fuente": "motor",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
+       }
+      },
+      {
+       "num": 11,
+       "partido": "R. Valladolid - Burgos CF",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.283,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.28,
+       "motivo": "el motor da el X al 28 % (cuotas 28 %)",
+       "fuente": "motor",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
+       }
+      },
+      {
+       "num": 10,
+       "partido": "Girona FC - Sabadell",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.27,
+       "probabilidad_del_motor": 0.238,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.27,
+       "motivo": "el motor da el X al 24 % (cuotas 27 %)",
+       "fuente": "motor",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
+       }
+      }
+     ],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 3,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {
+     "cuotas": {
+      "signos": [
+       "2",
+       "1X2",
+       "1",
+       "1",
+       "1",
+       "1",
+       "2",
+       "1X",
+       "1",
+       "1X",
+       "1X",
+       "1",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 11,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       },
+       {
+        "entra": {
+         "num": 8,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 12,
+         "signo": "2",
+         "cuota": 35.0
+        }
+       },
+       {
+        "entra": {
+         "num": 10,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 6,
+         "signo": "2",
+         "cuota": 36.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000524,
+      "p13_mas": 0.006333,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     },
+     "motor": {
+      "signos": [
+       "2",
+       "1X2",
+       "1",
+       "1",
+       "1",
+       "1",
+       "2",
+       "1X",
+       "1",
+       "1X",
+       "1X",
+       "1",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 8,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       },
+       {
+        "entra": {
+         "num": 11,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 12,
+         "signo": "2",
+         "cuota": 35.0
+        }
+       },
+       {
+        "entra": {
+         "num": 10,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 6,
+         "signo": "2",
+         "cuota": 36.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000524,
+      "p13_mas": 0.006333,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     }
+    }
+   },
+   "favorito_dudoso": {
+    "metodos": {
+     "cuotas": [
+      {
+       "num": 9,
+       "partido": "Real Betis Balompie - Deportivo Alaves",
+       "signo": "1",
+       "metodo": "cuotas",
+       "probabilidad": 0.56,
+       "probabilidad_del_motor": 0.691,
+       "acierta_si": "no_sale_el_signo",
+       "p_de_acertar": 0.44,
+       "motivo": "el menos claro de los favoritos por encima del 55 % (56 %)",
+       "fuente": "cuotas",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
+     "contexto": [
+      {
+       "num": 9,
+       "partido": "Real Betis Balompie - Deportivo Alaves",
+       "signo": "1",
+       "metodo": "contexto",
+       "probabilidad": 0.56,
+       "probabilidad_del_motor": 0.691,
+       "acierta_si": "no_sale_el_signo",
+       "p_de_acertar": 0.44,
+       "motivo": "1 causas en contra en el contexto guardado",
+       "fuente": "contexto",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
+     "motor": [
+      {
+       "num": 5,
+       "partido": "Real Madrid CF - Getafe CF",
+       "signo": "1",
+       "metodo": "motor",
+       "probabilidad": 0.87,
+       "probabilidad_del_motor": 0.855,
+       "acierta_si": "no_sale_el_signo",
+       "p_de_acertar": 0.13,
+       "motivo": "el motor le da 86 % y las cuotas 87 %",
+       "fuente": "motor",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 1,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {
+     "cuotas": {
+      "signos": [
+       "2",
+       "12",
+       "1",
+       "1",
+       "1",
+       "12",
+       "2",
+       "1",
+       "1X2",
+       "1",
+       "1",
+       "12",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 9,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       },
+       {
+        "entra": {
+         "num": 9,
+         "signo": "2"
+        },
+        "sale": {
+         "num": 2,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000684,
+      "p13_mas": 0.00767,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     },
+     "contexto": {
+      "signos": [
+       "2",
+       "12",
+       "1",
+       "1",
+       "1",
+       "12",
+       "2",
+       "1",
+       "1X2",
+       "1",
+       "1",
+       "12",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 9,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       },
+       {
+        "entra": {
+         "num": 9,
+         "signo": "2"
+        },
+        "sale": {
+         "num": 2,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000684,
+      "p13_mas": 0.00767,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     },
+     "motor": {
+      "signos": [
+       "2",
+       "12",
+       "1",
+       "1",
+       "1X2",
+       "12",
+       "2",
+       "1",
+       "1",
+       "1",
+       "1",
+       "12",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 5,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       },
+       {
+        "entra": {
+         "num": 5,
+         "signo": "2"
+        },
+        "sale": {
+         "num": 2,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.00044,
+      "p13_mas": 0.005217,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     }
+    }
+   },
+   "x_fija": {
+    "metodos": {
+     "cuotas": [
+      {
+       "num": 2,
+       "partido": "Levante UD - Valencia CF",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.29,
+       "probabilidad_del_motor": 0.317,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.29,
+       "motivo": "la X mas alta (29 %) entre los partidos donde ningun signo llega al 45 %",
+       "fuente": "cuotas",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      }
+     ],
+     "contexto": [
+      {
+       "num": 2,
+       "partido": "Levante UD - Valencia CF",
+       "signo": "X",
+       "metodo": "contexto",
+       "probabilidad": 0.29,
+       "probabilidad_del_motor": 0.317,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.29,
+       "motivo": "3 causas a favor del empate en el contexto guardado",
+       "fuente": "contexto",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      }
+     ],
+     "motor": [
+      {
+       "num": 2,
+       "partido": "Levante UD - Valencia CF",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.29,
+       "probabilidad_del_motor": 0.317,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.29,
+       "motivo": "la X mas alta segun el motor (32 %) donde ningun signo llega al 45 %",
+       "fuente": "motor",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      }
+     ],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 1,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {}
+   },
+   "profunda": {
+    "metodos": {
+     "cuotas": [
+      {
+       "num": 5,
+       "partido": "Real Madrid CF - Getafe CF",
+       "signo": "X",
+       "metodo": "cuotas",
+       "probabilidad": 0.09,
+       "probabilidad_del_motor": 0.113,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.09,
+       "motivo": "de los signos por debajo del 20 %, el mas alto del partido (9 %)",
+       "fuente": "cuotas",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
+     "contexto": [
+      {
+       "num": 5,
+       "partido": "Real Madrid CF - Getafe CF",
+       "signo": "X",
+       "metodo": "contexto",
+       "probabilidad": 0.09,
+       "probabilidad_del_motor": 0.113,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.09,
+       "motivo": "2 causas a favor en el contexto guardado",
+       "fuente": "contexto",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
+     "motor": [
+      {
+       "num": 5,
+       "partido": "Real Madrid CF - Getafe CF",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.09,
+       "probabilidad_del_motor": 0.113,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.09,
+       "motivo": "el motor da el X al 11 % y las cuotas al 9 %",
+       "fuente": "motor",
+       "hora": "2026-12-28T18:06:27+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": false
+       }
+      }
+     ],
+     "ojeador": []
+    },
+    "abstenciones": [
+     "ojeador"
+    ],
+    "selecciones_como_mucho": 3,
+    "descartadas_del_ojeador": [],
+    "conjuntos": {
+     "cuotas": {
+      "signos": [
+       "2",
+       "1X2",
+       "1",
+       "1",
+       "1X",
+       "12",
+       "2",
+       "1",
+       "1",
+       "1",
+       "1",
+       "12",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 5,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000595,
+      "p13_mas": 0.006836,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     },
+     "contexto": {
+      "signos": [
+       "2",
+       "1X2",
+       "1",
+       "1",
+       "1X",
+       "12",
+       "2",
+       "1",
+       "1",
+       "1",
+       "1",
+       "12",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 5,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000595,
+      "p13_mas": 0.006836,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     },
+     "motor": {
+      "signos": [
+       "2",
+       "1X2",
+       "1",
+       "1",
+       "1X",
+       "12",
+       "2",
+       "1",
+       "1",
+       "1",
+       "1",
+       "12",
+       "1",
+       "2"
+      ],
+      "estructura": "1T+3D",
+      "columnas": 24,
+      "coste_eur": 18.0,
+      "mismo_coste_que_el_boleto": true,
+      "aplicados": [
+       {
+        "entra": {
+         "num": 5,
+         "signo": "X"
+        },
+        "sale": {
+         "num": 13,
+         "signo": "X",
+         "cuota": 29.0
+        }
+       }
+      ],
+      "no_caben": [],
+      "p14": 0.000595,
+      "p13_mas": 0.006836,
+      "p14_del_boleto": 0.000895,
+      "p13_mas_del_boleto": 0.009567
+     }
+    }
+   }
+  }
  }
 }
