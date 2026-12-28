@@ -1,25 +1,12 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-27T23:40:59.269342+00:00",
+  "generado_en": "2026-12-28T00:08:33.029935+00:00",
   "estado": "operativo_con_avisos",
-  "score_salud": 82,
+  "score_salud": 79,
   "lectura": "Sistema util para prediccion probabilistica y aprendizaje, pero no perfecto: debe controlar azar, fuentes incompletas y memoria propia persistente.",
   "jornadas": {
     "total_jornadas": 76,
     "jornada_actual": {
-      "jornada": 32,
-      "fecha": "Domingo, 27 de diciembre de 2026",
-      "fecha_orden": "2026-12-27",
-      "estado": "cerrada",
-      "partidos": 14,
-      "cerrados": 14,
-      "pendientes": 0,
-      "pendientes_totales_con_pleno15": 0,
-      "pleno15_cerrado": true,
-      "ultima_actualizacion_partido": "2026-12-27T18:38:56Z",
-      "path": "data/jornadas/jornada_32.json"
-    },
-    "proxima_jornada": {
       "jornada": 33,
       "fecha": "Domingo, 3 de enero de 2027",
       "fecha_orden": "2027-01-04",
@@ -32,6 +19,7 @@
       "ultima_actualizacion_partido": "",
       "path": "data/jornadas/jornada_33.json"
     },
+    "proxima_jornada": null,
     "ultimas": [
       {
         "jornada": 29,
@@ -115,25 +103,22 @@
     "nota": "Las validaciones guardadas solo en localStorage del navegador no son visibles para GitHub Actions hasta pasarlas a Quinielas o Historial persistente."
   },
   "prediccion": {
-    "jornada": 32,
-    "generado_en": "2026-12-27T23:40:06.327106+00:00",
+    "jornada": 33,
+    "generado_en": "2026-12-28T00:06:48.630740+00:00",
     "partidos": 14,
     "resumen": {
-      "fijos": 9,
+      "fijos": 8,
       "dobles": 4,
-      "triples": 1,
-      "elige8_seleccionados": 8,
-      "favoritos_atacables": 2,
+      "triples": 2,
+      "elige8_seleccionados": 0,
+      "favoritos_atacables": 9,
       "indice_sorpresa_max": 100.0,
       "calidad_datos": {
-        "alta": 0,
+        "alta": 14,
         "media": 0,
-        "media_baja": 12,
-        "baja": 2
-      },
-      "elige8_seguro_recomendado": true,
-      "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-      "elige8_aviso": "Modo economico: 2.4% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P7 Newcastle - Manchester City al 54.1%). Modo maxima seguridad: 11.4% pagando +23.50€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+2.94€ por +23.50€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+        "media_baja": 0,
+        "baja": 0
+      }
     },
     "retenida_por_compuerta": false,
     "motivo_bloqueo": null
@@ -187,9 +172,9 @@
     }
   },
   "fuentes": {
-    "memoria_horas": 0.02,
-    "estado_vivo_horas": 0.01,
-    "contexto_equipos_horas": 5.02,
+    "memoria_horas": 0.03,
+    "estado_vivo_horas": 0.03,
+    "contexto_equipos_horas": 5.48,
     "modulos": {
       "resultados_directo": {
         "estado": "conectado_fragil",
@@ -201,7 +186,7 @@
       },
       "cuotas": {
         "estado": "conectado_mercado_losilla",
-        "detalle": "Mercado Losilla activo (actualizado hace 0.03 h); es la fuente de mercado que usa el motor."
+        "detalle": "Mercado Losilla activo (actualizado hace 0.04 h); es la fuente de mercado que usa el motor."
       },
       "xg": {
         "estado": "pendiente_fuente",
@@ -263,14 +248,20 @@
     "partidos_cerrados": 588,
     "aciertos": 398,
     "precision": 67.69,
-    "generado_en": "2026-12-27T23:13:43.960426+00:00",
+    "generado_en": "2026-12-27T23:41:00.928521+00:00",
     "nota": "Solo cuenta predicciones congeladas antes de existir resultados oficiales."
   },
   "alertas": [
     {
       "nivel": "media",
+      "titulo": "Jornada actual incompleta",
+      "detalle": "La jornada 33 tiene 0 partidos cerrados, 14 partidos normales pendientes y el Pleno al 15 pendiente.",
+      "accion": "Mantener lectura provisional y no cerrar aprendizaje fuerte hasta completar todos los resultados."
+    },
+    {
+      "nivel": "media",
       "titulo": "Jornada con azar alto",
-      "detalle": "Hay 9 partidos con riesgo de sorpresa, empate o margen corto.",
+      "detalle": "Hay 13 partidos con riesgo de sorpresa, empate o margen corto.",
       "accion": "Marcar trampas y no usar esos partidos como Elige 8 salvo que cambie el contexto."
     },
     {
@@ -289,7 +280,7 @@
   ],
   "control_calidad": {
     "version": "1.0",
-    "generado_en": "2026-12-27T23:40:59.269342+00:00",
+    "generado_en": "2026-12-28T00:08:33.029935+00:00",
     "estado": "operativo",
     "score": 100,
     "alertas": [],
@@ -399,28 +390,25 @@
       }
     },
     "contexto_competitivo": {
-      "generado_en": "2026-12-27T23:39:50.070402+00:00"
+      "generado_en": "2026-12-28T00:06:33.149799+00:00"
     },
     "prediccion": {
-      "jornada": 32,
-      "generado_en": "2026-12-27T23:40:06.327106+00:00",
+      "jornada": 33,
+      "generado_en": "2026-12-28T00:06:48.630740+00:00",
       "partidos": 14,
       "resumen": {
-        "fijos": 9,
+        "fijos": 8,
         "dobles": 4,
-        "triples": 1,
-        "elige8_seleccionados": 8,
-        "favoritos_atacables": 2,
+        "triples": 2,
+        "elige8_seleccionados": 0,
+        "favoritos_atacables": 9,
         "indice_sorpresa_max": 100.0,
         "calidad_datos": {
-          "alta": 0,
+          "alta": 14,
           "media": 0,
-          "media_baja": 12,
-          "baja": 2
-        },
-        "elige8_seguro_recomendado": true,
-        "elige8_regla": "probabilidad_real_de_acierto_por_coste",
-        "elige8_aviso": "Modo economico: 2.4% de probabilidad conjunta estimada de acertar los 8 (eslabon mas debil: P7 Newcastle - Manchester City al 54.1%). Modo maxima seguridad: 11.4% pagando +23.50€ mas de Elige8. Jornada internacional (premio tipico Elige8 ≈32.62€ segun mediana historica real): valor esperado extra ≈+2.94€ por +23.50€ de coste extra -NO compensa en valor esperado (estimacion basada en la mediana historica de esta temporada, no una prediccion del premio real de esta semana)."
+          "media_baja": 0,
+          "baja": 0
+        }
       },
       "retenida_por_compuerta": false,
       "motivo_bloqueo": null
@@ -533,6 +521,6 @@
     }
   },
   "contexto_competitivo_control": {
-    "generado_en": "2026-12-27T23:39:50.070402+00:00"
+    "generado_en": "2026-12-28T00:06:33.149799+00:00"
   }
 }

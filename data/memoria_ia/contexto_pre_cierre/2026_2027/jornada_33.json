@@ -1,0 +1,7225 @@
+{
+ "version": 1,
+ "jornada": 33,
+ "generado_en": "2026-12-28T00:08:30+00:00",
+ "que_es": "Lo que se sabia de cada partido antes del cierre, con senales a favor y en contra de cada signo y lo que no se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web.",
+ "fuente_cuotas": "sin cuotas ('probs')",
+ "hipotesis_version": "2026-12-23.2",
+ "hipotesis": {
+  "favorito_en_los_tres_ultimos": {
+   "efecto": "contra",
+   "que": "El favorito de las cuotas esta entre los tres ultimos de su liga"
+  },
+  "invicto_en_su_campo": {
+   "efecto": "no_pierde",
+   "que": "No ha perdido en su campo (5 partidos o mas)"
+  },
+  "sin_ganar_en_su_campo": {
+   "efecto": "contra",
+   "que": "No ha ganado en su campo (5 partidos o mas)"
+  },
+  "empata_mucho_en_su_campo": {
+   "efecto": "empate",
+   "que": "Empata mas de la mitad de sus partidos en su campo (6 o mas)"
+  },
+  "empata_mucho_en_liga": {
+   "efecto": "empate",
+   "que": "Empata el 45 % o mas de sus partidos de liga (10 o mas)"
+  },
+  "cinco_victorias_seguidas": {
+   "efecto": "a_favor",
+   "que": "Cinco victorias seguidas en liga"
+  },
+  "cinco_sin_ganar": {
+   "efecto": "contra",
+   "que": "Cinco partidos de liga sin ganar"
+  },
+  "poco_descanso": {
+   "efecto": "contra",
+   "que": "Tres dias o menos desde su ultimo partido"
+  },
+  "prorroga_reciente": {
+   "efecto": "contra",
+   "que": "Jugo una prorroga hace cinco dias o menos"
+  },
+  "desgaste_entre_semana": {
+   "efecto": "contra",
+   "que": "Jugo copa o Europa hace cuatro dias o menos con siete o mas habituales de inicio"
+  },
+  "roto_entre_semana": {
+   "efecto": "sin_direccion",
+   "que": "Jugo copa o Europa hace cuatro dias o menos con tres o menos habituales de inicio"
+  },
+  "ausencias_de_peso": {
+   "efecto": "contra",
+   "que": "Habituales que no jugaron el ultimo partido de liga y suman dos titulares o mas"
+  },
+  "ausencias_en_una_linea": {
+   "efecto": "contra",
+   "que": "Dos o mas habituales de una misma linea no jugaron el ultimo partido de liga"
+  },
+  "expulsado_probable_sancion": {
+   "efecto": "sin_direccion",
+   "que": "Un jugador fue expulsado en su ultimo partido de liga"
+  },
+  "bajas_conocidas": {
+   "efecto": "contra",
+   "que": "Tres o mas bajas seguras (lesionados y sancionados) segun la fuente de bajas"
+  },
+  "baja_conocida_de_un_habitual": {
+   "efecto": "contra",
+   "que": "Un habitual figura como lesionado o sancionado en la fuente de bajas"
+  },
+  "banquillo_nuevo": {
+   "efecto": "sin_direccion",
+   "que": "Cambio de entrenador en los ultimos 30 dias"
+  },
+  "motor_y_cuotas_discrepan": {
+   "efecto": "sin_direccion",
+   "que": "El motor y las cuotas no dan el mismo favorito"
+  }
+ },
+ "hipotesis_historial": [
+  {
+   "version": "2026-12-22",
+   "que": "18 senales; en el boleto experimental cada senal movia 3 puntos."
+  },
+  {
+   "version": "2026-12-22.2",
+   "que": "Antes de ningun resultado (la J32 se juega el 26/12): cada CAUSA de cada equipo mueve 3 puntos en total, repartidos entre sus senales; una baja confirmada por la fuente sustituye a la ausencia vista en el ultimo partido."
+  },
+  {
+   "version": "2026-12-23.1",
+   "que": "Antes de ningun resultado (Codex, caso Josh Campbell): la ausencia de un habitual en el ultimo partido de liga deja de contar si una observacion del ojeo, posterior a ese partido y anterior al cierre, lo da por disponible. Se guardan las dos evidencias con su fuente y su hora, y el partido lleva la contradiccion a la vista."
+  },
+  {
+   "version": "2026-12-23.2",
+   "que": "Antes de ningun resultado: el habitual que estuvo en el banquillo del ultimo partido de liga sin llegar a jugar deja de contar como ausencia (estaba convocado). En la J32 eran ocho de los veintiocho que se daban por ausentes."
+  }
+ ],
+ "causas": {
+  "resultados": [
+   "favorito_en_los_tres_ultimos",
+   "invicto_en_su_campo",
+   "sin_ganar_en_su_campo",
+   "empata_mucho_en_su_campo",
+   "empata_mucho_en_liga",
+   "cinco_victorias_seguidas",
+   "cinco_sin_ganar"
+  ],
+  "desgaste": [
+   "poco_descanso",
+   "prorroga_reciente",
+   "desgaste_entre_semana",
+   "roto_entre_semana"
+  ],
+  "ausencias": [
+   "ausencias_de_peso",
+   "ausencias_en_una_linea",
+   "expulsado_probable_sancion",
+   "bajas_conocidas",
+   "baja_conocida_de_un_habitual"
+  ],
+  "banquillo": [
+   "banquillo_nuevo"
+  ],
+  "motor": [
+   "motor_y_cuotas_discrepan"
+  ]
+ },
+ "tipos_de_sorpresa": {
+  "version": "2026-12-23.1",
+  "escrito_el": "2026-12-23",
+  "que_es": "Segunda familia de hipotesis: si el favorito cae, ¿por empate o por victoria del rival? Cada senal apunta a UN signo. En observacion: no entran en las senales de arriba, no mueven el boleto experimental y se miran aparte.",
+  "hipotesis": {
+   "favorito_marca_poco": {
+    "apunta_a": "empate",
+    "que": "El favorito marca un gol o menos por partido en su liga (8 partidos o mas)"
+   },
+   "rival_encaja_poco": {
+    "apunta_a": "empate",
+    "que": "El rival encaja un gol o menos por partido en su liga (8 o mas)"
+   },
+   "favorito_sin_su_goleador": {
+    "apunta_a": "empate",
+    "que": "El maximo goleador entre los habituales del favorito (3 goles o mas) no jugo el ultimo partido de liga o es baja"
+   },
+   "favorito_sin_su_portero": {
+    "apunta_a": "derrota",
+    "que": "El portero habitual del favorito no jugo el ultimo partido de liga o es baja"
+   },
+   "favorito_con_bajas_atras": {
+    "apunta_a": "derrota",
+    "que": "Dos o mas defensas habituales del favorito no jugaron el ultimo partido de liga o son baja"
+   },
+   "favorito_encaja_mucho": {
+    "apunta_a": "derrota",
+    "que": "El favorito encaja 1,5 goles o mas por partido en su liga (8 o mas)"
+   },
+   "rival_marca_mucho": {
+    "apunta_a": "derrota",
+    "que": "El rival marca 1,5 goles o mas por partido en su liga (8 o mas)"
+   },
+   "rival_fuerte_en_su_campo": {
+    "apunta_a": "derrota",
+    "que": "El favorito juega fuera y el local suma 2 puntos o mas por partido en su campo (5 o mas)"
+   }
+  },
+  "no_se_puede_mirar": {
+   "capacidad_de_remontada": "todavia no: el 23/12/2026 se comprobo que ESPN si da gratis el minuto y el equipo de cada gol (lo que se dijo antes, que ninguna fuente gratuita lo daba, era falso y no se habia comprobado). Desde ese dia se guarda la cronica de cada partido, validada contra el marcador, y cada ficha lleva el 'guion' del equipo; la hipotesis se escribira, antes de mirar resultados, cuando haya partidos bastantes guardados ANTES de jugarse",
+   "sorpresa_sin_fragilidad_aparente": "no es una hipotesis: se cuenta al cierre cuantos favoritos caen sin ninguna de estas senales"
+  }
+ },
+ "certezas": {
+  "ausencia": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+  "baja": "baja_confirmada_por_la_fuente",
+  "nota": "No haber jugado el ultimo partido no es ser baja para este: solo es baja confirmada lo que dice la fuente de bajas."
+ },
+ "experimental": {
+  "paso": 0.03,
+  "tope": 0.08,
+  "regla": "cada CAUSA de cada equipo mueve PASO de probabilidad en total (repartido entre sus senales con direccion) desde los signos a los que perjudica hacia los que favorece, con TOPE por signo; una baja confirmada sustituye a la ausencia vista en el ultimo partido; despues se coloca la misma estructura a por 14"
+ },
+ "partidos": {
+  "1": {
+   "partido": "Rayo Vallecano de Madrid - Club Atletico de Madrid",
+   "local": "Rayo Vallecano de Madrid",
+   "visitante": "Club Atletico de Madrid",
+   "fecha": "2027-01-02",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.239,
+    "X": 0.301,
+    "2": 0.46
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Rayo Vallecano",
+     "pos": 11,
+     "de": 20,
+     "pts": 21,
+     "balance": {
+      "pj": 17,
+      "g": 6,
+      "e": 3,
+      "p": 8,
+      "gf": 21,
+      "gc": 32
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 5,
+      "e": 1,
+      "p": 3,
+      "gf": 14,
+      "gc": 16
+     },
+     "racha": "VDDVV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 67,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.3,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Florian Lejeune",
+         "linea": "defensa",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 78,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "140754",
+         "convocado": false
+        },
+        {
+         "n": "Pedro Díaz",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 41,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "264078",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 1.2,
+       "por_linea": {
+        "defensa": 1,
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 2,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 3,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        2,
+        0,
+        3,
+        1,
+        0
+       ],
+       "en_contra": [
+        1,
+        1,
+        2,
+        0,
+        2,
+        4
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "fecha_distinta"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Atlético Madrid",
+     "pos": 3,
+     "de": 20,
+     "pts": 38,
+     "balance": {
+      "pj": 18,
+      "g": 12,
+      "e": 2,
+      "p": 4,
+      "gf": 39,
+      "gc": 22
+     },
+     "en_su_campo": {
+      "pj": 10,
+      "g": 8,
+      "e": 0,
+      "p": 2,
+      "gf": 20,
+      "gc": 9
+     },
+     "racha": "VEDDV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 79,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.4,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Álex Baena",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 49,
+         "goles": 1,
+         "asistencias": 1,
+         "partidos_seguidos_sin_jugar": 2,
+         "id": "297373",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.5,
+       "por_linea": {
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 4,
+      "encajo_primero": 1,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 2,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 3,
+      "goles_en_contra_desde_el_80": 2,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 0,
+       "2-2": 1,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        3,
+        1,
+        4,
+        0,
+        2,
+        3
+       ],
+       "en_contra": [
+        0,
+        3,
+        2,
+        5,
+        0,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 1,
+     "jugadores": [
+      {
+       "jugador": "Luiz Felipe",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Augusto Batalla",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Florian Lejeune",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 78,
+       "goles": 0,
+       "asistencias": 0
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Alexander Sorloth",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Ademola Lookman",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Álex Baena",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 49,
+       "goles": 1,
+       "asistencias": 1
+      },
+      {
+       "jugador": "Morten Hjulmand",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [],
+   "causas": [],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 0,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 0
+    }
+   },
+   "sin_senales": true,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Rayo Vallecano de Madrid: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Rayo Vallecano de Madrid: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Club Atletico de Madrid: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Club Atletico de Madrid: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "2": {
+   "partido": "Levante UD - Valencia CF",
+   "local": "Levante UD",
+   "visitante": "Valencia CF",
+   "fecha": "2027-01-02",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.3443,
+    "X": 0.3704,
+    "2": 0.2853
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Levante",
+     "pos": 18,
+     "de": 20,
+     "pts": 13,
+     "balance": {
+      "pj": 17,
+      "g": 2,
+      "e": 7,
+      "p": 8,
+      "gf": 22,
+      "gc": 31
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 2,
+      "e": 3,
+      "p": 3,
+      "gf": 18,
+      "gc": 19
+     },
+     "racha": "DEDDE",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 74,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 13.7,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Dani Requena",
+         "linea": "medio",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 78,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "362752",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.8,
+       "por_linea": {
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": [
+        "Nacho Pérez"
+       ],
+       "expulsados_id": [
+        "409383"
+       ]
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 2,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 2,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 2,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 4,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 1
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2
+       ],
+       "en_contra": [
+        0,
+        1,
+        0,
+        2,
+        3,
+        4
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Valencia",
+     "pos": 15,
+     "de": 20,
+     "pts": 17,
+     "balance": {
+      "pj": 17,
+      "g": 4,
+      "e": 5,
+      "p": 8,
+      "gf": 15,
+      "gc": 25
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 4,
+      "e": 2,
+      "p": 2,
+      "gf": 11,
+      "gc": 8
+     },
+     "racha": "DEVEV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 13,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 71,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 13.0,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 2,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 3,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 0,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 1,
+       "2-2": 1,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        2,
+        0,
+        3,
+        1
+       ],
+       "en_contra": [
+        1,
+        1,
+        2,
+        0,
+        1,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Manu Sánchez",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Nacho Pérez",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 94,
+       "goles": 0,
+       "asistencias": 1
+      },
+      {
+       "jugador": "Oriol Rey",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Jeremy Toljan",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 3,
+     "jugadores": [
+      {
+       "jugador": "Aliou Dieng",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Diego López",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Jesús Vázquez",
+       "tipo": "lesionado",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "cinco_sin_ganar",
+     "lado": "local",
+     "equipo": "Levante UD",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Cinco partidos de liga sin ganar",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "expulsado_probable_sancion",
+     "lado": "local",
+     "equipo": "Levante UD",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Nacho Pérez",
+     "peso_en_el_experimental": 0.0
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "local",
+     "equipo": "Levante UD",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Baja de habitual: Nacho Pérez (defensa, titular 4 de 5)",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "visitante",
+     "equipo": "Valencia CF",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "3 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 1.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Levante UD",
+     "causa": "resultados",
+     "senales": [
+      "cinco_sin_ganar"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "local",
+     "equipo": "Levante UD",
+     "causa": "ausencias",
+     "senales": [
+      "expulsado_probable_sancion",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Valencia CF",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 1,
+     "en_contra": 2
+    },
+    "X": {
+     "a_favor": 3,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 2,
+     "en_contra": 1
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Levante UD: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Levante UD: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Valencia CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "3": {
+   "partido": "Real Sociedad de Futbol - CA Osasuna",
+   "local": "Real Sociedad de Futbol",
+   "visitante": "CA Osasuna",
+   "fecha": "2027-01-02",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.39,
+    "X": 0.349,
+    "2": 0.261
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Real Sociedad",
+     "pos": 8,
+     "de": 20,
+     "pts": 25,
+     "balance": {
+      "pj": 18,
+      "g": 8,
+      "e": 1,
+      "p": 9,
+      "gf": 28,
+      "gc": 37
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 5,
+      "e": 1,
+      "p": 3,
+      "gf": 12,
+      "gc": 15
+     },
+     "racha": "DVDDD",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 66,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.2,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [
+        {
+         "n": "Carlos Soler",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 56,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "235072"
+        }
+       ],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 4,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 4,
+      "empate_al_descanso": 2,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 3,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2
+       ],
+       "en_contra": [
+        3,
+        0,
+        1,
+        3,
+        3,
+        4
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Osasuna",
+     "pos": 14,
+     "de": 20,
+     "pts": 19,
+     "balance": {
+      "pj": 17,
+      "g": 5,
+      "e": 4,
+      "p": 8,
+      "gf": 17,
+      "gc": 32
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 1,
+      "e": 1,
+      "p": 6,
+      "gf": 8,
+      "gc": 25
+     },
+     "racha": "DDVEV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 77,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 13.0,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [
+        "Enzo Boyomo"
+       ],
+       "expulsados_id": [
+        "307905"
+       ]
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 4,
+      "encajo_primero": 1,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 2,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 1,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        1,
+        0,
+        1,
+        1,
+        0
+       ],
+       "en_contra": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Ander Barrenetxea",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Álvaro Odriozola",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Jon Gorrotxategi",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 62,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Job Ochieng",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Jon Moncayola",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 90,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Boyomo",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 86,
+       "goles": 0,
+       "asistencias": 0
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "expulsado_probable_sancion",
+     "lado": "visitante",
+     "equipo": "CA Osasuna",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Enzo Boyomo",
+     "peso_en_el_experimental": 0.0
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "CA Osasuna",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Jon Moncayola (medio, titular 5 de 5), Boyomo (defensa, titular 5 de 5)",
+     "peso_en_el_experimental": 1.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "visitante",
+     "equipo": "CA Osasuna",
+     "causa": "ausencias",
+     "senales": [
+      "expulsado_probable_sancion",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 1,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 1,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 1
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Real Sociedad de Futbol: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "CA Osasuna: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "4": {
+   "partido": "Villarreal CF - Sevilla FC",
+   "local": "Villarreal CF",
+   "visitante": "Sevilla FC",
+   "fecha": "2027-01-03",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.488,
+    "X": 0.303,
+    "2": 0.209
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Villarreal",
+     "pos": 7,
+     "de": 20,
+     "pts": 27,
+     "balance": {
+      "pj": 17,
+      "g": 8,
+      "e": 3,
+      "p": 6,
+      "gf": 29,
+      "gc": 21
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 4,
+      "e": 1,
+      "p": 3,
+      "gf": 13,
+      "gc": 8
+     },
+     "racha": "VVVVD",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 55,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 17.5,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Tajon Buchanan",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 56,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2,
+         "id": "284769",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [
+        {
+         "n": "Péter Gulácsi",
+         "linea": "porteria",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 60,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2,
+         "id": "119620"
+        },
+        {
+         "n": "Tani Oluwaseyi",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 58,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2,
+         "id": "294039"
+        }
+       ],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.6,
+       "por_linea": {
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 4,
+      "encajo_primero": 1,
+      "sin_goles": 0,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 2,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 0,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 0,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        4,
+        1,
+        2,
+        2,
+        1,
+        2
+       ],
+       "en_contra": [
+        1,
+        1,
+        0,
+        1,
+        2,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Sevilla",
+     "pos": 5,
+     "de": 20,
+     "pts": 29,
+     "balance": {
+      "pj": 17,
+      "g": 8,
+      "e": 5,
+      "p": 4,
+      "gf": 32,
+      "gc": 23
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 3,
+      "e": 3,
+      "p": 2,
+      "gf": 14,
+      "gc": 14
+     },
+     "racha": "VEVVE",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 78,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.8,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [
+        {
+         "n": "Lucas Stassin",
+         "linea": "ataque",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 57,
+         "goles": 0,
+         "asistencias": 1,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "323033"
+        }
+       ],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 1,
+      "sin_goles": 1,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 2,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 0,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 7,
+      "goles_en_contra_desde_el_80": 1,
+      "empates_por_marcador": {
+       "0-0": 1,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        7
+       ],
+       "en_contra": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 3,
+     "jugadores": [
+      {
+       "jugador": "Alassane Diatta",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Nathan-Dylan Saliba",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Santi Comesaña",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 70,
+       "goles": 0,
+       "asistencias": 1
+      },
+      {
+       "jugador": "Renato Veiga",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Tajon Buchanan",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 56,
+       "goles": 1,
+       "asistencias": 0
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 4,
+     "jugadores": [
+      {
+       "jugador": "Alfonso González",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Peque",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "José Ángel Carmona",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Lucien Agoume",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 91,
+       "goles": 0,
+       "asistencias": 1
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "bajas_conocidas",
+     "lado": "local",
+     "equipo": "Villarreal CF",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "3 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "local",
+     "equipo": "Villarreal CF",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Baja de habitual: Santi Comesaña (medio, titular 4 de 5)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "visitante",
+     "equipo": "Sevilla FC",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "4 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "Sevilla FC",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Lucien Agoume (medio, titular 5 de 5)",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Villarreal CF",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Sevilla FC",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 2,
+     "en_contra": 2
+    },
+    "X": {
+     "a_favor": 4,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 2,
+     "en_contra": 2
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Villarreal CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Villarreal CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Sevilla FC: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "5": {
+   "partido": "Real Madrid CF - Getafe CF",
+   "local": "Real Madrid CF",
+   "visitante": "Getafe CF",
+   "fecha": "2027-01-03",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.657,
+    "X": 0.287,
+    "2": 0.056
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Real Madrid",
+     "pos": 2,
+     "de": 20,
+     "pts": 43,
+     "balance": {
+      "pj": 18,
+      "g": 14,
+      "e": 1,
+      "p": 3,
+      "gf": 47,
+      "gc": 14
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 7,
+      "e": 0,
+      "p": 1,
+      "gf": 25,
+      "gc": 6
+     },
+     "racha": "VVEVD",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 71,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Dean Huijsen",
+         "linea": "defensa",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 78,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "356000",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.8,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 2,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 0,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        2,
+        0,
+        3,
+        5,
+        4
+       ],
+       "en_contra": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Getafe",
+     "pos": 16,
+     "de": 20,
+     "pts": 16,
+     "balance": {
+      "pj": 17,
+      "g": 4,
+      "e": 4,
+      "p": 9,
+      "gf": 9,
+      "gc": 26
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 0,
+      "e": 1,
+      "p": 7,
+      "gf": 0,
+      "gc": 16
+     },
+     "racha": "VDDED",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 68,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 15.2,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Orel Mangala",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 60,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2,
+         "id": "228424",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.6,
+       "por_linea": {
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 3,
+      "sin_goles": 1,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 3,
+      "empate_al_descanso": 3,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 0,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 1,
+      "empates_por_marcador": {
+       "0-0": 1,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "en_contra": [
+        1,
+        1,
+        1,
+        0,
+        3,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 1,
+     "jugadores": [
+      {
+       "jugador": "Raúl Asencio",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Dean Huijsen",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 78,
+       "goles": 1,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Rodrygo Goes",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 3,
+     "jugadores": [
+      {
+       "jugador": "Juanmi Jiménez",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Christantus Uche",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Ramón Terrats",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 59,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Kiko Femenia",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Orel Mangala",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 60,
+       "goles": 0,
+       "asistencias": 0
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "sin_ganar_en_su_campo",
+     "lado": "visitante",
+     "equipo": "Getafe CF",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Sin ganar fuera (0-1-7)",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "visitante",
+     "equipo": "Getafe CF",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "3 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "Getafe CF",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Ramón Terrats (medio, titular 4 de 5)",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "visitante",
+     "equipo": "Getafe CF",
+     "causa": "resultados",
+     "senales": [
+      "sin_ganar_en_su_campo"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Getafe CF",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 3,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 3,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 3
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Real Madrid CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Real Madrid CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Getafe CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Getafe CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "6": {
+   "partido": "Malaga CF - Elche CF",
+   "local": "Malaga CF",
+   "visitante": "Elche CF",
+   "fecha": "2027-01-03",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.25,
+    "X": 0.367,
+    "2": 0.383
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Málaga",
+     "pos": 20,
+     "de": 20,
+     "pts": 5,
+     "balance": {
+      "pj": 17,
+      "g": 0,
+      "e": 5,
+      "p": 12,
+      "gf": 15,
+      "gc": 43
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 0,
+      "e": 3,
+      "p": 5,
+      "gf": 9,
+      "gc": 22
+     },
+     "racha": "DDDDD",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 76,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.7,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Carlos Puga",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 68,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "331785",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.7,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 4,
+      "sin_goles": 0,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 4,
+      "empate_al_descanso": 1,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 0,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 4,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 3,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        2
+       ],
+       "en_contra": [
+        2,
+        4,
+        5,
+        3,
+        1,
+        5
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Elche",
+     "pos": 19,
+     "de": 20,
+     "pts": 12,
+     "balance": {
+      "pj": 17,
+      "g": 2,
+      "e": 6,
+      "p": 9,
+      "gf": 17,
+      "gc": 28
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 2,
+      "e": 4,
+      "p": 3,
+      "gf": 11,
+      "gc": 11
+     },
+     "racha": "DEDDE",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 60,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 16.9,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Federico Redondo",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 68,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "318181",
+         "convocado": false
+        },
+        {
+         "n": "Lucas Cepeda",
+         "linea": "ataque",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 48,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2,
+         "id": "320648",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [
+        {
+         "n": "Gonzalo Villar",
+         "linea": "medio",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 63,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "273424"
+        }
+       ],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 1.2,
+       "por_linea": {
+        "defensa": 1,
+        "ataque": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 3,
+      "sin_goles": 1,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 3,
+      "empate_al_descanso": 3,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 0,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 1,
+      "empates_por_marcador": {
+       "0-0": 1,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+       ],
+       "en_contra": [
+        3,
+        0,
+        1,
+        2,
+        1,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 4,
+     "jugadores": [
+      {
+       "jugador": "Dani Lorenzo",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Julen Lobete",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Rafa Garrido",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Aarón Ochoa",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Carlos Dotor",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "José Salinas",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Fernando Calero",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 0,
+     "jugadores": [
+      {
+       "jugador": "Pedro Bigas",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Yago Santiago",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Thomas Lemar",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": {
+     "fecha_cese": "2026-12-10",
+     "saliente": "Juanfran Funes",
+     "nuevo": "Paco Lopez",
+     "interino": false,
+     "dias": 19
+    },
+    "visitante": {
+     "fecha_cese": "2026-12-06",
+     "saliente": "Martin Anselmi",
+     "nuevo": "Pepe Contreras",
+     "interino": true,
+     "dias": 28
+    }
+   },
+   "senales": [
+    {
+     "id": "sin_ganar_en_su_campo",
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Sin ganar en casa (0-3-5)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "cinco_sin_ganar",
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Cinco partidos de liga sin ganar",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "4 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "banquillo_nuevo",
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "causa": "banquillo",
+     "certeza": "hecho_comprobado",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Banquillo nuevo hace 19 días",
+     "peso_en_el_experimental": 0.0
+    },
+    {
+     "id": "cinco_sin_ganar",
+     "lado": "visitante",
+     "equipo": "Elche CF",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Cinco partidos de liga sin ganar",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "banquillo_nuevo",
+     "lado": "visitante",
+     "equipo": "Elche CF",
+     "causa": "banquillo",
+     "certeza": "hecho_comprobado",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Banquillo nuevo hace 28 días (interino)",
+     "peso_en_el_experimental": 0.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "causa": "resultados",
+     "senales": [
+      "sin_ganar_en_su_campo",
+      "cinco_sin_ganar"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "local",
+     "equipo": "Malaga CF",
+     "causa": "banquillo",
+     "senales": [
+      "banquillo_nuevo"
+     ],
+     "con_direccion": false,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Elche CF",
+     "causa": "resultados",
+     "senales": [
+      "cinco_sin_ganar"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Elche CF",
+     "causa": "banquillo",
+     "senales": [
+      "banquillo_nuevo"
+     ],
+     "con_direccion": false,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 1,
+     "en_contra": 3
+    },
+    "X": {
+     "a_favor": 4,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 3,
+     "en_contra": 1
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Malaga CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Malaga CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Elche CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Elche CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "7": {
+   "partido": "Real Racing Club de Santander - Athletic Club",
+   "local": "Real Racing Club de Santander",
+   "visitante": "Athletic Club",
+   "fecha": "2027-01-03",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.2913,
+    "X": 0.3263,
+    "2": 0.3824
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Racing Santander",
+     "pos": 12,
+     "de": 20,
+     "pts": 21,
+     "balance": {
+      "pj": 17,
+      "g": 6,
+      "e": 3,
+      "p": 8,
+      "gf": 25,
+      "gc": 40
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 4,
+      "e": 2,
+      "p": 2,
+      "gf": 15,
+      "gc": 15
+     },
+     "racha": "DEDVV",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 66,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 15.3,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Pablo Ramon",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 53,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 2,
+         "id": "282672",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.5,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 2,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 2,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        2,
+        0,
+        0,
+        2,
+        2
+       ],
+       "en_contra": [
+        1,
+        0,
+        4,
+        2,
+        1,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Athletic Club",
+     "pos": 6,
+     "de": 20,
+     "pts": 27,
+     "balance": {
+      "pj": 17,
+      "g": 7,
+      "e": 6,
+      "p": 4,
+      "gf": 28,
+      "gc": 18
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 3,
+      "e": 3,
+      "p": 2,
+      "gf": 14,
+      "gc": 10
+     },
+     "racha": "VEVEV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 58,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.5,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [
+        {
+         "n": "Aitor Paredes",
+         "linea": "defensa",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 74,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "308254"
+        },
+        {
+         "n": "Álex Berenguer",
+         "linea": "medio",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 75,
+         "goles": 2,
+         "asistencias": 2,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "209579"
+        }
+       ],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [
+        "Iñaki Williams"
+       ],
+       "expulsados_id": [
+        "214412"
+       ]
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 2,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 1,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 1,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 2,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 1,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 2,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        5,
+        2,
+        3,
+        2
+       ],
+       "en_contra": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "fecha_distinta"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Álvaro Mantilla",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Iñigo Vicente",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 97,
+       "goles": 0,
+       "asistencias": 2
+      },
+      {
+       "jugador": "Pablo Ramón",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 53,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Andrés Martín",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Maguette Gueye",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Pablo García",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 4,
+     "jugadores": [
+      {
+       "jugador": "Beñat Prados",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Gorka Guruzeta",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Íñigo Ruiz de Galarreta",
+       "tipo": "lesionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 53,
+       "goles": 1,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Iñaki Williams",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "ataque",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 85,
+       "goles": 0,
+       "asistencias": 2
+      },
+      {
+       "jugador": "Yeray Álvarez",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Unai Egiluz",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Aymeric Laporte",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 94,
+       "goles": 2,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Beñat Gerenabarrena",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 52,
+       "goles": 1,
+       "asistencias": 0
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "local",
+     "equipo": "Real Racing Club de Santander",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Baja de habitual: Iñigo Vicente (medio, titular 5 de 5)",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "expulsado_probable_sancion",
+     "lado": "visitante",
+     "equipo": "Athletic Club",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Iñaki Williams",
+     "peso_en_el_experimental": 0.0
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "visitante",
+     "equipo": "Athletic Club",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "4 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "Athletic Club",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Íñigo Ruiz de Galarreta (medio, titular 4 de 5), Iñaki Williams (ataque, titular 5 de 5)",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Real Racing Club de Santander",
+     "causa": "ausencias",
+     "senales": [
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Athletic Club",
+     "causa": "ausencias",
+     "senales": [
+      "expulsado_probable_sancion",
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 2,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 3,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 2
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Real Racing Club de Santander: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Real Racing Club de Santander: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Athletic Club: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "8": {
+   "partido": "RC Celta de Vigo - RC Deportivo de La Coruna",
+   "local": "RC Celta de Vigo",
+   "visitante": "RC Deportivo de La Coruna",
+   "fecha": "2027-01-03",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.2877,
+    "X": 0.3986,
+    "2": 0.3137
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Celta Vigo",
+     "pos": 17,
+     "de": 20,
+     "pts": 14,
+     "balance": {
+      "pj": 17,
+      "g": 2,
+      "e": 8,
+      "p": 7,
+      "gf": 14,
+      "gc": 21
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 2,
+      "e": 3,
+      "p": 4,
+      "gf": 10,
+      "gc": 10
+     },
+     "racha": "DEDDD",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 68,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.5,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [
+        {
+         "n": "Javi Galán",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 61,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "231838"
+        }
+       ],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 4,
+      "sin_goles": 0,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 3,
+      "empate_al_descanso": 1,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 3,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 3,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+       ],
+       "en_contra": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Deportivo",
+     "pos": 13,
+     "de": 20,
+     "pts": 19,
+     "balance": {
+      "pj": 17,
+      "g": 4,
+      "e": 7,
+      "p": 6,
+      "gf": 20,
+      "gc": 27
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 2,
+      "e": 3,
+      "p": 3,
+      "gf": 10,
+      "gc": 12
+     },
+     "racha": "DEVDD",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 68,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "José María Giménez",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 70,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "188398",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.7,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 4,
+      "sin_goles": 0,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 3,
+      "empate_al_descanso": 2,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 4,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        1,
+        2,
+        1,
+        0,
+        0
+       ],
+       "en_contra": [
+        2,
+        3,
+        0,
+        1,
+        2,
+        5
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 1,
+     "jugadores": [
+      {
+       "jugador": "Iago Aspas",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Carl Starfelt",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Borja Iglesias",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Álvaro Núñez",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Sebastián Cáceres",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 0,
+     "jugadores": [
+      {
+       "jugador": "Zakaria Eddahchouri",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Noé Carrillo",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "empata_mucho_en_liga",
+     "lado": "local",
+     "equipo": "RC Celta de Vigo",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "empate",
+     "a_favor_de": [
+      "X"
+     ],
+     "en_contra_de": [
+      "1",
+      "2"
+     ],
+     "texto": "Empata mucho: 8 de 17 en liga",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "cinco_sin_ganar",
+     "lado": "local",
+     "equipo": "RC Celta de Vigo",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Cinco partidos de liga sin ganar",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "RC Celta de Vigo",
+     "causa": "resultados",
+     "senales": [
+      "empata_mucho_en_liga",
+      "cinco_sin_ganar"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 0,
+     "en_contra": 2
+    },
+    "X": {
+     "a_favor": 2,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 1
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "RC Celta de Vigo: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "RC Deportivo de La Coruna: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "RC Deportivo de La Coruna: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "9": {
+   "partido": "Real Betis Balompie - Deportivo Alaves",
+   "local": "Real Betis Balompie",
+   "visitante": "Deportivo Alaves",
+   "fecha": "2027-01-04",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.482,
+    "X": 0.333,
+    "2": 0.185
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Real Betis",
+     "pos": 4,
+     "de": 20,
+     "pts": 31,
+     "balance": {
+      "pj": 17,
+      "g": 9,
+      "e": 4,
+      "p": 4,
+      "gf": 29,
+      "gc": 25
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 5,
+      "e": 1,
+      "p": 2,
+      "gf": 13,
+      "gc": 10
+     },
+     "racha": "DEVDE",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 66,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 15.4,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Pablo Fornals",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 53,
+         "goles": 0,
+         "asistencias": 2,
+         "partidos_seguidos_sin_jugar": 2,
+         "id": "227714",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.5,
+       "por_linea": {
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 2,
+      "remonto": 1,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 2,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 2,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 2,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 2,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        0,
+        1,
+        4,
+        1,
+        2
+       ],
+       "en_contra": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Alavés",
+     "pos": 9,
+     "de": 20,
+     "pts": 24,
+     "balance": {
+      "pj": 17,
+      "g": 6,
+      "e": 6,
+      "p": 5,
+      "gf": 27,
+      "gc": 24
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 1,
+      "e": 4,
+      "p": 3,
+      "gf": 9,
+      "gc": 15
+     },
+     "racha": "VEEVV",
+     "descanso_dias": 15,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 15.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Antonio Sivera",
+         "linea": "porteria",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 80,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "200910",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.8,
+       "por_linea": {
+        "porteria": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 4,
+      "encajo_primero": 1,
+      "sin_goles": 0,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 3,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 3,
+      "goles_en_contra_desde_el_80": 0,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 0,
+       "2-2": 1,
+       "otros": 1
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        1,
+        0,
+        2,
+        4,
+        3
+       ],
+       "en_contra": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 3,
+     "jugadores": [
+      {
+       "jugador": "Antony",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Giovani Lo Celso",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Dani Ceballos",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Pablo Fornals",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 53,
+       "goles": 0,
+       "asistencias": 2
+      },
+      {
+       "jugador": "Valentín Gómez",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 4,
+     "jugadores": [
+      {
+       "jugador": "Facundo Garcés",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Hugo Novoa",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Mikel Rodriguez",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Abde Rebbach",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 74,
+       "goles": 0,
+       "asistencias": 1
+      },
+      {
+       "jugador": "Ander Guevara",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "bajas_conocidas",
+     "lado": "local",
+     "equipo": "Real Betis Balompie",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "3 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "visitante",
+     "equipo": "Deportivo Alaves",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "4 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "Deportivo Alaves",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Abde Rebbach (medio, titular 4 de 5)",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Real Betis Balompie",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Deportivo Alaves",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 2,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 3,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 2
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Real Betis Balompie: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Real Betis Balompie: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Deportivo Alaves: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Deportivo Alaves: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "10": {
+   "partido": "Girona FC - Sabadell",
+   "local": "Girona FC",
+   "visitante": "Sabadell",
+   "fecha": "2027-01-02",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.495,
+    "X": 0.362,
+    "2": 0.143
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "Girona",
+     "pos": 7,
+     "de": 22,
+     "pts": 31,
+     "balance": {
+      "pj": 19,
+      "g": 9,
+      "e": 4,
+      "p": 6,
+      "gf": 31,
+      "gc": 20
+     },
+     "en_su_campo": {
+      "pj": 10,
+      "g": 6,
+      "e": 2,
+      "p": 2,
+      "gf": 20,
+      "gc": 8
+     },
+     "racha": "DEVDV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 69,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 13.6,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [
+        {
+         "n": "Unai Hernandez",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 52,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "279748"
+        }
+       ],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [
+        "Paulo Gazzaniga",
+        "Fran Beltrán"
+       ],
+       "expulsados_id": [
+        "164469",
+        "242383"
+       ]
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 4,
+      "encajo_primero": 0,
+      "sin_goles": 1,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 2,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 3,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 1,
+      "empates_por_marcador": {
+       "0-0": 1,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        0,
+        2,
+        2,
+        0,
+        2
+       ],
+       "en_contra": [
+        1,
+        0,
+        2,
+        1,
+        2,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "CD Sabadell",
+     "pos": 13,
+     "de": 22,
+     "pts": 25,
+     "balance": {
+      "pj": 19,
+      "g": 5,
+      "e": 10,
+      "p": 4,
+      "gf": 17,
+      "gc": 17
+     },
+     "en_su_campo": {
+      "pj": 10,
+      "g": 1,
+      "e": 5,
+      "p": 4,
+      "gf": 6,
+      "gc": 11
+     },
+     "racha": "VEEEE",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 64,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 13.7,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Gerard Fornés",
+         "linea": "defensa",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 70,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "300270",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.7,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 0,
+      "encajo_primero": 3,
+      "sin_goles": 2,
+      "gano_marcando_primero": 0,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 1,
+      "rescato_el_empate": 2,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 3,
+      "empate_al_final": 4,
+      "ganaba_al_descanso": 0,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 2,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 0,
+      "empates_por_marcador": {
+       "0-0": 2,
+       "1-1": 1,
+       "2-2": 1,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3
+       ],
+       "en_contra": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 4,
+     "jugadores": [
+      {
+       "jugador": "Donny van de Beek",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Mauro Furtado",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Fran Beltrán",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 86,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Paulo Gazzaniga",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "porteria",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 94,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Christian Stuani",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Jastin",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 3,
+     "jugadores": [
+      {
+       "jugador": "Arthur Bonaldo",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Nicholas Gioacchini",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Patrick Nuamah",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Yussif Owusu",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "expulsado_probable_sancion",
+     "lado": "local",
+     "equipo": "Girona FC",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Paulo Gazzaniga, Fran Beltrán",
+     "peso_en_el_experimental": 0.0
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "local",
+     "equipo": "Girona FC",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "4 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "local",
+     "equipo": "Girona FC",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Baja de habitual: Fran Beltrán (medio, titular 5 de 5), Paulo Gazzaniga (porteria, titular 5 de 5)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "empata_mucho_en_liga",
+     "lado": "visitante",
+     "equipo": "Sabadell",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "empate",
+     "a_favor_de": [
+      "X"
+     ],
+     "en_contra_de": [
+      "1",
+      "2"
+     ],
+     "texto": "Empata mucho: 10 de 19 en liga",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "visitante",
+     "equipo": "Sabadell",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "3 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 1.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Girona FC",
+     "causa": "ausencias",
+     "senales": [
+      "expulsado_probable_sancion",
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Sabadell",
+     "causa": "resultados",
+     "senales": [
+      "empata_mucho_en_liga"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Sabadell",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 1,
+     "en_contra": 3
+    },
+    "X": {
+     "a_favor": 4,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 2,
+     "en_contra": 2
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Girona FC: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Sabadell: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Sabadell: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "11": {
+   "partido": "R. Valladolid - Burgos CF",
+   "local": "R. Valladolid",
+   "visitante": "Burgos CF",
+   "fecha": "2027-01-02",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.282,
+    "X": 0.379,
+    "2": 0.339
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "Real Valladolid",
+     "pos": 9,
+     "de": 22,
+     "pts": 28,
+     "balance": {
+      "pj": 19,
+      "g": 8,
+      "e": 4,
+      "p": 7,
+      "gf": 31,
+      "gc": 27
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 6,
+      "e": 0,
+      "p": 3,
+      "gf": 20,
+      "gc": 13
+     },
+     "racha": "VVDVE",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 78,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.5,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Julien Ponceau",
+         "linea": "medio",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 79,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "276450",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.8,
+       "por_linea": {
+        "medio": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 1,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 2,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 3,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 0,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 1,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        3,
+        2,
+        0,
+        1,
+        1
+       ],
+       "en_contra": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "Burgos",
+     "pos": 3,
+     "de": 22,
+     "pts": 33,
+     "balance": {
+      "pj": 19,
+      "g": 10,
+      "e": 3,
+      "p": 6,
+      "gf": 28,
+      "gc": 25
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 2,
+      "e": 1,
+      "p": 5,
+      "gf": 7,
+      "gc": 13
+     },
+     "racha": "VDVDV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 75,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 13.0,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [
+        "Álex Lizancos"
+       ],
+       "expulsados_id": [
+        "375963"
+       ]
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 4,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 2,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 1,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 0,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 4,
+      "perdia_al_descanso_y_puntuo": 2,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 0,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        0,
+        1,
+        4,
+        2
+       ],
+       "en_contra": [
+        2,
+        2,
+        2,
+        1,
+        0,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Guille Bueno",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Iván Alejo",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 100,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Kaj de Rooij",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 3,
+     "jugadores": [
+      {
+       "jugador": "Álex Lizancos",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 82,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Pablo Galdames",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 68,
+       "goles": 1,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Unai Vencedor",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 92,
+       "goles": 0,
+       "asistencias": 1
+      },
+      {
+       "jugador": "Grego Sierra",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "David González",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "local",
+     "equipo": "R. Valladolid",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Baja de habitual: Iván Alejo (defensa, titular 5 de 5)",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "expulsado_probable_sancion",
+     "lado": "visitante",
+     "equipo": "Burgos CF",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Álex Lizancos",
+     "peso_en_el_experimental": 0.0
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "visitante",
+     "equipo": "Burgos CF",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "3 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "Burgos CF",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Álex Lizancos (defensa, titular 5 de 5), Pablo Galdames (medio, titular 3 de 5), Unai Vencedor (medio, titular 5 de 5)",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "R. Valladolid",
+     "causa": "ausencias",
+     "senales": [
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Burgos CF",
+     "causa": "ausencias",
+     "senales": [
+      "expulsado_probable_sancion",
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 2,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 3,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 1,
+     "en_contra": 2
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "R. Valladolid: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "R. Valladolid: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Burgos CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "12": {
+   "partido": "Granada CF - UD Almeria",
+   "local": "Granada CF",
+   "visitante": "UD Almeria",
+   "fecha": "2027-01-02",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.347,
+    "X": 0.334,
+    "2": 0.319
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "Granada",
+     "pos": 6,
+     "de": 22,
+     "pts": 32,
+     "balance": {
+      "pj": 19,
+      "g": 9,
+      "e": 5,
+      "p": 5,
+      "gf": 25,
+      "gc": 19
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 5,
+      "e": 2,
+      "p": 2,
+      "gf": 13,
+      "gc": 8
+     },
+     "racha": "DEDEV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 66,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.2,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Gerard Gumbau",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 67,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "186181",
+         "convocado": false
+        },
+        {
+         "n": "Sergio Rodelas",
+         "linea": "ataque",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 43,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "384447",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 1.1,
+       "por_linea": {
+        "medio": 1,
+        "ataque": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 1,
+      "encajo_primero": 2,
+      "sin_goles": 2,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 3,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 1,
+      "empates_por_marcador": {
+       "0-0": 2,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "en_contra": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "Almería",
+     "pos": 2,
+     "de": 22,
+     "pts": 39,
+     "balance": {
+      "pj": 19,
+      "g": 12,
+      "e": 3,
+      "p": 4,
+      "gf": 34,
+      "gc": 21
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 5,
+      "e": 1,
+      "p": 3,
+      "gf": 12,
+      "gc": 9
+     },
+     "racha": "DEDVV",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 58,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 15.5,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [
+        {
+         "n": "Chumi",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 65,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "268439"
+        },
+        {
+         "n": "Leonardo Lelo",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 68,
+         "goles": 0,
+         "asistencias": 1,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "344843"
+        }
+       ],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 2,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 1,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 1
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        3,
+        1,
+        0,
+        2,
+        1
+       ],
+       "en_contra": [
+        3,
+        1,
+        2,
+        0,
+        3,
+        1
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 0,
+     "jugadores": [
+      {
+       "jugador": "Pau Casadesús",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Sergio Rodelas",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "ataque",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 43,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Diego Pampín",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Ángelo García Hidalgo",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Rodrigo Ely",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Quim Junyent",
+       "tipo": "lesionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 93,
+       "goles": 1,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Daijiro Chirino",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Adrián Embarba",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Áron Yaakobishvili",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "UD Almeria",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Quim Junyent (medio, titular 5 de 5)",
+     "peso_en_el_experimental": 1.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "visitante",
+     "equipo": "UD Almeria",
+     "causa": "ausencias",
+     "senales": [
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 1,
+     "en_contra": 0
+    },
+    "X": {
+     "a_favor": 1,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 1
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Granada CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Granada CF: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "UD Almeria: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "13": {
+   "partido": "UD Las Palmas - Tenerife",
+   "local": "UD Las Palmas",
+   "visitante": "Tenerife",
+   "fecha": "2027-01-03",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.527,
+    "X": 0.33,
+    "2": 0.143
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "Las Palmas",
+     "pos": 11,
+     "de": 22,
+     "pts": 27,
+     "balance": {
+      "pj": 19,
+      "g": 8,
+      "e": 3,
+      "p": 8,
+      "gf": 28,
+      "gc": 30
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 4,
+      "e": 3,
+      "p": 2,
+      "gf": 13,
+      "gc": 10
+     },
+     "racha": "DEDVV",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 10,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 51,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 16.4,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Caro",
+         "linea": "porteria",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 76,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "239387",
+         "convocado": false
+        },
+        {
+         "n": "Jesé",
+         "linea": "ataque",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 60,
+         "goles": 0,
+         "asistencias": 1,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "162453",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [
+        {
+         "n": "Adrián Rodríguez Del Rosario",
+         "linea": "defensa",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 58,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "3144268"
+        }
+       ],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 1.4,
+       "por_linea": {
+        "porteria": 1,
+        "ataque": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 3,
+      "sin_goles": 0,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 1,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 1,
+      "empate_al_descanso": 3,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 1,
+      "perdia_al_descanso_y_puntuo": 1,
+      "goles_a_favor_desde_el_80": 2,
+      "goles_en_contra_desde_el_80": 3,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        3
+       ],
+       "en_contra": [
+        1,
+        0,
+        0,
+        1,
+        2,
+        4
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "Tenerife",
+     "pos": 14,
+     "de": 22,
+     "pts": 24,
+     "balance": {
+      "pj": 19,
+      "g": 5,
+      "e": 9,
+      "p": 5,
+      "gf": 21,
+      "gc": 24
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 2,
+      "e": 3,
+      "p": 4,
+      "gf": 11,
+      "gc": 18
+     },
+     "racha": "EDVED",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 71,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.6,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Gerard Valentín",
+         "linea": "ataque",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 66,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "222379",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.7,
+       "por_linea": {
+        "ataque": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 2,
+      "sin_goles": 1,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 2,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 0,
+      "empates_por_marcador": {
+       "0-0": 1,
+       "1-1": 1,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        2,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "en_contra": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Enrique Clemente",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Jeremía Recoba",
+       "tipo": "sancionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Taisei Miyashiro",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "José Antonio Caro",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "porteria",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 76,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Edward Cedeño",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Aboubacar Bassinga",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 3,
+     "jugadores": [
+      {
+       "jugador": "José León",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Víctor Moreno",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Marc Mateu",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Roko Jureskin",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 57,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Gerard Valentin",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "ataque",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 66,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Grant-Leon Ranos",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Neal Viereck",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "empata_mucho_en_liga",
+     "lado": "visitante",
+     "equipo": "Tenerife",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "empate",
+     "a_favor_de": [
+      "X"
+     ],
+     "en_contra_de": [
+      "1",
+      "2"
+     ],
+     "texto": "Empata mucho: 9 de 19 en liga",
+     "peso_en_el_experimental": 1.0
+    },
+    {
+     "id": "bajas_conocidas",
+     "lado": "visitante",
+     "equipo": "Tenerife",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "3 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 1.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "visitante",
+     "equipo": "Tenerife",
+     "causa": "resultados",
+     "senales": [
+      "empata_mucho_en_liga"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "Tenerife",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 1,
+     "en_contra": 1
+    },
+    "X": {
+     "a_favor": 2,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 0,
+     "en_contra": 2
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "UD Las Palmas: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "UD Las Palmas: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "Tenerife: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Tenerife: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "14": {
+   "partido": "Real Oviedo - CD Castellon",
+   "local": "Real Oviedo",
+   "visitante": "CD Castellon",
+   "fecha": "2027-01-03",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": {
+    "1": 0.2777,
+    "X": 0.3826,
+    "2": 0.3397
+   },
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "Real Oviedo",
+     "pos": 12,
+     "de": 22,
+     "pts": 26,
+     "balance": {
+      "pj": 19,
+      "g": 7,
+      "e": 5,
+      "p": 7,
+      "gf": 24,
+      "gc": 25
+     },
+     "en_su_campo": {
+      "pj": 9,
+      "g": 3,
+      "e": 3,
+      "p": 3,
+      "gf": 12,
+      "gc": 10
+     },
+     "racha": "EVDED",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 63,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 14.7,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Carlos Domínguez",
+         "linea": "defensa",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 64,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "312376",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.6,
+       "por_linea": {
+        "defensa": 1
+       },
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 2,
+      "encajo_primero": 2,
+      "sin_goles": 1,
+      "gano_marcando_primero": 1,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 2,
+      "empate_al_descanso": 1,
+      "empate_al_final": 2,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 2,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 3,
+      "empates_por_marcador": {
+       "0-0": 1,
+       "1-1": 0,
+       "2-2": 1,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+       ],
+       "en_contra": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        3
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Segunda División",
+     "codigo": "esp.2",
+     "nombre_espn": "Castellón",
+     "pos": 1,
+     "de": 22,
+     "pts": 46,
+     "balance": {
+      "pj": 19,
+      "g": 14,
+      "e": 4,
+      "p": 1,
+      "gf": 35,
+      "gc": 6
+     },
+     "en_su_campo": {
+      "pj": 10,
+      "g": 7,
+      "e": 2,
+      "p": 1,
+      "gf": 16,
+      "gc": 5
+     },
+     "racha": "VVVVE",
+     "descanso_dias": 14,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 59,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 15.8,
+      "ausencias": {
+       "habituales": [
+        {
+         "n": "Agustín Sienra",
+         "linea": "defensa",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 75,
+         "goles": 0,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "303324",
+         "convocado": false
+        },
+        {
+         "n": "Iñigo Córdoba",
+         "linea": "medio",
+         "titular": 4,
+         "de": 5,
+         "minutos_pct": 75,
+         "goles": 0,
+         "asistencias": 2,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "227414",
+         "convocado": false
+        },
+        {
+         "n": "Juanjo",
+         "linea": "medio",
+         "titular": 3,
+         "de": 5,
+         "minutos_pct": 50,
+         "goles": 1,
+         "asistencias": 0,
+         "partidos_seguidos_sin_jugar": 1,
+         "id": "251935",
+         "convocado": false
+        }
+       ],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 2.0,
+       "por_linea": {
+        "defensa": 1,
+        "medio": 2
+       },
+       "acumulacion": [
+        "medio"
+       ],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 1,
+      "sin_goles": 1,
+      "gano_marcando_primero": 3,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 1,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 4,
+      "empate_al_final": 1,
+      "ganaba_al_descanso": 1,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 0,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 1,
+      "goles_en_contra_desde_el_80": 0,
+      "empates_por_marcador": {
+       "0-0": 1,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        1,
+        1,
+        2,
+        3,
+        1
+       ],
+       "en_contra": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 3,
+     "jugadores": [
+      {
+       "jugador": "Christopher Ramos",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Dani Calvo",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Samu Rodríguez",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 82,
+       "goles": 0,
+       "asistencias": 1
+      },
+      {
+       "jugador": "Aisar Ahmed",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Estanis Pedrola",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Nacho Vidal",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 48,
+       "goles": 0,
+       "asistencias": 0
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Amir Saipi",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Fabrizio Brignani",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Juanjo Nieto",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 50,
+       "goles": 1,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Agustín Sienra",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 75,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Rodrigo Rêgo",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "bajas_conocidas",
+     "lado": "local",
+     "equipo": "Real Oviedo",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "3 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "local",
+     "equipo": "Real Oviedo",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Baja de habitual: Samu Rodríguez (defensa, titular 4 de 5)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "ausencias_de_peso",
+     "lado": "visitante",
+     "equipo": "CD Castellon",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "No jugaron la última de liga (no se sabe si faltarán ahora): Agustín Sienra, Iñigo Córdoba, Juanjo",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "ausencias_en_una_linea",
+     "lado": "visitante",
+     "equipo": "CD Castellon",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "En la última de liga faltaron juntos en: medio (no se sabe si faltarán ahora)",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "Real Oviedo",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "CD Castellon",
+     "causa": "ausencias",
+     "senales": [
+      "ausencias_de_peso",
+      "ausencias_en_una_linea"
+     ],
+     "con_direccion": true,
+     "confirmada": false
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 2,
+     "en_contra": 2
+    },
+    "X": {
+     "a_favor": 4,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 2,
+     "en_contra": 2
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "Real Oviedo: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "Real Oviedo: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "CD Castellon: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
+    "CD Castellon: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas de referencia"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  },
+  "15": {
+   "partido": "RCD Espanyol de Barcelona - FC Barcelona",
+   "local": "RCD Espanyol de Barcelona",
+   "visitante": "FC Barcelona",
+   "fecha": "2027-01-02",
+   "cuotas": null,
+   "consenso_losilla": null,
+   "motor": null,
+   "favorito": null,
+   "equipos": {
+    "local": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Espanyol",
+     "pos": 10,
+     "de": 20,
+     "pts": 21,
+     "balance": {
+      "pj": 17,
+      "g": 5,
+      "e": 6,
+      "p": 6,
+      "gf": 19,
+      "gc": 17
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 1,
+      "e": 4,
+      "p": 3,
+      "gf": 7,
+      "gc": 8
+     },
+     "racha": "VEEEV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 12,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 79,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 13.0,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [],
+       "expulsados_id": []
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 3,
+      "encajo_primero": 1,
+      "sin_goles": 1,
+      "gano_marcando_primero": 2,
+      "ventajas_desperdiciadas": 1,
+      "remonto": 0,
+      "rescato_el_empate": 1,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 3,
+      "empate_al_final": 3,
+      "ganaba_al_descanso": 2,
+      "ganaba_al_descanso_y_no_gano": 1,
+      "perdia_al_descanso": 0,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 0,
+      "goles_en_contra_desde_el_80": 2,
+      "empates_por_marcador": {
+       "0-0": 1,
+       "1-1": 1,
+       "2-2": 1,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        1,
+        1,
+        2,
+        0,
+        1,
+        1
+       ],
+       "en_contra": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    },
+    "visitante": {
+     "estado": "ok",
+     "liga": "Primera División",
+     "codigo": "esp.1",
+     "nombre_espn": "Barcelona",
+     "pos": 1,
+     "de": 20,
+     "pts": 51,
+     "balance": {
+      "pj": 18,
+      "g": 17,
+      "e": 0,
+      "p": 1,
+      "gf": 71,
+      "gc": 18
+     },
+     "en_su_campo": {
+      "pj": 8,
+      "g": 8,
+      "e": 0,
+      "p": 0,
+      "gf": 35,
+      "gc": 7
+     },
+     "racha": "VVVVV",
+     "descanso_dias": 13,
+     "rotacion": {
+      "estado": "ok",
+      "habituales": 11,
+      "alineaciones_de_liga": 5,
+      "entre_semana": [],
+      "minutos": {
+       "7": {
+        "partidos": 0,
+        "sin_alineacion": 0,
+        "media_por_habitual": 0,
+        "apariciones_sin_minuto": 0
+       },
+       "14": {
+        "partidos": 1,
+        "sin_alineacion": 0,
+        "media_por_habitual": 75,
+        "apariciones_sin_minuto": 0
+       }
+      },
+      "descanso_habituales_dias": 13.0,
+      "ausencias": {
+       "habituales": [],
+       "en_el_banquillo": [],
+       "banquillo_conocido": true,
+       "titulares_equivalentes": 0.0,
+       "por_linea": {},
+       "acumulacion": [],
+       "expulsados": [
+        "Gerard Martín"
+       ],
+       "expulsados_id": [
+        "312015"
+       ]
+      }
+     },
+     "guion": {
+      "estado": "ok",
+      "partidos": 5,
+      "sin_cronica": 0,
+      "marco_primero": 5,
+      "encajo_primero": 0,
+      "sin_goles": 0,
+      "gano_marcando_primero": 5,
+      "ventajas_desperdiciadas": 0,
+      "remonto": 0,
+      "rescato_el_empate": 0,
+      "perdio_encajando_primero": 0,
+      "empate_al_descanso": 0,
+      "empate_al_final": 0,
+      "ganaba_al_descanso": 5,
+      "ganaba_al_descanso_y_no_gano": 0,
+      "perdia_al_descanso": 0,
+      "perdia_al_descanso_y_puntuo": 0,
+      "goles_a_favor_desde_el_80": 4,
+      "goles_en_contra_desde_el_80": 2,
+      "empates_por_marcador": {
+       "0-0": 0,
+       "1-1": 0,
+       "2-2": 0,
+       "otros": 0
+      },
+      "goles_por_tramo": {
+       "tramos": [
+        "1-15",
+        "16-30",
+        "31-45",
+        "46-60",
+        "61-75",
+        "76-90"
+       ],
+       "a_favor": [
+        4,
+        2,
+        3,
+        4,
+        1,
+        6
+       ],
+       "en_contra": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+       ]
+      },
+      "nota": "ultimos partidos de liga con cronica valida; el descuento cuenta en su tramo; solo informa"
+     },
+     "resultados_contrastados": "coincide"
+    }
+   },
+   "bajas": {
+    "local": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 3,
+     "jugadores": [
+      {
+       "jugador": "Edu Expósito",
+       "tipo": "lesionado",
+       "habitual": true,
+       "linea": "medio",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 60,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Gabriel Moscardo",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Álex Calatrava",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Kike García",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    },
+    "visitante": {
+     "fuente": "futbolfantasy",
+     "bajas_seguras": 2,
+     "jugadores": [
+      {
+       "jugador": "Roony Bardghji",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Gerard Martín",
+       "tipo": "sancionado",
+       "habitual": true,
+       "linea": "defensa",
+       "titular": 4,
+       "de": 5,
+       "minutos_pct": 72,
+       "goles": 0,
+       "asistencias": 1
+      },
+      {
+       "jugador": "Joan Garcia",
+       "tipo": "duda",
+       "habitual": true,
+       "linea": "porteria",
+       "titular": 5,
+       "de": 5,
+       "minutos_pct": 94,
+       "goles": 0,
+       "asistencias": 0
+      },
+      {
+       "jugador": "Andreas Christensen",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Frenkie de Jong",
+       "tipo": "duda",
+       "habitual": false
+      },
+      {
+       "jugador": "Hamza Abdelkarim",
+       "tipo": "duda",
+       "habitual": false
+      }
+     ],
+     "se_sabe_quien_es_habitual": true,
+     "sanciones": "sin_confirmar",
+     "sanciones_aviso": "la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC)"
+    }
+   },
+   "banquillo": {
+    "local": null,
+    "visitante": null
+   },
+   "senales": [
+    {
+     "id": "bajas_conocidas",
+     "lado": "local",
+     "equipo": "RCD Espanyol de Barcelona",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "3 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "local",
+     "equipo": "RCD Espanyol de Barcelona",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Baja de habitual: Edu Expósito (medio, titular 3 de 5)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "invicto_en_su_campo",
+     "lado": "visitante",
+     "equipo": "FC Barcelona",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "no_pierde",
+     "a_favor_de": [
+      "2",
+      "X"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Invicto fuera (8-0-0)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "cinco_victorias_seguidas",
+     "lado": "visitante",
+     "equipo": "FC Barcelona",
+     "causa": "resultados",
+     "certeza": "hecho_comprobado",
+     "efecto": "a_favor",
+     "a_favor_de": [
+      "2"
+     ],
+     "en_contra_de": [
+      "1"
+     ],
+     "texto": "Cinco victorias seguidas en liga",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "expulsado_probable_sancion",
+     "lado": "visitante",
+     "equipo": "FC Barcelona",
+     "causa": "ausencias",
+     "certeza": "vista_en_el_ultimo_partido_sin_confirmar_para_este",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "Expulsado en la última de liga (sanción probable, sin confirmar): Gerard Martín",
+     "peso_en_el_experimental": 0.0
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "FC Barcelona",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Gerard Martín (defensa, titular 4 de 5)",
+     "peso_en_el_experimental": 1.0
+    }
+   ],
+   "causas": [
+    {
+     "lado": "local",
+     "equipo": "RCD Espanyol de Barcelona",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "FC Barcelona",
+     "causa": "resultados",
+     "senales": [
+      "invicto_en_su_campo",
+      "cinco_victorias_seguidas"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    },
+    {
+     "lado": "visitante",
+     "equipo": "FC Barcelona",
+     "causa": "ausencias",
+     "senales": [
+      "expulsado_probable_sancion",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
+   "balance": {
+    "1": {
+     "a_favor": 1,
+     "en_contra": 4
+    },
+    "X": {
+     "a_favor": 4,
+     "en_contra": 0
+    },
+    "2": {
+     "a_favor": 4,
+     "en_contra": 1
+    }
+   },
+   "sin_senales": false,
+   "tipo_de_sorpresa": [],
+   "tipos_que_se_pudieron_mirar": [],
+   "desconocido": [
+    "RCD Espanyol de Barcelona: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "FC Barcelona: sancionados de última hora (la fuente no responde; la última lectura buena es de hace 4 días (2026-12-23 16:46 UTC))",
+    "cuotas 1X2 del pleno (la referencia no las trae)"
+   ],
+   "observaciones_del_ojeo": 0,
+   "contradicciones": []
+  }
+ },
+ "resumen": {
+  "partidos": 15,
+  "con_senales": 14,
+  "sin_senales": 1,
+  "senales": 50,
+  "causas_distintas": 31,
+  "senales_de_ausencias_sin_confirmar": 8,
+  "senales_de_bajas_confirmadas": 29,
+  "con_algo_desconocido": 15
+ },
+ "foto_tomada_en": "2026-12-28T00:08:30+00:00",
+ "cierre": "2027-01-02T12:00+00:00",
+ "cierre_es": "cierre de ventas"
+}
