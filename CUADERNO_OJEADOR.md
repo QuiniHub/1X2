@@ -815,3 +815,35 @@ A 48 € los cuatro boletos de seis dobles (web, Marc, mío y el del revisor) hi
 4. **El triple acertó el sitio:** Valencia–Espanyol (sale el 2, al 28 %). La web lo llevaba en Burgos y también hizo 13.
 5. **Pleno:** salió 2-1, que la tabla de Losilla daba tercero (9,2 % el 19/12, tras 1-1 y 1-0). El 2-M de la captura del viernes era el 14.º.
 6. **Elige 8:** con 16.272 acertantes pagó 3,32 €. En jornada fácil apenas devuelve lo jugado.
+
+## J32 (26-27/12/2026, Premier y Premiership escocesa) — cierre, lunes 28/12
+
+**Ganadora:** 1 2 2 X 1 X 2 2 1 X 1 2 2 2, pleno Crystal Palace 1-1 Arsenal (fichero de la jornada, contrastado con ESPN y con Losilla).
+
+**Sellado** (4.ª reducción oficial, 2T+6D, 64 apuestas, 48 €, pleno 0-M): **10 signos de 14**. Fallos: Everton 0-2 Sunderland (1X), Ipswich 0-0 Brentford (fijo 2), Hull 1-1 Liverpool (fijo 2) y Celtic 1-1 Motherwell (fijo 1). Pleno fallado.
+
+**Escrutinio** (Losilla, leído el 28/12; recaudación 994.693,50 €, sin bote): 14 aciertos 71.660,38 € (2 acertantes), 13 4.973,47 € (15), 12 348,61 € (214), 11 33,25 € (2.244), 10 5,21 € (17.171), Elige 8 1.524,51 € (15). Nadie hizo el pleno.
+
+**Premio:** sin declarar. El desarrollo completo tiene dos columnas de 10 (10,42 €) y la reducción juega 64 de 576 sin decir cuáles: 0, 5,21 o 10,42 €. Lo dice la cuenta de Loterías de Marc.
+
+**Las versiones guardadas antes del cierre:**
+
+| Versión | Aciertos | Fallos |
+|---|---|---|
+| Sellada por Marc (26/12 07:49) | 10 | Everton, Ipswich, Hull, Celtic |
+| Web 2T+6D, definitiva de Codex y recomendada de Claude | 10 | los mismos cuatro |
+| Primera de Marc (25/12 07:03, triple en Everton) | 11 | Ipswich, Hull, Celtic |
+| Marc con la X del Ipswich (25/12 14:18 y 14:29; 26/12 07:21) | 11 | Everton, Hull, Celtic |
+| Codex 26/12 07:26 (mantenía Ipswich X2) | 11 | Everton, Hull, Celtic |
+| 18 € al directo: web y referencia | 10 | los mismos cuatro (una columna de 10: 5,21 €) |
+| 18 € con mis lecturas de fútbol; experimental con X fija en United–Forest | 9 | |
+
+**Lo que se aprende (autocrítica dicha a Marc el 26/12):**
+1. **No faltaron X, estaban mal puestas.** El boleto cubría seis (Villa, Everton, Tottenham, Newcastle, United, Falkirk) y no salió ninguna. Las tres de la jornada cayeron en fijos de favorito: Brentford (56 %), Liverpool (63 %) y Celtic (78 %).
+2. **Ipswich y Hull estaban anotados desde el 22/12** (el Brentford empata fuera y jugaba con el portero suplente; el Hull, invicto en casa con cinco empates en ocho, y el Liverpool sin Van Dijk ni Araujo). La X del Ipswich estuvo en tres versiones de Marc y salió por recomendación mía; la del Hull no entró en ninguna. Vistas y no pagadas.
+3. **La primera intuición de Marc fue mejor que la versión final:** el triple del Everton (25/12 por la mañana) y el del Ipswich (25/12 por la tarde) se quitaron después y los dos habrían acertado.
+4. **La mañana del cierre se manejaron nueve versiones en media hora,** decididas por décimas del 14 (del 0,8 al 1,0 %). Las notas de fútbol pesaron menos que la calculadora.
+5. **Jornada que pagaba:** con tres favoritos empatando, el 14 valió 71.660 € y el 11 ya daba 33 €. Los 10 de las versiones definitivas valían como mucho 10 €.
+6. **Lo que no era evitable:** el Celtic (7-1-1 en casa). Y la X fija de prueba (United–Forest) fue falsa alarma: ganó el United 2-0.
+
+**Qué cambia desde la J33** (sin tocar motor ni reglas; ver «J33 a J41» en el guion de análisis): columna de fútbol de cada uno antes de mirar las cuotas, con estrellas de convicción y la pregunta incómoda; las X anotadas en partidos con favorito se deciden antes que los triples en partidos abiertos; la X fija es una opción cuando no cabe el doble; no se rehace el boleto por décimas la mañana del cierre.
