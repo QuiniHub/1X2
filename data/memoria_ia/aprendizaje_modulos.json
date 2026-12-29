@@ -2,7 +2,7 @@
   "version": 1,
   "descripcion": "Cuaderno de meta-aprendizaje por modulo (15/10/2026): que prometio cada modulo y que entrego, jornada a jornada, con datos pre-cierre (snapshots inmutables + % LAE versionados). Los semaforos y auto-correcciones llevan sus frenos prerregistrados.",
   "temporada": "2026_2027",
-  "actualizado_en": "2026-12-29T17:02:18.847660+00:00",
+  "actualizado_en": "2026-12-29T17:29:54.374855+00:00",
   "jornadas_cerradas": [
     1,
     2,
@@ -4208,8 +4208,11 @@
         "aciertos_conservador": 10,
         "aciertos_jugado": 10,
         "nota": "Premios hipoteticos de quiniela (categorias 10-14) con la tabla REAL del escrutinio; sin Elige 8 ni Pleno al 15, igual para los tres boletos.",
-        "premios_tabla_real_eur": null,
-        "motivo_sin_premios": "Sin escrutinio real capturado todavia para esta jornada."
+        "premios_tabla_real_eur": {
+          "ev": 0.0,
+          "conservador": 5.21,
+          "jugado": 10.42
+        }
       },
       "valiente": {
         "estado": "sin_dato",
@@ -4291,20 +4294,20 @@
     "boleto_ev": {
       "semaforo": "rojo",
       "texto_semaforo": "bajo promesa: <50% de lo jugado (estrategia de cola sin cola aun)",
-      "titular": "42,78 € hipoteticos vs 484,35 € nuestros",
+      "titular": "42,78 € hipoteticos vs 494,77 € nuestros",
       "valor": 42.78,
-      "comparacion": 484.35,
-      "conservador_eur": 161.54,
-      "jornadas": 20,
+      "comparacion": 494.77,
+      "conservador_eur": 166.75,
+      "jornadas": 21,
       "promesa": "Maximizar euros, no aciertos. Umbral de sanidad prerregistrado: cobrar >=50% de lo realmente jugado (es estrategia de cola: pierde premios pequeños a cambio de colas raras).",
       "ultimo_ajuste": {
         "estado": "ajustado",
-        "valor": 1.063,
-        "mediana_sin_acotar": 1.063,
-        "escrutinios": 31,
-        "celdas": 137,
+        "valor": 1.049,
+        "mediana_sin_acotar": 1.049,
+        "escrutinios": 32,
+        "celdas": 141,
         "freno": "Solo con >=10 escrutinios reales; mediana real/modelo sobre celdas con >=10 acertantes; acotado a [0.5x - 2.0x].",
-        "actualizado_en": "2026-12-29T17:02:18.847660+00:00",
+        "actualizado_en": "2026-12-29T17:29:54.374855+00:00",
         "historial": [
           {
             "fecha": "2026-10-15T06:46:27.417986+00:00",
@@ -4413,6 +4416,12 @@
             "valor": 1.063,
             "escrutinios": 31,
             "celdas": 137
+          },
+          {
+            "fecha": "2026-12-29T17:29:54.374855+00:00",
+            "valor": 1.049,
+            "escrutinios": 32,
+            "celdas": 141
           }
         ]
       }
@@ -4457,7 +4466,7 @@
         "estado": "sin_ajuste",
         "senales_suspendidas": [],
         "freno": "Una señal con >=8 valientes propias y aciertos < 50% de esperados se suspende sola (senal_valiente.py) y se anuncia. Ningun umbral estructural se auto-cambia.",
-        "actualizado_en": "2026-12-29T17:02:18.847660+00:00",
+        "actualizado_en": "2026-12-29T17:29:54.374855+00:00",
         "motivo": "Ninguna señal cumple el freno de suspension (>=8 propias y <50% de esperados)."
       }
     },
@@ -4478,7 +4487,7 @@
         },
         "estado": "sin_ajuste",
         "motivo": "Freno: hacen falta >=10 casos nuevos 26/27 por lado (hay fuera=4, casa=3).",
-        "actualizado_en": "2026-12-29T17:02:18.847660+00:00"
+        "actualizado_en": "2026-12-29T17:29:54.374855+00:00"
       }
     },
     "fijos_banda": {
