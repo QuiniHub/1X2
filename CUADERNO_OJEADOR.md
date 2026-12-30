@@ -847,3 +847,38 @@ A 48 € los cuatro boletos de seis dobles (web, Marc, mío y el del revisor) hi
 6. **Lo que no era evitable:** el Celtic (7-1-1 en casa). Y la X fija de prueba (United–Forest) fue falsa alarma: ganó el United 2-0.
 
 **Qué cambia desde la J33** (sin tocar motor ni reglas; ver «J33 a J41» en el guion de análisis): columna de fútbol de cada uno antes de mirar las cuotas, con estrellas de convicción y la pregunta incómoda; las X anotadas en partidos con favorito se deciden antes que los triples en partidos abiertos; la X fija es una opción cuando no cabe el doble; no se rehace el boleto por décimas la mañana del cierre.
+
+## J33 (2-4/01/2027, Primera J18 y Segunda J20) — ojeo abierto el 30/12, se actualiza cada día
+
+Sin columna ni boleto todavía: solo hechos, cada uno con su fuente, en
+`data/memoria_ia/observaciones/2026_2027/jornada_33.json` (38 observaciones el 30/12, sin signos).
+No se han abierto cuotas, porcentajes ni la predicción.
+
+**Lo que condiciona la jornada (30/12).**
+- Vuelta del parón: todos llevan 13-15 días sin jugar; nadie llega con partido entre semana.
+- Octavos de Copa del 5 al 7/01 (ESPN): Rayo Majadahonda–Atlético (mar 5), Antequera–Real Sociedad,
+  Athletic–Deportivo y Europa–Real Madrid (mié 6), Castellón–Betis, Tenerife–Sevilla,
+  Sporting–Barcelona y Valencia–Alavés (jue 7). Doce equipos de la jornada tienen Copa después;
+  Betis y Alavés juegan el lunes 4 y los dos repiten el jueves 7; el Deportivo juega el derbi el
+  domingo a las 21:00 y Copa el miércoles a las 17:45.
+- Banquillos: Coudet debuta con el Elche en Málaga; Paco López debuta en casa con el Málaga.
+- Sancionados habituales: Nacho Pérez (Levante), Moncayola (Osasuna), Comesaña (Villarreal),
+  Agoumé (Sevilla), Terrats (Getafe), Iñigo Vicente (Racing), Iñaki Williams (Athletic), Rebbach
+  (Alavés), Gazzaniga y Fran Beltrán (Girona), Iván Alejo (Valladolid), Lizancos, Galdames y
+  Vencedor (Burgos), Samu Rodríguez (Oviedo), Gerard Martín (Barcelona). Fuente: futbolfantasy,
+  leído desde el PC el 30/12 a las 06:48 UTC.
+- Mercado de invierno: Akhomach (Valencia), Prpić (Levante), Akieme (Málaga), Thiago Pitarch
+  (Racing), Arana (Oviedo) ya entrenan; no he verificado si están inscritos para esta jornada.
+
+**Pleno al 15, Espanyol–Barcelona (sáb 2, 21:00).** La orden `observar` no admite el partido 15;
+queda aquí. Barcelona líder (51 pts, 17-0-1), ocho victorias seguidas, fuera 8-0-0, 71 goles a
+favor y 18 en contra; Gerard Martín (habitual) sancionado; De Jong y Christensen dudas; Lamine
+Yamal disponible; Copa el jueves 7 en Gijón. Espanyol 10.º (21 pts), siete jornadas sin perder y
+siete sin ganar en casa (en casa 1-4-3; 19 goles a favor y 17 en contra en total); ganó 0-2 en
+Mestalla el 20/12; Edu Expósito (habitual) baja hasta marzo-abril; entrenador Eder Sarabia desde
+el 28/10. Fuentes: clasificación y calendario del repo, futbolfantasy 30/12, ESPN.
+
+**Pendiente de mirar cada día hasta el cierre (sáb 2, 12:00 canaria):** Hancko, Lookman y Julián
+(Atlético); Soler (Real Sociedad); Laporte y el centro del campo del Athletic; Aspas y Borja
+Iglesias (Celta); portero del Girona; Fornals, Antony, Lo Celso y Ceballos (Betis); dudas del
+Tenerife; convocatorias (viernes 1) e inscripción de los fichajes; ruedas de prensa.
