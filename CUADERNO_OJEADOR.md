@@ -851,7 +851,7 @@ A 48 € los cuatro boletos de seis dobles (web, Marc, mío y el del revisor) hi
 ## J33 (2-4/01/2027, Primera J18 y Segunda J20) — ojeo abierto el 30/12, se actualiza cada día
 
 Sin columna ni boleto todavía: solo hechos, cada uno con su fuente, en
-`data/memoria_ia/observaciones/2026_2027/jornada_33.json` (38 observaciones el 30/12, sin signos).
+`data/memoria_ia/observaciones/2026_2027/jornada_33.json` (38 observaciones el 30/12 y 64 el 31/12, sin signos).
 No se han abierto cuotas, porcentajes ni la predicción.
 
 **Lo que condiciona la jornada (30/12).**
@@ -882,3 +882,34 @@ el 28/10. Fuentes: clasificación y calendario del repo, futbolfantasy 30/12, ES
 (Atlético); Soler (Real Sociedad); Laporte y el centro del campo del Athletic; Aspas y Borja
 Iglesias (Celta); portero del Girona; Fornals, Antony, Lo Celso y Ceballos (Betis); dudas del
 Tenerife; convocatorias (viernes 1) e inscripción de los fichajes; ruedas de prensa.
+
+**Actualización del 31/12 (ojeo exhaustivo; 64 observaciones, sin signos).** Sancionados releídos
+desde el PC a las 07:47 UTC: sin cambios. Sigue sin abrirse cuotas ni la predicción; una búsqueda
+web devolvió de pasada un porcentaje de cuotas del Rayo–Atlético: queda anotado como contaminación
+de ese partido.
+
+- **Lo nuevo que pesa.** Athletic: Yeray, Laporte, Gerenabarrena y Galarreta sin grupo el 30/12
+  (MD). Celta: Aspas baja hasta mediados de enero, Borja Iglesias duda; Lukaku «a un paso» según AS,
+  sin cerrar según otras webs (sin verificar). Betis recupera a Fornals, Valentín Gómez y Lo Celso;
+  siguen fuera Antony y Ceballos. Osasuna sin lesionados (solo los dos sancionados). Sevilla con
+  debate Liga/Copa (AS). Real Madrid: Huijsen seria duda, Rodrygo puede volver. Valencia: Danjuma y
+  Otorbi convocados. Granada pierde a Rodelas. Las Palmas: Miyashiro reservado para el derbi, Caro
+  lesionado (puede jugar Adri Suárez), la Peña Ultra Naciente no irá (Diario de Avisos).
+- **Datos de goles (calendario del repo).** El Getafe no ha marcado fuera en toda la Liga (0-16 en
+  8 salidas). El Sabadell lleva 6 goles en 10 salidas. El Burgos no marca en 4 de 8 salidas. El
+  Celta no marca en 4 de 9 en casa. El Levante ha encajado en sus 8 partidos de casa. Osasuna fuera
+  8-25. Castellón fuera 16-5. Betis: cinco jornadas seguidas encajando.
+- **Precedentes (historial del repo, tres temporadas).** Vallecas: 0-7, 1-1 y 3-0 para el Rayo
+  (02/2026). Bernabéu: el Getafe ganó 0-1 (03/2026). Anoeta: 0-1, 0-2 y 3-1. La Cerámica: 3-2, 4-2
+  y 2-3. Betis en casa con el Alavés: 0-0, 1-3 y 1-0. Zorrilla: 3-0 y 0-1. Granada: 1-1, 3-1 y 2-4.
+  Oviedo: 1-0. Levante–Valencia: 0-2. Sin precedentes recientes: Racing–Athletic, Celta–Deportivo
+  (los últimos de Liga, de la 17/18 según comuniate), Las Palmas–Tenerife y Girona–Sabadell.
+- **Pleno (31/12).** Joan García con fractura de nariz, recolocada sin operar; pendiente de una
+  máscara, con Livakovic de alternativa (si.com, 3cat; futbolfantasy lo da duda). De Jong y
+  Christensen figuran lesionados hasta principios de enero. Lamine entrenó a pleno rendimiento el
+  30/12 (AS). Precedentes: Espanyol 0-2 Barcelona en 05/2025 y 01/2026; 3-1 y 4-1 en el campo del
+  Barcelona. El Espanyol en casa lleva 7-8 en goles en 8 partidos; el Barcelona fuera, 35-7.
+- **Supercopa.** No cae en enero a la vista del calendario: los cuatro equipos con un partido más
+  (Barcelona, Madrid, Atlético y Real Sociedad) adelantaron la J23 el 2/12. Fecha exacta sin verificar.
+- **Entrenadores que faltaban.** Tenerife, Álvaro Cervera (Diario de Avisos); Valladolid, Escribá
+  (AS 30/12); Racing, José Alberto López (MD 30/12).
