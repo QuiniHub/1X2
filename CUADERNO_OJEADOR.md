@@ -851,7 +851,7 @@ A 48 € los cuatro boletos de seis dobles (web, Marc, mío y el del revisor) hi
 ## J33 (2-4/01/2027, Primera J18 y Segunda J20) — ojeo abierto el 30/12, se actualiza cada día
 
 Sin columna ni boleto todavía: solo hechos, cada uno con su fuente, en
-`data/memoria_ia/observaciones/2026_2027/jornada_33.json` (38 observaciones el 30/12 y 64 el 31/12, sin signos).
+`data/memoria_ia/observaciones/2026_2027/jornada_33.json` (38 observaciones el 30/12, 64 el 31/12 y 91 el 1/01, sin signos).
 No se han abierto cuotas, porcentajes ni la predicción.
 
 **Lo que condiciona la jornada (30/12).**
@@ -909,7 +909,39 @@ de ese partido.
   Christensen figuran lesionados hasta principios de enero. Lamine entrenó a pleno rendimiento el
   30/12 (AS). Precedentes: Espanyol 0-2 Barcelona en 05/2025 y 01/2026; 3-1 y 4-1 en el campo del
   Barcelona. El Espanyol en casa lleva 7-8 en goles en 8 partidos; el Barcelona fuera, 35-7.
-- **Supercopa.** No cae en enero a la vista del calendario: los cuatro equipos con un partido más
-  (Barcelona, Madrid, Atlético y Real Sociedad) adelantaron la J23 el 2/12. Fecha exacta sin verificar.
+- **Supercopa.** Barcelona, Madrid, Atlético y Real Sociedad adelantaron la J23 el 2/12 y los cuatro
+  juegan Liga el 10 y el 17/01, así que no cae justo después de esta jornada. Fecha exacta sin
+  verificar (corregido el 1/01: el 31/12 escribí «no cae en enero» y MD habla de que Courtois,
+  de baja tres semanas, quiere llegar a ella).
 - **Entrenadores que faltaban.** Tenerife, Álvaro Cervera (Diario de Avisos); Valladolid, Escribá
   (AS 30/12); Racing, José Alberto López (MD 30/12).
+
+**Actualización del 1/01 (fichajes de invierno, banquillos y novedades; 91 observaciones, sin signos).**
+Sancionados releídos desde el PC a las 09:17 UTC: sin cambios. Sin abrir cuotas ni la predicción.
+
+- **Banquillos de toda la temporada (Wikipedia, 1/01).** Con entrenador cambiado en Liga: Valencia
+  (Corberán → Aguirre, 23/09), Osasuna (Ramis → Arrasate, 12/10), Espanyol (Manolo González →
+  Sarabia; Wikipedia pone a Sergio García de interino en la J11 y el nombramiento el 31/10, nuestro
+  fichero dice 28/10: sin aclarar), Elche (Anselmi → Coudet, 19/12, debuta), Málaga (Funes → Paco
+  López, 15/12, un partido dirigido), Las Palmas (De la Barrera → Albert Sánchez, 29/10), Oviedo
+  (Calero → Raúl González, 9/11). Sin cambio: los otros 23. **Señal nueva:** AS (31/12) dice que
+  Quique Álvarez se juega el cargo en el Girona–Sabadell.
+- **Fichajes de invierno (Transfermarkt, 1/01; el mercado cierra el 1/02 según AS).** Altas que
+  tocan a la jornada: Hamache (Villarreal), Akhomach (Valencia, cedido por el Villarreal), Prpić
+  (Levante), Akieme (Málaga), Thiago Pitarch (Racing, cedido por el Madrid), Arana (Oviedo, del
+  Racing), Adrián Marín (Girona, oficial el 1/01 según AS). Vuelven de cesión: Eder García
+  (Athletic), Moldovan (Atlético), Perrotta (Elche), Anai Morales (Osasuna), Robertone (Almería),
+  Markanich (Castellón). Salidas: Sato (Valencia), Morales, Dominguès y Mingo (Oviedo), Arvelo (Las
+  Palmas). Sin cerrar: Lukaku al Celta (acuerdo, falta su salida del Fenerbahçe), Dovbyk al
+  Valencia (principio de acuerdo), Gorosabel al Sevilla. Sin movimientos: Barcelona, Betis, Celta,
+  Getafe, Rayo, Real Sociedad, Espanyol, Sevilla, Alavés, Deportivo, Girona (hasta Marín), Granada,
+  Valladolid, Sabadell, Tenerife. La inscripción de las altas para esta jornada sigue sin verificar.
+- **Bajas nuevas.** Real Madrid: Courtois (tobillo, unas tres semanas; juega Lunin) y Endrick
+  (fractura, 3-5 meses); Alexander-Arnold duda. Athletic: Berenguer lesionado según futbolfantasy
+  (sin segunda fuente). Deportivo: Eddahchouri. Oviedo: Nacho Vidal. Almería: Chirino.
+- **Mejoran.** Atlético: Hancko disponible, Lookman y Sørloth ya con el grupo; faltan Baena y
+  Hjulmand. Rayo: Lejeune disponible. Levante: Toljan y Oriol Rey. Betis: Natan, Deossa y Cucho
+  vuelven; Lo Celso aún no. Celta: alta de Álvaro Núñez y Cáceres con el grupo; Aspas sigue fuera.
+- **Pleno (1/01).** El Barcelona lleva 12 victorias seguidas contando Champions y Copa (MD). Ni
+  Espanyol ni Barcelona tienen movimientos de invierno. Flick habla hoy; pendiente lo de Joan García.
+
