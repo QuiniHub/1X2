@@ -1,7 +1,7 @@
 {
  "version": 1,
  "jornada": 33,
- "generado_en": "2027-01-01T19:12:31+00:00",
+ "generado_en": "2027-01-01T19:40:09+00:00",
  "que_es": "Lo que se sabia de cada partido antes del cierre, con senales a favor y en contra de cada signo y lo que no se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web.",
  "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2027-01-01T19:11 UTC)",
  "hipotesis_version": "2026-12-23.2",
@@ -197,9 +197,9 @@
     "2": 0.6475
    },
    "motor": {
-    "1": 0.159,
-    "X": 0.201,
-    "2": 0.64
+    "1": 0.145,
+    "X": 0.2,
+    "2": 0.655
    },
    "favorito": {
     "signo": "2",
@@ -479,7 +479,7 @@
    "bajas": {
     "local": {
      "fuente": "futbolfantasy",
-     "bajas_seguras": 1,
+     "bajas_seguras": 2,
      "jugadores": [
       {
        "jugador": "Luiz Felipe",
@@ -488,7 +488,7 @@
       },
       {
        "jugador": "Augusto Batalla",
-       "tipo": "duda",
+       "tipo": "lesionado",
        "habitual": false
       }
      ],
@@ -589,9 +589,9 @@
     "2": 0.3725
    },
    "motor": {
-    "1": 0.364,
+    "1": 0.379,
     "X": 0.317,
-    "2": 0.319
+    "2": 0.304
    },
    "favorito": {
     "signo": "1",
@@ -872,12 +872,23 @@
     },
     "visitante": {
      "fuente": "futbolfantasy",
-     "bajas_seguras": 4,
+     "bajas_seguras": 5,
      "jugadores": [
       {
        "jugador": "Mouctar Diakhaby",
        "tipo": "lesionado",
        "habitual": false
+      },
+      {
+       "jugador": "Arnaut Danjuma",
+       "tipo": "lesionado",
+       "habitual": true,
+       "linea": "ataque",
+       "titular": 3,
+       "de": 5,
+       "minutos_pct": 64,
+       "goles": 3,
+       "asistencias": 0
       },
       {
        "jugador": "Aliou Dieng",
@@ -893,17 +904,6 @@
        "jugador": "Jesús Vázquez",
        "tipo": "lesionado",
        "habitual": false
-      },
-      {
-       "jugador": "Arnaut Danjuma",
-       "tipo": "duda",
-       "habitual": true,
-       "linea": "ataque",
-       "titular": 3,
-       "de": 5,
-       "minutos_pct": 64,
-       "goles": 3,
-       "asistencias": 0
       }
      ],
      "se_sabe_quien_es_habitual": true,
@@ -993,8 +993,25 @@
      "en_contra_de": [
       "2"
      ],
-     "texto": "4 bajas seguras (futbolfantasy)",
-     "peso_en_el_experimental": 1.0
+     "texto": "5 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "Valencia CF",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Arnaut Danjuma (ataque, titular 3 de 5)",
+     "peso_en_el_experimental": 0.5
     }
    ],
    "causas": [
@@ -1025,7 +1042,8 @@
      "equipo": "Valencia CF",
      "causa": "ausencias",
      "senales": [
-      "bajas_conocidas"
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
      ],
      "con_direccion": true,
      "confirmada": true
@@ -1033,16 +1051,16 @@
    ],
    "balance": {
     "1": {
-     "a_favor": 1,
+     "a_favor": 2,
      "en_contra": 3
     },
     "X": {
-     "a_favor": 4,
+     "a_favor": 5,
      "en_contra": 0
     },
     "2": {
      "a_favor": 3,
-     "en_contra": 1
+     "en_contra": 2
     }
    },
    "sin_senales": false,
@@ -7643,10 +7661,10 @@
   "partidos": 15,
   "con_senales": 14,
   "sin_senales": 1,
-  "senales": 57,
+  "senales": 58,
   "causas_distintas": 32,
   "senales_de_ausencias_sin_confirmar": 8,
-  "senales_de_bajas_confirmadas": 33,
+  "senales_de_bajas_confirmadas": 34,
   "con_algo_desconocido": 15
  },
  "boletos": {
@@ -7701,7 +7719,7 @@
  },
  "pronostico_de_sorpresas": {
   "version": "2026-12-23.2",
-  "guardado_en": "2027-01-01T19:12:31+00:00",
+  "guardado_en": "2027-01-01T19:40:09+00:00",
   "selecciones_por_metodo": 3,
   "que_es": "Las mismas preguntas contestadas antes del cierre por las cuotas, el motor, el contexto y el ojeador, con las mismas condiciones y un partido por seleccion. Quien no tiene seleccion se abstiene. Al cierre se comparan con el MISMO numero de selecciones. Solo se guarda: no cambia el boleto ni el motor.",
   "definiciones": {
@@ -7744,7 +7762,7 @@
        "p_de_acertar": 0.3,
        "motivo": "empate al 30 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -7760,7 +7778,7 @@
        "p_de_acertar": 0.29,
        "motivo": "empate al 29 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -7783,7 +7801,7 @@
        "p_de_acertar": 0.29,
        "motivo": "empate al 29 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -7801,7 +7819,7 @@
        "p_de_acertar": 0.27,
        "motivo": "empate al 37 % segun el motor",
        "fuente": "motor",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -7824,7 +7842,7 @@
        "p_de_acertar": 0.29,
        "motivo": "empate al 32 % segun el motor",
        "fuente": "motor",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -7847,7 +7865,7 @@
        "p_de_acertar": 0.3,
        "motivo": "empate al 32 % segun el motor",
        "fuente": "motor",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -7979,7 +7997,7 @@
        "p_de_acertar": 0.27,
        "motivo": "el X al 27 % en un partido con favorito al 50 %",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8002,7 +8020,7 @@
        "p_de_acertar": 0.27,
        "motivo": "el X al 27 % en un partido con favorito al 51 %",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8025,7 +8043,7 @@
        "p_de_acertar": 0.27,
        "motivo": "el X al 27 % en un partido con favorito al 51 %",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8050,7 +8068,7 @@
        "p_de_acertar": 0.27,
        "motivo": "el motor da el X al 37 % (cuotas 27 %)",
        "fuente": "motor",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8073,7 +8091,7 @@
        "p_de_acertar": 0.27,
        "motivo": "el motor da el X al 28 % (cuotas 27 %)",
        "fuente": "motor",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8096,7 +8114,7 @@
        "p_de_acertar": 0.22,
        "motivo": "el motor da el 1 al 26 % (cuotas 22 %)",
        "fuente": "motor",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8257,7 +8275,7 @@
        "p_de_acertar": 0.44,
        "motivo": "el menos claro de los favoritos por encima del 55 % (56 %)",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8282,7 +8300,7 @@
        "p_de_acertar": 0.44,
        "motivo": "1 causas en contra en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8307,7 +8325,7 @@
        "p_de_acertar": 0.44,
        "motivo": "el motor le da 50 % y las cuotas 56 %",
        "fuente": "motor",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8497,7 +8515,7 @@
        "p_de_acertar": 0.3,
        "motivo": "la X mas alta (30 %) entre los partidos donde ningun signo llega al 45 %",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -8515,7 +8533,7 @@
        "p_de_acertar": 0.29,
        "motivo": "3 causas a favor del empate en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8540,7 +8558,7 @@
        "p_de_acertar": 0.29,
        "motivo": "la X mas alta segun el motor (32 %) donde ningun signo llega al 45 %",
        "fuente": "motor",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8652,12 +8670,12 @@
        "signo": "1",
        "metodo": "cuotas",
        "probabilidad": 0.19,
-       "probabilidad_del_motor": 0.159,
+       "probabilidad_del_motor": 0.145,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.19,
        "motivo": "de los signos por debajo del 20 %, el mas alto del partido (19 %)",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8680,7 +8698,7 @@
        "p_de_acertar": 0.19,
        "motivo": "de los signos por debajo del 20 %, el mas alto del partido (19 %)",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8703,7 +8721,7 @@
        "p_de_acertar": 0.08,
        "motivo": "de los signos por debajo del 20 %, el mas alto del partido (8 %)",
        "fuente": "cuotas",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8728,7 +8746,7 @@
        "p_de_acertar": 0.08,
        "motivo": "3 causas a favor en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8751,7 +8769,7 @@
        "p_de_acertar": 0.19,
        "motivo": "1 causas a favor en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8776,7 +8794,7 @@
        "p_de_acertar": 0.08,
        "motivo": "el motor da el X al 11 % y las cuotas al 8 %",
        "fuente": "motor",
-       "hora": "2027-01-01T19:12:31+00:00",
+       "hora": "2027-01-01T19:40:09+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
