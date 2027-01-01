@@ -232,6 +232,14 @@ const MOTOR = '1 1X 1X2 1 1 2 1X 2 1X2 1 X2 1 1X 1'.split(' ');
 const DAT = {porEstructura: TABLA, motor: MOTOR};
 const gd = (cfg, datos) => { const r = generarDe(Object.assign({por: 'presupuesto', metodo: 'optimizador', presupuesto: '', maxTotal: '', ocho: []}, cfg), datos || DAT);
   return r.ok ? [r.clave, r.signos.join(' '), r.cols, r.coste, r.elige8, r.total, r.exceso, r.otras] : r.causa; };
+// ---- Motor a medida (1/01/2027): con la tabla del motor, las mismas opciones que el optimizador.
+const TM = {'2T+4D': {signos: MOTOR.join(' '), P14_motor: 0.0097}, '0T+6D': {signos: '1 1X 1X 1 1 2 1X 2 1X 1 X2 1 1X 1', P14_motor: 0.0031},
+            '3T+1D': {signos: '1 1 1X2 1 1 2 1 2 1X2 1 1X2 1 1X 1', P14_motor: 0.0056}, '1T+4D': {signos: '1 1X 1X2 1 1 2 1X 2 1X 1 X2 1 1 1', P14_motor: 0.0033},
+            '0T+0D': {signos: '1 1 1 1 1 2 1 2 1 1 2 1 1 1', P14_motor: 0.0001}, 'rota': {}};
+const DM = {porEstructura: TABLA, motor: MOTOR, motorEstructura: TM};
+const gm = cfg => { const r = generarDe(Object.assign({por: 'presupuesto', metodo: 'motor', presupuesto: '', maxTotal: '', ocho: []}, cfg), DM);
+  return r.ok ? [r.clave, r.signos.join(' '), r.cols, r.coste, r.total, r.pm, r.original, r.otras] : r.causa; };
+const colsDe = c => c.columnas.map(x => x.signos ? [x.id, x.signos.join(' '), x.estructura, x.cols, x.coste, x.empates, x.fijos, x.expuestos, x.dif, x.igual] : [x.id, null, x.falta]);
 const igualQueAntes = (pres, max, o8) => { const antes = estructurasQueCaben(TABLA, leerPresupuesto(pres).valor, max === '' ? null : leerPresupuesto(max).valor, o8)[0];
   const r = generarDe({por: 'presupuesto', metodo: 'optimizador', presupuesto: pres, maxTotal: max, ocho: o8}, DAT);
   return antes ? r.ok && r.signos.join(' ') === antes.signos.join(' ') && r.coste === antes.coste && r.total === antes.total && r.p14 === antes.p14 : !r.ok; };
@@ -253,6 +261,17 @@ Object.assign(salida, {
   gen_motor: [gd({metodo: 'motor', presupuesto: '18'}), gd({metodo: 'motor', presupuesto: '108'}), gd({metodo: 'motor', presupuesto: '108', ocho, maxTotal: '108'}),
               gd({metodo: 'motor', por: 'estructura', d: 3, t: 1}), gd({metodo: 'motor', por: 'estructura', d: 4, t: 2}),
               gd({metodo: 'motor', presupuesto: '108'}, {porEstructura: TABLA, motor: null})],
+  gen_motor_medida: [gm({presupuesto: '48'}), gm({presupuesto: '36'}), gm({presupuesto: '108'}), gm({presupuesto: '0,75'}), gm({presupuesto: '0,5'}),
+                     gm({presupuesto: '48', ocho, maxTotal: '41'}), gm({presupuesto: '48', ocho, maxTotal: '1'}),
+                     gm({por: 'estructura', d: 6, t: 0}), gm({por: 'estructura', d: 4, t: 2}), gm({por: 'estructura', d: 3, t: 2}), gm({por: 'estructura', d: 15, t: 0})],
+  gen_optimizador_con_tabla_del_motor: [JSON.stringify(gd({presupuesto: '48'}, DM)) === JSON.stringify(gd({presupuesto: '48'})),
+                                        JSON.stringify(gd({por: 'estructura', d: 4, t: 1}, DM)) === JSON.stringify(gd({por: 'estructura', d: 4, t: 1})),
+                                        (() => { const antes = JSON.stringify(TM); gm({presupuesto: '48', ocho}); gm({por: 'estructura', d: 6, t: 0}); return JSON.stringify(TM) === antes; })()],
+  orden_motor: [estructurasQueCaben(TM, 48, null, [], 'motor').map(x => x.k), estructurasQueCaben(TM, 48, null, []).map(x => x.k)],
+  cmp_metodos: (() => { const c = compararMetodos(sellado, {porEstructura: TABLA, motorEstructura: TM, motor: MOTOR, pMotor: E.p}, [{nombre: 'mio', bet: TABLA['0T+0D'].signos.split(' ')}, {nombre: 'roto', bet: ['1']}]);
+    const sin = compararMetodos(sellado, {porEstructura: TABLA, motor: MOTOR});
+    return {clave: c.clave, cols: colsDe(c), misma_referencia: c.columnas[0].p14 === m.p14 && c.columnas[0].p13 === m.p13, motor_aparte: c.columnas[0].pm === c.columnas[0].p14,
+            sin_tabla: colsDe(sin), sin_pm: sin.columnas[0].pm}; })(),
   gen_no_toca_la_tabla: (() => { const antes = JSON.stringify(TABLA); gd({presupuesto: '48', ocho}); gd({por: 'estructura', d: 4, t: 1}); return JSON.stringify(TABLA) === antes; })(),
   mixta: [mezclaMixta(sellado, TABLA['3T+1D'].signos.split(' '), [9]), mezclaMixta(sellado, TABLA['3T+1D'].signos.split(' '), [3]),
           mezclaMixta(sellado, sellado, [1, 2]), mezclaMixta(sellado, TABLA['0T+0D'].signos.split(' '), []), mezclaMixta(sellado, TABLA['0T+0D'].signos.split(' '), [0, 15, 2])]
@@ -280,7 +299,7 @@ class PortadaCuentasTextoTest(unittest.TestCase):
                         "function leerPresupuesto(", "function estructurasQueCaben(",
                         "function excesoDe(", "function resumenDe(", "function cifrasDeBalance(",
                         "function precioDe(", "function pasoDe(", "function cuentasDe(", "function generarDe(",
-                        "function mezclaMixta("):
+                        "function mezclaMixta(", "function compararMetodos("):
             self.assertIn(funcion, puro)
         for prohibido in ("document.", "localStorage", "$(", "fetch(", "window."):
             self.assertNotIn(prohibido, puro)
@@ -471,7 +490,8 @@ class PortadaCuentasTextoTest(unittest.TestCase):
             self.assertNotIn(prohibido, puras)
         self.assertIn("estructurasQueCaben(tabla, pr.valor, tope, ocho)", puras)
         self.assertIn("No se sustituye por otra", PORTADA)
-        self.assertIn("El motor publica un solo boleto", PORTADA)
+        # 1/01/2027: el motor ya publica su boleto por estructura; una prediccion anterior solo trae el original, y se dice
+        self.assertIn("y del motor solo trae su boleto original", PORTADA)
 
     def test_el_elige_8_es_independiente_y_se_recuerda(self):
         for trozo in ("function conmutarE8()", "'quinihub:generador'", "function guardarGen()", "if (!e8On) return",
@@ -494,6 +514,50 @@ class PortadaCuentasTextoTest(unittest.TestCase):
                          "Disponible", "Supera tu máximo de"):
             self.assertIn(etiqueta, cuerpo)
         self.assertIn("cuentasDe(bet, e8, max)", cuerpo)
+
+
+class PortadaMotorAMedidaTextoTest(unittest.TestCase):
+    """Excepcion funcional del 1/01/2027: el motor predictivo con las mismas opciones que el optimizador."""
+
+    def test_lee_la_tabla_del_motor_y_solo_si_esta_bien(self):
+        self.assertIn("const bm = pred.boletos_motor_por_estructura || {};", PORTADA)
+        self.assertIn("E.motorEstructura = bm.estado === 'ok' && bm.tabla ? bm.tabla : {};", PORTADA)
+        self.assertIn("motorEstructura: E.motorEstructura", PORTADA)
+
+    def test_no_se_sustituye_un_metodo_por_otro(self):
+        generar = PORTADA[PORTADA.index("function generarDe("):PORTADA.index("function compararMetodos(")]
+        motor = generar[generar.index("if (cfg.metodo === 'motor' && hayTablaM) {"):]
+        self.assertNotIn("tabla[", motor.split("const clave = `${cfg.t}T+${cfg.d}D`, fila = tabla[clave];")[0].replace("tablaM[", ""))
+        self.assertIn("causa: 'motor_no_publica'", generar)
+        self.assertIn("No se sustituye por otra.", PORTADA)
+
+    def test_la_procedencia_dice_metodo_estructura_y_si_es_el_original(self):
+        self.assertIn("`Motor predictivo · ${estr(r.t, r.d)} · ${r.original ? 'original' : 'a medida'}`", PORTADA)
+        self.assertIn("`Optimizador de cuotas · ${estr(r.t, r.d)}`", PORTADA)
+        self.assertIn("Boleto original del motor · ${estr(mo.triples, mo.dobles)}", PORTADA)
+        self.assertNotIn("'Generado por: ' + METODOS_GEN", PORTADA)
+
+    def test_la_comparacion_usa_una_sola_referencia_y_aparta_la_del_motor(self):
+        ventana = PORTADA[PORTADA.index("function ventanaMetodos()"):PORTADA.index("function ventanaMarco(")]
+        for fila in ("'Columnas y coste'", "'Empates cubiertos'", "'Fijos expuestos'", "'14 aciertos'", "'13 o más'", "'14 según el propio motor'"):
+            self.assertIn(fila, ventana)
+        self.assertIn("usan la misma referencia para todos", ventana)
+        self.assertIn("Esta ventana no cambia el boleto", ventana)
+        self.assertIn("no para compararla con las filas de cuotas", ventana)
+
+    def test_los_contadores_no_se_apagan_sin_explicacion(self):
+        self.assertNotIn("b.disabled = manual || porPres ||", PORTADA)
+        self.assertIn("Pulsa + o − para elegir tú los dobles y triples", PORTADA)
+        self.assertIn("Modalidad manual: el boleto es el que marcas tú. Método, presupuesto y estructura no se usan.", PORTADA)
+        self.assertNotIn("<button disabled>Cargar</button>", PORTADA)
+
+    def test_el_motor_publica_la_tabla_sin_tocar_el_reparto(self):
+        fuente = (ROOT / "motor_prediccion_quiniela.py").read_text(encoding="utf-8")
+        self.assertIn('salida["boletos_motor_por_estructura"] = bloque_boletos_por_estructura(', fuente)
+        # el reparto original sigue escrito igual
+        self.assertIn('    por_triple = sorted(evaluados, key=prioridad_triple, reverse=True)\n'
+                      '    triples_set = {p["num"] for p in por_triple[:triples]}\n', fuente)
+        self.assertIn('    dobles_set = {p["num"] for p in por_doble[:dobles]}\n', fuente)
 
 
 class PortadaCuentasNodeTest(unittest.TestCase):
@@ -728,6 +792,44 @@ class PortadaCuentasNodeTest(unittest.TestCase):
         self.assertEqual(g[3], "motor_otra")
         self.assertEqual(g[4][:4], ["2T+4D", motor, 144, 108])
         self.assertEqual(g[5], "sin_motor")
+
+    def test_el_motor_a_medida_tiene_las_mismas_opciones_que_el_optimizador(self):
+        """1/01/2027: con la tabla del motor se genera por presupuesto, por estructura, con Elige 8 y con maximo."""
+        g, motor = self.s["gen_motor_medida"], "1 1X 1X2 1 1 2 1X 2 1X2 1 X2 1 1X 1"
+        # por presupuesto manda la estimacion del propio motor, no el numero de columnas
+        self.assertEqual(g[0], ["3T+1D", "1 1 1X2 1 1 2 1 2 1X2 1 1X2 1 1X 1", 54, 40.5, 40.5, 0.0056, False, 3])
+        self.assertEqual(g[1][:4], ["1T+4D", "1 1X 1X2 1 1 2 1X 2 1X 1 X2 1 1 1", 48, 36])
+        self.assertEqual(g[2], ["2T+4D", motor, 144, 108, 108, 0.0097, True, 4])     # su boleto original, marcado
+        self.assertEqual(g[3][:4], ["0T+0D", "1 1 1 1 1 2 1 2 1 1 2 1 1 1", 1, 0.75])
+        self.assertEqual(g[4], "presupuesto")
+        self.assertEqual(g[5][:5], ["0T+0D", "1 1 1 1 1 2 1 2 1 1 2 1 1 1", 1, 0.75, 1.25])   # el maximo cuenta el Elige 8
+        self.assertEqual(g[6], "ninguna_cabe")
+        self.assertEqual(g[7], ["0T+6D", "1 1X 1X 1 1 2 1X 2 1X 1 X2 1 1X 1", 64, 48, 48, 0.0031, False, 0])
+        self.assertEqual(g[8][:2] + g[8][6:7], ["2T+4D", motor, True])
+        self.assertEqual(g[9:], ["motor_no_publica", "imposible"])                   # no se sustituye por otra
+
+    def test_la_tabla_del_motor_no_cambia_el_optimizador(self):
+        self.assertEqual(self.s["gen_optimizador_con_tabla_del_motor"], [True, True, True])
+        por_motor, por_cuotas = self.s["orden_motor"]
+        self.assertEqual(por_motor, ["3T+1D", "1T+4D", "0T+6D", "0T+0D"])
+        self.assertEqual(sorted(por_motor), sorted(por_cuotas))
+
+    def test_comparacion_justa_entre_metodos(self):
+        """Misma estructura que la pantalla, misma referencia de cuotas y la estimacion del motor aparte."""
+        c, sellado = self.s["cmp_metodos"], "1 1X2 12 1 1 2 1 2 1X 1 X2 1X 1 1"
+        self.assertEqual(c["clave"], "1T+4D")
+        self.assertEqual([x[0] for x in c["cols"]], ["pantalla", "optimizador", "motor", "original", "l0"])
+        self.assertEqual(c["cols"][0], ["pantalla", sellado, "1T+4D", 48, 36, 4, 9, 1, [], True])
+        self.assertEqual(c["cols"][1], ["optimizador", sellado, "1T+4D", 48, 36, 4, 9, 1, [], True])
+        self.assertEqual(c["cols"][2], ["motor", "1 1X 1X2 1 1 2 1X 2 1X 1 X2 1 1 1", "1T+4D", 48, 36, 5, 9, 1, [2, 3, 7, 12], False])
+        self.assertEqual(c["cols"][3][:5], ["original", "1 1X 1X2 1 1 2 1X 2 1X2 1 X2 1 1X 1", "2T+4D", 144, 108])
+        self.assertEqual(c["cols"][4][:5], ["l0", "1 1 2 1 1 2 1 2 1 1 2 1 1 1", "0T+0D", 1, 0.75])
+        self.assertTrue(c["misma_referencia"])
+        self.assertTrue(c["motor_aparte"])
+        # una prediccion anterior, sin tabla: la columna del motor se queda vacia y dice por que
+        self.assertEqual(c["sin_tabla"][2], ["motor", None, "esta predicción solo trae su boleto original"])
+        self.assertEqual(c["sin_tabla"][3][0], "original")
+        self.assertIsNone(c["sin_pm"])
 
     def test_la_mixta_conserva_lo_marcado_y_no_recoloca(self):
         x = self.s["mixta"]

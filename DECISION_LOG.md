@@ -3482,3 +3482,58 @@ caída no rompe); 126 pruebas de los módulos de fuentes en verde y sin salir a 
 `ValueError: could not convert string to float: '-'` (alguna tabla de Losilla traía guiones al
 abrir la jornada y `_promediar` no los salta). (2) La portada, sin captura de cuotas, pinta 0 % y
 NaN y deja generar un boleto sobre ceros en vez de decir «sin cuotas todavía».
+
+## 2027-01-01 — EXCEPCIÓN FUNCIONAL A LA CONGELACIÓN: el «Motor predictivo» del generador, con las mismas opciones que el «Optimizador de cuotas»
+
+**Quién lo autoriza y hasta dónde.** Marc, 1/01/2027, con texto de Codex: excepción a la congelación
+J32-J41 «exclusivamente para resolver la personalización del generador». Siguen prohibidos: algoritmos
+predictivos, probabilidades, aprendizaje, reglas del revisor, hipótesis, históricos, boletos
+registrados, evaluación prospectiva y los criterios de empates y sorpresas del motor. Intervención
+cerrada con esta entrada: no abre líneas nuevas. Vuelta atrás: etiqueta
+`generador-antes-del-motor-a-medida-0101`.
+
+**Qué pasaba.** En la portada, el método «Motor predictivo» solo podía cargar el boleto precalculado
+del motor (en la J33, 2T+4D, 108 €). Con 48 € o con seis dobles no generaba nada, así que no se podía
+comparar el motor con las cuotas a igualdad de recursos.
+
+**Qué se ha hecho.**
+- `motor_prediccion_quiniela.py`: `predecir()` publica además `boletos_motor_por_estructura`, el boleto
+  del motor para cada número de triples (0-7) y dobles (0-10). Es el MISMO reparto que ya hacía
+  `predecir(dobles=…, triples=…)`: triples por `prioridad_triple`, dobles por `prioridad_doble` entre
+  el resto, doble con `doble_top` y `cobertura_de_autor`, fijo con `signo_base` o `x_de_autor`. Solo
+  lee; no cambia probabilidades, prioridades ni el boleto original. La fila de la estructura que el
+  motor ha jugado tiene que ser idéntica a su boleto; si no lo fuera, la tabla no se publica.
+  Cada fila lleva `P14_motor`: el 14 según las probabilidades del propio motor.
+- `index.html`: con esa tabla, el método motor admite presupuesto, dobles y triples, Elige 8, máximo
+  total, automática, mixta y manual, igual que el optimizador. Por presupuesto elige, entre sus
+  estructuras que caben, la de mayor `P14_motor`. La etiqueta dice procedencia, estructura y si es
+  «a medida» u «original». Ventana nueva «Comparar métodos»: misma estructura y mismo coste para
+  pantalla, optimizador, motor a medida y variantes guardadas, con signos, columnas y coste, empates
+  cubiertos, fijos expuestos, 14 y 13 o más, todo con la misma captura de cuotas; el 14 según el
+  propio motor va en una fila aparte y se dice que no es comparable con las de cuotas. Los contadores
+  de dobles y triples ya no se apagan en «Por presupuesto» (pulsarlos pasa a «Por dobles y triples»).
+  Si una estructura no existe, se dice y se ofrecen las que sí hay; nunca se sustituye el método.
+  Ajuste de anchura para que la fila del generador no se corte a 1280 px.
+
+**Por qué no se alimentó el optimizador con las probabilidades del motor.** Era la vía que se pedía
+estudiar. Dejaría fuera decisiones propias del motor: sus prioridades de cobertura (índice de
+sorpresa, motivación, calibración de cobertura), la cobertura de autor (doble forzado a la X) y la X
+de autor en los fijos. Un boleto así sería «Optimización con probabilidades del motor», no el boleto
+del motor. Como el motor ya sabía repartir cualquier estructura, se publica ese reparto y no hace
+falta el procedimiento híbrido. No se ha implantado.
+
+**Lo que NO cambia (comprobado).** Salida del motor en la J33 antes y después: idéntica salvo la clave
+nueva y las marcas de tiempo. `generarDe` con el optimizador, portada anterior frente a la nueva, en
+4.380 combinaciones (presupuestos de 0 a 240 €, 0-8 triples, 0-12 dobles, con y sin Elige 8, varios
+máximos): 0 diferencias. Boleto original del motor: idéntico. Las predicciones anteriores al cambio
+(J32 y previas) no traen tabla: la portada lo dice y solo ofrece el boleto original.
+
+**Pruebas.** `tests/test_boletos_motor_por_estructura.py` (9) y pruebas nuevas en
+`tests/test_portada.py`; batería completa en verde (1.934 pruebas; las de Node se ejecutan en CI, en
+local se comprobó el mismo guion aislado en el navegador). En pantalla: 18, 27, 36, 48 y 54 €; 6D+0T,
+3D+2T, 3D+1T, 2D+2T y 4D+2T; con y sin Elige 8; límites; mixta y manual; comparar, simular, deshacer
+y restaurar; J32 y J33; 1280, 1366, 1536 y 1920 px de ancho.
+
+**Lectura honesta para quien compare.** Con la misma estructura, el boleto del motor sale por debajo
+del optimizador en la vara de cuotas por construcción (el optimizador maximiza justo esa vara). La
+comparación que vale es la prospectiva: aciertos reales de cada método, jornada a jornada.

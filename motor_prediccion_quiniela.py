@@ -3923,6 +3923,87 @@ def explicabilidad_partido(partido, signo, tipo):
     }
 
 
+def signo_del_motor_por_tipo(partido, tipo):
+    """El signo que juega el motor en un partido segun le toque FIJO, DOBLE o TRIPLE.
+    Son las MISMAS reglas que aplica predecir() al repartir (doble con los dos signos mas
+    probables, cobertura de autor, X de autor y signo base), escritas sin tocar el
+    partido. No decide nada nuevo: solo permite preguntar "y si le tocara otro tipo"."""
+    probs = partido["probabilidades"]
+    if tipo == "TRIPLE":
+        return "1X2"
+    if tipo == "DOBLE":
+        signo = doble_top(probs)
+        if cobertura_de_autor(probs, partido.get("local"), partido.get("visitante")) and "X" not in signo:
+            signo = "".join(s for s in ("1", "X", "2") if s in {signo_top(probs), "X"})
+        return signo
+    if x_de_autor(probs, partido.get("local"), partido.get("visitante")):
+        return "X"
+    return partido["signo_base"]
+
+
+def boletos_del_motor_por_estructura(evaluados, max_triples=7, max_dobles=10):
+    """El boleto del motor para cada numero de triples y dobles (excepcion funcional del
+    1/01/2027: el generador de la portada solo podia cargar el boleto precalculado).
+    Es el reparto de predecir() con la cobertura "indicada manualmente": los triples van
+    a los partidos con mas prioridad_triple, los dobles a los de mas prioridad_doble entre
+    los que quedan, y cada signo sale de signo_del_motor_por_tipo. Ni probabilidades ni
+    prioridades ni reglas cambian; tampoco se toca ningun partido.
+    P14_motor es la probabilidad de 14 de ese boleto con las probabilidades finales del
+    propio motor (partidos independientes): una estimacion SUYA, no la de las cuotas.
+    Devuelve {"1T+3D": {"signos": "1X2 1 2 ...", "P14_motor": 0.0031}, ...}."""
+    if len(evaluados) != 14:
+        return {}
+    por_triple = sorted(evaluados, key=prioridad_triple, reverse=True)
+    por_doble = sorted(evaluados, key=prioridad_doble, reverse=True)
+    orden = sorted(evaluados, key=lambda p: p["num"])
+    signos_tipo, cubre = {}, {}
+    for p in orden:
+        probs = p["probabilidades"]
+        total = sum(float(probs.get(s) or 0) for s in ("1", "X", "2"))
+        if total <= 0:
+            return {}
+        signos_tipo[p["num"]] = {tipo: signo_del_motor_por_tipo(p, tipo) for tipo in ("FIJO", "DOBLE", "TRIPLE")}
+        cubre[p["num"]] = {tipo: sum(float(probs.get(s) or 0) for s in signo) / total
+                           for tipo, signo in signos_tipo[p["num"]].items()}
+    tabla = {}
+    for t in range(min(max_triples, 14) + 1):
+        triples_set = {p["num"] for p in por_triple[:t]}
+        resto = [p["num"] for p in por_doble if p["num"] not in triples_set]
+        for d in range(min(max_dobles, len(resto)) + 1):
+            dobles_set = set(resto[:d])
+            tipos = ["TRIPLE" if p["num"] in triples_set else "DOBLE" if p["num"] in dobles_set else "FIJO" for p in orden]
+            signos = [signos_tipo[p["num"]][tipo] for p, tipo in zip(orden, tipos)]
+            # La clave dice lo que hay de verdad: un doble siempre lleva dos signos.
+            if sum(1 for s in signos if len(s) == 3) != t or sum(1 for s in signos if len(s) == 2) != d:
+                continue
+            p14 = 1.0
+            for p, tipo in zip(orden, tipos):
+                p14 *= cubre[p["num"]][tipo]
+            tabla[f"{t}T+{d}D"] = {"signos": " ".join(signos), "P14_motor": round(p14, 6)}
+    return tabla
+
+
+def bloque_boletos_por_estructura(tabla, partidos, cobertura_auto):
+    """Lo que se publica de boletos_del_motor_por_estructura. Si la fila de la estructura
+    que el motor ha jugado de verdad no es identica a su boleto (no deberia pasar nunca),
+    la tabla NO se publica: antes sin tabla que con una que no sea la del motor."""
+    original = [str(p.get("signo_final") or "") for p in sorted(partidos, key=lambda p: p["num"])]
+    clave = f"{sum(1 for s in original if len(s) == 3)}T+{sum(1 for s in original if len(s) == 2)}D"
+    base = {"original": clave, "signos_del_original": " ".join(original),
+            "estructura_del_original": "la elige el motor" if cobertura_auto else "indicada a mano"}
+    if not tabla:
+        return {**base, "estado": "no_disponible", "motivo": "no hay 14 partidos con probabilidades", "tabla": {}}
+    fila = tabla.get(clave)
+    if fila is not None and fila["signos"] != " ".join(original):
+        return {**base, "estado": "no_disponible", "tabla": {},
+                "motivo": "la fila de la estructura original no coincide con el boleto del motor"}
+    return {**base, "estado": "ok", "coincide_con_el_original": fila is not None,
+            "nota": ("El boleto del motor para cada numero de triples y dobles, con sus mismas prioridades de "
+                     "cobertura y sus mismas reglas de signo. P14_motor es su propia estimacion (probabilidades "
+                     "finales del motor), no la de las cuotas."),
+            "tabla": tabla}
+
+
 def predecir(jornada=None, dobles=None, triples=None, elige8=False, validar=False):
     memoria = cargar_json(MEMORIA, {})
     aprendizaje = cargar_json(APRENDIZAJE_PROPIO, {})
@@ -4171,6 +4252,12 @@ def predecir(jornada=None, dobles=None, triples=None, elige8=False, validar=Fals
         reverse=True,
     )
     dobles_set = {p["num"] for p in por_doble[:dobles]}
+    # Solo lectura: el mismo reparto para cada estructura (generador de la portada).
+    try:
+        tabla_por_estructura = boletos_del_motor_por_estructura(evaluados)
+    except Exception as exc:
+        print(f"AVISO boletos_del_motor_por_estructura: {type(exc).__name__}: {exc}")
+        tabla_por_estructura = {}
 
     partidos = []
     for partido in sorted(evaluados, key=lambda p: p["num"]):
@@ -4478,6 +4565,7 @@ def predecir(jornada=None, dobles=None, triples=None, elige8=False, validar=Fals
         for alerta in cobertura_capas["alertas"]:
             print(f"ALERTA motor [{alerta['nivel']}] {alerta['titulo']}: {alerta['detalle']}")
     salida["reparto_motor"] = reparto_del_motor(partidos)
+    salida["boletos_motor_por_estructura"] = bloque_boletos_por_estructura(tabla_por_estructura, partidos, cobertura_auto)
 
     # Auditoria 26/11/2026: el motor YA NO escribe el snapshot pre-cierre.
     # Aqui la salida es CRUDA (sin alinear_boleto, bloques en sombra, Elige 8

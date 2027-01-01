@@ -206,6 +206,10 @@ table.t td{padding:8px;border-bottom:1px solid #edf0f5;vertical-align:top}
 table.t tr.cand td{background:#f3f8ff}
 table.t td .tag{display:inline-block;margin-top:5px}
 table.t td.n{white-space:nowrap}
+.met-caja{overflow:auto;max-height:64vh} table.met{font-size:13.5px} table.met th{position:sticky;top:0;background:#fff;text-align:center;vertical-align:top;white-space:normal}
+.met-bot{margin-top:5px;min-height:26px;font-weight:500} .met-bot i{font-style:normal;color:#7a889e;font-size:12.5px} table.met th:first-child{text-align:left} table.met th small{display:block;font-weight:500;color:#995000}
+table.met td{padding:4px 8px} table.met td.n{text-align:center} table.met td.dif{background:#fff3d6;font-weight:700} table.met td.falta{text-align:center;color:#7a889e;font-size:13px;vertical-align:middle;max-width:130px}
+table.met tr.sep td{border-top:2px solid var(--borde)} table.met tr.motor td{background:#f6f3ff;color:#4b3c8f}
 /* Otras pestanas */
 .subtabs{display:flex;gap:8px;padding:18px 0 14px;align-items:center}
 .subtabs button[aria-selected=true]{background:var(--azul);color:#fff}
@@ -317,6 +321,10 @@ section.tres>aside:first-child>article:last-child{padding:20px 24px;margin-botto
   .match.comparando .row{grid-template-columns:28px 1fr 1fr 62px 62px 62px 52px 60px}
   .big{font-size:36px} article{padding:18px}
   .g-fila{gap:6px 9px} .g-seg button{padding:6px 7px} .g-campo select{max-width:205px} .g-res .opc{display:none}
+}
+@media (max-width:1340px){
+  .g-fila{gap:6px 6px} .g-seg button{padding:6px 5px;font-size:12px} .g-campo{letter-spacing:0;gap:4px} .g-tit{font-size:14.5px} .g-inp input{width:50px} .g-max .g-inp input{width:64px}
+  .g-res .opc2{display:none} #origen{font-size:12px;padding:5px 7px}
 }
 @media (max-height:800px){
   :root{--cab:58px;--fijo:256px;--sub:50px;--gen:86px;--extra:62px} header b.marca{font-size:22px} header b.marca i{font-size:18px;padding:4px 8px} header .avatar{width:32px;height:32px}
@@ -445,7 +453,7 @@ function textoObs(texto, max) {
 }
 
 /* ------------------------------------------------------------------ estado */
-const E = {partidos: [], p: [], masa: [], obs: [], disp: {}, forma: {}, avisosWeb: [], repo: [], porEstructura: {}};
+const E = {partidos: [], p: [], masa: [], obs: [], disp: {}, forma: {}, avisosWeb: [], repo: [], porEstructura: {}, motorEstructura: {}, pMotor: []};
 let bet = [], e8 = [], pleno = ['1', '1'], foco = 0, enPleno = false, pila = [], base = null, comparar = null, elS = null;
 /* Lo que acompana al boleto desde el generador integrado (25/12/2026): mios, los partidos cuyo signo ha
    puesto el usuario a mano (la modalidad mixta los conserva); e8On, el interruptor del Elige 8; origen, que
@@ -455,6 +463,7 @@ let presTxt = '', maxTxt = '';
 /* Preferencias del generador, guardadas en este navegador. e8: null hasta que el usuario toca el interruptor. */
 const gen = {por: 'presupuesto', d: null, t: null, modalidad: 'auto', metodo: 'optimizador', e8: null};
 const METODOS_GEN = {optimizador: 'Optimizador de cuotas', motor: 'Motor predictivo'};
+const FECHA_TABLA_MOTOR = 'el 1/01/2027';   // desde entonces el motor publica su boleto para cada estructura
 try { maxTxt = localStorage.getItem('quinihub:maxTotal') || ''; } catch (e) {}
 try {
   const g = JSON.parse(localStorage.getItem('quinihub:generador') || 'null') || {};
@@ -620,15 +629,17 @@ function leerPresupuesto(texto) {
   return {ok: true, valor: v};
 }
 /* Las estructuras de la tabla publicada que caben en el presupuesto de Quiniela y, si se da, en el
-   maximo total con el Elige 8 elegido. Con un presupuesto no valido no devuelve ninguna. */
-function estructurasQueCaben(porEstructura, presupuesto, maxTotal, ocho) {
+   maximo total con el Elige 8 elegido. Con un presupuesto no valido no devuelve ninguna.
+   orden 'motor': la tabla es la del motor y manda SU estimacion del 14 (P14_motor); si no, la de las cuotas. */
+function estructurasQueCaben(porEstructura, presupuesto, maxTotal, ocho, orden) {
   if (!(presupuesto >= 0.75)) return [];
   return Object.entries(porEstructura || {}).map(([k, v]) => {
     if (!v || !v.signos) return null;
     const [tr, d] = k.split('T+').map(x => parseInt(x, 10)), signos = String(v.signos).trim().split(/\s+/).map(ordenar);
     const m = medidas(signos, ocho || []);
-    return {k, t: tr, d, cols: m.cols, coste: m.quiniela, total: m.total, p14: m.p14, signos};
-  }).filter(x => x && x.coste <= presupuesto + 1e-9 && (maxTotal == null || x.total <= maxTotal + 1e-9)).sort((a, z) => z.p14 - a.p14);
+    return {k, t: tr, d, cols: m.cols, coste: m.quiniela, total: m.total, p14: m.p14, pm: Number(v.P14_motor) || 0, signos};
+  }).filter(x => x && x.coste <= presupuesto + 1e-9 && (maxTotal == null || x.total <= maxTotal + 1e-9))
+    .sort((a, z) => orden === 'motor' ? (z.pm - a.pm) || (a.cols - z.cols) || (z.p14 - a.p14) : z.p14 - a.p14);
 }
 /* ---- Generador integrado (25/12/2026). Ninguna de estas funciones calcula probabilidades nuevas ni coloca
    signos por su cuenta: eligen entre boletos YA publicados (la tabla del optimizador, por_estructura, y el
@@ -658,7 +669,11 @@ function cuentasDe(b, ocho, max) {
    datos: {porEstructura (la tabla publicada), motor (los 14 signos del boleto del motor)}.
    - optimizador por presupuesto: la primera de estructurasQueCaben (la de mas 14 dentro de los limites).
    - optimizador por estructura: la fila de la tabla con ESOS triples y dobles; si no esta, no se sustituye.
-   - motor: publica un unico boleto; se carga si cabe o si es la estructura pedida, y si no se dice por que.
+   - motor (desde el 1/01/2027, datos.motorEstructura): la tabla de SU boleto para cada estructura, con sus
+     prioridades de cobertura. Por presupuesto, la que mas 14 da segun el propio motor entre las que caben;
+     por estructura, la fila pedida. r.original dice si es su boleto original; r.pm, su estimacion del 14.
+   - motor sin tabla (predicciones anteriores): solo su boleto original; se carga si cabe o si es la
+     estructura pedida, y si no se dice por que (sinTabla).
    Devuelve {ok: true, signos, clave, t, d, cols, coste, elige8, total, p14, p13, exceso, otras} o
    {ok: false, causa, ...} con los datos para explicarlo. Nunca devuelve un boleto que no sea el pedido. */
 function generarDe(cfg, datos) {
@@ -669,15 +684,22 @@ function generarDe(cfg, datos) {
     return {ok: true, signos: signos.slice(), clave: clave || `${m.triples}T+${m.dobles}D`, t: m.triples, d: m.dobles, cols: m.cols,
             coste: m.quiniela, elige8: m.elige8, total: m.total, p14: m.p14, p13: m.p13, exceso: excesoDe(m.total, tope), otras: 0}; };
   const motor = Array.isArray(datos.motor) && datos.motor.length === 14 && datos.motor.every(x => /^[1X2]{1,3}$/.test(x)) ? de(datos.motor) : null;
-  if (cfg.metodo === 'motor' && !motor) return {ok: false, causa: 'sin_motor'};
+  const tablaM = datos.motorEstructura || {}, hayTablaM = Object.keys(tablaM).length > 0;
+  const delMotor = (signos, clave, pm) => ({...de(signos, clave), pm: pm || null, original: !!motor && motor.signos.join(' ') === signos.join(' ')});
+  if (cfg.metodo === 'motor' && !motor && !hayTablaM) return {ok: false, causa: 'sin_motor'};
   if (cfg.metodo !== 'motor' && !Object.keys(tabla).length) return {ok: false, causa: 'sin_tabla'};
   if (cfg.por === 'presupuesto') {
     const pr = leerPresupuesto(cfg.presupuesto);
     if (!pr.ok) return {ok: false, causa: 'presupuesto', motivo: pr.motivo};
+    if (cfg.metodo === 'motor' && hayTablaM) {
+      const lista = estructurasQueCaben(tablaM, pr.valor, tope, ocho, 'motor');
+      if (!lista.length) return {ok: false, causa: 'ninguna_cabe', presupuesto: pr.valor, max: tope, conElige8: ocho.length === 8};
+      return {...delMotor(lista[0].signos, lista[0].k, lista[0].pm), otras: lista.length - 1};
+    }
     if (cfg.metodo === 'motor') {
-      if (motor.coste > pr.valor + 1e-9) return {ok: false, causa: 'motor_no_cabe', cols: motor.cols, coste: motor.coste, presupuesto: pr.valor};
-      if (motor.exceso) return {ok: false, causa: 'motor_supera_maximo', total: motor.total, max: tope};
-      return motor;
+      if (motor.coste > pr.valor + 1e-9) return {ok: false, causa: 'motor_no_cabe', sinTabla: true, cols: motor.cols, coste: motor.coste, presupuesto: pr.valor};
+      if (motor.exceso) return {ok: false, causa: 'motor_supera_maximo', sinTabla: true, total: motor.total, max: tope};
+      return {...motor, original: true};
     }
     const lista = estructurasQueCaben(tabla, pr.valor, tope, ocho);
     if (!lista.length) return {ok: false, causa: 'ninguna_cabe', presupuesto: pr.valor, max: tope, conElige8: ocho.length === 8};
@@ -685,15 +707,47 @@ function generarDe(cfg, datos) {
   }
   const precio = precioDe(cfg.d, cfg.t);
   if (!precio) return {ok: false, causa: 'imposible'};
+  if (cfg.metodo === 'motor' && hayTablaM) {
+    const filaM = tablaM[`${cfg.t}T+${cfg.d}D`], sm = filaM && filaM.signos ? String(filaM.signos).trim().split(/\s+/).map(ordenar) : [];
+    const rm = sm.length === 14 && sm.every(x => x) ? delMotor(sm, `${cfg.t}T+${cfg.d}D`, Number(filaM.P14_motor) || null) : null;
+    if (!rm || rm.t !== cfg.t || rm.d !== cfg.d) return {ok: false, causa: 'motor_no_publica', t: cfg.t, d: cfg.d};
+    return rm;
+  }
   if (cfg.metodo === 'motor') {
-    if (motor.t !== cfg.t || motor.d !== cfg.d) return {ok: false, causa: 'motor_otra', mt: motor.t, md: motor.d, coste: motor.coste, t: cfg.t, d: cfg.d};
-    return motor;
+    if (motor.t !== cfg.t || motor.d !== cfg.d) return {ok: false, causa: 'motor_otra', sinTabla: true, mt: motor.t, md: motor.d, coste: motor.coste, t: cfg.t, d: cfg.d};
+    return {...motor, original: true};
   }
   const clave = `${cfg.t}T+${cfg.d}D`, fila = tabla[clave];
   const signos = fila && fila.signos ? String(fila.signos).trim().split(/\s+/).map(ordenar) : [];
   const r = signos.length === 14 && signos.every(x => x) ? de(signos, clave) : null;
   if (!r || r.t !== cfg.t || r.d !== cfg.d) return {ok: false, causa: 'no_publicada', t: cfg.t, d: cfg.d};
   return r;
+}
+/* Comparacion justa (1/01/2027): el boleto de la pantalla, el del optimizador de cuotas y el del motor con
+   la MISMA estructura (y por tanto el mismo precio), mas los borradores que se pasen. Todas las cifras
+   salen de la misma referencia (medidas: las cuotas fechadas de la pagina); pMotor, si se da, es la
+   estimacion propia del motor y va aparte. datos: {porEstructura, motorEstructura, motor, pMotor}.
+   Devuelve {clave, t, d, columnas: [{id, nombre, signos | null, falta, cols, coste, empates, fijos,
+   expuestos, p14, p13, pm, dif (partidos distintos a la pantalla), igual}]}. */
+function compararMetodos(actual, datos, borradores) {
+  const ma = medidas(actual, []), clave = `${ma.triples}T+${ma.dobles}D`;
+  const deFila = f => { const s = f && f.signos ? String(f.signos).trim().split(/\s+/).map(ordenar) : []; return s.length === 14 && s.every(x => x) ? s : null; };
+  const conMotor = b => Array.isArray(datos.pMotor) && datos.pMotor.length === 14 ? b.reduce((v, x, i) => v * [...x].reduce((k, s) => k + datos.pMotor[i][s], 0), 1) : null;
+  const col = (id, nombre, signos, falta) => {
+    if (!signos) return {id, nombre, signos: null, falta};
+    const m = medidas(signos, []), fj = fijosDe(signos, []);
+    return {id, nombre, signos: signos.slice(), cols: m.cols, coste: m.quiniela, estructura: `${m.triples}T+${m.dobles}D`,
+            empates: signos.filter(x => x.includes('X')).length, fijos: fj.length, expuestos: fj.filter(f => f.expuesto).length,
+            p14: m.p14, p13: m.p13, pm: conMotor(signos), dif: signos.map((x, n) => x !== actual[n] ? n + 1 : 0).filter(Boolean),
+            igual: signos.join(' ') === actual.join(' ')};
+  };
+  const hayM = Object.keys(datos.motorEstructura || {}).length > 0, orig = Array.isArray(datos.motor) && datos.motor.length === 14 ? datos.motor : null;
+  const columnas = [col('pantalla', 'En pantalla', actual),
+    col('optimizador', 'Optimizador de cuotas', deFila((datos.porEstructura || {})[clave]), 'no publica esta estructura'),
+    col('motor', 'Motor predictivo', hayM ? deFila(datos.motorEstructura[clave]) : null, hayM ? 'no publica esta estructura' : 'esta predicción solo trae su boleto original')];
+  if (orig) columnas.push(col('original', 'Motor · boleto original', orig));
+  (borradores || []).forEach((b, n) => { if (Array.isArray(b.bet) && b.bet.length === 14) columnas.push(col('l' + n, b.nombre || 'Borrador ' + (n + 1), b.bet)); });
+  return {clave, t: ma.triples, d: ma.dobles, columnas};
 }
 /* Modalidad mixta: los partidos marcados como del usuario se quedan como estan y el resto sale del boleto
    generado. Dice que estructura queda y si es la que se pidio (puede no serlo: no se recoloca nada). */
@@ -891,6 +945,12 @@ async function cargar() {
   E.ref = String(meta.signos || '').trim() ? (Array.isArray(meta.signos) ? meta.signos : String(meta.signos).split(/\s+/)) : null;
   E.porEstructura = meta.por_estructura || {};
   E.motor = E.partidos.map(p => ordenar(String(p.signo_final || '1').toUpperCase()) || '1');
+  const bm = pred.boletos_motor_por_estructura || {};
+  E.motorEstructura = bm.estado === 'ok' && bm.tabla ? bm.tabla : {};
+  /* Las probabilidades finales del propio motor: solo para ensenar su estimacion aparte, nunca mezcladas con las cuotas. */
+  E.pMotor = E.partidos.map(p => { const q = p.probabilidades || {}, v = [...S].map(s => Number(q[s]) || 0), tot = v[0] + v[1] + v[2];
+    return tot > 0 ? {1: v[0] / tot, X: v[1] / tot, 2: v[2] / tot} : null; });
+  if (E.pMotor.length !== 14 || E.pMotor.some(q => !q)) E.pMotor = [];
   E.plenoInfo = pred.pleno15 || {};
   const [rCapt, rObs, rAlt, rReg, jug, jor, forma, ctx] = await Promise.all([
     leerEstado(`data/memoria_ia/capturas_mercado/${E.temporada}/jornada_${E.jornada}.json`),
@@ -1166,7 +1226,7 @@ function enfocar(n, conservar) { if (n > 13) return enfocarPleno(); enPleno = fa
 document.addEventListener('click', ev => {
   const t = ev.target;
   if (t.dataset.vermas) { const o = t.closest('.obs'); o.querySelector('.corto').hidden = t.dataset.vermas === '1'; o.querySelector('.largo').hidden = t.dataset.vermas !== '1'; return; }
-  if (!t.closest('.menu') && !t.closest('#genOtras') && !t.closest('#btnVariantes')) { $('menuGenerar').hidden = true; $('menuVariantes').hidden = true; }
+  if (!t.closest('.menu') && !t.closest('#genOtras') && !t.closest('#genVerOtras') && !t.closest('#btnVariantes')) { $('menuGenerar').hidden = true; $('menuVariantes').hidden = true; }
   if (t.closest('.toast')) { if (t.id === 'toastDeshacer') deshacer(); return quitarToast(); }
   const fila = t.closest('.row[data-fila]');
   if (fila) {
@@ -1198,6 +1258,15 @@ document.addEventListener('click', ev => {
   if (t.id === 'verFijos' || t.id === 'verFijos2') return ventanaFijos();
   if (t.id === 'verPronostico') return ventanaPronostico();
   if (t.id === 'quitarComparar') { comparar = null; return pintar(); }
+  if (t.dataset.metodos) { $('menuGenerar').hidden = true; $('menuVariantes').hidden = true; return ventanaMetodos(); }
+  if (t.dataset.metCargar || t.dataset.metComparar) {
+    const x = ((E._metodos || {}).columnas || []).find(k => k.id === (t.dataset.metCargar || t.dataset.metComparar)); if (!x || !x.signos) return;
+    const [xt, xd] = x.estructura.split('T+').map(v => parseInt(v, 10));
+    const origen = x.id === 'optimizador' ? procedenciaDe('optimizador', {t: xt, d: xd}) : x.id === 'motor' || x.id === 'original' ? procedenciaDe('motor', {t: xt, d: xd, original: x.id === 'original' || x.signos.join(' ') === E.motor.join(' ')}) : 'La variante «' + x.nombre + '»';
+    cerrarCapa();
+    if (t.dataset.metCargar) return cargarBoleto({...copia(), bet: x.signos.slice(), mios: [], origen}, x.nombre);
+    comparar = {nombre: x.nombre, bet: x.signos.slice(), e8: [], soloSignos: true}; return pintar();
+  }
   if (t.id === 'cargarIgual' && pendienteDeCargar) { const est = pendienteDeCargar; cerrarCapa(); return poner(est, true); }
   if (t.dataset.cerrar || t.classList.contains('velo')) return cerrarCapa();
 });
@@ -1476,6 +1545,31 @@ function descartadasHtml(d) {
   const l = d.descartadas_del_ojeador || [];
   return l.length ? `<small class="muted" style="display:block;margin-top:4px">No valen como selección del ojeador: ${l.map(x => `${x.num}. ${esc(((E.partidos[x.num - 1] || {}).local || '') + ' - ' + ((E.partidos[x.num - 1] || {}).visitante || ''))} ${esc(x.signo || '')} (${esc(x.motivo || '')})`).join('; ')}.</small>` : '';
 }
+/* Comparacion justa entre metodos: misma estructura (la del boleto en pantalla), mismo precio y la misma
+   referencia de cuotas para todos. La estimacion propia del motor va en su fila, aparte. No cambia el boleto. */
+function ventanaMetodos() {
+  const c = compararMetodos(bet, {porEstructura: E.porEstructura, motorEstructura: E.motorEstructura, motor: E.motor, pMotor: E.pMotor}, variantesLocales().slice(0, 3));
+  E._metodos = c;
+  const cols = c.columnas, hay = x => !!x.signos, precio = precioDe(c.d, c.t);
+  const celda = (x, f) => `<td class="n">${hay(x) ? f(x) : '—'}</td>`;
+  const fila = (titulo, f, clase) => `<tr${clase ? ` class="${clase}"` : ''}><td><b>${titulo}</b></td>${cols.map(x => celda(x, f)).join('')}</tr>`;
+  const accion = x => !hay(x) ? '' : x.id === 'pantalla' ? '<i>tu boleto</i>' : x.igual ? '<i>igual que el tuyo</i>' :
+    `<button class="mini" data-met-cargar="${x.id}">Cargar</button> <button class="mini" data-met-comparar="${x.id}" title="La enseña al lado de tu boleto, partido a partido, sin cargarla">Ver al lado</button>`;
+  abrirCapa(`<div class="line"><h3>Comparar métodos · ${estr(c.t, c.d)} · ${precio.cols} col · ${eur(precio.coste)}</h3><span><span class="tag gris">Esta ventana no cambia el boleto</span>　<button data-cerrar="1">Cerrar</button></span></div>` +
+    `<p class="muted" style="font-size:14px">Cada método coloca la misma estructura que tienes en pantalla, así que cuestan lo mismo. Las filas de «14 aciertos» y «13 o más» usan la misma referencia para todos: ${esc(E.fuente || 'las cuotas de la página')}${E.capturaEn ? ', ' + fechaCorta(E.capturaEn) + ' UTC' : ''}. Sin Elige 8.</p>` +
+    `<div class="met-caja"><table class="t met"><tr><th>Partido</th>${cols.map(x => `<th>${esc(x.nombre)}${hay(x) && x.estructura !== c.clave ? `<small>${estr(...x.estructura.split('T+').map(v => parseInt(v, 10)))}</small>` : ''}<div class="met-bot">${accion(x)}</div></th>`).join('')}</tr>` +
+    E.partidos.map((p, n) => `<tr><td>${p.num}. ${esc(p.local)} – ${esc(p.visitante)}</td>${cols.map(x => hay(x) ? `<td class="n${x.dif.includes(n + 1) ? ' dif' : ''}">${esc(x.signos[n])}</td>` : n === 0 ? `<td class="falta" rowspan="14">${esc(x.falta)}</td>` : '').join('')}</tr>`).join('') +
+    fila('Columnas y coste', x => `${x.cols} · ${eur(x.coste)}`, 'sep') +
+    fila('Empates cubiertos', x => x.empates) +
+    fila('Fijos expuestos', x => `${x.expuestos} de ${x.fijos}`) +
+    fila('14 aciertos', x => pct(x.p14, 3)) +
+    fila('13 o más', x => pct(x.p13, 2)) +
+    (E.pMotor.length ? fila('14 según el propio motor', x => x.pm == null ? '—' : pct(x.pm, 3), 'motor') : '') +
+    `</table></div>` +
+    `<p class="muted" style="font-size:13px">En amarillo, los partidos en los que un boleto se aparta del tuyo. «Fijos expuestos» cuenta los fijos cuyo signo o cuyo favorito no llega al 45 % con esas mismas cuotas.` +
+    (E.pMotor.length ? ' La última fila es la estimación del motor con sus propias probabilidades: sirve para ver cómo se valora él, no para compararla con las filas de cuotas.' : '') +
+    (Object.keys(E.motorEstructura).length ? ' El motor a medida coloca los triples y los dobles con sus mismas prioridades de cobertura; su boleto original se conserva en su columna.' : ` Esta predicción es anterior ${FECHA_TABLA_MOTOR.replace(/^el /, 'al ')}: del motor solo trae su boleto original.`) + '</p>');
+}
 function ventanaMarco(titulo, pestana) {
   abrirCapa(`<div class="cab"><b>${esc(titulo)}</b><button data-cerrar="1">Cerrar</button></div><iframe title="${esc(titulo)}" src="clasica.html"></iframe>`, true);
   prepararMarco(document.querySelector('.modal.marco iframe'), pestana);
@@ -1486,26 +1580,33 @@ function listaGenerar() {
   const pr = leerPresupuesto(presTxt), mx = leerPresupuesto(maxTxt), hayMax = !mx.vacio;
   if (!pr.ok) return `<div class="fila aviso-fila">${pr.motivo}</div>`;
   if (hayMax && !mx.ok) return `<div class="fila aviso-fila">Máximo total: ${mx.motivo.replace('Escribe un presupuesto.', 'déjalo vacío si no quieres límite.')}</div>`;
-  const ocho = e8.length === 8 ? e8 : [], lista = estructurasQueCaben(E.porEstructura, pr.valor, hayMax ? mx.valor : null, ocho).slice(0, 6);
-  if (!Object.keys(E.porEstructura).length) return '<div class="fila">La predicción publicada no trae la tabla de estructuras.</div>';
-  if (!lista.length) return `<div class="fila aviso-fila">Ninguna estructura de la tabla cabe en ${eur(pr.valor)} de Quiniela${hayMax ? ' y ' + eur(mx.valor) + ' en total' : ''}.</div>`;
-  return lista.map(x => `<div class="fila"><span class="sig">${x.t}T + ${x.d}D · ${x.cols} col · Quiniela ${eur(x.coste)}${ocho.length ? ' · total ' + eur(x.total) : ''} · 14: ${pct(x.p14, 3)}</span><button data-estructura="${esc(x.k)}">Cargar</button></div>`).join('');
+  const esMotor = gen.metodo === 'motor', tabla = esMotor ? E.motorEstructura : E.porEstructura;
+  if (!Object.keys(tabla).length) return `<div class="fila">${esMotor ? `Esta predicción es anterior ${FECHA_TABLA_MOTOR.replace(/^el /, 'al ')}: del motor solo trae su boleto original, que está más abajo.` : 'La predicción publicada no trae la tabla de estructuras del optimizador.'}</div>`;
+  const ocho = e8.length === 8 ? e8 : [], lista = estructurasQueCaben(tabla, pr.valor, hayMax ? mx.valor : null, ocho, esMotor ? 'motor' : null).slice(0, 6);
+  if (!lista.length) return `<div class="fila aviso-fila">Ninguna estructura ${esMotor ? 'del motor' : 'de la tabla'} cabe en ${eur(pr.valor)} de Quiniela${hayMax ? ' y ' + eur(mx.valor) + ' en total' : ''}.</div>`;
+  return lista.map(x => `<div class="fila"><span class="sig${esMotor ? ' doble' : ''}">${x.t}T + ${x.d}D · ${x.cols} col · Quiniela ${eur(x.coste)}${ocho.length ? ' · total ' + eur(x.total) : ''} · 14: ${pct(x.p14, 3)}` +
+    `${esMotor ? `<small>Según el propio motor: ${pct(x.pm, 3)}${x.signos.join(' ') === E.motor.join(' ') ? ' · es su boleto original' : ''}</small>` : ''}</span><button data-estructura="${esc(x.k)}" data-de="${esMotor ? 'motor' : 'optimizador'}">Cargar</button></div>`).join('');
 }
 /* La referencia y el boleto del motor, con lo que costarian con el Elige 8 marcado y si pasan del maximo. */
 function filasCarga() {
   const fila = (titulo, signos, dato) => {
-    if (!signos) return `<div class="fila"><span class="sig">${titulo}</span><button disabled>Cargar</button></div>`;
+    if (!signos) return `<div class="fila"><span class="sig doble">${titulo}<small>No viene en esta predicción</small></span></div>`;
     const m = medidas(signos, e8), ex = excesoDe(m.total, maxTotal());
     return `<div class="fila"><span class="sig doble">${titulo}<small>${m.cols} col · Quiniela ${eur(m.quiniela)}${e8.length === 8 ? ' · total ' + eur(m.total) : ''}` +
       `${ex ? ` · <b class="aviso-fila">supera tu máximo en ${eur(ex)}</b>` : ''}</small></span><button data-cargar="${dato}">Cargar</button></div>`;
   };
-  return fila('Referencia de la web a por 14', E.ref ? E.ref.map(ordenar) : null, 'ref') + fila('Boleto del motor (pestaña Predicción)', E.motor, 'motor');
+  const mo = medidas(E.motor, []);
+  return fila('Referencia de la web a por 14', E.ref ? E.ref.map(ordenar) : null, 'ref') + fila(`Boleto original del motor · ${estr(mo.triples, mo.dobles)} (pestaña Predicción)`, E.motor, 'motor');
 }
 function menuGenerar() {
+  const esMotor = gen.metodo === 'motor';
   $('menuGenerar').innerHTML = `<h3>Otras estructuras y otros boletos</h3>` +
-    `<p class="muted" style="font-size:13px;margin:0 0 4px">Estructuras de la tabla del optimizador que caben en tu presupuesto de Quiniela${maxTotal() != null ? ' y en tu máximo total' : ''}. La primera es la que carga «Generar quiniela» por presupuesto.</p>` +
+    `<p class="muted" style="font-size:13px;margin:0 0 4px"><b>${METODOS_GEN[gen.metodo]}.</b> Estructuras que caben en tu presupuesto de Quiniela${maxTotal() != null ? ' y en tu máximo total' : ''}. La primera es la que carga «Generar quiniela» por presupuesto.</p>` +
     `<div id="listaGenerar">${listaGenerar()}</div>` +
-    `<p class="muted" style="font-size:13px">Cada fila es el boleto que más sube el 14 con esa estructura y solo las cuotas. El total cuenta el Elige 8 que tengas marcado.</p>` +
+    `<p class="muted" style="font-size:13px">${esMotor
+      ? 'Cada fila es el boleto del motor con esa estructura, colocado con sus propias prioridades de cobertura. «14» usa las cuotas de la página, como todo el boleto; «según el propio motor» es su estimación y manda para elegir por presupuesto.'
+      : 'Cada fila es el boleto que más sube el 14 con esa estructura y solo las cuotas.'} El total cuenta el Elige 8 que tengas marcado.</p>` +
+    `<div class="fila"><span class="sig doble">Comparar métodos<small>Cuotas, motor y tus borradores con la estructura del boleto en pantalla</small></span><button data-metodos="1">Comparar</button></div>` +
     `<div id="filasCarga">${filasCarga()}</div>` +
     `<div class="fila" style="border:0"><span class="sig">Generador clásico, con todos sus controles</span><button data-marco="prediccion">Abrir</button></div>`;
 }
@@ -1513,7 +1614,7 @@ function menuGenerar() {
 const configGen = () => ({por: gen.por, metodo: gen.metodo, presupuesto: presTxt, maxTotal: maxTxt, d: gen.d, t: gen.t, ocho: e8On && e8.length === 8 ? e8 : []});
 /* Lo que cargaria el boton ahora mismo, ya con la modalidad: en mixta, con los partidos del usuario dentro. */
 function previstoGen() {
-  const cfg = configGen(), r = generarDe(cfg, {porEstructura: E.porEstructura, motor: E.motor});
+  const cfg = configGen(), r = generarDe(cfg, {porEstructura: E.porEstructura, motor: E.motor, motorEstructura: E.motorEstructura});
   if (!r.ok || gen.modalidad !== 'mixta' || !mios.length) return r;
   const mz = mezclaMixta(bet, r.signos, mios), m = medidas(mz.signos, cfg.ocho), pr = leerPresupuesto(presTxt);
   return {...r, signos: mz.signos, mixta: mz, pedido: {clave: r.clave, coste: r.coste}, t: m.triples, d: m.dobles, cols: m.cols, coste: m.quiniela,
@@ -1524,12 +1625,15 @@ const estr = (tr, d) => `${tr}T + ${d}D`;
 function motivoGen(r) {
   if (r.causa === 'presupuesto') return r.motivo;
   if (r.causa === 'maximo') return 'Máximo total: ' + r.motivo.replace('Escribe un presupuesto.', 'déjalo vacío si no quieres límite.').replace(/^Ese presupuesto/, 'ese importe').replace(/^Presupuesto insuficiente/, 'importe insuficiente');
-  if (r.causa === 'sin_tabla') return 'La predicción publicada no trae la tabla de estructuras del optimizador.';
+  if (r.causa === 'sin_tabla') return 'La predicción publicada no trae la tabla de estructuras del optimizador. Puedes usar el motor predictivo o la modalidad manual.';
   if (r.causa === 'sin_motor') return 'La predicción publicada no trae el boleto del motor.';
-  if (r.causa === 'ninguna_cabe') return `Ninguna estructura cabe en ${eur(r.presupuesto)} de Quiniela${r.max != null ? ' y ' + eur(r.max) + ' en total' : ''}${r.conElige8 ? ', con tu Elige 8 dentro' : ''}.`;
-  if (r.causa === 'motor_no_cabe') return `El motor publica un solo boleto, de ${r.cols} columnas (${eur(r.coste)}), y no cabe en ${eur(r.presupuesto)}.`;
-  if (r.causa === 'motor_supera_maximo') return `El boleto del motor cuesta ${eur(r.total)} y tu máximo total es ${eur(r.max)}.`;
-  if (r.causa === 'motor_otra') return `El motor publica un solo boleto, de ${estr(r.mt, r.md)} (${eur(r.coste)}): no tiene ${estr(r.t, r.d)}.`;
+  if (r.causa === 'ninguna_cabe') return `Ninguna estructura ${gen.metodo === 'motor' ? 'del motor ' : ''}cabe en ${eur(r.presupuesto)} de Quiniela${r.max != null ? ' y ' + eur(r.max) + ' en total' : ''}${r.conElige8 ? ', con tu Elige 8 dentro' : ''}. Lo mínimo es una columna: 0,75 €${r.conElige8 ? ' más el Elige 8' : ''}.`;
+  /* Predicciones publicadas antes de que el motor diera su tabla: solo existe su boleto original, y se dice. */
+  const ANTES = `Esta predicción es anterior ${FECHA_TABLA_MOTOR.replace(/^el /, 'al ')} y del motor solo trae su boleto original`;
+  if (r.causa === 'motor_no_cabe') return `${ANTES}, de ${r.cols} columnas (${eur(r.coste)}): no cabe en ${eur(r.presupuesto)}.`;
+  if (r.causa === 'motor_supera_maximo') return `${ANTES}: cuesta ${eur(r.total)} y tu máximo total es ${eur(r.max)}.`;
+  if (r.causa === 'motor_otra') return `${ANTES}, de ${estr(r.mt, r.md)} (${eur(r.coste)}): no tiene ${estr(r.t, r.d)}.`;
+  if (r.causa === 'motor_no_publica') return `El motor no publica ${estr(r.t, r.d)}: llega a 7 triples y 10 dobles. No se sustituye por otra.`;
   if (r.causa === 'no_publicada') return `El optimizador no publica ${estr(r.t, r.d)}: su tabla no llega a esa estructura. No se sustituye por otra.`;
   return 'Esa combinación de dobles y triples no cabe en 14 partidos.';
 }
@@ -1551,10 +1655,11 @@ function pintarGenerador() {
   // Contadores: en «por dobles y triples» los mueve el usuario; en «por presupuesto» ensenan lo que saldria.
   const d = porPres ? (r.ok ? r.d : null) : gen.d, tr = porPres ? (r.ok ? r.t : null) : gen.t;
   $('gD').textContent = d == null ? '–' : d; $('gT').textContent = tr == null ? '–' : tr;
-  for (const id of ['gDob', 'gTri']) $(id).classList.toggle('apagado', manual || porPres);
+  for (const id of ['gDob', 'gTri']) { $(id).classList.toggle('apagado', manual); $(id).title = manual ? 'En manual la estructura es la que marcas en el boleto' : porPres ? 'Lo que sale con ese presupuesto. Pulsa + o − para elegir tú los dobles y triples' : id === 'gDob' ? 'Partidos con dos signos' : 'Partidos con los tres signos'; }
+  const bd = porPres && d != null ? d : gen.d, bt = porPres && tr != null ? tr : gen.t;
   document.querySelectorAll('[data-paso]').forEach(b => {
-    const [cual, delta] = b.dataset.paso.split(':'), n = pasoDe(gen.d, gen.t, cual, +delta);
-    b.disabled = manual || porPres || (n.d === gen.d && n.t === gen.t);
+    const [cual, delta] = b.dataset.paso.split(':'), n = pasoDe(bd, bt, cual, +delta);
+    b.disabled = manual || (n.d === bd && n.t === bt);
   });
   $('e8Sw').setAttribute('aria-checked', e8On);
   $('e8Txt').textContent = e8On ? `${e8.length}/8` : 'no';
@@ -1562,16 +1667,19 @@ function pintarGenerador() {
   // El resumen de lo que saldria, o por que no sale nada.
   const res = $('genResumen'), btn = $('btnGenerar');
   let h, titulo = '';
-  if (manual) h = 'Modalidad manual: marca los signos, el Pleno al 15 y el Elige 8 en el boleto.';
+  if (manual) h = 'Modalidad manual: el boleto es el que marcas tú. Método, presupuesto y estructura no se usan.';
   else if (!r.ok) { titulo = motivoGen(r); h = `<span class="${r.causa === 'presupuesto' || r.causa === 'maximo' || r.causa === 'imposible' ? 'rojo' : 'ambar'}">${esc(titulo)}</span>` +
-    (r.causa === 'motor_otra' ? ` <button class="enlace" data-gen-estructura="${r.md}:${r.mt}">Poner la suya</button>` : ''); }
+    (r.causa === 'motor_otra' ? ` <button class="enlace" data-gen-estructura="${r.md}:${r.mt}">Poner la suya</button>` : '') +
+    (r.causa === 'motor_no_publica' || r.causa === 'no_publicada' ? ` <button class="enlace" id="genVerOtras">Ver las que sí hay</button>` : ''); }
   else {
-    h = `<b>${estr(r.t, r.d)}</b><span class="opc"> · ${14 - r.t - r.d} fijos</span> · ${r.cols} ${r.cols === 1 ? 'columna' : 'columnas'} · <b>${eur(r.coste)}</b>` +
-      (r.elige8 ? ` · con Elige 8 <b>${eur(r.total)}</b>` : '') + ` · 14: ${pct(r.p14, 3)}`;
+    h = `<b>${estr(r.t, r.d)}</b><span class="opc"> · ${14 - r.t - r.d} fijos</span><span class="opc2"> · ${r.cols} ${r.cols === 1 ? 'columna' : 'columnas'}</span> · <b>${eur(r.coste)}</b>` +
+      (r.elige8 ? ` · con Elige 8 <b>${eur(r.total)}</b>` : '') + ` · 14: ${pct(r.p14, 3)}` +
+      (gen.metodo === 'motor' && !r.mixta ? `<span class="opc"> · ${r.original ? 'su boleto original' : 'a medida'}</span>` : '');
+    if (gen.metodo === 'motor' && !r.mixta) titulo = `Motor predictivo, ${r.original ? 'su boleto original' : 'a medida con sus prioridades de cobertura'}. 14 con las cuotas de la página: ${pct(r.p14, 3)}` + (r.pm ? `; según el propio motor: ${pct(r.pm, 3)} (estimación suya, no comparable con la de las cuotas).` : '.');
     if (r.mixta) h = `<span class="${r.mixta.igual && !r.pasaPresupuesto ? '' : 'ambar'}">${r.mixta.conservados === 1 ? 'Con tu partido a mano' : 'Con tus ' + r.mixta.conservados + ' partidos a mano'}${r.mixta.igual ? '' : ', no queda ' + estr(...r.pedido.clave.split('T+').map(x => parseInt(x, 10)))}:</span> ` + h;
     else if (gen.modalidad === 'mixta') h = 'Sin signos a mano, igual que la automática: ' + h;
     if (r.exceso) h += ` · <span class="rojo">supera tu máximo en ${eur(r.exceso)}</span>`;
-    if (r.cols === 1) titulo = 'Precio de una columna. La versión clásica cuenta un mínimo de 1,50 €.';
+    if (r.cols === 1) titulo = (titulo ? titulo + ' ' : '') + 'Precio de una columna. La versión clásica cuenta un mínimo de 1,50 €.';
   }
   res.innerHTML = h; res.title = titulo || res.textContent;
   btn.disabled = manual || !r.ok;
@@ -1588,11 +1696,15 @@ function avisar(html) {
 }
 /* «Generar quiniela»: carga lo previsto. Pasa por cargarBoleto, asi que un boleto que supera el maximo total
    o que no es el pedido (mixta) no sustituye al de la pantalla sin preguntarlo antes. */
+/* La procedencia que se lee junto a «Mi quiniela»: metodo, estructura y, en el motor, si es su boleto original. */
+function procedenciaDe(metodo, r) {
+  return metodo === 'motor' ? `Motor predictivo · ${estr(r.t, r.d)} · ${r.original ? 'original' : 'a medida'}` : `Optimizador de cuotas · ${estr(r.t, r.d)}`;
+}
 function generar() {
   const r = previstoGen();
   if (gen.modalidad === 'manual' || !r.ok) return pintarGenerador();
   const nombreMetodo = METODOS_GEN[gen.metodo];
-  let etiqueta = 'Generado por: ' + nombreMetodo, aviso = null;
+  let etiqueta = procedenciaDe(gen.metodo, r), aviso = null;
   if (r.mixta) {
     etiqueta = `Mixta: ${nombreMetodo} + lo tuyo`;
     const [pt, pd] = r.pedido.clave.split('T+').map(x => parseInt(x, 10));
@@ -1616,10 +1728,14 @@ $('generador').addEventListener('click', ev => {
   const t = ev.target.closest('button'); if (!t || t.closest('.menu')) return;
   if (t.dataset.genPor) { gen.por = t.dataset.genPor; guardarGen(); return pintar(); }
   if (t.dataset.genModalidad) { gen.modalidad = t.dataset.genModalidad; guardarGen(); return pintar(); }
-  if (t.dataset.paso) { const [cual, delta] = t.dataset.paso.split(':'); Object.assign(gen, pasoDe(gen.d, gen.t, cual, +delta)); guardarGen(); return pintarGenerador(); }
+  if (t.dataset.paso) { const [cual, delta] = t.dataset.paso.split(':');
+    // En «por presupuesto» los contadores ensenan lo que sale: tocarlos es pasar a elegir la estructura, desde esa.
+    if (gen.por === 'presupuesto') { const r = previstoGen(); if (r.ok && !r.mixta) { gen.d = r.d; gen.t = r.t; } gen.por = 'estructura'; Object.assign(gen, pasoDe(gen.d, gen.t, cual, +delta)); guardarGen(); return pintar(); }
+    Object.assign(gen, pasoDe(gen.d, gen.t, cual, +delta)); guardarGen(); return pintarGenerador(); }
   if (t.dataset.genEstructura) { const [d, tr] = t.dataset.genEstructura.split(':').map(Number); gen.d = d; gen.t = tr; guardarGen(); return pintarGenerador(); }
   if (t.id === 'e8Sw') return conmutarE8();
   if (t.id === 'genOtras') { $('menuVariantes').hidden = true; $('menuGenerar').hidden = !$('menuGenerar').hidden; if (!$('menuGenerar').hidden) menuGenerar(); return; }
+  if (t.id === 'genVerOtras') { $('menuVariantes').hidden = true; $('menuGenerar').hidden = false; return menuGenerar(); }
   if (t.id === 'btnGenerar') return generar();
 });
 function variantesLocales() { try { return JSON.parse(localStorage.getItem(claveVariantes()) || '[]'); } catch (e) { return []; } }
@@ -1640,7 +1756,7 @@ function menuVariantes() {
     h += fila(a.momento === 'historica' ? 'Histórica, no mide' : 'Registrada antes del cierre', a.momento === 'historica' ? 'amber' : '', `${a.autor}${a.recomendada ? ' ★' : ''}: ${resumenDe(a.motivo || '', 80).texto}`, E._variantes['r' + n], botones('r' + n), a.motivo); });
   if (E.ref) { E._variantes.ref = {nombre: 'Referencia de la web', bet: E.ref.map(x => ordenar(x)), e8: [], soloSignos: true}; h += fila('Web', '', 'Referencia a por 14', E._variantes.ref, botones('ref')); }
   h += `<p class="muted" style="font-size:13px">Un borrador local vive solo en este navegador y <b>no mide</b>. Para que una propuesta cuente en el histórico tiene que registrarse antes del cierre.</p>` +
-    `<div class="fila" style="border:0"><button id="copiarRegistro">Copiar el boleto actual para registrarlo</button><button id="exportar">Exportar borradores (JSON)</button></div>`;
+    `<div class="fila" style="border:0"><button id="copiarRegistro">Copiar el boleto actual para registrarlo</button><button id="exportar">Exportar borradores (JSON)</button><button data-metodos="1">Comparar métodos</button></div>`;
   $('menuVariantes').innerHTML = h;
 }
 $('btnVariantes').onclick = () => { $('menuGenerar').hidden = true; $('menuVariantes').hidden = !$('menuVariantes').hidden; if (!$('menuVariantes').hidden) menuVariantes(); };
@@ -1648,9 +1764,10 @@ $('menuGenerar').addEventListener('click', ev => {
   const t = ev.target;
   // Cargar desde aqui conserva el Elige 8 y el pleno que hay en pantalla, como siempre; lo puesto a mano se suelta.
   const con = (signos, etiqueta) => ({...copia(), bet: signos, mios: [], origen: etiqueta});
-  if (t.dataset.estructura) { const x = E.porEstructura[t.dataset.estructura]; cargarBoleto(con(String(x.signos).trim().split(/\s+/).map(ordenar), 'Generado por: ' + METODOS_GEN.optimizador), 'Esa estructura'); }
+  if (t.dataset.estructura) { const deMotor = t.dataset.de === 'motor', x = (deMotor ? E.motorEstructura : E.porEstructura)[t.dataset.estructura], sg = String(x.signos).trim().split(/\s+/).map(ordenar), mm = medidas(sg, []);
+    cargarBoleto(con(sg, procedenciaDe(deMotor ? 'motor' : 'optimizador', {t: mm.triples, d: mm.dobles, original: sg.join(' ') === E.motor.join(' ')})), 'Esa estructura'); }
   if (t.dataset.cargar === 'ref') cargarBoleto(con(E.ref.map(ordenar), 'La referencia de la web a por 14'), 'La referencia de la web');
-  if (t.dataset.cargar === 'motor') cargarBoleto(con(E.motor, 'Generado por: ' + METODOS_GEN.motor), 'El boleto del motor');
+  if (t.dataset.cargar === 'motor') { const mm = medidas(E.motor, []); cargarBoleto(con(E.motor, procedenciaDe('motor', {t: mm.triples, d: mm.dobles, original: true})), 'El boleto original del motor'); }
   if (t.dataset.marco) ventanaMarco('Generador clásico (pestaña Predicción de la versión clásica)', t.dataset.marco);
 });
 $('menuVariantes').addEventListener('click', ev => {
