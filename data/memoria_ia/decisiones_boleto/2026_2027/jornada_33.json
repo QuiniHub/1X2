@@ -17,7 +17,7 @@
     "14": "Real Oviedo - CD Castellon"
   },
   "jornada": 33,
-  "guardado_en": "2027-01-02T10:55:36+00:00",
+  "guardado_en": "2027-01-02T10:56:06+00:00",
   "corte_utc": "2027-01-02T12:00:00+00:00",
   "antes_del_cierre": true,
   "origen": "acordado_en_chat",
@@ -2256,6 +2256,37 @@
       "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2027-01-02T07:53 UTC)",
       "id": "P12-60bcc7fa",
       "signos": []
+    },
+    {
+      "num": 7,
+      "partido": "Real Racing Club de Santander - Athletic Club",
+      "equipo": "visitante",
+      "nombre_equipo": "Athletic Club",
+      "tipo": "lectura_de_futbol",
+      "rotacion": null,
+      "que_se_vio": "Pregunta incomoda antes del cierre: ninguna sorpresa profunda (por debajo del 20 %) que nombre con conviccion. El fijo de favorito que veo con mas riesgo es el 2 del Athletic en Santander: Inaki Williams sancionado, Nico Williams sin entrenar con el grupo el 1/01 y Yeray, Laporte, Galarreta y Gerenabarrena al margen. En el boleto va fijo al 2.",
+      "fuente": "Mundo Deportivo 1-2/01 y fuente_sanciones_laliga.json (lectura del 1/01)",
+      "signos_sugeridos": [
+        "1"
+      ],
+      "observado_en": "2027-01-02T10:56:06+00:00",
+      "registrado_en": "2027-01-02T10:56:06+00:00",
+      "momento": "antes_del_cierre",
+      "cuotas": {
+        "1": 23.0,
+        "X": 22.0,
+        "2": 55.0
+      },
+      "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2027-01-02T10:35 UTC)",
+      "id": "P7-b73d978c",
+      "signos": [
+        {
+          "signo": "1",
+          "cuota": 23.0,
+          "cubierto": false,
+          "en_la_lista": true
+        }
+      ]
     }
   ],
   "notas": [
@@ -2523,7 +2554,9 @@
         "local": 2,
         "visitante": 6
       },
-      "observaciones": [],
+      "observaciones": [
+        "P7-b73d978c"
+      ],
       "cambio_mismo_precio": {
         "entra": "1",
         "donante": 4,
@@ -4955,6 +4988,47 @@
         }
       ],
       "decision": "cubierto"
+    },
+    {
+      "num": 7,
+      "partido": "Real Racing Club de Santander - Athletic Club",
+      "signo": "1",
+      "cuota": 23.0,
+      "puesto_del_signo": 2,
+      "contra_el_mercado": true,
+      "en_solo_cuotas": false,
+      "cubierto": false,
+      "evidencias": [
+        {
+          "origen": "observacion",
+          "id": "P7-b73d978c",
+          "tipo": "lectura_de_futbol",
+          "que": "Pregunta incomoda antes del cierre: ninguna sorpresa profunda (por debajo del 20 %) que nombre con conviccion. El fijo de favorito que veo con mas riesgo es el 2 del Athletic en Santander: Inaki Willi",
+          "fuente": "Mundo Deportivo 1-2/01 y fuente_sanciones_laliga.json (lectura del 1/01)",
+          "hora": "2027-01-02T10:56:06+00:00"
+        }
+      ],
+      "senales_de_contexto": [
+        {
+          "id": "bajas_conocidas",
+          "texto": "6 bajas seguras (futbolfantasy)"
+        },
+        {
+          "id": "baja_conocida_de_un_habitual",
+          "texto": "Baja de habitual: Álex Berenguer (medio, titular 4 de 5), Íñigo Ruiz de Galarreta (medio, titular 4 de 5), Beñat Gerenabarrena (medio, titular 4 de 5), Iñaki Williams (ataque, titular 5 de 5)"
+        }
+      ],
+      "decision": "fuera_por_presupuesto",
+      "explicacion": null,
+      "sacrificio": {
+        "sale": {
+          "num": 4,
+          "signo": "X",
+          "cuota": 25.0
+        },
+        "p14_antes": 0.001588,
+        "p14_despues": 0.001491
+      }
     }
   ],
   "senales_por_signo": {
@@ -5409,7 +5483,7 @@
   },
   "vara": {
     "fuente": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2027-01-02T10:35 UTC)",
-    "tomada_en": "2027-01-02T10:55:36+00:00",
+    "tomada_en": "2027-01-02T10:56:06+00:00",
     "ternas": [
       {
         "1": 0.19,
@@ -5969,7 +6043,17 @@
           }
         ],
         "observaciones_a_favor": [],
-        "observaciones_en_contra": [],
+        "observaciones_en_contra": [
+          {
+            "id": "P7-b73d978c",
+            "tipo": "lectura_de_futbol",
+            "que_se_vio": "Pregunta incomoda antes del cierre: ninguna sorpresa profunda (por debajo del 20 %) que nombre con conviccion. El fijo de favorito que veo con mas riesgo es el 2 del Athletic en Santander: Inaki Willi",
+            "fuente": "Mundo Deportivo 1-2/01 y fuente_sanciones_laliga.json (lectura del 1/01)",
+            "apunta_a": [
+              "1"
+            ]
+          }
+        ],
         "proteccion": [
           {
             "entra": "1",
