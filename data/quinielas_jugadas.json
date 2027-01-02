@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "descripcion": "Memoria persistente de nuestras quinielas jugadas. Estas jugadas se cruzan con boletos oficiales, resultados, clasificaciones y memoria IA.",
-  "actualizado_en": "2027-01-02T10:59:22+00:00",
+  "actualizado_en": "2027-01-02T11:57:00+00:00",
   "jugadas": [
     {
       "jornada": 1,
@@ -1641,12 +1641,52 @@
         11,
         14
       ],
-      "importe_total": 54.5,
+      "importe_total": 63.5,
       "origen": "captura_resguardo_selae_web_oficial_02_01",
       "validado_en": "2027-01-02T10:59:22+00:00",
-      "nota": "J33 (Primera P1-P5 y P7-P9, Segunda P6 y P10-P14; pleno Espanyol-Barcelona, 2-4/01/2027). Sellada por Marc en la web oficial de Loterias: multiple al directo de 72 apuestas (2 triples y 3 dobles), 54,00 EUR, mas Elige 8 (0,50 EUR) con los partidos 1, 3, 5, 7, 9, 10, 11 y 14; total 54,50 EUR (el tope acordado era 54). El resguardo no muestra hora; validado_en es la hora en que Marc envio la captura (cierre 12:00 UTC). Coincide signo a signo, en el pleno y en el Elige 8 con el registro de decisiones_boleto.py (10:59 UTC). Es el boleto consensuado por Marc, Codex y Claude con dos decisiones de Marc: Malaga-Elche en X2 (deja fuera el 1 del Malaga, 38 % en cuotas y favorito del mercado; Malaga colista y 17 jornadas sin ganar) y la X del Villarreal-Sevilla (su corazonada), que se paga dejando Las Palmas fijo al 1. Pleno 2-2: eleccion personal de Marc, socio del Espanyol, dicha por el como muy arriesgada; la tabla de goles de Losilla (columna real, 07:53 UTC) daba 0-M 23,0 %, 2-M 5,5 % y 2-2 3,1 %. Antes del cierre (cuotas de Losilla, captura 10:35 UTC): 14 0,159 %; 13 o mas 1,58 %. Fuera, dicho antes de sellar: 1 del Malaga, X de Las Palmas-Tenerife (29 %), X del Betis-Alaves, Racing-Athletic fijo al 2 (el fijo con mas riesgo para Claude por las bajas del Athletic), X de Girona, Valladolid y Oviedo. Alternativas guardadas para comparar al cierre: web, Marc, Codex, Claude y experimental. El codigo del resguardo no se guarda.",
+      "nota": "J33 (Primera P1-P5 y P7-P9, Segunda P6 y P10-P14; pleno Espanyol-Barcelona, 2-4/01/2027). Sellada por Marc en la web oficial de Loterias: multiple al directo de 72 apuestas (2 triples y 3 dobles), 54,00 EUR, mas Elige 8 (0,50 EUR) con los partidos 1, 3, 5, 7, 9, 10, 11 y 14; total 54,50 EUR (el tope acordado era 54). El resguardo no muestra hora; validado_en es la hora en que Marc envio la captura (cierre 12:00 UTC). Coincide signo a signo, en el pleno y en el Elige 8 con el registro de decisiones_boleto.py (10:59 UTC). Es el boleto consensuado por Marc, Codex y Claude con dos decisiones de Marc: Malaga-Elche en X2 (deja fuera el 1 del Malaga, 38 % en cuotas y favorito del mercado; Malaga colista y 17 jornadas sin ganar) y la X del Villarreal-Sevilla (su corazonada), que se paga dejando Las Palmas fijo al 1. Pleno 2-2: eleccion personal de Marc, socio del Espanyol, dicha por el como muy arriesgada; la tabla de goles de Losilla (columna real, 07:53 UTC) daba 0-M 23,0 %, 2-M 5,5 % y 2-2 3,1 %. Antes del cierre (cuotas de Losilla, captura 10:35 UTC): 14 0,159 %; 13 o mas 1,58 %. Fuera, dicho antes de sellar: 1 del Malaga, X de Las Palmas-Tenerife (29 %), X del Betis-Alaves, Racing-Athletic fijo al 2 (el fijo con mas riesgo para Claude por las bajas del Athletic), X de Girona, Valladolid y Oviedo. Alternativas guardadas para comparar al cierre: web, Marc, Codex, Claude y experimental. El codigo del resguardo no se guarda. SEGUNDA APUESTA (ver apuesta_adicional): al ver el boleto del motor de la web, Marc lo jugo ademas en Losilla reducido al 13 (12 columnas, 9,00 EUR, pleno 1-M). importe_total suma las dos apuestas (54,50 + 9,00 = 63,50 EUR); signos, pleno15, elige8 y modalidad describen el boleto principal de Loterias.",
       "aciertos_senales": null,
-      "premio_estado": "pendiente_de_cierre"
+      "premio_estado": "pendiente_de_cierre",
+      "importe_boleto_principal": 54.5,
+      "apuesta_adicional": {
+        "donde": "eduardolosilla.es",
+        "modalidad": "reducida_super13_12_columnas_de_2T_3D",
+        "signos_del_desarrollo": [
+          "2",
+          "1X2",
+          "1",
+          "1",
+          "1",
+          "X2",
+          "12",
+          "1X2",
+          "1",
+          "1",
+          "1X",
+          "1",
+          "1",
+          "2"
+        ],
+        "pleno15": "1-M",
+        "importe": 9.0,
+        "validado_en": "2027-01-02T11:08:00+00:00",
+        "origen": "captura_resumen_operacion_losilla_02_01",
+        "columnas_jugadas": [
+          "21111X21111112",
+          "21111X2111X112",
+          "21111211111112",
+          "2111121111X112",
+          "2X11122X111112",
+          "2X11122X11X112",
+          "2X111X12111112",
+          "2X111X1211X112",
+          "22111X1X111112",
+          "22111X1X11X112",
+          "22111222111112",
+          "2211122211X112"
+        ],
+        "nota": "Segunda apuesta de Marc en la J33: el boleto del generador de la web con el metodo Motor predictivo (2T+3D a medida, alternativa A-fb01d816) jugado en Losilla reducido al 13 (Super 13), 12 columnas, 9,00 EUR, pleno 1-M. Hora de la operacion 11:08 (hora canaria, igual a UTC). Las doce columnas salen del archivo de apuestas de Losilla que envio Marc; todas estan dentro del desarrollo de 72 y, comprobado, garantizan 13 si entran los catorce signos. Con la columna real de Losilla de las 10:58 UTC (captura de la web): 14 0,018 %; 13 o mas 0,31 % (el desarrollo directo de 72: 14 0,109 %). No se guarda el numero de operacion."
+      }
     }
   ]
 }
