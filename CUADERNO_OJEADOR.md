@@ -945,3 +945,14 @@ Sancionados releídos desde el PC a las 09:17 UTC: sin cambios. Sin abrir cuotas
 - **Pleno (1/01).** El Barcelona lleva 12 victorias seguidas contando Champions y Copa (MD). Ni
   Espanyol ni Barcelona tienen movimientos de invierno. Flick habla hoy; pendiente lo de Joan García.
 
+
+**Actualización del 2/01, 08:30 UTC (último rastreo antes del cierre; 98 observaciones).** Fuentes: cuerpo de los artículos de Mundo Deportivo del 1 y 2/01, titulares de AS, sancionados (última lectura buena 1/01 09:16 UTC).
+- Rayo–Atlético: vuelve Julián Álvarez; fuera Baena, Hjulmand, Sørloth y Lookman; Hancko al banquillo.
+- Real Sociedad–Osasuna: la Real, seis derrotas en nueve; seis años empezando el año sin perder.
+- Real Madrid–Getafe: sin Courtois (tobillo) ni Trent (titular de AS); Getafe sin Terrats (sancionado) y sin refuerzos.
+- Racing–Athletic: Nico Williams no se entrenó con el grupo el 1/01 (cargas, sin parte); Yeray, Laporte, Galarreta y Gerenabarrena siguen al margen; Iñaki Williams sancionado. Terzic habla después del cierre.
+- Celta–Deportivo: el agente de Lukaku desmiente el acuerdo; Aspas sigue fuera. Deportivo sin Eddahchouri.
+- Betis–Alavés: Lo Celso aún sin alta; Antony y Ceballos fuera; Mundo Deportivo publica lo de los diez años sin ganar el primer partido del año en casa.
+- Girona–Sabadell: la prensa liga el partido al banquillo de Quique Álvarez; sin Gazzaniga ni Fran Beltrán (sancionados); alta de Adrián Marín.
+- Pleno, Espanyol–Barcelona: vuelve Lamine Yamal; Joan García titular con máscara; Eric García disponible; Gerard Martín sancionado. Espanyol sin Moscardó ni Edu Expósito. Tabla real a las 07:53 UTC: 0-M 23,0 %, 1-M 16,1 %, 0-2 13,0 %.
+- Boletos con las cuotas de las 07:53 UTC: Claude 54 € (2T+3D) 0,196 % y 1,87 %; web 6D 0,174 % y 1,64 %; Codex 48 € 0,108 % y 1,10 %; experimental 0,097 % y 1,10 %; Marc 0,067 % y 0,78 %.
