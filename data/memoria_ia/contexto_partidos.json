@@ -1,9 +1,9 @@
 {
  "version": 1,
  "jornada": 33,
- "generado_en": "2027-01-02T08:48:42+00:00",
+ "generado_en": "2027-01-02T09:15:20+00:00",
  "que_es": "Lo que se sabia de cada partido antes del cierre, con senales a favor y en contra de cada signo y lo que no se sabia. EN SOMBRA: no cambia ninguna probabilidad ni el boleto que propone la web.",
- "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2027-01-02T08:47 UTC)",
+ "fuente_cuotas": "cuotas (columna real de Losilla, captura fechada; tomadas a las 2027-01-02T09:14 UTC)",
  "hipotesis_version": "2026-12-23.2",
  "hipotesis": {
   "favorito_en_los_tres_ultimos": {
@@ -188,22 +188,22 @@
    "fecha": "2027-01-02",
    "cuotas": {
     "1": 0.19,
-    "X": 0.24,
-    "2": 0.57
+    "X": 0.23,
+    "2": 0.58
    },
    "consenso_losilla": {
     "1": 0.1475,
-    "X": 0.2075,
-    "2": 0.645
+    "X": 0.205,
+    "2": 0.6475
    },
    "motor": {
-    "1": 0.145,
+    "1": 0.173,
     "X": 0.202,
-    "2": 0.653
+    "2": 0.625
    },
    "favorito": {
     "signo": "2",
-    "p": 0.57
+    "p": 0.58
    },
    "equipos": {
     "local": {
@@ -498,7 +498,7 @@
     },
     "visitante": {
      "fuente": "futbolfantasy",
-     "bajas_seguras": 2,
+     "bajas_seguras": 4,
      "jugadores": [
       {
        "jugador": "Alexander Sorloth",
@@ -506,13 +506,8 @@
        "habitual": false
       },
       {
-       "jugador": "Ademola Lookman",
-       "tipo": "lesionado",
-       "habitual": false
-      },
-      {
        "jugador": "Álex Baena",
-       "tipo": "duda",
+       "tipo": "lesionado",
        "habitual": true,
        "linea": "medio",
        "titular": 3,
@@ -522,8 +517,13 @@
        "asistencias": 1
       },
       {
+       "jugador": "Ademola Lookman",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
        "jugador": "Morten Hjulmand",
-       "tipo": "duda",
+       "tipo": "lesionado",
        "habitual": false
       }
      ],
@@ -536,23 +536,70 @@
     "local": null,
     "visitante": null
    },
-   "senales": [],
-   "causas": [],
+   "senales": [
+    {
+     "id": "bajas_conocidas",
+     "lado": "visitante",
+     "equipo": "Club Atletico de Madrid",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "4 bajas seguras (futbolfantasy)",
+     "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "baja_conocida_de_un_habitual",
+     "lado": "visitante",
+     "equipo": "Club Atletico de Madrid",
+     "causa": "ausencias",
+     "certeza": "baja_confirmada_por_la_fuente",
+     "efecto": "contra",
+     "a_favor_de": [
+      "X",
+      "1"
+     ],
+     "en_contra_de": [
+      "2"
+     ],
+     "texto": "Baja de habitual: Álex Baena (medio, titular 3 de 5)",
+     "peso_en_el_experimental": 0.5
+    }
+   ],
+   "causas": [
+    {
+     "lado": "visitante",
+     "equipo": "Club Atletico de Madrid",
+     "causa": "ausencias",
+     "senales": [
+      "bajas_conocidas",
+      "baja_conocida_de_un_habitual"
+     ],
+     "con_direccion": true,
+     "confirmada": true
+    }
+   ],
    "balance": {
     "1": {
-     "a_favor": 0,
+     "a_favor": 2,
      "en_contra": 0
     },
     "X": {
-     "a_favor": 0,
+     "a_favor": 2,
      "en_contra": 0
     },
     "2": {
      "a_favor": 0,
-     "en_contra": 0
+     "en_contra": 2
     }
    },
-   "sin_senales": true,
+   "sin_senales": false,
    "tipo_de_sorpresa": [],
    "tipos_que_se_pudieron_mirar": [
     "favorito_marca_poco",
@@ -1117,13 +1164,13 @@
     "2": 0.19
    },
    "consenso_losilla": {
-    "1": 0.6675,
-    "X": 0.2,
+    "1": 0.665,
+    "X": 0.2025,
     "2": 0.1325
    },
    "motor": {
-    "1": 0.625,
-    "X": 0.201,
+    "1": 0.623,
+    "X": 0.203,
     "2": 0.174
    },
    "favorito": {
@@ -2113,9 +2160,9 @@
     "2": 0.0275
    },
    "motor": {
-    "1": 0.841,
+    "1": 0.811,
     "X": 0.108,
-    "2": 0.051
+    "2": 0.081
    },
    "favorito": {
     "signo": "1",
@@ -2382,7 +2429,7 @@
    "bajas": {
     "local": {
      "fuente": "futbolfantasy",
-     "bajas_seguras": 3,
+     "bajas_seguras": 5,
      "jugadores": [
       {
        "jugador": "Thibaut Courtois",
@@ -2406,6 +2453,16 @@
        "habitual": false
       },
       {
+       "jugador": "Rodrygo Goes",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
+       "jugador": "Trent Alexander-Arnold",
+       "tipo": "lesionado",
+       "habitual": false
+      },
+      {
        "jugador": "Dean Huijsen",
        "tipo": "duda",
        "habitual": true,
@@ -2415,11 +2472,6 @@
        "minutos_pct": 78,
        "goles": 1,
        "asistencias": 0
-      },
-      {
-       "jugador": "Trent Alexander-Arnold",
-       "tipo": "duda",
-       "habitual": false
       }
      ],
      "se_sabe_quien_es_habitual": true,
@@ -2476,7 +2528,7 @@
      "en_contra_de": [
       "1"
      ],
-     "texto": "3 bajas seguras (futbolfantasy)",
+     "texto": "5 bajas seguras (futbolfantasy)",
      "peso_en_el_experimental": 0.5
     },
     {
@@ -2637,14 +2689,14 @@
     "2": 0.35
    },
    "consenso_losilla": {
-    "1": 0.38,
-    "X": 0.29,
+    "1": 0.3825,
+    "X": 0.2875,
     "2": 0.33
    },
    "motor": {
-    "1": 0.2583,
-    "X": 0.2793,
-    "2": 0.4625
+    "1": 0.26,
+    "X": 0.278,
+    "2": 0.462
    },
    "favorito": {
     "signo": "1",
@@ -3812,14 +3864,14 @@
     "2": 0.23
    },
    "consenso_losilla": {
-    "1": 0.48,
-    "X": 0.305,
+    "1": 0.4825,
+    "X": 0.3025,
     "2": 0.215
    },
    "motor": {
-    "1": 0.3636,
-    "X": 0.3726,
-    "2": 0.2637
+    "1": 0.365,
+    "X": 0.371,
+    "2": 0.264
    },
    "favorito": {
     "signo": "1",
@@ -4670,23 +4722,23 @@
    "visitante": "Sabadell",
    "fecha": "2027-01-02",
    "cuotas": {
-    "1": 0.48,
-    "X": 0.27,
+    "1": 0.47,
+    "X": 0.28,
     "2": 0.25
    },
    "consenso_losilla": {
-    "1": 0.6,
-    "X": 0.24,
+    "1": 0.5975,
+    "X": 0.2425,
     "2": 0.16
    },
    "motor": {
-    "1": 0.59,
-    "X": 0.238,
+    "1": 0.588,
+    "X": 0.24,
     "2": 0.172
    },
    "favorito": {
     "signo": "1",
-    "p": 0.48
+    "p": 0.47
    },
    "equipos": {
     "local": {
@@ -5186,14 +5238,14 @@
     "2": 0.22
    },
    "consenso_losilla": {
-    "1": 0.5025,
+    "1": 0.505,
     "X": 0.2825,
-    "2": 0.215
+    "2": 0.2125
    },
    "motor": {
-    "1": 0.503,
+    "1": 0.505,
     "X": 0.27,
-    "2": 0.227
+    "2": 0.225
    },
    "favorito": {
     "signo": "1",
@@ -5652,23 +5704,23 @@
    "visitante": "UD Almeria",
    "fecha": "2027-01-02",
    "cuotas": {
-    "1": 0.36,
-    "X": 0.3,
-    "2": 0.34
+    "1": 0.34,
+    "X": 0.31,
+    "2": 0.35
    },
    "consenso_losilla": {
-    "1": 0.335,
-    "X": 0.31,
-    "2": 0.355
+    "1": 0.33,
+    "X": 0.3125,
+    "2": 0.3575
    },
    "motor": {
-    "1": 0.3477,
-    "X": 0.3157,
-    "2": 0.3367
+    "1": 0.3437,
+    "X": 0.3177,
+    "2": 0.3387
    },
    "favorito": {
-    "signo": "1",
-    "p": 0.36
+    "signo": "2",
+    "p": 0.35
    },
    "equipos": {
     "local": {
@@ -6077,6 +6129,18 @@
      ],
      "texto": "Baja de habitual: Quim Junyent (medio, titular 5 de 5)",
      "peso_en_el_experimental": 0.5
+    },
+    {
+     "id": "motor_y_cuotas_discrepan",
+     "lado": "partido",
+     "equipo": null,
+     "causa": "motor",
+     "certeza": "hecho_comprobado",
+     "efecto": "sin_direccion",
+     "a_favor_de": [],
+     "en_contra_de": [],
+     "texto": "El motor y las cuotas no dan el mismo favorito",
+     "peso_en_el_experimental": 0.0
     }
    ],
    "causas": [
@@ -6100,6 +6164,16 @@
      ],
      "con_direccion": true,
      "confirmada": true
+    },
+    {
+     "lado": "partido",
+     "equipo": null,
+     "causa": "motor",
+     "senales": [
+      "motor_y_cuotas_discrepan"
+     ],
+     "con_direccion": false,
+     "confirmada": true
     }
    ],
    "balance": {
@@ -6119,13 +6193,13 @@
    "sin_senales": false,
    "tipo_de_sorpresa": [
     {
-     "id": "rival_marca_mucho",
-     "lado": "visitante",
-     "equipo": "UD Almeria",
-     "efecto": "derrota",
-     "apunta_a": "2",
+     "id": "rival_encaja_poco",
+     "lado": "local",
+     "equipo": "Granada CF",
+     "efecto": "empate",
+     "apunta_a": "X",
      "certeza": "hecho_comprobado",
-     "texto": "El rival marca 1,79 goles por partido (34 en 19)"
+     "texto": "El rival encaja 1,00 goles por partido (19 en 19)"
     }
    ],
    "tipos_que_se_pudieron_mirar": [
@@ -6133,8 +6207,10 @@
     "rival_encaja_poco",
     "favorito_encaja_mucho",
     "rival_marca_mucho",
+    "rival_fuerte_en_su_campo",
     "favorito_sin_su_portero",
-    "favorito_con_bajas_atras"
+    "favorito_con_bajas_atras",
+    "favorito_sin_su_goleador"
    ],
    "desconocido": [
     "Granada CF: por qué no jugaron sus habituales ausentes (lesión, sanción o descanso)",
@@ -7669,12 +7745,12 @@
  },
  "resumen": {
   "partidos": 15,
-  "con_senales": 14,
-  "sin_senales": 1,
-  "senales": 58,
-  "causas_distintas": 33,
+  "con_senales": 15,
+  "sin_senales": 0,
+  "senales": 61,
+  "causas_distintas": 35,
   "senales_de_ausencias_sin_confirmar": 8,
-  "senales_de_bajas_confirmadas": 34,
+  "senales_de_bajas_confirmadas": 36,
   "con_algo_desconocido": 15
  },
  "boletos": {
@@ -7698,7 +7774,7 @@
       "1X",
       "2"
      ],
-     "p14": 0.001052
+     "p14": 0.001049
     },
     "experimental": {
      "signos": [
@@ -7711,16 +7787,18 @@
       "2",
       "1",
       "1",
-      "1",
+      "1X",
       "1",
       "1X2",
-      "1X",
+      "1",
       "2"
      ],
-     "p14": 0.000963
+     "p14": 0.000923
     },
     "se_apartan_en": [
-     2
+     2,
+     10,
+     13
     ]
    }
   },
@@ -7728,7 +7806,7 @@
  },
  "pronostico_de_sorpresas": {
   "version": "2026-12-23.2",
-  "guardado_en": "2027-01-02T08:48:42+00:00",
+  "guardado_en": "2027-01-02T09:15:20+00:00",
   "selecciones_por_metodo": 3,
   "que_es": "Las mismas preguntas contestadas antes del cierre por las cuotas, el motor, el contexto y el ojeador, con las mismas condiciones y un partido por seleccion. Quien no tiene seleccion se abstiene. Al cierre se comparan con el MISMO numero de selecciones. Solo se guarda: no cambia el boleto ni el motor.",
   "definiciones": {
@@ -7765,13 +7843,13 @@
        "partido": "Granada CF - UD Almeria",
        "signo": "X",
        "metodo": "cuotas",
-       "probabilidad": 0.3,
-       "probabilidad_del_motor": 0.3157,
+       "probabilidad": 0.31,
+       "probabilidad_del_motor": 0.3177,
        "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.3,
-       "motivo": "empate al 30 % en las cuotas",
+       "p_de_acertar": 0.31,
+       "motivo": "empate al 31 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -7787,14 +7865,14 @@
        "p_de_acertar": 0.29,
        "motivo": "empate al 29 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
         "entraria": "X",
         "num": 12,
         "signo": "X",
-        "cuota": 30.0,
+        "cuota": 31.0,
         "mejora_el_14": false,
         "lo_usa_tambien_otra_seleccion": false
        }
@@ -7810,7 +7888,7 @@
        "p_de_acertar": 0.29,
        "motivo": "empate al 29 % en las cuotas",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -7823,12 +7901,12 @@
        "signo": "X",
        "metodo": "motor",
        "probabilidad": 0.27,
-       "probabilidad_del_motor": 0.3726,
+       "probabilidad_del_motor": 0.371,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.27,
        "motivo": "empate al 37 % segun el motor",
        "fuente": "motor",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -7841,6 +7919,22 @@
        }
       },
       {
+       "num": 12,
+       "partido": "Granada CF - UD Almeria",
+       "signo": "X",
+       "metodo": "motor",
+       "probabilidad": 0.31,
+       "probabilidad_del_motor": 0.3177,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.31,
+       "motivo": "empate al 32 % segun el motor",
+       "fuente": "motor",
+       "hora": "2027-01-02T09:15:20+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
+      },
+      {
        "num": 2,
        "partido": "Levante UD - Valencia CF",
        "signo": "X",
@@ -7851,33 +7945,17 @@
        "p_de_acertar": 0.29,
        "motivo": "empate al 32 % segun el motor",
        "fuente": "motor",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
         "entraria": "X",
         "num": 12,
         "signo": "X",
-        "cuota": 30.0,
+        "cuota": 31.0,
         "mejora_el_14": false,
         "lo_usa_tambien_otra_seleccion": false
        }
-      },
-      {
-       "num": 12,
-       "partido": "Granada CF - UD Almeria",
-       "signo": "X",
-       "metodo": "motor",
-       "probabilidad": 0.3,
-       "probabilidad_del_motor": 0.3157,
-       "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.3,
-       "motivo": "empate al 32 % segun el motor",
-       "fuente": "motor",
-       "hora": "2027-01-02T08:48:42+00:00",
-       "confianza": null,
-       "cubierto_en_el_boleto": true,
-       "signo_sacrificado": null
       }
      ],
      "ojeador": []
@@ -7918,20 +7996,20 @@
         "sale": {
          "num": 12,
          "signo": "X",
-         "cuota": 30.0
+         "cuota": 31.0
         }
        }
       ],
       "no_caben": [],
-      "p14": 0.001038,
-      "p13_mas": 0.010804,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.001019,
+      "p13_mas": 0.010646,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      },
      "motor": {
       "signos": [
        "2",
-       "X2",
+       "1X2",
        "1",
        "1",
        "1",
@@ -7941,7 +8019,7 @@
        "1",
        "1",
        "1",
-       "1X2",
+       "12",
        "1",
        "2"
       ],
@@ -7969,26 +8047,15 @@
         "sale": {
          "num": 12,
          "signo": "X",
-         "cuota": 30.0
-        }
-       },
-       {
-        "entra": {
-         "num": 12,
-         "signo": "X"
-        },
-        "sale": {
-         "num": 2,
-         "signo": "1",
-         "cuota": 35.0
+         "cuota": 31.0
         }
        }
       ],
       "no_caben": [],
-      "p14": 0.000894,
-      "p13_mas": 0.009591,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.000946,
+      "p13_mas": 0.010073,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      }
     }
    },
@@ -7996,17 +8063,17 @@
     "metodos": {
      "cuotas": [
       {
-       "num": 8,
-       "partido": "RC Celta de Vigo - RC Deportivo de La Coruna",
+       "num": 10,
+       "partido": "Girona FC - Sabadell",
        "signo": "X",
        "metodo": "cuotas",
-       "probabilidad": 0.27,
-       "probabilidad_del_motor": 0.3726,
+       "probabilidad": 0.28,
+       "probabilidad_del_motor": 0.24,
        "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.27,
-       "motivo": "el X al 27 % en un partido con favorito al 50 %",
+       "p_de_acertar": 0.28,
+       "motivo": "el X al 28 % en un partido con favorito al 47 %",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8019,17 +8086,17 @@
        }
       },
       {
-       "num": 10,
-       "partido": "Girona FC - Sabadell",
+       "num": 8,
+       "partido": "RC Celta de Vigo - RC Deportivo de La Coruna",
        "signo": "X",
        "metodo": "cuotas",
        "probabilidad": 0.27,
-       "probabilidad_del_motor": 0.238,
+       "probabilidad_del_motor": 0.371,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.27,
-       "motivo": "el X al 27 % en un partido con favorito al 48 %",
+       "motivo": "el X al 27 % en un partido con favorito al 50 %",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8052,7 +8119,7 @@
        "p_de_acertar": 0.27,
        "motivo": "el X al 27 % en un partido con favorito al 48 %",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8072,12 +8139,12 @@
        "signo": "X",
        "metodo": "motor",
        "probabilidad": 0.27,
-       "probabilidad_del_motor": 0.3726,
+       "probabilidad_del_motor": 0.371,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.27,
        "motivo": "el motor da el X al 37 % (cuotas 27 %)",
        "fuente": "motor",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8100,7 +8167,7 @@
        "p_de_acertar": 0.26,
        "motivo": "el motor da el X al 27 % (cuotas 26 %)",
        "fuente": "motor",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8123,7 +8190,7 @@
        "p_de_acertar": 0.22,
        "motivo": "el motor da el 1 al 26 % (cuotas 22 %)",
        "fuente": "motor",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8168,7 +8235,7 @@
       "aplicados": [
        {
         "entra": {
-         "num": 8,
+         "num": 10,
          "signo": "X"
         },
         "sale": {
@@ -8179,7 +8246,7 @@
        },
        {
         "entra": {
-         "num": 10,
+         "num": 8,
          "signo": "X"
         },
         "sale": {
@@ -8201,10 +8268,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.000629,
-      "p13_mas": 0.007381,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.000641,
+      "p13_mas": 0.007491,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      },
      "motor": {
       "signos": [
@@ -8263,10 +8330,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.000539,
-      "p13_mas": 0.006508,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.000537,
+      "p13_mas": 0.006491,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      }
     }
    },
@@ -8284,7 +8351,7 @@
        "p_de_acertar": 0.44,
        "motivo": "el menos claro de los favoritos por encima del 55 % (56 %)",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8309,7 +8376,7 @@
        "p_de_acertar": 0.44,
        "motivo": "1 causas en contra en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8324,21 +8391,21 @@
      ],
      "motor": [
       {
-       "num": 7,
-       "partido": "Real Racing Club de Santander - Athletic Club",
-       "signo": "2",
+       "num": 5,
+       "partido": "Real Madrid CF - Getafe CF",
+       "signo": "1",
        "metodo": "motor",
-       "probabilidad": 0.56,
-       "probabilidad_del_motor": 0.4995,
+       "probabilidad": 0.88,
+       "probabilidad_del_motor": 0.811,
        "acierta_si": "no_sale_el_signo",
-       "p_de_acertar": 0.44,
-       "motivo": "el motor le da 50 % y las cuotas 56 %",
+       "p_de_acertar": 0.12,
+       "motivo": "el motor le da 81 % y las cuotas 88 %",
        "fuente": "motor",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
-        "entraria": "1",
+        "entraria": "X",
         "num": 13,
         "signo": "X",
         "cuota": 29.0,
@@ -8396,15 +8463,15 @@
         "sale": {
          "num": 12,
          "signo": "X",
-         "cuota": 30.0
+         "cuota": 31.0
         }
        }
       ],
       "no_caben": [],
-      "p14": 0.000793,
-      "p13_mas": 0.008673,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.000779,
+      "p13_mas": 0.008545,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      },
      "contexto": {
       "signos": [
@@ -8447,15 +8514,15 @@
         "sale": {
          "num": 12,
          "signo": "X",
-         "cuota": 30.0
+         "cuota": 31.0
         }
        }
       ],
       "no_caben": [],
-      "p14": 0.000793,
-      "p13_mas": 0.008673,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.000779,
+      "p13_mas": 0.008545,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      },
      "motor": {
       "signos": [
@@ -8463,9 +8530,9 @@
        "12",
        "1",
        "1",
-       "1",
-       "12",
        "1X2",
+       "12",
+       "2",
        "1",
        "1",
        "1",
@@ -8481,8 +8548,8 @@
       "aplicados": [
        {
         "entra": {
-         "num": 7,
-         "signo": "1"
+         "num": 5,
+         "signo": "X"
         },
         "sale": {
          "num": 13,
@@ -8492,21 +8559,21 @@
        },
        {
         "entra": {
-         "num": 7,
-         "signo": "X"
+         "num": 5,
+         "signo": "2"
         },
         "sale": {
          "num": 12,
          "signo": "X",
-         "cuota": 30.0
+         "cuota": 31.0
         }
        }
       ],
       "no_caben": [],
-      "p14": 0.000793,
-      "p13_mas": 0.008673,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.000496,
+      "p13_mas": 0.00576,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      }
     }
    },
@@ -8518,13 +8585,13 @@
        "partido": "Granada CF - UD Almeria",
        "signo": "X",
        "metodo": "cuotas",
-       "probabilidad": 0.3,
-       "probabilidad_del_motor": 0.3157,
+       "probabilidad": 0.31,
+       "probabilidad_del_motor": 0.3177,
        "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.3,
-       "motivo": "la X mas alta (30 %) entre los partidos donde ningun signo llega al 45 %",
+       "p_de_acertar": 0.31,
+       "motivo": "la X mas alta (31 %) entre los partidos donde ningun signo llega al 45 %",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": true,
        "signo_sacrificado": null
@@ -8542,14 +8609,14 @@
        "p_de_acertar": 0.29,
        "motivo": "3 causas a favor del empate en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
         "entraria": "X",
         "num": 12,
         "signo": "X",
-        "cuota": 30.0,
+        "cuota": 31.0,
         "mejora_el_14": false,
         "lo_usa_tambien_otra_seleccion": false
        }
@@ -8557,27 +8624,20 @@
      ],
      "motor": [
       {
-       "num": 2,
-       "partido": "Levante UD - Valencia CF",
+       "num": 12,
+       "partido": "Granada CF - UD Almeria",
        "signo": "X",
        "metodo": "motor",
-       "probabilidad": 0.29,
-       "probabilidad_del_motor": 0.317,
+       "probabilidad": 0.31,
+       "probabilidad_del_motor": 0.3177,
        "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.29,
+       "p_de_acertar": 0.31,
        "motivo": "la X mas alta segun el motor (32 %) donde ningun signo llega al 45 %",
        "fuente": "motor",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
-       "cubierto_en_el_boleto": false,
-       "signo_sacrificado": {
-        "entraria": "X",
-        "num": 12,
-        "signo": "X",
-        "cuota": 30.0,
-        "mejora_el_14": false,
-        "lo_usa_tambien_otra_seleccion": false
-       }
+       "cubierto_en_el_boleto": true,
+       "signo_sacrificado": null
       }
      ],
      "ojeador": []
@@ -8618,55 +8678,15 @@
         "sale": {
          "num": 12,
          "signo": "X",
-         "cuota": 30.0
+         "cuota": 31.0
         }
        }
       ],
       "no_caben": [],
-      "p14": 0.001038,
-      "p13_mas": 0.010804,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
-     },
-     "motor": {
-      "signos": [
-       "2",
-       "1X2",
-       "1",
-       "1",
-       "1",
-       "12",
-       "2",
-       "1",
-       "1",
-       "1",
-       "1",
-       "12",
-       "1X",
-       "2"
-      ],
-      "estructura": "1T+3D",
-      "columnas": 24,
-      "coste_eur": 18.0,
-      "mismo_coste_que_el_boleto": true,
-      "aplicados": [
-       {
-        "entra": {
-         "num": 2,
-         "signo": "X"
-        },
-        "sale": {
-         "num": 12,
-         "signo": "X",
-         "cuota": 30.0
-        }
-       }
-      ],
-      "no_caben": [],
-      "p14": 0.001038,
-      "p13_mas": 0.010804,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.001019,
+      "p13_mas": 0.010646,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      }
     }
    },
@@ -8679,12 +8699,12 @@
        "signo": "1",
        "metodo": "cuotas",
        "probabilidad": 0.19,
-       "probabilidad_del_motor": 0.145,
+       "probabilidad_del_motor": 0.173,
        "acierta_si": "sale_el_signo",
        "p_de_acertar": 0.19,
        "motivo": "de los signos por debajo del 20 %, el mas alto del partido (19 %)",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8707,7 +8727,7 @@
        "p_de_acertar": 0.19,
        "motivo": "de los signos por debajo del 20 %, el mas alto del partido (19 %)",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8730,7 +8750,7 @@
        "p_de_acertar": 0.08,
        "motivo": "de los signos por debajo del 20 %, el mas alto del partido (8 %)",
        "fuente": "cuotas",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8755,11 +8775,34 @@
        "p_de_acertar": 0.08,
        "motivo": "3 causas a favor en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
         "entraria": "X",
+        "num": 13,
+        "signo": "X",
+        "cuota": 29.0,
+        "mejora_el_14": false,
+        "lo_usa_tambien_otra_seleccion": true
+       }
+      },
+      {
+       "num": 1,
+       "partido": "Rayo Vallecano de Madrid - Club Atletico de Madrid",
+       "signo": "1",
+       "metodo": "contexto",
+       "probabilidad": 0.19,
+       "probabilidad_del_motor": 0.173,
+       "acierta_si": "sale_el_signo",
+       "p_de_acertar": 0.19,
+       "motivo": "1 causas a favor en el contexto guardado",
+       "fuente": "contexto",
+       "hora": "2027-01-02T09:15:20+00:00",
+       "confianza": null,
+       "cubierto_en_el_boleto": false,
+       "signo_sacrificado": {
+        "entraria": "1",
         "num": 13,
         "signo": "X",
         "cuota": 29.0,
@@ -8778,7 +8821,7 @@
        "p_de_acertar": 0.19,
        "motivo": "1 causas a favor en el contexto guardado",
        "fuente": "contexto",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
@@ -8795,19 +8838,19 @@
       {
        "num": 5,
        "partido": "Real Madrid CF - Getafe CF",
-       "signo": "X",
+       "signo": "2",
        "metodo": "motor",
-       "probabilidad": 0.08,
-       "probabilidad_del_motor": 0.108,
+       "probabilidad": 0.04,
+       "probabilidad_del_motor": 0.081,
        "acierta_si": "sale_el_signo",
-       "p_de_acertar": 0.08,
-       "motivo": "el motor da el X al 11 % y las cuotas al 8 %",
+       "p_de_acertar": 0.04,
+       "motivo": "el motor da el 2 al 8 % y las cuotas al 4 %",
        "fuente": "motor",
-       "hora": "2027-01-02T08:48:42+00:00",
+       "hora": "2027-01-02T09:15:20+00:00",
        "confianza": null,
        "cubierto_en_el_boleto": false,
        "signo_sacrificado": {
-        "entraria": "X",
+        "entraria": "2",
         "num": 13,
         "signo": "X",
         "cuota": 29.0,
@@ -8881,15 +8924,15 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.000323,
-      "p13_mas": 0.004193,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.000321,
+      "p13_mas": 0.004168,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      },
      "contexto": {
       "signos": [
-       "2",
        "12",
+       "2",
        "12",
        "1",
        "1X",
@@ -8921,21 +8964,32 @@
        },
        {
         "entra": {
-         "num": 3,
-         "signo": "2"
+         "num": 1,
+         "signo": "1"
         },
         "sale": {
          "num": 6,
          "signo": "2",
          "cuota": 35.0
         }
+       },
+       {
+        "entra": {
+         "num": 3,
+         "signo": "2"
+        },
+        "sale": {
+         "num": 2,
+         "signo": "1",
+         "cuota": 35.0
+        }
        }
       ],
       "no_caben": [],
-      "p14": 0.000478,
-      "p13_mas": 0.005756,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.000321,
+      "p13_mas": 0.004168,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      },
      "motor": {
       "signos": [
@@ -8943,7 +8997,7 @@
        "12",
        "1",
        "1",
-       "1X",
+       "12",
        "12",
        "2",
        "1",
@@ -8962,7 +9016,7 @@
        {
         "entra": {
          "num": 5,
-         "signo": "X"
+         "signo": "2"
         },
         "sale": {
          "num": 13,
@@ -8972,10 +9026,10 @@
        }
       ],
       "no_caben": [],
-      "p14": 0.000692,
-      "p13_mas": 0.007751,
-      "p14_del_boleto": 0.001052,
-      "p13_mas_del_boleto": 0.010937
+      "p14": 0.000661,
+      "p13_mas": 0.00744,
+      "p14_del_boleto": 0.001049,
+      "p13_mas_del_boleto": 0.010912
      }
     }
    }
